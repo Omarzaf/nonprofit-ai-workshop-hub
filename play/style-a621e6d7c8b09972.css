@@ -219,6 +219,8 @@ h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 .small { color: var(--color-muted); font-size: var(--text-sm); }
 .big { font: var(--display-weight) var(--text-lg)/1.25 var(--font-display); color: var(--color-ink); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-lg); align-items: center; }
+.confirm { margin-top: var(--space-md); padding: var(--space-md); border: 2px solid currentColor; border-radius: 8px; display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
+.confirm[hidden] { display: none; }
 
 /* Title */
 .title-screen h2 { font-size: var(--text-xxl); }
