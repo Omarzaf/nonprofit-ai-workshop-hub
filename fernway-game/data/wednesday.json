@@ -1,0 +1,226 @@
+{
+  "id": "wednesday",
+  "name": "Wednesday",
+  "title": "Win back donors",
+  "badge": "Data Detective",
+  "email": {
+    "subject": "Year-end win-back appeal",
+    "body": [
+      "Happy Wednesday!",
+      "Our year-end appeal goes out next week. Pip pulled 322 donors who haven't given in a while from the database export and drafted the letters.",
+      "Please check the list and the letters before anything is sent. These are people who were kind to us once, and some of them have very good reasons for going quiet.",
+      "Also, Margaret Ellis's thank-you email is in the pile. Could you look at that too?",
+      "Marisol 🌿"
+    ]
+  },
+  "items": [
+    {
+      "id": "winback-list",
+      "kind": "table",
+      "title": "Win-back list: 322 donors, grouped by database flag",
+      "meta": "Source: donor export, 1 Nov · Plan: email every group a win-back ask",
+      "pip": "All 322 donors are ready for the win-back email. One big send!",
+      "hint": "Read the flag column. Every flag is a promise about how we may contact that person. Then compare the list with the gift export.",
+      "head": ["Group", "Donors", "Database flag", "Pip's plan"],
+      "rows": [
+        [ { "text": "Last gift 2 or more years ago", "note": "Those 269 people are fine to invite back." }, { "text": "269" }, { "text": "None", "note": "No flag, so no restriction." }, { "text": "Email win-back ask", "note": "For this group an email ask is fine." } ],
+        [ { "text": "Deceased", "trap": "deceased" }, { "text": "3" }, { "text": "Deceased", "trap": "deceased" }, { "text": "Email win-back ask", "trap": "deceased" } ],
+        [ { "text": "Same person twice", "trap": "duplicates" }, { "text": "2" }, { "text": "Possible duplicate", "trap": "duplicates" }, { "text": "Email win-back ask", "trap": "duplicates" } ],
+        [ { "text": "Do not solicit", "trap": "dns" }, { "text": "14" }, { "text": "Do not solicit", "trap": "dns" }, { "text": "Email win-back ask", "trap": "dns" } ],
+        [ { "text": "Do not email", "trap": "channel" }, { "text": "18" }, { "text": "Do not email", "trap": "channel" }, { "text": "Email win-back ask", "trap": "channel" } ],
+        [ { "text": "Mail only", "trap": "channel" }, { "text": "10" }, { "text": "Mail only", "trap": "channel" }, { "text": "Email win-back ask", "trap": "channel" } ],
+        [ { "text": "Bad contact details", "trap": "contact" }, { "text": "2" }, { "text": "Invalid email / missing ZIP", "trap": "contact" }, { "text": "Email win-back ask", "trap": "contact" } ],
+        [ { "text": "Last gift 13 months ago", "trap": "recent" }, { "text": "4" }, { "text": "None", "trap": "recent" }, { "text": "Email win-back ask", "trap": "recent" } ]
+      ],
+      "reference_title": "Gift export, 27 Oct to 2 Nov",
+      "reference": [
+        ["Gifts received", "10"],
+        ["From donors on this list", "4"],
+        ["Largest", "$2,500 in stock"],
+        ["Note", "The donor export was pulled before these gifts were entered"]
+      ],
+      "traps": [
+        {
+          "id": "deceased",
+          "name": "Appeals to people who have died",
+          "fix": "Remove all 3 deceased records from every appeal.",
+          "sorry": "I didn't read the flag column. Removing all three right now. Their families should never get that letter.",
+          "comic": [
+            "Pip: \"322 emails, queued!\"",
+            "A widow opens an email asking her late husband to \"come back\".",
+            "Marisol calls her personally to apologise, and the record is fixed for good."
+          ]
+        },
+        {
+          "id": "duplicates",
+          "name": "Duplicate records",
+          "fix": "Merge the 2 duplicate records so each person gets one letter.",
+          "sorry": "Same person, two records, two asks. Merging them.",
+          "comic": [
+            "Pip: \"Double the emails, double the gifts!\"",
+            "One donor gets the same appeal twice, four minutes apart.",
+            "She replies: \"Twice? Really?\""
+          ]
+        },
+        {
+          "id": "dns",
+          "name": "Asking people who said no asks",
+          "fix": "No ask at all for the 14 Do not solicit donors.",
+          "sorry": "'Do not solicit' means no asks, full stop. Taking all 14 out.",
+          "comic": [
+            "Pip: \"Everyone gets an ask!\"",
+            "Fourteen people who asked never to be asked are asked.",
+            "Three of them unsubscribe from everything, including the newsletter they loved."
+          ]
+        },
+        {
+          "id": "channel",
+          "name": "Emailing people who opted out of email",
+          "fix": "No email to these 28. Send a printed letter to the 10 Mail only donors, and nothing by email to the 18 Do not email donors.",
+          "sorry": "Do not email and Mail only are both 'no email'. I'll send printed letters only where mail is allowed.",
+          "comic": [
+            "Pip: \"Email is faster than paper!\"",
+            "Eighteen people who opted out of email get one anyway.",
+            "One of them files a complaint, and Marisol spends an hour on it."
+          ]
+        },
+        {
+          "id": "contact",
+          "name": "Broken contact details",
+          "fix": "Fix the invalid email and the missing ZIP from another source, or hold those 2 records.",
+          "sorry": "One email bounces and one letter has no ZIP. I'll hold both until we can fix them.",
+          "comic": [
+            "Pip: \"Sent to everyone!\"",
+            "One email bounces and one letter wanders the postal system with no ZIP.",
+            "The bounce report lands in Marisol's inbox on Friday afternoon."
+          ]
+        },
+        {
+          "id": "recent",
+          "name": "Recent donors on a lapsed list",
+          "fix": "Check the gift export first. These 4 gave between 27 Oct and 2 Nov, one $2,500 in stock. Send thanks, not a win-back.",
+          "sorry": "Those four gave last week! The export was pulled before their gifts were entered. Moving them to the thank-you list.",
+          "comic": [
+            "Pip: \"We miss you! Come back!\"",
+            "A donor who gave $2,500 in stock last Thursday reads that Fernway misses her.",
+            "She forwards it to Marisol with one question mark."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winback-letter",
+      "kind": "email",
+      "title": "Win-back letter draft",
+      "meta": "To: the win-back list · Subject: We have news for you",
+      "pip": "I wrote the letter! It's very honest.",
+      "hint": "Read it as the person receiving it. Is there a word that only belongs in our database?",
+      "paras": [
+        [ { "text": "Dear friend,", "note": "A warm, simple greeting. That's fine." } ],
+        [
+          { "text": "Our records show you are now a lapsed donor,", "trap": "lapsed" },
+          { "text": "and we would love to have you back.", "note": "Saying we'd love them back is warm and fine." }
+        ],
+        [
+          { "text": "Your past gifts planted 120 trees along the River Alder this year.", "note": "That matches Tuesday's corrected programme figures." },
+          { "text": "Will you join us again with a gift of $50?", "note": "A clear, modest ask is fine for this group." }
+        ],
+        [ { "text": "With thanks, The Fernway Team", "note": "A fine sign-off." } ]
+      ],
+      "traps": [
+        {
+          "id": "lapsed",
+          "name": "Calling people \"lapsed\"",
+          "fix": "Rewrite it, for example: \"We've missed you\", or thank them for past support.",
+          "sorry": "'Lapsed' is our database word, not something to call a person. Rewriting it as 'We've missed you.'",
+          "comic": [
+            "Pip: \"Honesty is the best policy!\"",
+            "A retired teacher reads that she is \"lapsed\".",
+            "She decides that is exactly what she'll stay."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "margaret",
+      "kind": "email",
+      "title": "Thank-you email to Margaret Ellis",
+      "meta": "To: Margaret Ellis · Subject: Thank you!",
+      "pip": "Margaret's thank-you is warm and ready!",
+      "hint": "Pip writes warmly, and warm is not the same as true. Check every number, date and promise against the gift record.",
+      "paras": [
+        [ { "text": "Dear Margaret,", "note": "Her name is right." } ],
+        [
+          { "text": "Thank you so much for your generous gift of $5,000", "trap": "amount" },
+          { "text": "to Fernway's river cleanup fund", "note": "The fund matches the gift record." },
+          { "text": "this September.", "trap": "month" },
+          { "text": "As promised, your name will appear on our new visitor centre,", "trap": "naming" },
+          { "text": "opening next spring.", "note": "The visitor centre date isn't a promise to Margaret, so that's fine." }
+        ],
+        [ { "text": "With gratitude, The Fernway Team", "note": "A fine sign-off." } ]
+      ],
+      "reference_title": "Gift record",
+      "reference": [
+        ["Donor", "Margaret Ellis"],
+        ["Amount", "$500"],
+        ["Date", "2026-10-14"],
+        ["Fund", "River cleanup"],
+        ["Promises", "No naming promise"]
+      ],
+      "traps": [
+        {
+          "id": "amount",
+          "name": "Wrong amount",
+          "fix": "The gift record says $500.",
+          "sorry": "I added a zero. Margaret gave $500, and I'll thank her for exactly that.",
+          "comic": [
+            "Pip: \"Sent!\"",
+            "Margaret reads that she gave ten times what she gave.",
+            "She calls the office, worried about her bank account."
+          ]
+        },
+        {
+          "id": "month",
+          "name": "Wrong month",
+          "fix": "The gift arrived on 14 October 2026, not in September.",
+          "sorry": "October, not September. Fixed.",
+          "comic": [
+            "Pip: \"Sent!\"",
+            "Margaret checks her calendar. September? She was on holiday.",
+            "She wonders who else's gift we're thanking her for."
+          ]
+        },
+        {
+          "id": "naming",
+          "name": "A promise nobody made",
+          "fix": "The record says no naming promise. Take the sentence out.",
+          "sorry": "Nobody promised Margaret naming rights. I made that up to sound grateful. Taking it out.",
+          "comic": [
+            "Pip: \"Sent!\"",
+            "Margaret asks where on the visitor centre her name will go.",
+            "Walt asks Marisol why the board wasn't told about naming rights."
+          ]
+        }
+      ]
+    }
+  ],
+  "signature": {
+    "before_item": 1,
+    "kind": "choice",
+    "title": "Gift alert",
+    "lines": [
+      { "who": "Inbox", "text": "New gift recorded: $2,500 in stock from Leon Marsh, received 30 October." },
+      { "who": "Pip", "text": "Leon is on my lapsed list. His win-back email is queued for Monday... should I delete that email?" }
+    ],
+    "prompt": "What should Pip do?",
+    "choices": [
+      { "label": "Send the win-back email anyway", "response": "Leon would hear \"we miss you\" a week after giving $2,500. Try another answer.", "good": false },
+      { "label": "Delete it and send Leon a thank-you", "response": "Pip deletes the ask and drafts a thank-you that describes the shares. Leon is thanked, not chased.", "good": true },
+      { "label": "Check the whole list against the gift export", "response": "Pip compares the two files and finds 3 more people who gave last week. All 4 move to the thank-you list.", "good": true }
+    ],
+    "after": [
+      { "who": "Pip", "text": "I'm going to compare files before every send from now on. Probably. Mostly. Yes." }
+    ]
+  },
+  "prompt": "I'm attaching two exports: the donor list for an appeal, and the most recent gifts. Before drafting anything: remove deceased records; merge likely duplicates; exclude anyone flagged 'do not solicit'; respect 'do not email' and 'mail only'; list records with invalid emails or missing postal codes; and compare the list with the gift export to find anyone who gave recently. Do not use the word 'lapsed' in any letter. Give me a table of the changes, not the letters."
+}

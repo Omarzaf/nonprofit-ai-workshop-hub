@@ -1,0 +1,80 @@
+# A Week at Fernway
+
+A browser game about checking AI work. You are the new program coordinator at Fernway, a small nonprofit. Pip, the AI intern, drafts the week's work. You mark mistakes with a red pen, then approve the draft or send it back.
+
+Five days, 17 work items, 36 problems to catch, 5 signature scenes, a finale and an Employee of the Week card. It runs entirely in the browser: no server, no login, and progress saves in the browser's localStorage.
+
+Built with [Leptos](https://leptos.dev) 0.8 (client-side rendering) and [Trunk](https://trunkrs.dev).
+
+## Build and run
+
+You need Rust with the WebAssembly target, and Trunk:
+
+```bash
+rustup target add wasm32-unknown-unknown
+brew install trunk        # or: cargo install --locked trunk
+```
+
+Run the tests, which check the rules and every content file:
+
+```bash
+cargo test
+```
+
+Play it locally at http://127.0.0.1:8080/:
+
+```bash
+trunk serve --release
+```
+
+Build static files into `dist/` for any web host:
+
+```bash
+trunk build --release
+```
+
+## Editing the story
+
+All story text lives in `data/`, one JSON file per day, plus `data/extras.json` for the Jargon Jar and Pip's quotes. You can change text without touching Rust. Run `cargo test` afterwards: it fails with a clear message if a trap has no phrase, a phrase points to a missing trap, or a comic doesn't have 3 panels.
+
+A day file holds:
+
+- `email`: Marisol's morning email (`subject`, `body` paragraphs).
+- `items`: the 3 or 4 pieces of work Pip hands over.
+- `signature`: the day's special scene.
+- `prompt`: the "Do it for real" prompt shown at the end of the day.
+- `finale` (Friday only): Marisol's closing conversation.
+
+Each item has:
+
+- `kind`: `email`, `doc`, `table` or `chart`. This sets how it looks.
+- `title`, `meta` and `pip` (what Pip says when handing it over).
+- `hint`: what Frond says after 2 marks on things that are fine.
+- The content as markable parts. `paras` is a list of paragraphs, each a list of parts. `head` and `rows` make a table. `bars` make a chart, and each bar needs a `value`.
+- Each part has `text`. A part that is wrong has `"trap": "<trap id>"`. A part that is fine can have a `note`, which is Pip's explanation when someone marks it.
+- `reference_title` and `reference`: the record card shown beside the work.
+- `sum_check` (tables only): a button that adds column 2 of every row except the last.
+- `traps`: each has an `id`, a `name`, the `fix`, Pip's `sorry`, and 3 `comic` captions.
+
+A signature scene has a `kind` (`plugs`, `counter`, `choice`, `bars` or `switch`), `lines`, a `prompt` and `choices`. Each choice has a `response` and `good`. `before_item` is the position in the day it plays before; the number of items means "after the last item".
+
+Tone guide: warm workplace comedy. Jokes land on Pip and office life, never on donors or the people Fernway serves. Grief and money mistakes get a gentle tone and no punchline.
+
+## Scoring
+
+- 10 points for a problem caught before approving.
+- 5 points if Frond had given a hint on that item.
+- 0 points and a comic for approving with a problem still in the draft. Rewind returns to the draft.
+- A day's badge needs no problems approved that day.
+- Frond grows a leaf per catch and droops a little per miss. Catching two thirds of everything earns the gold pot.
+
+## Accessibility
+
+Keyboard-only play (Tab, Enter or Space to mark, A to approve, S to send back), a visible focus ring, focus moves to each new screen's heading, a live region announces marks, results and points, text is 16px or larger, there are no timers, and the layout works at phone width. Settings include Reduced motion (the system setting is also respected), an Easy-read font, and Confident Pip mode (no hints).
+
+## Licences
+
+- Code: MIT. See `LICENSE`.
+- Story text and art: CC BY-SA 4.0. See `LICENSE-CONTENT`.
+
+All people and organisations in the game are fictional. The US tax rules on Friday are simplified for teaching and are not tax advice.

@@ -1,0 +1,2 @@
+[watch]
+ignore = ["design", ".hallmark", "dist"]

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A Week at Fernway</title>
+  <meta name="description" content="A browser game about checking an AI intern's work at a small nonprofit, one red pen mark at a time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style-cffe02139b2b752c.css" integrity="sha384-9RXXoYiYaSpwojJssKgT+Ps/Ftp6kfck0dponn7xu97J+Z7411r0J3R5GKoPJ7Hb"/>
+  
+<script type="module">
+import init, * as bindings from './fernway-game-2cb18de5afeaa3da.js';
+
+const wasm = await init({ module_or_path: './fernway-game-9296b6e6ce1115bd_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+<link rel="modulepreload" href="./fernway-game-2cb18de5afeaa3da.js" crossorigin="anonymous" integrity="sha384-meon+ftsZWfMxWj/nb3HLCfRdcRgEBFb+uX2fi1NQGmrs7Qt34M4w5cYUi9zzJJr"><link rel="preload" href="./fernway-game-9296b6e6ce1115bd_bg.wasm" crossorigin="anonymous" integrity="sha384-obyvPRiGMMKHXFYV11KJ0lOa6JVOMl01oMicxbA+NzQaV0LycXpEsbcO/ASyPWXw" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>
