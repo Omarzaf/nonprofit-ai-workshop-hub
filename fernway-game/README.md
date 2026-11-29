@@ -60,6 +60,26 @@ A signature scene has a `kind` (`plugs`, `counter`, `choice`, `bars` or `switch`
 
 Tone guide: warm workplace comedy. Jokes land on Pip and office life, never on donors or the people Fernway serves. Grief and money mistakes get a gentle tone and no punchline.
 
+## Guided mode
+
+Choose **Play with a guide** on the title screen, or turn on **Guided mode** in Settings. A Guide panel sits beside the work on every screen:
+
+- **What to do now:** short numbered steps.
+- **Show best choice:** reveals which parts to mark, which stamp to press, and why that is the right call for a small nonprofit. On an item it also gives the reason behind each problem.
+- **Your last mark:** after each red pen mark, the guide says whether it was a real problem and why, or why the phrase is fine.
+
+Press G to jump to the guide. Scoring works as normal, and the day review and the card note which days were played with the guide. The guide's text lives in the day files as `guide_morning` (per day), `guide_steps`, `best_choice` and `why` (per item and per scene) and `why` (per trap).
+
+## Facilitator walkthrough
+
+`WALKTHROUGH.md` lists every day, item and scene with the steps, the best choice and why, plus the reason behind each of the 36 problems. It is generated from `data/*.json`; after editing the JSON, refresh it with:
+
+```bash
+FERNWAY_WRITE_WALKTHROUGH=1 cargo test walkthrough
+```
+
+`cargo test` fails if the file is out of date.
+
 ## Scoring
 
 - 10 points for a problem caught before approving.

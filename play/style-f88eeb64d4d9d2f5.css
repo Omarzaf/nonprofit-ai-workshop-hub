@@ -525,3 +525,35 @@ h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Guided mode ---------- */
+
+.with-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+@media (max-width: 860px) { .with-guide { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+
+.guide {
+  background: var(--tint-moss);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  padding: var(--space-md) var(--space-lg);
+  min-width: 0;
+}
+.side .guide { margin-bottom: var(--space-md); }
+.guide:focus { outline: none; }
+.guide:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.guide h3 { margin-bottom: 0; }
+.guide h4 { font: 600 var(--text-base)/1.3 var(--font-body); color: var(--color-ink); margin: var(--space-md) 0 var(--space-xs); }
+.guide p { margin: 0 0 var(--space-sm); }
+.guide-steps { margin: 0; padding-left: 1.4em; }
+.guide-steps li { margin-bottom: var(--space-xs); }
+.guide-traps { margin: 0; padding-left: 1.2em; }
+.guide-traps li { margin-bottom: var(--space-sm); }
+.guide-answer { border-top: var(--rule-hair) solid var(--color-rule-2); margin-top: var(--space-md); }
+.guide-last { border-top: var(--rule-hair) solid var(--color-rule-2); margin-top: var(--space-md); }
+.guide .stamp { margin-top: var(--space-md); }
+.guided-tag { display: inline-block; margin: 0 0 var(--space-md); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--tint-moss); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); }

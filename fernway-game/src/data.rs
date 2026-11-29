@@ -20,6 +20,9 @@ pub struct DayData {
     /// Friday only: Marisol's reveal before the review.
     #[serde(default)]
     pub finale: Vec<Line>,
+    /// Guided mode: what the guide says on the morning email.
+    #[serde(default)]
+    pub guide_morning: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -66,6 +69,15 @@ pub struct Item {
     #[serde(default)]
     pub sum_check: Option<String>,
     pub traps: Vec<Trap>,
+    /// Guided mode: short numbered steps, shown first.
+    #[serde(default)]
+    pub guide_steps: Vec<String>,
+    /// Guided mode: which parts to mark and which stamp to press.
+    #[serde(default)]
+    pub best_choice: String,
+    /// Guided mode: why that stamp is the right call.
+    #[serde(default)]
+    pub why: String,
 }
 
 /// A markable phrase, table cell or chart bar.
@@ -93,6 +105,9 @@ pub struct Trap {
     pub sorry: String,
     /// Three captions for the consequence comic.
     pub comic: Vec<String>,
+    /// Guided mode: why catching this matters for a small nonprofit.
+    #[serde(default)]
+    pub why: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -111,6 +126,12 @@ pub struct Signature {
     pub from: Option<f64>,
     #[serde(default)]
     pub after: Vec<Line>,
+    #[serde(default)]
+    pub guide_steps: Vec<String>,
+    #[serde(default)]
+    pub best_choice: String,
+    #[serde(default)]
+    pub why: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -173,9 +194,85 @@ pub fn total_traps() -> usize {
     DAYS.iter().flat_map(|d| &d.items).map(|i| i.traps.len()).sum()
 }
 
+/// The facilitator walkthrough, built from the same JSON the game reads.
+#[cfg(test)]
+pub fn walkthrough_markdown() -> String {
+    let mut out = String::from(
+        "# A Week at Fernway: facilitator walkthrough\n\n\
+         Generated from `data/*.json` by `cargo test`. Edit the JSON, then run \
+         `FERNWAY_WRITE_WALKTHROUGH=1 cargo test walkthrough` to refresh this file.\n\n\
+         Each item lists the steps a player should take, the best choice, and why it is \
+         the right call for a small nonprofit. Every problem (trap) has its own reason.\n",
+    );
+    for day in DAYS.iter() {
+        out.push_str(&format!("\n## {}: {}\n\n{}\n", day.name, day.title, day.guide_morning));
+        for (n, item) in day.items.iter().enumerate() {
+            if let Some(sig) = day.signature.as_ref().filter(|s| s.before_item == n) {
+                push_scene(&mut out, sig);
+            }
+            out.push_str(&format!("\n### Item {}: {}\n\n", n + 1, item.title));
+            for (k, step) in item.guide_steps.iter().enumerate() {
+                out.push_str(&format!("{}. {}\n", k + 1, step));
+            }
+            out.push_str(&format!("\n**Best choice:** {}\n\n**Why:** {}\n", item.best_choice, item.why));
+            if !item.traps.is_empty() {
+                out.push_str("\nProblems to catch:\n\n");
+                for t in &item.traps {
+                    out.push_str(&format!("- **{}.** {} Fix: {}\n", t.name, t.why, t.fix));
+                }
+            }
+        }
+        if let Some(sig) = day.signature.as_ref().filter(|s| s.before_item == day.items.len()) {
+            push_scene(&mut out, sig);
+        }
+    }
+    out
+}
+
+#[cfg(test)]
+fn push_scene(out: &mut String, sig: &Signature) {
+    out.push_str(&format!("\n### Scene: {}\n\n", sig.title));
+    for (k, step) in sig.guide_steps.iter().enumerate() {
+        out.push_str(&format!("{}. {}\n", k + 1, step));
+    }
+    out.push_str(&format!("\n**Best choice:** {}\n\n**Why:** {}\n", sig.best_choice, sig.why));
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_item_trap_and_scene_has_guide_text() {
+        for d in DAYS.iter() {
+            assert!(!d.guide_morning.trim().is_empty(), "{}: no guide_morning", d.id);
+            for item in &d.items {
+                assert!(!item.guide_steps.is_empty(), "{}/{}: no guide_steps", d.id, item.id);
+                assert!(item.guide_steps.iter().all(|s| !s.trim().is_empty()));
+                assert!(!item.best_choice.trim().is_empty(), "{}/{}: no best_choice", d.id, item.id);
+                assert!(!item.why.trim().is_empty(), "{}/{}: no why", d.id, item.id);
+                for t in &item.traps {
+                    assert!(!t.why.trim().is_empty(), "{}/{}: trap {} has no why", d.id, item.id, t.id);
+                }
+                let stamp = if item.traps.is_empty() { "Approve" } else { "Send back" };
+                assert!(item.best_choice.contains(stamp), "{}/{}: best_choice should name {stamp}", d.id, item.id);
+            }
+            let s = d.signature.as_ref().expect("every day has a scene");
+            assert!(!s.guide_steps.is_empty() && !s.best_choice.is_empty() && !s.why.is_empty(), "{}: scene guide", d.id);
+        }
+    }
+
+    #[test]
+    fn walkthrough_file_is_up_to_date() {
+        let md = walkthrough_markdown();
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/WALKTHROUGH.md");
+        if std::env::var("FERNWAY_WRITE_WALKTHROUGH").is_ok() {
+            std::fs::write(path, &md).unwrap();
+        }
+        let on_disk = std::fs::read_to_string(path).unwrap_or_default();
+        assert_eq!(on_disk, md, "WALKTHROUGH.md is stale: run FERNWAY_WRITE_WALKTHROUGH=1 cargo test walkthrough");
+        assert_eq!(md.matches("**Why:**").count(), 17 + 5);
+    }
 
     #[test]
     fn all_files_parse() {

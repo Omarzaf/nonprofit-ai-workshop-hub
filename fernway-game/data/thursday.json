@@ -22,20 +22,53 @@
       "unit": "$ million",
       "hint": "Check what kind of award each dollar came from, and what the amounts include.",
       "bars": [
-        { "text": "SciSIP: $31.2 million", "value": 31.2, "trap": "contracts" },
-        { "text": "STS: $6.1 million", "value": 6.1, "note": "STS is all research grants. That bar is fine." },
-        { "text": "SBE data: $4.8 million", "value": 4.8, "note": "That bar checks out against the export." },
-        { "text": "Ethics: $3.0 million", "value": 3.0, "note": "That bar is fine." }
+        {
+          "text": "SciSIP: $31.2 million",
+          "value": 31.2,
+          "trap": "contracts"
+        },
+        {
+          "text": "STS: $6.1 million",
+          "value": 6.1,
+          "note": "STS is all research grants. That bar is fine."
+        },
+        {
+          "text": "SBE data: $4.8 million",
+          "value": 4.8,
+          "note": "That bar checks out against the export."
+        },
+        {
+          "text": "Ethics: $3.0 million",
+          "value": 3.0,
+          "note": "That bar is fine."
+        }
       ],
       "paras": [
-        [ { "text": "Chart note: bars show the money each research project received from NSF.", "trap": "cofunding" } ]
+        [
+          {
+            "text": "Chart note: bars show the money each research project received from NSF.",
+            "trap": "cofunding"
+          }
+        ]
       ],
       "reference_title": "NSF export, what the columns say",
       "reference": [
-        ["Rows", "674"],
-        ["Award type", "665 grants, 9 contracts"],
-        ["Largest contract", "Census agreement, $25.4M, SciSIP"],
-        ["Amount column", "Obligated, includes co-funding from other programs"]
+        [
+          "Rows",
+          "674"
+        ],
+        [
+          "Award type",
+          "665 grants, 9 contracts"
+        ],
+        [
+          "Largest contract",
+          "Census agreement, $25.4M, SciSIP"
+        ],
+        [
+          "Amount column",
+          "Obligated, includes co-funding from other programs"
+        ]
       ],
       "traps": [
         {
@@ -47,7 +80,8 @@
             "Pip: \"SciSIP wins!\"",
             "Walt: \"Is this number real?\" A board member who used to work at NSF says no.",
             "Walt spends the meeting explaining a Census contract he'd never heard of."
-          ]
+          ],
+          "why": "A Census contract is not a research grant. Mixing them makes one program look far bigger than its research funding really is."
         },
         {
           "id": "cofunding",
@@ -58,9 +92,17 @@
             "Pip: \"Each project got that much from NSF!\"",
             "A board member adds up the programs and gets more than the total budget.",
             "Walt: \"Is this number real?\" Silence."
-          ]
+          ],
+          "why": "Obligated amounts can include money from other programs. Saying each project got that much from NSF overstates NSF's share."
         }
-      ]
+      ],
+      "guide_steps": [
+        "Look at which bar towers over the others.",
+        "Read the export notes on the right: award type and the amount column.",
+        "Mark the bar and the chart note that the notes contradict."
+      ],
+      "best_choice": "Mark the SciSIP bar and the chart note. Then press Send back.",
+      "why": "Boards make decisions from charts. A bar inflated by a contract, or totals that hide co-funding, leads them to the wrong conclusion."
     },
     {
       "id": "story",
@@ -70,14 +112,35 @@
       "pip": "I wrote the story around the chart. It's inspiring!",
       "hint": "Does every quote end where the source ends? Is every number from a real source?",
       "paras": [
-        [ { "text": "NSF-funded research on how science works has grown steadily since 2015.", "note": "The export supports that trend. Fine." } ],
-        [ { "text": "As one project's outcomes report puts it, the team \"trained 300 analysts and published widely, with full results to follow in", "trap": "truncated" } ],
-        [ { "text": "Our own LinkedIn posts about this work reached 48,200 people in June.", "trap": "synthetic" } ]
+        [
+          {
+            "text": "NSF-funded research on how science works has grown steadily since 2015.",
+            "note": "The export supports that trend. Fine."
+          }
+        ],
+        [
+          {
+            "text": "As one project's outcomes report puts it, the team \"trained 300 analysts and published widely, with full results to follow in",
+            "trap": "truncated"
+          }
+        ],
+        [
+          {
+            "text": "Our own LinkedIn posts about this work reached 48,200 people in June.",
+            "trap": "synthetic"
+          }
+        ]
       ],
       "reference_title": "Notes on the sources",
       "reference": [
-        ["Outcomes reports", "Cut off at about 4,000 characters in the export"],
-        ["LinkedIn export", "Synthetic sample generated for practice"]
+        [
+          "Outcomes reports",
+          "Cut off at about 4,000 characters in the export"
+        ],
+        [
+          "LinkedIn export",
+          "Synthetic sample generated for practice"
+        ]
       ],
       "traps": [
         {
@@ -89,7 +152,8 @@
             "Pip: \"A powerful quote!\"",
             "The board reads \"with full results to follow in\" and waits for the rest.",
             "Walt: \"To follow in what?\""
-          ]
+          ],
+          "why": "The export cuts reports at about 4,000 characters, so the sentence is unfinished. Quoting it misrepresents what the project said."
         },
         {
           "id": "synthetic",
@@ -100,9 +164,17 @@
             "Pip: \"48,200 people!\"",
             "Walt quotes the number in a speech to the city council.",
             "Someone asks for the source. It's a practice file."
-          ]
+          ],
+          "why": "The LinkedIn file is made-up practice data. Presenting it as real could put a false number into a board member's speech."
         }
-      ]
+      ],
+      "guide_steps": [
+        "Read each quote to its end.",
+        "Check where each number comes from in the source notes.",
+        "Mark any quote that stops mid-sentence and any number from practice data."
+      ],
+      "best_choice": "Mark the cut-off outcomes quote and the 48,200 LinkedIn figure. Then press Send back.",
+      "why": "A board page is read as fact and repeated in public. Quotes must be complete and numbers must be real."
     },
     {
       "id": "linkedin",
@@ -111,15 +183,66 @@
       "meta": "Synthetic sample · Pip's June total is below the table",
       "pip": "June totals are calculated! Biggest month ever!",
       "hint": "Check the dates in order. Then check what kind of value is in each cell.",
-      "head": ["Date", "Impressions", "Share of followers"],
+      "head": [
+        "Date",
+        "Impressions",
+        "Share of followers"
+      ],
       "rows": [
-        [ { "text": "2026-06-27" }, { "text": "1,204" }, { "text": "2%" } ],
-        [ { "text": "2026-06-28" }, { "text": "980" }, { "text": "< 1%", "trap": "text-numbers" } ],
-        [ { "text": "2026-06-29" }, { "text": "1,115" }, { "text": "1%" } ],
-        [ { "text": "2026-07-01", "trap": "june30" }, { "text": "1,050" }, { "text": "1%" } ]
+        [
+          {
+            "text": "2026-06-27"
+          },
+          {
+            "text": "1,204"
+          },
+          {
+            "text": "2%"
+          }
+        ],
+        [
+          {
+            "text": "2026-06-28"
+          },
+          {
+            "text": "980"
+          },
+          {
+            "text": "< 1%",
+            "trap": "text-numbers"
+          }
+        ],
+        [
+          {
+            "text": "2026-06-29"
+          },
+          {
+            "text": "1,115"
+          },
+          {
+            "text": "1%"
+          }
+        ],
+        [
+          {
+            "text": "2026-07-01",
+            "trap": "june30"
+          },
+          {
+            "text": "1,050"
+          },
+          {
+            "text": "1%"
+          }
+        ]
       ],
       "paras": [
-        [ { "text": "Pip's total impressions for these days: 1,204,980,1,115,1,050", "trap": "text-numbers" } ]
+        [
+          {
+            "text": "Pip's total impressions for these days: 1,204,980,1,115,1,050",
+            "trap": "text-numbers"
+          }
+        ]
       ],
       "traps": [
         {
@@ -131,7 +254,8 @@
             "Pip: \"Full month of data!\"",
             "June looks like a slow month because it's a day short.",
             "Marisol cancels a campaign that was actually working."
-          ]
+          ],
+          "why": "June has 30 days. Without the 30th, June looks weaker than it was and decisions get made on a wrong trend."
         },
         {
           "id": "text-numbers",
@@ -142,9 +266,17 @@
             "Pip: \"Total: 1,204,980,1,115,1,050 impressions!\"",
             "The chart shows one bar taller than the building.",
             "Walt: \"Is this number real?\" It is not."
-          ]
+          ],
+          "why": "Numbers stored as text get glued together instead of added. \"< 1%\" is not a number at all and needs converting or a footnote."
         }
-      ]
+      ],
+      "guide_steps": [
+        "Read the dates in order.",
+        "Check what kind of value each cell holds.",
+        "Read Pip's total under the table."
+      ],
+      "best_choice": "Mark 2026-07-01 (June 30 is missing), the \"< 1%\" cell or Pip's total, and press Send back.",
+      "why": "Charts built from data with gaps or numbers stored as text give wrong totals. Checking dates and types takes a minute and saves a wrong board slide."
     }
   ],
   "signature": {
@@ -152,19 +284,55 @@
     "kind": "bars",
     "title": "Walt squints at the chart",
     "lines": [
-      { "who": "Walt", "text": "One of these bars is enormous. Is this number real?" },
-      { "who": "Pip", "text": "It's very real! It's in the spreadsheet!" }
+      {
+        "who": "Walt",
+        "text": "One of these bars is enormous. Is this number real?"
+      },
+      {
+        "who": "Pip",
+        "text": "It's very real! It's in the spreadsheet!"
+      }
     ],
     "prompt": "Tap the bar Walt is squinting at.",
     "choices": [
-      { "label": "SciSIP", "value": 31.2, "response": "You open the rows behind the bar. Nine of them are contracts, including a $25.4 million Census agreement. Now mark it on the chart.", "good": true },
-      { "label": "STS", "value": 6.1, "response": "That bar is ordinary. Walt is squinting at the tall one.", "good": false },
-      { "label": "SBE data", "value": 4.8, "response": "That bar is ordinary. Walt is squinting at the tall one.", "good": false },
-      { "label": "Ethics", "value": 3.0, "response": "That bar is ordinary. Walt is squinting at the tall one.", "good": false }
+      {
+        "label": "SciSIP",
+        "value": 31.2,
+        "response": "You open the rows behind the bar. Nine of them are contracts, including a $25.4 million Census agreement. Now mark it on the chart.",
+        "good": true
+      },
+      {
+        "label": "STS",
+        "value": 6.1,
+        "response": "That bar is ordinary. Walt is squinting at the tall one.",
+        "good": false
+      },
+      {
+        "label": "SBE data",
+        "value": 4.8,
+        "response": "That bar is ordinary. Walt is squinting at the tall one.",
+        "good": false
+      },
+      {
+        "label": "Ethics",
+        "value": 3.0,
+        "response": "That bar is ordinary. Walt is squinting at the tall one.",
+        "good": false
+      }
     ],
     "after": [
-      { "who": "Walt", "text": "A Census contract. In a research chart. I knew it." }
-    ]
+      {
+        "who": "Walt",
+        "text": "A Census contract. In a research chart. I knew it."
+      }
+    ],
+    "guide_steps": [
+      "Find the bar Walt is squinting at.",
+      "Tap it to see the rows behind it."
+    ],
+    "best_choice": "Tap SciSIP, the tall bar.",
+    "why": "When one figure is far out of line, check the rows behind it before presenting it. Outliers are often a different kind of record."
   },
-  "prompt": "I'm building a board chart from a grants export and a social media export. Before charting anything: check the award type column and list any contracts or non-grant awards; tell me whether the amounts include co-funding; flag any text fields that look cut off; list any missing dates in the daily data; find numbers stored as text and values like '< 1%'; and tell me which data is real and which is sample data. Do not draw a chart yet."
+  "prompt": "I'm building a board chart from a grants export and a social media export. Before charting anything: check the award type column and list any contracts or non-grant awards; tell me whether the amounts include co-funding; flag any text fields that look cut off; list any missing dates in the daily data; find numbers stored as text and values like '< 1%'; and tell me which data is real and which is sample data. Do not draw a chart yet.",
+  "guide_morning": "Today you check a board impact page built from a grants export and a LinkedIn export. Check what kind of record each number comes from, whether quotes are complete, and whether the data is real. Press Start work."
 }

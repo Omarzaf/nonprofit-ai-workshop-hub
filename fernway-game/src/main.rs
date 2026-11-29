@@ -63,7 +63,10 @@ struct Ctx {
 impl Ctx {
     fn act(self, f: impl FnOnce(&mut Game) -> String) {
         let mut msg = String::new();
-        self.game.update(|g| msg = f(g));
+        self.game.update(|g| {
+            msg = f(g);
+            g.note_guided();
+        });
         if !msg.is_empty() {
             self.say(msg);
         }
@@ -100,10 +103,17 @@ fn App() -> impl IntoView {
 
     // Move focus to each new screen's heading.
     let key = Memo::new(move |_| game.with(|g| (g.stage, g.day, g.pos)));
+    let guided = Memo::new(move |_| game.with(|g| g.settings.guided));
     Effect::new(move |prev: Option<()>| {
         key.track();
         if prev.is_some() {
             request_animation_frame(|| focus_by_id("screen-title"));
+            if let Some(intro) = game.with_untracked(guide_intro) {
+                announce.update(|a| {
+                    a.push_str(" Guide: ");
+                    a.push_str(&intro);
+                });
+            }
         }
     });
 
@@ -116,6 +126,10 @@ fn App() -> impl IntoView {
             if matches!(t.tag_name().as_str(), "INPUT" | "TEXTAREA" | "SELECT") {
                 return;
             }
+        }
+        if matches!(e.key().as_str(), "g" | "G") && game.with_untracked(|g| g.settings.guided && g.stage != Stage::Title) {
+            focus_by_id("guide");
+            return;
         }
         if game.with_untracked(|g| g.stage) != Stage::Item {
             return;
@@ -148,6 +162,7 @@ fn App() -> impl IntoView {
             class=("easy-read", move || game.with(|g| g.settings.easy_read))
         >
             <a class="skip-link" href="#main">"Skip to the game"</a>
+            {move || (guided.get() && key.get().0 != Stage::Title).then(|| view! { <a class="skip-link" href="#guide">"Skip to the guide (G)"</a> })}
             <header class="top">
                 <Logo />
                 <div class="brand">
@@ -184,15 +199,21 @@ fn App() -> impl IntoView {
             <main id="main" class="screen">
                 {move || {
                     let (stage, _, _) = key.get();
-                    match stage {
+                    let guided = guided.get();
+                    let screen = match stage {
                         Stage::Title => title_screen(ctx).into_any(),
                         Stage::Morning => morning_screen(ctx).into_any(),
                         Stage::Signature => signature_screen(ctx).into_any(),
-                        Stage::Item => item_screen(ctx).into_any(),
+                        Stage::Item => item_screen(ctx, guided).into_any(),
                         Stage::Comic => comic_screen(ctx).into_any(),
                         Stage::Review => review_screen(ctx).into_any(),
                         Stage::Finale => finale_screen(ctx).into_any(),
                         Stage::Card => card_screen(ctx).into_any(),
+                    };
+                    if guided && !matches!(stage, Stage::Title | Stage::Item) {
+                        view! { <div class="with-guide">{screen}{guide_panel(ctx)}</div> }.into_any()
+                    } else {
+                        screen
                     }
                 }}
             </main>
@@ -267,6 +288,12 @@ fn SettingsPanel(ctx: Ctx, open: RwSignal<bool>) -> impl IntoView {
                 |s, v| s.easy_read = v,
                 |s| s.easy_read,
                 "A plain sans-serif font with wider letter and line spacing.",
+            )}
+            {toggle(
+                "Guided mode",
+                |s, v| s.guided = v,
+                |s| s.guided,
+                "A guide explains each step, the best choice and why. Press G to jump to it.",
             )}
             {toggle(
                 "Confident Pip",
@@ -387,12 +414,18 @@ fn week_strip(ctx: Ctx) -> impl IntoView {
 fn title_screen(ctx: Ctx) -> impl IntoView {
     let game = ctx.game;
     let (resume, day, has_progress) = game.with_untracked(|g| (g.resume, g.day, g.has_progress()));
-    let new_week = move |_| {
-        ctx.act(|g| {
+    let new_week = move |guided: bool| {
+        ctx.act(move |g| {
             let plays = if g.has_progress() || g.stage == Stage::Card { g.plays + 1 } else { g.plays };
-            *g = Game::new(plays, g.settings.clone(), shuffle);
+            let mut settings = g.settings.clone();
+            settings.guided = guided;
+            *g = Game::new(plays, settings, shuffle);
             g.stage = Stage::Morning;
-            "Monday morning. An email from Marisol.".into()
+            if guided {
+                "Monday morning, with the guide on. An email from Marisol.".into()
+            } else {
+                "Monday morning. An email from Marisol.".into()
+            }
         })
     };
     let resume_btn = resume.filter(|_| has_progress).map(|s| {
@@ -435,11 +468,15 @@ fn title_screen(ctx: Ctx) -> impl IntoView {
                 <li>"Then stamp it: Approve (key A) or Send back (key S)."</li>
                 <li>"Each problem you catch is worth 10 points, or 5 if Frond had to give a hint. Some drafts are fine as they are."</li>
                 <li>"There are no timers. Take as long as you like."</li>
+                <li>"New to this? Play with a guide: it explains every step, the best choice and why. You can turn it off in Settings."</li>
             </ul>
             <div class="actions">
                 {resume_btn}
-                <button type="button" class=if resuming { "stamp ghost" } else { "stamp approve" } on:click=new_week>
-                    {if resuming { "Start a new week" } else { "Start Monday" }}
+                <button type="button" class=if resuming { "stamp ghost" } else { "stamp approve" } on:click=move |_| new_week(true)>
+                    {if resuming { "New week with a guide" } else { "Play with a guide" }}
+                </button>
+                <button type="button" class="stamp ghost" on:click=move |_| new_week(false)>
+                    {if resuming { "New week on my own" } else { "Play on my own" }}
                 </button>
             </div>
         </section>
@@ -616,7 +653,7 @@ fn kind_label(kind: &str) -> &'static str {
     }
 }
 
-fn item_screen(ctx: Ctx) -> impl IntoView {
+fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
     let game = ctx.game;
     let (d, pos, item): (usize, usize, &'static Item) = game.with_untracked(|g| (g.day, g.pos, g.item()));
     let day = &DAYS[d];
@@ -847,7 +884,8 @@ fn item_screen(ctx: Ctx) -> impl IntoView {
                     "Skip this item (problems left in it count as missed)"
                 </button>
             </article>
-            <aside class="side" aria-label="Pip, the record and Frond">
+            <aside class="side" aria-label="Guide, Pip, the record and Frond">
+                {guided.then(|| guide_panel(ctx))}
                 <section class="card pip-card" aria-labelledby="pip-title">
                     <h3 id="pip-title">"Pip says"</h3>
                     <div class="pip-row">
@@ -965,6 +1003,7 @@ fn review_screen(ctx: Ctx) -> impl IntoView {
     view! {
         <section class="panel review" aria-labelledby="screen-title">
             {heading(format!("{} review", day.name))}
+            {g.guided_day(d).then(|| view! { <p class="guided-tag">"Played with the guide"</p> })}
             <p class="big">
                 {format!("You caught {} of {} problems before approving. Points today: {}.", s.caught, s.total, s.points)}
             </p>
@@ -1027,12 +1066,13 @@ fn review_letter(g: &Game) -> Vec<String> {
     for (d, day) in DAYS.iter().enumerate() {
         let s = g.day_stats(d);
         out.push(format!(
-            "{} ({}): {} of {} caught{}.",
+            "{} ({}): {} of {} caught{}{}.",
             day.name,
             day.title,
             s.caught,
             s.total,
-            if g.badge_earned(d) { ", badge earned" } else { "" }
+            if g.badge_earned(d) { ", badge earned" } else { "" },
+            if g.guided_day(d) { ", played with the guide" } else { "" }
         ));
     }
     let missed: Vec<String> = DAYS
@@ -1107,13 +1147,14 @@ fn pip_quote(g: &Game) -> &'static str {
 fn card_text(g: &Game) -> String {
     let badges: Vec<&str> = (0..DAYS.len()).filter(|&d| g.badge_earned(d)).map(|d| DAYS[d].badge.as_str()).collect();
     format!(
-        "Employee of the Week at Fernway\nScore: {} of {}\nProblems caught: {} of {}\nFrond: {}\nBadges: {}\nPip says: \"{}\"\nA Week at Fernway, a game about checking AI work.",
+        "Employee of the Week at Fernway\nScore: {} of {}\nProblems caught: {} of {}\nFrond: {}\nBadges: {}\nDays with the guide: {}\nPip says: \"{}\"\nA Week at Fernway, a game about checking AI work.",
         g.score(),
         total_traps() as u32 * POINTS,
         g.caught(),
         total_traps(),
         fern_size(g),
         if badges.is_empty() { "none yet".to_string() } else { badges.join(", ") },
+        (0..DAYS.len()).filter(|&d| g.guided_day(d)).count(),
         pip_quote(g)
     )
 }
@@ -1228,6 +1269,189 @@ fn card_screen(ctx: Ctx) -> impl IntoView {
             </div>
             <p class="small">"The card has no personal data. Copy text gives:"</p>
             <pre class="card-text">{text}</pre>
+        </section>
+    }
+}
+
+// ---------- Guided mode ----------
+
+/// One line the live region reads when a new screen opens in Guided mode.
+fn guide_intro(g: &Game) -> Option<String> {
+    if !g.settings.guided {
+        return None;
+    }
+    let day = &DAYS[g.day];
+    match g.stage {
+        Stage::Morning => Some(day.guide_morning.clone()),
+        Stage::Signature => day.signature.as_ref().and_then(|s| s.guide_steps.first().cloned()),
+        Stage::Item => g.item().guide_steps.first().map(|s| format!("{s} Press G for every step.")),
+        Stage::Comic => Some("Press Rewind, then mark the problem and send the draft back.".into()),
+        Stage::Review => Some("Read what you caught and missed, then copy the prompt to try it for real.".into()),
+        _ => None,
+    }
+}
+
+struct GuideText {
+    steps: Vec<String>,
+    best: String,
+    why: String,
+    /// Each trap on this item with its reason, shown with the answer.
+    item: Option<&'static Item>,
+}
+
+fn guide_text(g: &Game) -> GuideText {
+    let day = &DAYS[g.day];
+    let plain = |steps: &[&str], why: &str| GuideText {
+        steps: steps.iter().map(|s| s.to_string()).collect(),
+        best: String::new(),
+        why: why.to_string(),
+        item: None,
+    };
+    match g.stage {
+        Stage::Morning => GuideText {
+            steps: vec![day.guide_morning.clone(), "Press Start work.".into()],
+            best: String::new(),
+            why: String::new(),
+            item: None,
+        },
+        Stage::Signature => {
+            let s = day.signature.as_ref().expect("signature stage has a signature");
+            GuideText { steps: s.guide_steps.clone(), best: s.best_choice.clone(), why: s.why.clone(), item: None }
+        }
+        Stage::Item => {
+            let item = g.item();
+            GuideText { steps: item.guide_steps.clone(), best: item.best_choice.clone(), why: item.why.clone(), item: Some(item) }
+        }
+        Stage::Comic => {
+            let trap = &g.item().traps[g.comic_trap];
+            GuideText {
+                steps: vec![
+                    "Read the three panels: this is what approving would have caused.".into(),
+                    "Press Rewind to go back to the draft.".into(),
+                    format!("Mark the problem: {}.", trap.name),
+                    "Then press Send back.".into(),
+                ],
+                best: format!("Mark it, then Send back. {}", trap.fix),
+                why: trap.why.clone(),
+                item: None,
+            }
+        }
+        Stage::Review => plain(
+            &[
+                "Read each line: green was caught, red was missed.",
+                "Read the fix under anything you missed.",
+                "Copy the Do it for real prompt to try this check on your own files.",
+                "Press Next when you are ready.",
+            ],
+            "Looking back at misses is how the habit sticks. The prompt turns today's check into a routine you can run at work.",
+        ),
+        Stage::Finale => plain(
+            &[
+                "Read Marisol's story about the gifts that went missing.",
+                "Read your review, especially the To practise list.",
+                "Press the button to see your card.",
+            ],
+            "The week's lesson: compare your sources before you act, whoever made the file. That includes Pip, Marisol and you.",
+        ),
+        Stage::Card | Stage::Title => plain(
+            &[
+                "Download or copy your card.",
+                "To test yourself, play again on your own, or turn on Confident Pip in Settings for no hints.",
+            ],
+            "Playing once with the guide teaches the checks. Playing again without it shows whether they stuck.",
+        ),
+    }
+}
+
+/// The Guide: steps first, then the best choice and why on request.
+fn guide_panel(ctx: Ctx) -> impl IntoView {
+    let game = ctx.game;
+    let (t, stage) = game.with_untracked(|g| (guide_text(g), g.stage));
+    let revealed = RwSignal::new(false);
+    let steps = t.steps.iter().map(|s| view! { <li>{s.clone()}</li> }).collect_view();
+    let best = t.best.clone();
+    let why = t.why.clone();
+    let item = t.item;
+    let answer = move || {
+        let traps = item.filter(|i| !i.traps.is_empty()).map(|i| {
+            view! {
+                <h4>"Each problem, and why it matters"</h4>
+                <ul class="guide-traps">
+                    {i.traps
+                        .iter()
+                        .map(|tr| view! { <li><strong>{tr.name.as_str()} ". "</strong>{tr.why.as_str()}</li> })
+                        .collect_view()}
+                </ul>
+            }
+        });
+        view! {
+            <div class="guide-answer">
+                <h4>"Best choice"</h4>
+                <p>{best.clone()}</p>
+                <h4>"Why"</h4>
+                <p>{why.clone()}</p>
+                {traps}
+            </div>
+        }
+    };
+    let reveal_msg = format!("Best choice: {} Why: {}", t.best, t.why);
+    let has_answer = !t.best.is_empty();
+    let why_only = (!has_answer && !t.why.is_empty()).then(|| {
+        let w = t.why.clone();
+        view! {
+            <h4>"Why it matters"</h4>
+            <p>{w}</p>
+        }
+    });
+    view! {
+        <section id="guide" class="guide" aria-labelledby="guide-title" tabindex="-1">
+            <h3 id="guide-title">"Guide"</h3>
+            <p class="small">"Press G to jump here from anywhere."</p>
+            <h4>"What to do now"</h4>
+            <ol class="guide-steps">{steps}</ol>
+            {has_answer
+                .then(|| {
+                    view! {
+                        {move || {
+                            if revealed.get() {
+                                answer().into_any()
+                            } else {
+                                let msg = reveal_msg.clone();
+                                view! {
+                                    <button
+                                        type="button"
+                                        class="stamp ghost"
+                                        on:click=move |_| {
+                                            revealed.set(true);
+                                            ctx.say(msg.clone());
+                                        }
+                                    >
+                                        "Show best choice"
+                                    </button>
+                                }
+                                    .into_any()
+                            }
+                        }}
+                    }
+                })}
+            {why_only}
+            {(stage == Stage::Item)
+                .then(|| {
+                    view! {
+                        {move || {
+                            let last = game.with(|g| g.guide_last.clone());
+                            (!last.is_empty())
+                                .then(|| {
+                                    view! {
+                                        <div class="guide-last">
+                                            <h4>"Your last mark"</h4>
+                                            <p>{last}</p>
+                                        </div>
+                                    }
+                                })
+                        }}
+                    }
+                })}
         </section>
     }
 }

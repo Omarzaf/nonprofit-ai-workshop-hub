@@ -40,6 +40,9 @@ pub struct Settings {
     pub easy_read: bool,
     /// "Confident Pip": Frond never gives hints.
     pub confident: bool,
+    /// Guided mode: a guide panel explains each step and the best choice.
+    #[serde(default)]
+    pub guided: bool,
 }
 
 #[derive(Clone, PartialEq, Serialize, Deserialize, Debug)]
@@ -61,6 +64,12 @@ pub struct Game {
     /// Stage to return to from the title screen after a reload.
     #[serde(default)]
     pub resume: Option<Stage>,
+    /// Days played with Guided mode on at any point.
+    #[serde(default)]
+    pub guided_days: Vec<bool>,
+    /// Guided mode: the guide's note on the player's last red pen mark.
+    #[serde(default)]
+    pub guide_last: String,
 }
 
 pub const HINT_AFTER: u32 = 2;
@@ -105,6 +114,8 @@ impl Game {
             plays,
             settings,
             resume: None,
+            guided_days: vec![false; DAYS.len()],
+            guide_last: String::new(),
         }
     }
 
@@ -184,6 +195,7 @@ impl Game {
             st.traps[ti].found = true;
             st.traps[ti].points = points;
             self.pip = item.traps[ti].sorry.clone();
+            self.guide_last = format!("Right call: {}. {}", item.traps[ti].name, item.traps[ti].why);
             format!(
                 "Marked: {}. Problem found: {}. Plus {points} points. Pip says: {}",
                 p.text.trim_end_matches(['.', ',']),
@@ -206,6 +218,10 @@ impl Game {
                 .note
                 .clone()
                 .unwrap_or_else(|| "I checked that one against the source, and it matches. No harm in looking!".into());
+            self.guide_last = format!(
+                "That one is fine, so it costs nothing but it is not a problem. {} Leave it unmarked and keep comparing with the record.",
+                p.note.as_deref().unwrap_or("It matches the source.")
+            );
             let mut msg = format!("Marked: {}. Pip says: {}", p.text.trim_end_matches(['.', ',']), self.pip);
             if hint_now {
                 msg.push_str(&format!(" Frond has a hint: {}", item.hint));
@@ -271,6 +287,7 @@ impl Game {
 
     fn complete(&mut self, msg: &str) -> String {
         self.cur_mut().done = true;
+        self.guide_last.clear();
         self.pos += 1;
         self.route();
         format!("{msg} {}", self.where_now())
@@ -310,8 +327,24 @@ impl Game {
         }
     }
 
+    /// Records that the current day was played with the guide on.
+    pub fn note_guided(&mut self) {
+        let in_day = !matches!(self.stage, Stage::Title | Stage::Finale | Stage::Card);
+        if self.settings.guided && in_day {
+            if self.guided_days.len() != DAYS.len() {
+                self.guided_days = vec![false; DAYS.len()];
+            }
+            self.guided_days[self.day] = true;
+        }
+    }
+
+    pub fn guided_day(&self, d: usize) -> bool {
+        self.guided_days.get(d).copied().unwrap_or(false)
+    }
+
     pub fn start_day(&mut self) -> String {
         self.pos = 0;
+        self.guide_last.clear();
         self.route();
         self.where_now()
     }
@@ -537,6 +570,33 @@ mod tests {
         let json = serde_json::to_string(&g).unwrap();
         let back: Game = serde_json::from_str(&json).unwrap();
         assert_eq!(back, g);
+    }
+
+    #[test]
+    fn guided_mode_marks_the_day_and_explains_marks() {
+        let mut g = started();
+        g.settings.guided = true;
+        g.note_guided();
+        assert!(g.guided_day(0));
+        assert!(!g.guided_day(1));
+        g.flag(part_of(&g, None));
+        assert!(g.guide_last.starts_with("That one is fine"));
+        g.flag(part_of(&g, Some("personal-account")));
+        assert!(g.guide_last.starts_with("Right call: Donor data in a personal account."));
+        g.send_back();
+        assert!(g.guide_last.is_empty());
+    }
+
+    #[test]
+    fn old_saves_without_guide_fields_still_load() {
+        let g = Game::new(0, Settings::default(), no_shuffle);
+        let mut v: serde_json::Value = serde_json::to_value(&g).unwrap();
+        v.as_object_mut().unwrap().remove("guided_days");
+        v.as_object_mut().unwrap().remove("guide_last");
+        v["settings"].as_object_mut().unwrap().remove("guided");
+        let back: Game = serde_json::from_value(v).unwrap();
+        assert!(back.valid());
+        assert!(!back.guided_day(0));
     }
 
     #[test]
