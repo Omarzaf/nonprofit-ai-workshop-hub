@@ -48,8 +48,14 @@ fn focus_by_id(id: &str) {
     }
 }
 
-fn copy_text(s: &str) {
-    let _ = window().navigator().clipboard().write_text(s);
+/// Announces `done` only once the clipboard Promise resolves, and a failure message if it rejects.
+fn copy_text(ctx: Ctx, s: &str, done: &'static str) {
+    use wasm_bindgen::{closure::Closure, JsValue};
+    let ok = Closure::once(move |_: JsValue| ctx.say(done));
+    let fail = Closure::once(move |_: JsValue| ctx.say("Could not copy. Select the text and copy it by hand."));
+    let _ = window().navigator().clipboard().write_text(s).then2(&ok, &fail);
+    ok.forget();
+    fail.forget();
 }
 
 // ---------- Shared context ----------
@@ -1018,8 +1024,7 @@ fn review_screen(ctx: Ctx) -> impl IntoView {
                     type="button"
                     class="link-btn"
                     on:click=move |_| {
-                        copy_text(&prompt);
-                        ctx.say("Prompt copied to your clipboard.");
+                        copy_text(ctx, &prompt, "Prompt copied to your clipboard.");
                     }
                 >
                     "Copy prompt"
@@ -1266,8 +1271,7 @@ fn card_screen(ctx: Ctx) -> impl IntoView {
                     type="button"
                     class="stamp ghost"
                     on:click=move |_| {
-                        copy_text(&text_copy);
-                        ctx.say("Card text copied to your clipboard.");
+                        copy_text(ctx, &text_copy, "Card text copied to your clipboard.");
                     }
                 >
                     "Copy text"
