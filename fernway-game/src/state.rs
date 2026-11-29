@@ -127,12 +127,16 @@ impl Game {
             && self.sig_done.len() == DAYS.len()
             && DAYS.iter().enumerate().all(|(d, day)| {
                 self.order[d].len() == day.items.len()
+                    && (0..day.items.len()).all(|i| self.order[d].contains(&i))
                     && self.items[d].len() == day.items.len()
                     && day.items.iter().zip(&self.items[d]).all(|(i, s)| {
                         s.flags.len() == i.parts().len() && s.traps.len() == i.traps.len()
                     })
             })
             && self.pos <= DAYS[self.day].items.len()
+            && self.sig_choice.map_or(true, |c| DAYS[self.day].signature.as_ref().map_or(false, |s| c < s.choices.len()))
+            && (self.stage != Stage::Comic
+                || (self.pos < self.order[self.day].len() && self.comic_trap < self.item().traps.len()))
     }
 
     pub fn has_progress(&self) -> bool {
@@ -640,5 +644,25 @@ mod tests {
             }
             assert_eq!(scenes, 1, "day {d}");
         }
+    }
+
+    #[test]
+    fn saves_with_bad_order_choice_or_comic_are_invalid() {
+        let mut g = started();
+        g.approve();
+        assert_eq!(g.stage, Stage::Comic);
+        assert!(g.valid());
+        let mut bad = g.clone();
+        bad.order[0][1] = bad.order[0][0]; // duplicate index
+        assert!(!bad.valid());
+        let mut bad = g.clone();
+        bad.order[0][0] = 99; // out of range
+        assert!(!bad.valid());
+        let mut bad = g.clone();
+        bad.sig_choice = Some(99);
+        assert!(!bad.valid());
+        let mut bad = g.clone();
+        bad.comic_trap = 99;
+        assert!(!bad.valid());
     }
 }
