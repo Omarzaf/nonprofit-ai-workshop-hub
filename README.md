@@ -9,6 +9,8 @@ Every file matches the published artifact's SHA-256 checksum.
 - `index.html`: the hub page.
 - `demo/haiku.html`, `demo/opus.html`: demo pages linked from the hub.
 - `ljai-logo-white.svg`: logo.
+- `fernway-game/`: source of the game A Week at Fernway (Leptos). See `fernway-game/README.md`.
+- `play/`: the release build of the game, linked from the hub. Rebuild it with `scripts/sync-play.sh`.
 - `kit/`: the sample nonprofit kit (see `kit/README.md`). Fernway Institute and all names in it are fictional.
   - `*.b64.txt` files are base64-encoded binaries (.docx, .zip, .xlsx). Decode with
     `base64 -d kit/NAME.b64.txt > kit/NAME` (macOS: `base64 -D -i kit/NAME.b64.txt -o kit/NAME`).
