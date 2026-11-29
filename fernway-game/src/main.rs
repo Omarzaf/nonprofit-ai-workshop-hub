@@ -1159,6 +1159,24 @@ fn card_text(g: &Game) -> String {
     )
 }
 
+/// Characters that fit the card's text column at 30px Georgia (about 800px).
+const CARD_COLS: usize = 46;
+
+/// Greedy word wrap, so long card lines are split instead of clipped by the canvas edge.
+fn wrap(line: &str, cols: usize) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for w in line.split(' ') {
+        match out.last_mut() {
+            Some(l) if l.chars().count() + 1 + w.chars().count() <= cols => {
+                l.push(' ');
+                l.push_str(w);
+            }
+            _ => out.push(w.to_string()),
+        }
+    }
+    out
+}
+
 fn download_card(g: &Game) -> Result<(), wasm_bindgen::JsValue> {
     use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement, HtmlElement};
     let doc = document();
@@ -1196,8 +1214,9 @@ fn download_card(g: &Game) -> Result<(), wasm_bindgen::JsValue> {
     cx.fill_text("Employee of the Week", 360.0, 150.0)?;
     cx.set_fill_style_str("#23332A");
     cx.set_font("30px Georgia, serif");
-    for (k, line) in card_text(g).lines().skip(1).enumerate() {
-        cx.fill_text(line, 360.0, 230.0 + k as f64 * 56.0)?;
+    let rows = card_text(g).lines().skip(1).flat_map(|l| wrap(l, CARD_COLS)).collect::<Vec<_>>();
+    for (k, line) in rows.iter().enumerate() {
+        cx.fill_text(line, 360.0, 230.0 + k as f64 * 42.0)?;
     }
     let url = canvas.to_data_url()?;
     let a: HtmlElement = doc.create_element("a")?.dyn_into()?;
@@ -1453,5 +1472,20 @@ fn guide_panel(ctx: Ctx) -> impl IntoView {
                     }
                 })}
         </section>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn card_wraps_the_badges_line_without_losing_a_badge() {
+        let line = format!("Badges: {}", DAYS.iter().map(|d| d.badge.as_str()).collect::<Vec<_>>().join(", "));
+        let rows = wrap(&line, CARD_COLS);
+        assert!(rows.len() > 1, "five badges should need a second row");
+        assert!(rows.iter().all(|r| r.chars().count() <= CARD_COLS), "{rows:?}");
+        assert_eq!(rows.join(" "), line);
+        assert!(wrap("short", CARD_COLS) == ["short"]);
     }
 }
