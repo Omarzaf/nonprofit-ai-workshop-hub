@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Is the Sky Blue?</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.frame{position:relative;width:min(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;overflow:hidden;background:#05080f;container-type:inline-size;color:#f4f7ff}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.caption{position:absolute;left:5%;right:5%;bottom:4%;padding:1.6cqw 2.2cqw;background:rgba(5,8,20,.62);border:1px solid rgba(255,255,255,.12);border-radius:1.2cqw;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0}
+.caption.show{animation:rise .9s ease forwards}
+.caption h1{margin:0 0 .6cqw;font-size:max(18px,2.6cqw);font-weight:700;letter-spacing:-.01em}
+.caption p{margin:0;font-size:max(13px,1.6cqw);line-height:1.45;color:#c9d6ee}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bar{position:absolute;left:0;bottom:0;height:.4cqw;min-height:3px;background:linear-gradient(90deg,#7fb8ff,#ffb35c);width:0}
+.replay{position:absolute;right:3cqw;top:3cqw;font:600 max(13px,1.3cqw) system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:.6cqw 1.5cqw;cursor:pointer;opacity:.5;transition:opacity .3s,background .3s}
+.replay:hover,.replay:focus-visible{opacity:1;background:rgba(255,255,255,.25);outline:none}
+.replay.ready{opacity:1}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <canvas id="scene" role="img" aria-label="Animated explainer: sunlight splits into colors, air scatters blue light in every direction, and at sunset the blue is scattered away so red reaches your eyes."></canvas>
+  <div class="caption" id="cap" aria-live="polite">
+    <h1 id="cap-title"></h1>
+    <p id="cap-body"></p>
+  </div>
+  <button class="replay" id="replay" type="button">Replay</button>
+  <div class="bar" id="bar"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  const W = 1600, H = 900, DURATION = 30;
+  const HORIZON = Math.round(0.72 * H);
+  const SUN_X = 0.18 * W;
+  const OBS = { x: 0.5 * W, y: 0.64 * H };
+  const SPEC = [[255,59,59],[255,140,40],[255,230,60],[70,220,110],[60,220,230],[60,120,255],[160,90,255]];
+  const C = {
+    darkT: [5, 8, 20], darkB: [13, 22, 48],
+    dayT: [31, 95, 184], dayB: [140, 196, 242],
+    duskT: [43, 47, 110], duskM: [210, 85, 63], duskB: [255, 179, 92],
+    ground: [10, 14, 12], groundDeep: [4, 6, 8]
+  };
+  const SCENES = [
+    { to: 4,  title: 'Why is the sky blue?', body: 'And why do sunsets look red? Here is the answer in 30 seconds.' },
+    { to: 10, title: 'Sunlight is a mix of colors', body: 'White light contains the whole rainbow. Each color is a different wavelength: red waves are long, blue waves are short.' },
+    { to: 18, title: 'Air scatters blue the most', body: 'Air molecules are far smaller than a light wave. Short blue waves bounce off them in every direction. Long red waves mostly pass straight through.' },
+    { to: 24, title: 'Why sunsets turn red', body: 'At sunset, light crosses far more air. Most of the blue is scattered away before it reaches your eyes.' },
+    { to: 30, title: 'The takeaway', body: 'Blue light scatters across the whole sky, so the daytime sky looks blue. Red and orange survive the long trip, so sunsets look red.' }
+  ];
+
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+  canvas.width = W; canvas.height = H;
+  const capEl = document.getElementById('cap');
+  const capTitle = document.getElementById('cap-title');
+  const capBody = document.getElementById('cap-body');
+  const bar = document.getElementById('bar');
+  const replayBtn = document.getElementById('replay');
+
+  function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function smooth(e0, e1, x) { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
+  function mix(a, b, k) { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
+  function rgb(c) { return 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')'; }
+  function rgba(c, a) { return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')'; }
+
+  function rng(seed) {
+    return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  }
+  const rand = rng(20260603);
+
+  const mols = [];
+  while (mols.length < 90) {
+    const x = W * (0.06 + 0.88 * rand());
+    const y = H * (0.28 + 0.4 * rand());
+    if (Math.abs(x - OBS.x) < 110 && Math.abs(y - OBS.y) < 80) continue;
+    mols.push({ x: x, y: y, r: 4 + rand() * 2 });
+  }
+  const stars = [];
+  for (let i = 0; i < 170; i++) {
+    stars.push({ x: rand() * W, y: rand() * HORIZON * 0.95, s: 1 + rand() * 1.8, a: 0.4 + 0.6 * rand() });
+  }
+
+  function sunY(t) { return lerp(0.22 * H, 0.66 * H, smooth(17.5, 23.5, t)); }
+
+  let parts = [];
+  let spawnAcc = 0;
+
+  function spawn(t) {
+    const m = mols[(Math.random() * mols.length) | 0];
+    const sx0 = SUN_X, sy0 = sunY(t);
+    if (Math.random() < 0.6) {
+      parts.push({ k: 'in', blue: true, x0: sx0, y0: sy0, x1: m.x, y1: m.y, dur: 0.9, age: 0 });
+    } else {
+      const ex = sx0 + (m.x - sx0) * 2.4, ey = sy0 + (m.y - sy0) * 2.4;
+      parts.push({ k: 'in', blue: false, x0: sx0, y0: sy0, x1: ex, y1: ey, dur: 1.8, age: 0 });
+    }
+  }
+
+  function step(t, dt) {
+    if (t >= 10.5 && t < 24.5) {
+      spawnAcc += dt;
+      while (spawnAcc >= 0.08) { spawnAcc -= 0.08; spawn(t); }
+    }
+    const next = [];
+    for (const p of parts) {
+      p.age += dt;
+      if (p.k === 'in') {
+        if (p.age < p.dur) next.push(p);
+        else if (p.blue) {
+          for (let j = 0; j < 8; j++) {
+            const a = Math.random() * Math.PI * 2, s = 80 + Math.random() * 90;
+            next.push({ k: 'out', x: p.x1, y: p.y1, vx: Math.cos(a) * s, vy: Math.sin(a) * s, age: 0, life: 1.4 + Math.random() * 0.8 });
+          }
+        }
+      } else {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.age < p.life) next.push(p);
+      }
+    }
+    parts = next;
+  }
+
+  function drawSplit(t) {
+    const a = smooth(4, 5, t), b = smooth(7, 8.6, t), fade = 1 - smooth(9.5, 10.8, t);
+    const ex = 0.46 * W, ey = 0.5 * H, sy0 = sunY(t);
+    if (a * fade > 0 && b < 1) {
+      ctx.save();
+      ctx.globalAlpha = a * (1 - b) * fade;
+      ctx.strokeStyle = '#fffbe8'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(SUN_X, sy0); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.restore();
+    }
+    if (b * fade > 0) {
+      const base = Math.atan2(ey - sy0, ex - SUN_X);
+      ctx.save(); ctx.lineCap = 'round';
+      SPEC.forEach(function (c, i) {
+        const ang = base + (i - 3) * 0.085, len = 460 * b;
+        const x1 = ex + Math.cos(ang) * len, y1 = ey + Math.sin(ang) * len;
+        ctx.globalAlpha = b * fade * 0.9;
+        ctx.strokeStyle = rgb(c); ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(x1, y1); ctx.stroke();
+        if (i === 0 || i === 5) {
+          ctx.globalAlpha = smooth(8, 8.8, t) * fade;
+          ctx.fillStyle = rgb(c);
+          ctx.font = '600 30px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(i === 0 ? 'red  ~700 nm' : 'blue  ~450 nm', x1 + 10, y1 + 8);
+        }
+      });
+      ctx.restore();
+    }
+  }
+
+  function drawObserver(t) {
+    ctx.save();
+    ctx.globalAlpha = smooth(7, 9, t);
+    ctx.strokeStyle = '#eaf2ff'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(OBS.x, OBS.y, 46, 24, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#eaf2ff';
+    ctx.beginPath(); ctx.arc(OBS.x, OBS.y, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '600 28px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('you', OBS.x, OBS.y - 40);
+    ctx.restore();
+  }
+
+  function drawParts(sunK) {
+    for (const p of parts) {
+      if (p.k === 'in') {
+        const q = Math.min(p.age / p.dur, 1);
+        const hx = lerp(p.x0, p.x1, q), hy = lerp(p.y0, p.y1, q);
+        const col = p.blue ? [110, 175, 255] : [255, 95, 70];
+        const al = p.blue ? 0.7 * (1 - 0.8 * sunK) : 0.6 + 0.35 * sunK;
+        ctx.globalAlpha = al;
+        ctx.strokeStyle = rgb(col); ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(p.x0, p.y0); ctx.lineTo(hx, hy); ctx.stroke();
+        ctx.fillStyle = rgb(col);
+        ctx.beginPath(); ctx.arc(hx, hy, 4, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.globalAlpha = (1 - p.age / p.life) * 0.9 * (1 - 0.9 * sunK);
+        ctx.fillStyle = 'rgb(130,190,255)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function render(t) {
+    const blueK = smooth(10, 14, t);
+    const sunK = smooth(18, 23, t);
+    const sy = sunY(t);
+    const sx = SUN_X;
+
+    const topB = mix(mix(C.darkT, C.dayT, blueK), C.duskT, sunK);
+    const botB = mix(mix(C.darkB, C.dayB, blueK), C.duskB, sunK);
+    const midBase = mix(mix(C.darkT, C.dayT, blueK), mix(C.darkB, C.dayB, blueK), 0.5);
+    const midB = mix(midBase, C.duskM, sunK * 0.7);
+    const sky = ctx.createLinearGradient(0, 0, 0, HORIZON);
+    sky.addColorStop(0, rgb(topB));
+    sky.addColorStop(0.6, rgb(midB));
+    sky.addColorStop(1, rgb(botB));
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, HORIZON + 2);
+
+    const starA = (1 - blueK) * 0.9;
+    if (starA > 0.01) {
+      for (const s of stars) {
+        ctx.globalAlpha = starA * s.a;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(s.x, s.y, s.s, s.s);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    const g = ctx.createLinearGradient(0, HORIZON, 0, H);
+    g.addColorStop(0, rgb(C.ground));
+    g.addColorStop(1, rgb(C.groundDeep));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, HORIZON, W, H - HORIZON);
+
+    if (sunK > 0) {
+      const hg = ctx.createRadialGradient(sx, HORIZON, 0, sx, HORIZON, 800);
+      hg.addColorStop(0, 'rgba(255,170,80,' + (0.55 * sunK) + ')');
+      hg.addColorStop(1, 'rgba(255,170,80,0)');
+      ctx.fillStyle = hg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    const sc = mix([255, 246, 214], [255, 150, 70], sunK);
+    const glowR = 260 + 60 * sunK;
+    const sg = ctx.createRadialGradient(sx, sy, 10, sx, sy, glowR);
+    sg.addColorStop(0, rgba(sc, 0.95));
+    sg.addColorStop(0.25, rgba(sc, 0.35));
+    sg.addColorStop(1, rgba(sc, 0));
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.beginPath(); ctx.arc(sx, sy, 46, 0, Math.PI * 2);
+    ctx.fillStyle = rgb(sc); ctx.fill();
+
+    if (t < 11) drawSplit(t);
+
+    const mk = smooth(9.5, 11, t);
+    if (mk > 0) {
+      for (const m of mols) {
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(210,225,255,' + (0.55 * mk) + ')';
+        ctx.fill();
+      }
+    }
+
+    drawParts(sunK);
+    drawObserver(t);
+  }
+
+  const SCENE_TEXT_IDX = -1;
+  let sceneIdx = SCENE_TEXT_IDX;
+  function updateCaptions(t) {
+    let idx = SCENES.length - 1;
+    for (let i = 0; i < SCENES.length; i++) {
+      if (t < SCENES[i].to) { idx = i; break; }
+    }
+    if (idx !== sceneIdx) {
+      sceneIdx = idx;
+      capTitle.textContent = SCENES[idx].title;
+      capBody.textContent = SCENES[idx].body;
+      capEl.classList.remove('show');
+      void capEl.offsetWidth;
+      capEl.classList.add('show');
+    }
+  }
+
+  let t0 = null, lastT = 0, raf = 0;
+  function frame(now) {
+    if (t0 === null) t0 = now;
+    let t = (now - t0) / 1000;
+    const finished = t >= DURATION;
+    if (finished) t = DURATION;
+    const dt = Math.min(0.05, Math.max(0, t - lastT));
+    lastT = t;
+    step(t, dt);
+    render(t);
+    updateCaptions(t);
+    bar.style.width = (t / DURATION * 100).toFixed(2) + '%';
+    if (finished) {
+      replayBtn.classList.add('ready');
+      return;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function restart() {
+    cancelAnimationFrame(raf);
+    t0 = null; lastT = 0; parts = []; spawnAcc = 0; sceneIdx = SCENE_TEXT_IDX;
+    replayBtn.classList.remove('ready');
+    raf = requestAnimationFrame(frame);
+  }
+
+  replayBtn.addEventListener('click', restart);
+  restart();
+})();
+</script>
+</body>
+</html>

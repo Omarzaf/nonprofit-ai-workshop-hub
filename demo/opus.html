@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the Sky Is Blue</title>
+<style>
+  :root {
+    --bg: #05070d;
+    --ink: #f5f7fc;
+    --muted: #c3cde0;
+    --panel: rgba(6, 10, 22, 0.66);
+    --line: rgba(255, 255, 255, 0.22);
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font);
+  }
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+  .stage {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    overflow: hidden;
+    background: #0b1530;
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .title {
+    position: absolute; left: 0; right: 0; top: 29%;
+    text-align: center; pointer-events: none;
+  }
+  .title h1 {
+    margin: 0; font-size: 6.2cqw; font-weight: 800; letter-spacing: -0.02em;
+    text-shadow: 0 0.3cqw 1.6cqw rgba(0, 25, 70, 0.55);
+    opacity: 0;
+  }
+  .title p {
+    margin: 1.3cqw 0 0; font-size: 2.7cqw; font-weight: 500;
+    text-shadow: 0 0.2cqw 1cqw rgba(0, 25, 70, 0.6);
+    opacity: 0;
+  }
+
+  .caption {
+    position: absolute; left: 50%; bottom: 6%;
+    transform: translateX(-50%);
+    width: max-content; max-width: 72%;
+    text-align: center; text-wrap: balance;
+    font-size: max(11px, 2.15cqw); line-height: 1.35; font-weight: 500;
+    padding: 0.9cqw 2cqw; border-radius: 1.1cqw;
+    background: var(--panel);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none;
+  }
+
+  .summary {
+    position: absolute; left: 50%; top: 9%;
+    transform: translateX(-50%);
+    width: 66%;
+    display: grid; gap: 1.2cqw;
+    padding: 1.8cqw 2.4cqw; border-radius: 1.4cqw;
+    background: var(--panel); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    font-size: max(11px, 1.95cqw); line-height: 1.35;
+    opacity: 0; pointer-events: none;
+  }
+  .summary .row { display: flex; gap: 1.2cqw; align-items: baseline; }
+  .summary .dot { flex: none; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; transform: translateY(0.1cqw); }
+  .summary .dot.blue { background: #4a8dff; box-shadow: 0 0 1cqw #4a8dff; }
+  .summary .dot.red { background: #ff6a3d; box-shadow: 0 0 1cqw #ff6a3d; }
+  .summary b { font-weight: 700; }
+
+  .replay {
+    position: absolute; right: 1.6cqw; top: 1.6cqw;
+    display: inline-flex; align-items: center; gap: 0.6cqw;
+    padding: max(6px, 0.7cqw) max(10px, 1.3cqw);
+    font: 600 max(12px, 1.3cqw)/1 var(--font);
+    color: var(--ink);
+    background: rgba(8, 12, 24, 0.55);
+    border: 1px solid var(--line); border-radius: 999px;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .replay svg { width: max(13px, 1.4cqw); height: max(13px, 1.4cqw); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .replay:hover { background: rgba(30, 40, 70, 0.75); }
+  .replay:focus-visible { outline: 2px solid #9cc3ff; outline-offset: 3px; }
+  .replay.ended { background: rgba(255, 255, 255, 0.92); color: #10131c; animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45); }
+    50% { box-shadow: 0 0 0 0.8cqw rgba(255, 255, 255, 0); }
+  }
+
+  .progress { position: absolute; left: 0; right: 0; bottom: 0; height: max(3px, 0.4cqw); background: rgba(255, 255, 255, 0.12); }
+  .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4a8dff, #ffb35c, #ff5a3d); }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <canvas id="c" role="img" aria-label="Animated explainer: sunlight is a mix of colors, air molecules scatter short blue waves the most, which makes the sky blue; at sunset light travels through more air, the blue is scattered away, and the sky looks red and orange."></canvas>
+
+    <div class="title" aria-hidden="true">
+      <h1 id="titleH">Why is the sky blue?</h1>
+      <p id="titleP">…and why do sunsets turn red?</p>
+    </div>
+
+    <div class="caption" id="caption" aria-live="polite"></div>
+
+    <div class="summary" id="summary">
+      <div class="row"><span class="dot blue"></span><div><b>Blue sky:</b> air scatters short blue waves the most, so blue light reaches you from all over the sky.</div></div>
+      <div class="row"><span class="dot red"></span><div><b>Red sunset:</b> low sunlight crosses so much air that the blue is scattered away before it reaches you.</div></div>
+    </div>
+
+    <button class="replay" id="replay" type="button" aria-label="Replay animation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      <span>Replay</span>
+    </button>
+
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ---------- setup ----------
+  const W = 1920, H = 1080, DURATION = 30, FADE = 0.6, TAU = Math.PI * 2;
+  const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const buf = document.createElement("canvas");
+  const bctx = buf.getContext("2d");
+  let scale = 1;
+
+  const titleH = document.getElementById("titleH");
+  const titleP = document.getElementById("titleP");
+  const capEl = document.getElementById("caption");
+  const summary = document.getElementById("summary");
+  const replayBtn = document.getElementById("replay");
+  const bar = document.getElementById("bar");
+
+  // ---------- math helpers ----------
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const smooth = t => t * t * (3 - 2 * t);
+  const prog = (t, a, b) => clamp((t - a) / (b - a));
+  const ep = (t, a, b) => ease(prog(t, a, b));
+  const win = (t, a, b, f = 0.4) => clamp(Math.min((t - a) / f, (b - t) / f));
+  const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const hex = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], t))).join(",")})`; };
+
+  // ---------- data ----------
+  const SPECTRUM = [
+    { name: "Red",    nm: 700, color: "#ff4d4d" },
+    { name: "Orange", nm: 610, color: "#ff9440" },
+    { name: "Yellow", nm: 580, color: "#ffe14d" },
+    { name: "Green",  nm: 530, color: "#4fd17a" },
+    { name: "Blue",   nm: 450, color: "#4a8dff" },
+    { name: "Violet", nm: 410, color: "#a46bff" },
+  ];
+  const lenPx = nm => 70 + (nm - 400) / 300 * 100;   // exaggerated on-screen wavelength
+  const STARS = Array.from({ length: 70 }, (_, i) => [rnd(i) * W, rnd(i + 200) * H, 0.6 + rnd(i + 400) * 1.6, 0.1 + rnd(i + 600) * 0.3]);
+
+  const CAPTIONS = [
+    [4.3, 6.9,   "Sunlight looks white, but it’s really a mix of every color."],
+    [6.9, 9.7,   "Each color travels as a wave. Red waves are long; blue waves are short."],
+    [9.9, 12.9,  "The air is full of tiny nitrogen and oxygen molecules."],
+    [12.9, 16.1, "They scatter short blue waves far more than long red ones: about 6× more."],
+    [16.3, 18.9, "That scattered blue light fills the sky, reaching your eyes from every direction."],
+    [18.9, 21.1, "Why not violet? Sunlight has less of it, and our eyes are more sensitive to blue."],
+    [21.3, 25.6, "At sunset, light takes a much longer path through the air, and most of the blue is scattered away."],
+    [25.8, 28.0, "What’s left is mostly orange and red: a sunset."],
+  ];
+
+  // ---------- drawing helpers ----------
+  function sky(c, stops) {
+    const g = c.createLinearGradient(0, 0, 0, H);
+    stops.forEach(([o, col]) => g.addColorStop(o, col));
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+  }
+  function navy(c) {
+    sky(c, [[0, "#0d1a38"], [1, "#050a18"]]);
+    c.fillStyle = "#ffffff";
+    STARS.forEach(([x, y, r, a]) => { c.globalAlpha = a; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); });
+    c.globalAlpha = 1;
+  }
+  function sun(c, x, y, r, core, glow, glowR) {
+    const [gr, gg, gb, ga] = glow;
+    const g = c.createRadialGradient(x, y, r * 0.6, x, y, glowR);
+    g.addColorStop(0, `rgba(${gr},${gg},${gb},${ga})`);
+    g.addColorStop(0.35, `rgba(${gr},${gg},${gb},${ga * 0.3})`);
+    g.addColorStop(1, `rgba(${gr},${gg},${gb},0)`);
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, glowR, 0, TAU); c.fill();
+    c.fillStyle = core; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+  }
+  function rr(c, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function label(c, text, x, y, o = {}) {
+    const { size = 32, weight = 600, color = "#ffffff", align = "left", alpha = 1, bg = false } = o;
+    if (alpha <= 0) return;
+    c.save();
+    c.globalAlpha *= alpha;
+    c.font = `${weight} ${size}px ${FONT}`;
+    c.textAlign = align; c.textBaseline = "alphabetic";
+    if (bg) {
+      const w = c.measureText(text).width, padX = size * 0.5, padY = size * 0.32;
+      const left = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+      c.fillStyle = "rgba(6,10,22,0.62)";
+      rr(c, left - padX, y - size * 0.86 - padY, w + padX * 2, size * 1.14 + padY * 2, size * 0.4);
+      c.fill();
+    }
+    c.fillStyle = color;
+    c.fillText(text, x, y);
+    c.restore();
+  }
+  function wave(c, o) {
+    const { x0, x1, y = 0, amp = 24, len, phase = 0, color, width = 6, alpha = 1, baseline = null, ampFn = null, glow = true } = o;
+    if (x1 <= x0 || alpha <= 0) return;
+    c.save();
+    c.globalAlpha *= alpha;
+    c.strokeStyle = color; c.lineWidth = width; c.lineCap = "round"; c.lineJoin = "round";
+    if (glow) { c.shadowColor = color; c.shadowBlur = 16 * scale; }
+    c.beginPath();
+    for (let x = x0; ; x += 3) {
+      const xx = Math.min(x, x1);
+      const b = baseline ? baseline(xx) : y;
+      const a = ampFn ? ampFn(xx) : amp;
+      const yy = b + a * Math.sin((xx - phase) / len * TAU);
+      if (xx === x0) c.moveTo(xx, yy); else c.lineTo(xx, yy);
+      if (xx >= x1) break;
+    }
+    c.stroke();
+    c.restore();
+  }
+  const hillY = (x, base, amp, f, off) => base - amp * Math.sin(x * f + off) - amp * 0.45 * Math.sin(x * f * 2.3 + off * 1.7);
+  function hills(c, color, base, amp, f, off) {
+    c.fillStyle = color; c.beginPath(); c.moveTo(0, H);
+    for (let x = 0; x <= W + 20; x += 20) c.lineTo(x, hillY(x, base, amp, f, off));
+    c.lineTo(W, H); c.closePath(); c.fill();
+  }
+  function person(c, x, y, s, color) {
+    c.save();
+    c.strokeStyle = color; c.fillStyle = color; c.lineCap = "round";
+    c.beginPath(); c.arc(x, y - 118 * s, 15 * s, 0, TAU); c.fill();
+    c.lineWidth = 24 * s;
+    c.beginPath(); c.moveTo(x, y - 92 * s); c.lineTo(x, y - 52 * s); c.stroke();
+    c.lineWidth = 12 * s;
+    c.beginPath(); c.moveTo(x - 3 * s, y - 50 * s); c.lineTo(x - 11 * s, y - 4 * s); c.stroke();
+    c.beginPath(); c.moveTo(x + 3 * s, y - 50 * s); c.lineTo(x + 11 * s, y - 4 * s); c.stroke();
+    c.lineWidth = 10 * s;
+    c.beginPath(); c.moveTo(x - 8 * s, y - 88 * s); c.lineTo(x - 18 * s, y - 56 * s); c.stroke();
+    c.beginPath(); c.moveTo(x + 8 * s, y - 90 * s); c.lineTo(x + 34 * s, y - 128 * s); c.stroke(); // pointing up
+    c.restore();
+  }
+  function cloud(c, x, y, s, alpha, color = "#ffffff") {
+    c.save(); c.globalAlpha *= alpha; c.fillStyle = color;
+    [[0, 0, 58], [52, -24, 52], [104, 0, 54], [48, 16, 56], [-40, 12, 40], [146, 14, 38]].forEach(([dx, dy, r]) => {
+      c.beginPath(); c.arc(x + dx * s, y + dy * s, r * s, 0, TAU); c.fill();
+    });
+    c.restore();
+  }
+  function molecule(c, x, y, r, alpha = 1) {
+    c.save(); c.globalAlpha *= alpha;
+    [-0.55, 0.55].forEach(d => {
+      const cx = x + d * r;
+      const g = c.createRadialGradient(cx - r * 0.35, y - r * 0.35, r * 0.1, cx, y, r);
+      g.addColorStop(0, "#f2f6ff"); g.addColorStop(1, "#7f93ba");
+      c.fillStyle = g; c.beginPath(); c.arc(cx, y, r, 0, TAU); c.fill();
+    });
+    c.restore();
+  }
+  function glowDot(c, x, y, r, color, alpha = 1) {
+    if (alpha <= 0) return;
+    c.save(); c.globalAlpha *= alpha;
+    const g = c.createRadialGradient(x, y, 0, x, y, r * 3);
+    g.addColorStop(0, color); g.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 3, 0, TAU); c.fill();
+    c.fillStyle = "#ffffff"; c.beginPath(); c.arc(x, y, r * 0.55, 0, TAU); c.fill();
+    c.restore();
+  }
+
+  // ---------- scenes ----------
+  // 1. Title over a daytime sky
+  function s1(c, u) {
+    sky(c, [[0, "#1c5cc2"], [0.6, "#5c9fe3"], [1, "#b9dcf5"]]);
+    sun(c, 1530, 210, 70, "#fffbea", [255, 244, 200, 0.95], 340);
+    cloud(c, 120 + u * 16, 190, 1.0, 0.9);
+    cloud(c, 1560 + u * 10, 560, 0.85, 0.75);
+    cloud(c, 230 + u * 22, 700, 0.7, 0.6);
+    hills(c, "#4a8a5f", 900, 42, 0.0035, 1.0);
+    hills(c, "#2d6446", 965, 34, 0.0028, 2.2);
+  }
+
+  // 2. Sunlight is a mix of colors; each color is a wave
+  function s2(c, u) {
+    navy(c);
+    const sx = 220, sy = 540;
+    sun(c, sx, sy, 80, "#fff6d8", [255, 232, 170, 0.85], 270);
+
+    const bx0 = 300, bx1 = 760;
+    const head = lerp(bx0, bx1, ep(u, 0.3, 1.3));
+    c.save();
+    c.strokeStyle = "#fffdf4"; c.lineWidth = 16; c.lineCap = "round";
+    c.shadowColor = "rgba(255,255,240,0.9)"; c.shadowBlur = 26 * scale;
+    c.beginPath(); c.moveTo(bx0, sy); c.lineTo(head, sy); c.stroke();
+    c.restore();
+    label(c, "Sunlight", 530, 492, { size: 40, weight: 700, align: "center", alpha: ep(u, 0.6, 1.1) });
+    label(c, "looks white", 530, 606, { size: 28, weight: 500, align: "center", color: "#c3cde0", alpha: ep(u, 0.9, 1.4) });
+
+    const wx0 = 760, wx1 = 1540;
+    const fan = ep(u, 1.3, 2.9);
+    const headX = lerp(wx0, wx1, fan);
+    const hl = ep(u, 3.2, 3.8);
+    if (fan > 0) glowDot(c, wx0, sy, 14, "rgba(255,255,240,0.9)", 1 - hl * 0.6);
+
+    SPECTRUM.forEach((s, i) => {
+      const laneY = 300 + i * 96;
+      const len = lenPx(s.nm);
+      const key = s.name === "Red" || s.name === "Blue";
+      const emph = key ? 1 : lerp(1, 0.25, hl);
+      const base = x => sy + (laneY - sy) * smooth(clamp((x - wx0) / 200));
+      const ampFn = x => 24 * smooth(clamp((x - wx0) / 200));
+      wave(c, { x0: wx0, x1: headX, len, phase: u * 150, color: s.color, width: 6, alpha: emph, baseline: base, ampFn });
+      label(c, s.name, 1580, laneY + 11, { size: 32, weight: 700, color: s.color, alpha: ep(u, 2.4, 2.9) * emph });
+    });
+
+    // measure one wavelength of red and blue
+    if (hl > 0) {
+      const measure = (laneY, len, text, color) => {
+        const xa = 1160, xb = xa + len, yb = laneY - 46;
+        c.save(); c.globalAlpha *= hl; c.strokeStyle = color; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(xa, yb + 10); c.lineTo(xa, yb); c.lineTo(xb, yb); c.lineTo(xb, yb + 10); c.stroke();
+        c.restore();
+        label(c, text, (xa + xb) / 2, yb - 12, { size: 24, weight: 700, color, align: "center", alpha: hl });
+      };
+      measure(300, lenPx(700), "long", "#ff8a8a");
+      measure(684, lenPx(450), "short", "#8db8ff");
+      label(c, "long waves · ~700 nm", 1580, 300 + 46, { size: 23, weight: 500, color: "#c3cde0", alpha: hl });
+      label(c, "short waves · ~450 nm", 1580, 684 + 46, { size: 23, weight: 500, color: "#c3cde0", alpha: hl });
+    }
+  }
+
+  // 3. Molecules scatter blue far more than red
+  function s3(c, u) {
+    navy(c);
+    // faint background "air"
+    for (let i = 0; i < 16; i++) {
+      const x = 80 + rnd(i + 900) * 1240, y = 140 + rnd(i + 950) * 660;
+      if (Math.abs(y - 330) < 70 || Math.abs(y - 610) < 70) continue;
+      molecule(c, x + Math.sin(u * 0.8 + i) * 6, y + Math.cos(u * 0.7 + i) * 6, 9, 0.22 * ep(u, 0, 0.6));
+    }
+
+    const mx = 700, x0 = 60, speed = 420;
+    const head = Math.min(1300, x0 + Math.max(0, u - 0.2) * speed);
+    const tHit = 0.2 + (mx - x0) / speed;
+    const red = { y: 330, len: lenPx(700), color: SPECTRUM[0].color };
+    const blue = { y: 610, len: lenPx(450), color: SPECTRUM[4].color };
+    const ph = u * 150;
+
+    // red: passes through
+    wave(c, { x0, x1: head, y: red.y, amp: 26, len: red.len, phase: ph, color: red.color });
+    // blue: scattered, weaker beyond molecule
+    wave(c, { x0, x1: Math.min(head, mx), y: blue.y, amp: 26, len: blue.len, phase: ph, color: blue.color });
+    if (head > mx) wave(c, { x0: mx, x1: head, y: blue.y, amp: 26, len: blue.len, phase: ph, color: blue.color, alpha: 0.4 });
+
+    if (u > tHit) {
+      // faint red flicker
+      for (let k = 0; k < 2; k++) {
+        const age = u - tHit - k * 0.5;
+        if (age > 0 && age < 1) {
+          c.save(); c.globalAlpha = 0.18 * (1 - age); c.strokeStyle = red.color; c.lineWidth = 3;
+          c.beginPath(); c.arc(mx, red.y, 30 + age * 120, 0, TAU); c.stroke(); c.restore();
+        }
+      }
+      // blue rings
+      for (let k = 0; k < 12; k++) {
+        const age = u - tHit - k * 0.4;
+        if (age > 0 && age < 1.6) {
+          c.save(); c.globalAlpha = 0.55 * (1 - age / 1.6); c.strokeStyle = blue.color; c.lineWidth = 4;
+          c.shadowColor = blue.color; c.shadowBlur = 12 * scale;
+          c.beginPath(); c.arc(mx, blue.y, 30 + age * 260, 0, TAU); c.stroke(); c.restore();
+        }
+      }
+      // blue photons flying off in all directions
+      for (let j = 0; j < 48; j++) {
+        const ang = rnd(j) * TAU;
+        const te = tHit + rnd(j + 100) * 4.2;
+        const age = u - te;
+        if (age <= 0 || age >= 1.4) continue;
+        const d = 30 + age * 300, dx = Math.cos(ang), dy = Math.sin(ang);
+        const x = mx + dx * d, y = blue.y + dy * d, a = 1 - age / 1.4;
+        c.save(); c.globalAlpha = a * 0.7; c.strokeStyle = blue.color; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(x - dx * 34, y - dy * 34); c.lineTo(x, y); c.stroke(); c.restore();
+        glowDot(c, x, y, 6, "rgba(74,141,255,0.9)", a);
+      }
+    }
+
+    const ma = ep(u, 0, 0.5);
+    molecule(c, mx, red.y, 24, ma);
+    molecule(c, mx, blue.y, 24, ma);
+    label(c, "air molecule (not to scale)", mx, red.y + 78, { size: 23, weight: 500, color: "#aab6cc", align: "center", alpha: ma });
+
+    const la = ep(u, 2.4, 2.9);
+    label(c, "Red: passes straight through", 880, 262, { size: 30, weight: 700, color: "#ff9a9a", alpha: la, bg: true });
+    label(c, "Blue: scattered everywhere", 880, 722, { size: 30, weight: 700, color: "#9cc3ff", alpha: la, bg: true });
+
+    // scattering-strength chart
+    const pa = ep(u, 3.2, 3.7);
+    if (pa > 0) {
+      c.save(); c.globalAlpha *= pa;
+      const px = 1370, py = 150, pw = 480, ph2 = 610;
+      c.fillStyle = "rgba(255,255,255,0.06)"; rr(c, px, py, pw, ph2, 22); c.fill();
+      c.strokeStyle = "rgba(255,255,255,0.16)"; c.lineWidth = 2; c.stroke();
+      label(c, "How strongly", px + pw / 2, py + 54, { size: 30, weight: 700, align: "center" });
+      label(c, "each color scatters", px + pw / 2, py + 90, { size: 30, weight: 700, align: "center" });
+      const base = py + 520, maxH = 330, inner = pw - 80, step = inner / 6, bw = 48;
+      const g = ep(u, 3.5, 4.6);
+      const order = [5, 4, 3, 2, 1, 0];
+      let blueTop = 0, blueX = 0;
+      order.forEach((si, k) => {
+        const s = SPECTRUM[si];
+        const v = Math.pow(410 / s.nm, 4);
+        const h = Math.max(2, maxH * v * g);
+        const x = px + 40 + k * step + (step - bw) / 2;
+        c.fillStyle = s.color; rr(c, x, base - h, bw, h, 6); c.fill();
+        if (s.name === "Blue") { blueTop = base - h; blueX = x + bw / 2; }
+      });
+      c.strokeStyle = "rgba(255,255,255,0.35)"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(px + 36, base + 1); c.lineTo(px + pw - 36, base + 1); c.stroke();
+      label(c, "short waves", px + 40, base + 40, { size: 22, weight: 500, color: "#aab6cc" });
+      label(c, "long waves", px + pw - 40, base + 40, { size: 22, weight: 500, color: "#aab6cc", align: "right" });
+      label(c, "≈6× red", blueX + 6, blueTop - 18, { size: 24, weight: 700, color: "#9cc3ff", align: "left", alpha: ep(u, 4.6, 5.1) });
+      c.restore();
+    }
+  }
+
+  // 4. Scattered blue fills the sky
+  function s4(c, u) {
+    const k = ep(u, 0, 2.6);
+    sky(c, [[0, mix("#8fa7bd", "#1a5ac6", k)], [0.65, mix("#c9d6e0", "#5c9fe3", k)], [1, mix("#e8eef2", "#b4daf5", k)]]);
+    const sunX = 1660, sunY = 160;
+    sun(c, sunX, sunY, 66, "#fffbea", [255, 244, 200, 0.95], 320);
+
+    // direct sunbeams
+    c.save(); c.strokeStyle = "rgba(255,250,225,0.28)"; c.lineWidth = 3;
+    [[-1, 0.55], [-1, 0.85], [-1, 1.2], [-0.7, 1.4]].forEach(([dx, dy]) => {
+      const n = Math.hypot(dx, dy);
+      c.beginPath(); c.moveTo(sunX + dx / n * 90, sunY + dy / n * 90); c.lineTo(sunX + dx / n * 1100, sunY + dy / n * 1100); c.stroke();
+    });
+    c.restore();
+
+    hills(c, "#4a8a5f", 830, 40, 0.0035, 1.0);
+    hills(c, "#2d6446", 860, 32, 0.0028, 2.2);
+    const pX = 620, pY = hillY(pX, 860, 32, 0.0028, 2.2) + 6;
+    person(c, pX, pY, 1, "#123020");
+    const eyeX = pX + 4, eyeY = pY - 120;
+
+    for (let i = 0; i < 26; i++) {
+      let x = 100 + rnd(i + 10) * 1720, y = 80 + rnd(i + 60) * 500;
+      if (Math.hypot(x - sunX, y - sunY) < 180) x -= 320;
+      if (Math.hypot(x - eyeX, y - eyeY) < 200) y -= 160;
+      const ti = 0.3 + i * 0.08;
+      if (u < ti) continue;
+      const a = ep(u, ti, ti + 0.3);
+      // small scatter sparks in all directions
+      c.save(); c.globalAlpha = 0.45 * a; c.strokeStyle = "#dbeaff"; c.lineWidth = 2;
+      for (let r = 0; r < 6; r++) {
+        const ang = r / 6 * TAU + rnd(i) * 3;
+        c.beginPath(); c.moveTo(x + Math.cos(ang) * 12, y + Math.sin(ang) * 12); c.lineTo(x + Math.cos(ang) * 26, y + Math.sin(ang) * 26); c.stroke();
+      }
+      c.restore();
+      // path toward the viewer's eye
+      const q = ep(u, ti + 0.15, ti + 0.9);
+      if (q > 0) {
+        c.save(); c.globalAlpha = 0.75 * a; c.strokeStyle = "#e6f1ff"; c.lineWidth = 3; c.setLineDash([10, 12]);
+        c.lineDashOffset = -u * 40;
+        c.beginPath(); c.moveTo(x, y); c.lineTo(lerp(x, eyeX, q), lerp(y, eyeY, q)); c.stroke(); c.restore();
+      }
+      glowDot(c, x, y, 9, "rgba(60,130,255,0.95)", a);
+    }
+  }
+
+  // 5. Noon vs sunset path length
+  function s5(c, u) {
+    navy(c);
+    const cx = 960, cy = 1900, R = 1250, A = 1470;
+    const g = c.createRadialGradient(cx, cy, R, cx, cy, A);
+    g.addColorStop(0, "rgba(110,170,255,0.55)");
+    g.addColorStop(1, "rgba(110,170,255,0)");
+    c.fillStyle = g; c.beginPath(); c.arc(cx, cy, A, 0, TAU); c.fill();
+    const eg = c.createLinearGradient(0, 650, 0, H);
+    eg.addColorStop(0, "#2f7d5a"); eg.addColorStop(1, "#0f2c22");
+    c.fillStyle = eg; c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fill();
+    c.strokeStyle = "rgba(200,230,255,0.35)"; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, Math.PI * 1.2, Math.PI * 1.8); c.stroke();
+
+    label(c, "atmosphere", 1560, 690, { size: 24, weight: 500, color: "#bcd3f5", align: "center", alpha: ep(u, 0, 0.6) });
+    label(c, "(not to scale)", 1560, 722, { size: 20, weight: 500, color: "#8fa6c8", align: "center", alpha: ep(u, 0, 0.6) });
+
+    person(c, 960, 652, 0.42, "#0a1a12");
+    label(c, "You", 960, 712, { size: 26, weight: 700, align: "center", alpha: ep(u, 0, 0.6) });
+
+    // noon
+    const nA = ep(u, 0.1, 0.5);
+    sun(c, 960, 92, 34, "#fff6d8", [255, 236, 180, 0.8 * nA], 120 * Math.max(0.01, nA));
+    const nP = ep(u, 0.2, 1.0);
+    if (nP > 0) {
+      c.save(); c.strokeStyle = "#fff6d8"; c.lineWidth = 10; c.lineCap = "round";
+      c.shadowColor = "rgba(255,246,216,0.9)"; c.shadowBlur = 18 * scale;
+      c.beginPath(); c.moveTo(960, 132); c.lineTo(960, lerp(132, 576, nP)); c.stroke(); c.restore();
+    }
+    for (let j = 0; j < 5; j++) {
+      const yj = 450 + j * 28, tp = 0.2 + (yj - 132) / 444 * 0.8, age = u - tp;
+      if (age > 0 && age < 1.4) {
+        const ang = rnd(j + 300) * TAU;
+        glowDot(c, 960 + Math.cos(ang) * age * 120, yj + Math.sin(ang) * age * 120, 5, "rgba(74,141,255,0.9)", 1 - age / 1.4);
+      }
+    }
+    label(c, "Noon: a short path", 1000, 520, { size: 28, weight: 700, color: "#fff2c8", alpha: ep(u, 0.9, 1.3), bg: true });
+    label(c, "through the air", 1000, 562, { size: 24, weight: 500, color: "#d8e2f2", alpha: ep(u, 0.9, 1.3) });
+
+    // sunset
+    const sA = ep(u, 1.2, 1.6);
+    sun(c, 90, 600, 40, "#ffe1a8", [255, 210, 140, 0.8 * sA], 140 * Math.max(0.01, sA));
+    const sP = prog(u, 1.4, 3.2);
+    const head = lerp(130, 940, sP);
+    if (sP > 0) {
+      const lg = c.createLinearGradient(274, 0, 940, 0);
+      lg.addColorStop(0, "#fff6d8"); lg.addColorStop(0.45, "#ffc861"); lg.addColorStop(0.75, "#ff8a3d"); lg.addColorStop(1, "#ff4a2a");
+      c.save(); c.strokeStyle = lg; c.lineWidth = 12; c.lineCap = "round";
+      c.shadowColor = "rgba(255,170,90,0.8)"; c.shadowBlur = 18 * scale;
+      c.beginPath(); c.moveTo(130, 600); c.lineTo(head, 600); c.stroke(); c.restore();
+    }
+    for (let j = 0; j < 40; j++) {
+      const xj = 290 + j * 16;
+      if (rnd(j + 77) > 1 - (xj - 290) / 640 * 0.7) continue;   // less blue left to scatter further along
+      const tp = 1.4 + (xj - 130) / 810 * 1.8, age = u - tp;
+      if (age <= 0 || age >= 1.6) continue;
+      const ang = rnd(j + 3) * TAU, d = 10 + age * 140;
+      glowDot(c, xj + Math.cos(ang) * d, 600 + Math.sin(ang) * d, 5, "rgba(74,141,255,0.9)", 1 - age / 1.6);
+    }
+    const la = ep(u, 2.0, 2.5);
+    label(c, "Sunset: a long path through the air", 230, 522, { size: 28, weight: 700, color: "#ffc98a", alpha: la, bg: true });
+    label(c, "blue is scattered away along the way", 230, 562, { size: 24, weight: 500, color: "#9cc3ff", alpha: la });
+  }
+
+  // 6. Sunset landscape
+  function s6(c, u) {
+    sky(c, [[0, "#1f1846"], [0.38, "#6e2b60"], [0.62, "#d44f44"], [0.8, "#ff8d47"], [1, "#ffc77d"]]);
+    const sy = lerp(690, 745, prog(u, 0, 4.5));
+    sun(c, 1260, sy, 92, "#ffa766", [255, 150, 80, 0.75], 470);
+    c.save();
+    [[260, 300, 360, 18, 0.4], [780, 380, 300, 14, 0.35], [1500, 330, 260, 12, 0.3], [1100, 470, 420, 16, 0.4]].forEach(([x, y, rx, ry, a], i) => {
+      c.globalAlpha = a; c.fillStyle = i % 2 ? "#ffb08a" : "#ff8f7a";
+      c.beginPath(); c.ellipse(x + u * (8 + i * 3), y, rx, ry, 0, 0, TAU); c.fill();
+    });
+    c.restore();
+    hills(c, "#6a2a45", 820, 40, 0.0035, 1.0);
+    hills(c, "#2a0f25", 860, 32, 0.0028, 2.2);
+    const pX = 620, pY = hillY(pX, 860, 32, 0.0028, 2.2) + 6;
+    person(c, pX, pY, 1, "#16061a");
+    // reddened light reaching the viewer
+    const ra = ep(u, 0.3, 1.2);
+    c.save(); c.globalAlpha = 0.5 * ra; c.lineWidth = 3; c.setLineDash([10, 12]); c.lineDashOffset = -u * 40;
+    [-30, 0, 30].forEach(off => {
+      const lg = c.createLinearGradient(1260, 0, pX, 0);
+      lg.addColorStop(0, "#ffb070"); lg.addColorStop(1, "#ff5a3d");
+      c.strokeStyle = lg;
+      c.beginPath(); c.moveTo(1180, sy + off * 0.6); c.lineTo(pX + 10, pY - 120 + off * 0.3); c.stroke();
+    });
+    c.restore();
+  }
+
+  const SCENES = [
+    { start: 0, draw: s1 },
+    { start: 4, draw: s2 },
+    { start: 9.5, draw: s3 },
+    { start: 16, draw: s4 },
+    { start: 21, draw: s5 },
+    { start: 25.5, draw: s6 },
+  ];
+
+  // ---------- render ----------
+  function drawScene(c, s, t) {
+    c.save();
+    c.setTransform(scale, 0, 0, scale, 0, 0);
+    c.globalAlpha = 1;
+    s.draw(c, t - s.start);
+    c.restore();
+  }
+  function render(t) {
+    let i = 0;
+    for (let k = 0; k < SCENES.length; k++) if (t >= SCENES[k].start) i = k;
+    const s = SCENES[i];
+    const f = i > 0 ? clamp((t - s.start) / FADE) : 1;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    if (f < 1) {
+      drawScene(ctx, SCENES[i - 1], t);
+      bctx.setTransform(1, 0, 0, 1, 0, 0);
+      bctx.clearRect(0, 0, buf.width, buf.height);
+      drawScene(bctx, s, t);
+      ctx.globalAlpha = smooth(f);
+      ctx.drawImage(buf, 0, 0);
+      ctx.globalAlpha = 1;
+    } else {
+      drawScene(ctx, s, t);
+    }
+    updateDom(t);
+  }
+  function updateDom(t) {
+    titleH.style.opacity = win(t, 0.3, 4.1, 0.5);
+    titleH.style.transform = `translateY(${(1 - ep(t, 0.3, 1.2)) * 1.4}cqw)`;
+    titleP.style.opacity = win(t, 1.3, 4.1, 0.5);
+    titleP.style.transform = `translateY(${(1 - ep(t, 1.3, 2.2)) * 1}cqw)`;
+
+    const cur = CAPTIONS.find(c => t >= c[0] && t < c[1]);
+    if (cur) {
+      if (capEl.textContent !== cur[2]) capEl.textContent = cur[2];
+      capEl.style.opacity = win(t, cur[0], cur[1], 0.3);
+    } else {
+      capEl.style.opacity = 0;
+    }
+
+    const sa = ep(t, 28, 28.7);
+    summary.style.opacity = sa;
+    summary.style.transform = `translateX(-50%) translateY(${(1 - sa) * 1.5}cqw)`;
+    bar.style.width = (t / DURATION * 100).toFixed(2) + "%";
+  }
+
+  // ---------- playback ----------
+  let t = 0, last = null, running = false, rafId = 0;
+  function frame(now) {
+    if (last === null) last = now;
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    t = Math.min(DURATION, t + dt);
+    render(t);
+    if (t >= DURATION) {
+      running = false;
+      replayBtn.classList.add("ended");
+      return;
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+  function play(from = 0) {
+    cancelAnimationFrame(rafId);
+    t = from; last = null; running = true;
+    replayBtn.classList.remove("ended");
+    rafId = requestAnimationFrame(frame);
+  }
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = buf.width = w;
+      canvas.height = buf.height = h;
+    }
+    scale = w / W;
+    if (!running) render(t);
+  }
+
+  replayBtn.addEventListener("click", () => play(0));
+  window.addEventListener("resize", resize);
+  resize();
+
+  const m = /t=([\d.]+)/.exec(location.hash);
+  const start = m ? clamp(parseFloat(m[1]), 0, DURATION) : 0;
+  if (m && /still/.test(location.hash)) { t = start; render(t); if (t >= DURATION) replayBtn.classList.add("ended"); }
+  else play(start);
+})();
+</script>
+</body>
+</html>

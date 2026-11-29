@@ -1,0 +1,452 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nonprofit AI Workshop Hub</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: a workshop companion. Navy masthead with a live "now" strip, then one reading column of
+   sections that follow the morning's timeline; interactive exercises sit in raised panels. */
+:root {
+  --navy: #0D2747; --blue: #1F7FD6; --teal: #17B6A0; --coral: #EF6238;
+  --bg: #FFFFFF; --raised: #F5F8FB; --band: #0D2747; --fg: #0D2747; --muted: #5A6B82;
+  --eyebrow: #158181; --line: #E3E8EF; --link: #1F7FD6; --on-band: #FFFFFF; --on-band-muted: #AFB9C5;
+  --blue-soft: #DFECFA; --teal-soft: #E4F4F0; --coral-soft: #FFE9E2; --coral-text: #B8431F;
+  --display: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --head: "Space Grotesk", Arial, sans-serif;
+  --body: "Hanken Grotesk", Arial, sans-serif;
+  --mono: "Space Mono", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D2747; --raised: #0A1F3A; --band: #0A1F3A; --fg: #FFFFFF; --muted: #AFB9C5;
+    --eyebrow: #17B6A0; --line: #435872; --link: #97C0ED; --on-band: #FFFFFF; --on-band-muted: #AFB9C5;
+    --blue-soft: #16365C; --teal-soft: #0F3B42; --coral-soft: #4A2620; --coral-text: #F88D6E; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D2747; --raised: #0A1F3A; --band: #0A1F3A; --fg: #FFFFFF; --muted: #AFB9C5;
+  --eyebrow: #17B6A0; --line: #435872; --link: #97C0ED; --on-band: #FFFFFF; --on-band-muted: #AFB9C5;
+  --blue-soft: #16365C; --teal-soft: #0F3B42; --coral-soft: #4A2620; --coral-text: #F88D6E; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-family: var(--display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.02; font-size: clamp(2.3rem, 6vw, 3.6rem); }
+h2 { font-family: var(--head); font-weight: 600; letter-spacing: -0.01em; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.15; }
+h3 { font-family: var(--head); font-weight: 600; font-size: 1.15rem; line-height: 1.25; }
+p { margin: 0; }
+.eyebrow { font-family: var(--body); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--eyebrow); }
+.label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.rule { width: 64px; height: 8px; background: var(--teal); }
+.muted { color: var(--muted); }
+
+/* masthead */
+.mast { background: var(--band); color: var(--on-band); }
+.mast .wrap { padding-block: 40px 32px; display: grid; gap: 18px; }
+.mast img { width: 150px; height: auto; }
+.mast .eyebrow { color: var(--teal); }
+.mast .lede { color: var(--on-band-muted); max-width: 60ch; font-size: 1.1rem; }
+.mast .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-band-muted); }
+.now { background: var(--teal-soft); border-bottom: 1px solid var(--line); }
+.now .wrap { padding-block: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.now b { font-family: var(--head); }
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav.toc ul { list-style: none; margin: 0; padding-block: 10px; display: flex; gap: 6px 18px; flex-wrap: wrap; }
+nav.toc a { font-family: var(--head); font-weight: 500; font-size: 0.92rem; text-decoration: none; color: var(--muted); }
+nav.toc a:hover { color: var(--link); }
+
+main section { padding-block: 48px 8px; display: grid; gap: 18px; }
+.head { display: grid; gap: 10px; }
+.panel { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+/* agenda */
+.agenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.agenda ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.agenda li { display: grid; grid-template-columns: 4.2em 1fr; gap: 10px; padding: 9px 10px; border-bottom: 1px solid var(--line); border-radius: 6px; }
+.agenda li time { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.agenda li.is-now { background: var(--blue-soft); border-bottom-color: transparent; }
+.agenda li.is-now span::after { content: "  Now"; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--link); }
+
+/* checklist */
+.check { display: grid; gap: 8px; }
+.check label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--blue); flex: none; }
+.check label:has(input:checked) span { color: var(--muted); text-decoration: line-through; }
+
+/* buttons */
+button { font: inherit; cursor: pointer; }
+.btn { font-family: var(--head); font-weight: 600; font-size: 0.95rem; padding: 9px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); }
+.btn:hover { border-color: var(--blue); }
+.btn.primary { background: var(--coral); border-color: var(--coral); color: #0D2747; }
+.btn[disabled] { opacity: 0.55; cursor: default; }
+.files { display: grid; gap: 10px; }
+.file { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.file .meta { min-width: 0; display: grid; gap: 2px; }
+.file .name { font-family: var(--head); font-weight: 600; overflow-wrap: anywhere; }
+.status { font-size: 0.9rem; color: var(--muted); min-height: 1.2em; }
+
+/* sorter */
+.sorter { display: grid; gap: 12px; }
+.card { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 16px; display: grid; gap: 10px; }
+.card .q { font-family: var(--head); font-weight: 600; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--raised); color: var(--fg); font-size: 0.9rem; }
+.choices button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
+.reveal { font-size: 0.95rem; border-left: 4px solid var(--teal); padding-left: 12px; }
+
+/* trifecta */
+.tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: start; }
+.tools { display: grid; gap: 8px; }
+.tool { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+.tool input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--blue); flex: none; }
+.tool small { display: block; color: var(--muted); }
+.legs { display: grid; gap: 8px; }
+.leg { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
+.leg .st { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.leg.on { background: var(--blue-soft); border-color: transparent; }
+.leg.on .st { color: var(--link); }
+.verdict { padding: 14px 16px; border-radius: 10px; font-weight: 600; }
+.verdict.ok { background: var(--teal-soft); }
+.verdict.warn { background: var(--coral-soft); color: var(--fg); border: 2px solid var(--coral); }
+
+/* model comparison */
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.stage { aspect-ratio: 16 / 9; max-width: 100%; width: 100%; border-radius: 10px; overflow: hidden; background: #0A1F3A; display: grid; place-items: center; border: 1px solid var(--line); }
+.stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+.stage button { background: transparent; border: 1.5px solid #AFB9C5; color: #FFFFFF; border-radius: 999px; padding: 10px 18px; font-family: var(--head); font-weight: 600; }
+
+/* prompts */
+.prompt { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.prompt header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: var(--raised); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.prompt pre { margin: 0; padding: 16px; white-space: pre-wrap; word-wrap: break-word; font-family: var(--body); font-size: 0.98rem; line-height: 1.55; }
+.copy { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); }
+.steps { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.lab { display: grid; gap: 12px; padding-block: 18px 6px; border-top: 1px solid var(--line); }
+.lab .time { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; }
+
+.sources { columns: 2 320px; column-gap: 28px; margin: 0; padding-left: 1.1em; }
+.sources li { break-inside: avoid; margin-bottom: 6px; font-size: 0.95rem; }
+footer { padding-block: 48px 64px; color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <img src="ljai-logo-white.svg" alt="Learning Journey AI">
+    <p class="eyebrow">Workshop hub · Hands-on AI for nonprofits</p>
+    <h1>AI for Nonprofits with Claude</h1>
+    <div class="rule"></div>
+    <p class="lede">Everything for this morning in one place: the agenda, the sample files, every prompt we use, two quick interactive exercises, and the sources behind the slides.</p>
+    <div class="facts"><span>Thu Nov 5, 2026</span><span>8:30 AM to 12:00 PM ET</span><span>Spaces Crystal Drive, office 6.01</span><span>Nick Wagner</span></div>
+  </div>
+</header>
+<div class="now" aria-live="polite"><div class="wrap"><span class="label">Right now</span><b id="nowText">Workshop runs Thursday, November 5, 8:30 AM to 12:00 PM ET</b><span class="muted" id="nowNext"></span></div></div>
+<nav class="toc" aria-label="Sections"><div class="wrap"><ul>
+  <li><a href="#start">Start here</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#kit">Sample kit</a></li>
+  <li><a href="#sort">Agent or not?</a></li><li><a href="#trifecta">Trifecta check</a></li><li><a href="#models">Two models</a></li>
+  <li><a href="#prompts">Prompts</a></li><li><a href="#sources">Sources</a></li>
+</ul></div></nav>
+
+<main class="wrap">
+
+<section id="start">
+  <div class="head"><p class="eyebrow">Before 8:40</p><h2>Get set up</h2></div>
+  <div class="check" id="checklist">
+    <label><input type="checkbox" id="c1"><span>Join the Wi-Fi (details on the card at your seat).</span></label>
+    <label><input type="checkbox" id="c2"><span>Install the Claude desktop app from <a href="https://claude.com/download">claude.com/download</a>, and only from there.</span></label>
+    <label><input type="checkbox" id="c3"><span>Sign in with a Pro or Team plan. Free plans can chat but can’t run Cowork or scheduled tasks.</span></label>
+    <label><input type="checkbox" id="c4"><span>Check Settings › Privacy › “Help improve our AI models” and decide whether you want it on.</span></label>
+    <label><input type="checkbox" id="c5"><span>Make a folder called “Workshop” and download the sample kit into it (below).</span></label>
+  </div>
+  <p class="muted">Your checkmarks are saved in this browser only.</p>
+</section>
+
+<section id="agenda">
+  <div class="head"><p class="eyebrow">Timeline</p><h2>The morning, block by block</h2></div>
+  <div class="agenda">
+    <div class="panel"><h3>Session 1 · Foundations</h3><ol id="ag1"></ol></div>
+    <div class="panel"><h3>Session 2 · Workflow lab</h3><ol id="ag2"></ol></div>
+  </div>
+</section>
+
+<section id="kit">
+  <div class="head"><p class="eyebrow">Sample nonprofit kit</p><h2>Fernway Institute, a fictional research nonprofit</h2>
+    <p class="muted" style="max-width:68ch">Use these if you’d rather not bring your own files. Fernway, its donors and partners are made up; emails use the reserved example.org domain. The NSF award data is real public data.</p></div>
+  <div class="files" id="files"></div>
+  <p class="status" id="dlStatus" role="status"></p>
+</section>
+
+<section id="sort">
+  <div class="head"><p class="eyebrow">Quick game · 3 minutes</p><h2>Agent, fixed automation, or a person?</h2>
+    <p class="muted" style="max-width:68ch">Pick an answer for each task, then reveal a suggested answer. Reasonable people disagree on some of these.</p></div>
+  <div class="sorter" id="sorter"></div>
+</section>
+
+<section id="trifecta">
+  <div class="head"><p class="eyebrow">Safety check</p><h2>Would this agent have the lethal trifecta?</h2>
+    <p class="muted" style="max-width:68ch">Private data, untrusted content, and a way to send data out. All three at once, with no human approving, means hidden instructions could leak your data. Turn tools on and off.</p></div>
+  <div class="tri">
+    <div class="tools" id="tools"></div>
+    <div class="panel"><div class="legs" id="legs"></div><div class="verdict ok" id="verdict" role="status"></div></div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="head"><p class="eyebrow">Same prompt, two models</p><h2>“Make a 30-second animation explaining why the sky is blue”</h2>
+    <p class="muted" style="max-width:68ch">Both were made on Nov 3, 2026 by Claude subagents given the identical prompt: one running Haiku at low effort, one running Opus at high effort. Play both, guess which is which, then reveal.</p></div>
+  <div class="compare">
+    <div class="panel"><h3 id="labA">Version A</h3><div class="stage" id="stageA"><button type="button" data-play="A">Play version A</button></div></div>
+    <div class="panel"><h3 id="labB">Version B</h3><div class="stage" id="stageB"><button type="button" data-play="B">Play version B</button></div></div>
+  </div>
+  <div><button class="btn" id="revealModels" type="button">Reveal which model made each</button></div>
+  <p class="reveal" id="modelReveal" hidden></p>
+</section>
+
+<section id="prompts">
+  <div class="head"><p class="eyebrow">Copy and adapt</p><h2>Every prompt from today</h2>
+    <p class="muted" style="max-width:68ch">Swap in your own organization and files. Replace anything in [brackets].</p></div>
+  <div id="labs"></div>
+</section>
+
+<section id="sources">
+  <div class="head"><p class="eyebrow">Read more</p><h2>Free resources and sources</h2><p class="muted">All accessed November 3, 2026.</p></div>
+  <ul class="sources" id="sourceList"></ul>
+</section>
+
+</main>
+<footer class="wrap">
+  <p>Learning Journey AI · learningjourneyai.com · info@learningjourneyai.com</p>
+  <p>An independent workshop, not affiliated with or endorsed by Anthropic.</p>
+</footer>
+
+<script>
+(function(){
+  const $ = (s, r=document) => r.querySelector(s);
+  const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k==='text') e.textContent=v; else if (k==='html') e.innerHTML=v; else e.setAttribute(k,v); } kids.forEach(k=>e.append(k)); return e; };
+
+  /* ---------- agenda + now ---------- */
+  const S1 = [["8:30","Welcome and setup",510],["8:40","How AI models work",520],["9:05","When to avoid AI; protecting data",545],["9:20","What goes in an AI use policy",560],["9:25","Tour of the Claude desktop app",565],["9:35","Draft your AI use policy",575],["9:45","Prompting, models and effort",585],["10:00","Break",600]];
+  const S2 = [["10:15","Lab 1 · Find funders with connectors",615],["10:30","Lab 2 · Edit a funder-ready proposal",630],["10:50","Lab 3 · Build a grant-writing skill",650],["11:05","Lab 4 · Re-engage lapsed donors",665],["11:25","Lab 5 · Turn program data into impact",685],["11:40","Lab 6 · Schedule a recurring workflow",700],["11:50","Wrap-up and next steps",710],["12:00","Done",720]];
+  const all = S1.concat(S2);
+  function fill(id, rows){ const ol=$(id); rows.forEach(r=>{ const li=el('li',{'data-min':r[2]}, el('time',{text:r[0]}), el('span',{text:r[1]})); ol.append(li); }); }
+  fill('#ag1', S1); fill('#ag2', S2);
+  function etNow(){
+    try {
+      const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+      const g = t => parts.find(p=>p.type===t).value;
+      return { date: g('year')+'-'+g('month')+'-'+g('day'), min: (+g('hour'))*60 + (+g('minute')) };
+    } catch(e) { return null; }
+  }
+  function tickNow(){
+    const n = etNow(); document.querySelectorAll('.agenda li').forEach(li=>li.classList.remove('is-now'));
+    if (!n || n.date !== '2026-11-05' || n.min < 480 || n.min >= 720) return;
+    let cur = null, next = null;
+    for (let i=0;i<all.length;i++){ if (n.min >= all[i][2]) { cur = i; } }
+    if (n.min < 510) { $('#nowText').textContent = 'Doors open. We start at 8:30.'; $('#nowNext').textContent=''; return; }
+    if (cur === null) return;
+    next = all[cur+1];
+    $('#nowText').textContent = all[cur][0] + ' · ' + all[cur][1];
+    $('#nowNext').textContent = next ? 'Next at ' + next[0] + ': ' + next[1] : '';
+    const li = document.querySelector('.agenda li[data-min="'+all[cur][2]+'"]'); if (li) li.classList.add('is-now');
+  }
+  tickNow(); setInterval(tickNow, 30000);
+
+  /* ---------- checklist (per-viewer convenience) ---------- */
+  document.querySelectorAll('#checklist input').forEach(cb=>{
+    try { cb.checked = localStorage.getItem('hub-'+cb.id) === '1'; } catch(e) {}
+    cb.addEventListener('change', ()=>{ try { localStorage.setItem('hub-'+cb.id, cb.checked?'1':'0'); } catch(e) {} });
+  });
+
+  /* ---------- downloads ---------- */
+  const FILES = [
+    ["kit/Fernway_Sample_Nonprofit_Kit.zip","Everything below, in one ZIP","All files plus a README with column definitions and data caveats."],
+    ["kit/AI_Use_Policy_Starter.docx","AI use policy starter","Session 1. A fill-in template with an interview prompt for Claude."],
+    ["kit/Fernway_HumanityAI_Draft_Proposal.docx","Draft grant proposal","Lab 2. Five pages for the real, now-closed Humanity AI call, with deliberate problems to find."],
+    ["kit/grant-editor.zip","grant-editor skill","Lab 3. A working example skill: instructions, house style, rubric and a word-count script."],
+    ["kit/fernway_donors_export_2026-11-03.csv","Donor CRM export","Lab 4. 322 fictional constituents with giving history and a few realistic data problems."],
+    ["kit/fernway_gifts_export_2026-11-03.csv","Gift export","Labs 4 and 6. 1,987 gifts, including 10 recent ones still to acknowledge."],
+    ["kit/nsf_science_of_science_awards.csv","NSF Science of Science awards","Lab 5. 674 real awards from SoS:DCI and SciSIP, from the NSF Award API."],
+    ["kit/sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx","LinkedIn analytics export (synthetic)","Lab 5. Invented page analytics, Jan to Oct 2026, laid out like a real LinkedIn export. Posts feature real awards."],
+    ["kit/README.md","Kit README","What each file is, column definitions and caveats."]
+  ];
+  let downloads = null, dlReady = false;
+  const filesBox = $('#files');
+  FILES.forEach(([path,name,desc],i)=>{
+    const btn = el('button',{class: i===0 ? 'btn primary' : 'btn', type:'button', 'data-path':path, text:'Download'});
+    btn.disabled = true;
+    filesBox.append(el('div',{class:'file'}, el('div',{class:'meta'}, el('span',{class:'name',text:name}), el('span',{class:'muted',text:desc}), el('span',{class:'label',text:path.split('/').pop()})), btn));
+  });
+  const setStatus = t => { $('#dlStatus').textContent = t; };
+  setStatus('Preparing downloads…');
+  if (window.claude && claude.use) {
+    claude.use('downloads').then(d=>{
+      downloads = d; dlReady = !!d;
+      document.querySelectorAll('#files button').forEach(b=>{ b.disabled = !d; });
+      setStatus(d ? '' : 'Downloads aren’t available in this view. Ask Nick for the files by email.');
+    });
+  } else { setStatus('Downloads aren’t available in this view. Ask Nick for the files by email.'); }
+  filesBox.addEventListener('click', async (ev)=>{
+    const b = ev.target.closest('button[data-path]'); if (!b || !downloads) return;
+    const path = b.getAttribute('data-path'); b.disabled = true; setStatus('Fetching ' + path.split('/').pop() + '…');
+    try {
+      const b64 = /\.(zip|docx|xlsx)$/.test(path);
+      const res = await fetch(b64 ? path + '.b64.txt' : path); if (!res.ok) throw {code:'fetch', message: 'HTTP ' + res.status};
+      let data;
+      if (b64) { const bin = atob((await res.text()).trim()); const bytes = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i); data = new Blob([bytes]); }
+      else { data = await res.blob(); }
+      await downloads.save({ filename: path.split('/').pop(), data: data });
+      setStatus('Saved ' + path.split('/').pop() + '.');
+    } catch (e) {
+      const code = e && e.code;
+      setStatus(code === 'declined' ? 'Download cancelled.' : code === 'rate_limited' ? 'Another download prompt is open. Try again in a moment.' : 'That download didn’t work here. Ask Nick for the file by email.');
+    } finally { b.disabled = false; }
+  });
+
+  /* ---------- sorter ---------- */
+  const TASKS = [
+    ["Send a receipt within a minute of every online gift","Fixed automation","Your payment tool or CRM already does this reliably, instantly and for almost nothing. No judgment needed."],
+    ["Find ten foundations that fund work like ours and explain why","Agent","Open-ended research with a connector like Candid, Instrumentl or NorthStar. Then a person checks the shortlist."],
+    ["Decide whether a family qualifies for emergency rent help","Person","Eligibility decisions belong to people with clear written rules. AI can help draft the rules, never make the call."],
+    ["Summarize this week’s newsletters for mentions of our work","Agent","A classic scheduled task: reading messy text and judging relevance. Low risk if it only drafts a summary for you."],
+    ["Add up monthly program attendance across five sites","Fixed automation","A formula or a short script gives the same right answer every time. Ask an agent to write it once."],
+    ["Reply to a donor whose spouse just passed away","Person","Grief communication needs a human voice. AI can help with logistics, not the message."]
+  ];
+  const sorter = $('#sorter');
+  TASKS.forEach(([q,ans,why],i)=>{
+    const choices = el('div',{class:'choices',role:'group','aria-label':'Your answer'});
+    ['Agent','Fixed automation','Person'].forEach(c=>{ const b=el('button',{type:'button','aria-pressed':'false',text:c}); b.addEventListener('click',()=>{ choices.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); }); choices.append(b); });
+    const rev = el('p',{class:'reveal'}); rev.hidden = true;
+    const show = el('button',{class:'btn',type:'button',text:'Reveal'});
+    show.addEventListener('click',()=>{ const picked = choices.querySelector('[aria-pressed="true"]'); const mine = picked ? picked.textContent : null; rev.textContent = 'Suggested: ' + ans + '. ' + why + (mine ? (mine===ans ? ' You picked the same.' : ' You picked ' + mine + '; make the case for it.') : ''); rev.hidden = false; });
+    sorter.append(el('div',{class:'card'}, el('p',{class:'q',text:(i+1)+'. '+q}), choices, el('div',{}, show), rev));
+  });
+
+  /* ---------- trifecta ---------- */
+  const TOOLS = [
+    {id:'t1', name:'Read my email inbox', note:'Your private data, and anyone can email you', legs:['data','untrusted']},
+    {id:'t2', name:'Browse the web', note:'Pages can hide instructions', legs:['untrusted']},
+    {id:'t3', name:'Read our shared drive', note:'Donor files, budgets, board notes', legs:['data']},
+    {id:'t4', name:'Send email on its own', note:'Can send data anywhere', legs:['out']},
+    {id:'t5', name:'Post to a public website or form', note:'Another way out', legs:['out']},
+    {id:'t6', name:'Create drafts only, a person sends', note:'No way out without you', legs:[]}
+  ];
+  const LEG = {data:'Private data', untrusted:'Untrusted content', out:'Can send data out'};
+  const toolsBox = $('#tools');
+  TOOLS.forEach(t=>{ const cb = el('input',{type:'checkbox',id:t.id}); cb.checked = (t.id==='t1'||t.id==='t6'); cb.addEventListener('change',scoreTri); toolsBox.append(el('label',{class:'tool',for:t.id}, cb, el('span',{}, document.createTextNode(t.name), el('small',{text:t.note})))); });
+  function scoreTri(){
+    const on = new Set(); TOOLS.forEach(t=>{ if ($('#'+t.id).checked) t.legs.forEach(l=>on.add(l)); });
+    const legs = $('#legs'); legs.textContent='';
+    Object.entries(LEG).forEach(([k,v])=>{ legs.append(el('div',{class:'leg'+(on.has(k)?' on':'')}, el('span',{text:v}), el('span',{class:'st',text:on.has(k)?'Present':'Absent'}))); });
+    const v = $('#verdict');
+    if (on.size===3) { v.className='verdict warn'; v.textContent='All three legs are present. A hidden instruction in an email or web page could make this agent send your data out. Remove one leg, or require a person to approve every send.'; }
+    else { v.className='verdict ok'; v.textContent= on.size===2 ? 'Two of three. This follows the rule of two. Keep a person approving anything that adds the third.' : 'Lower risk. Still use a dedicated folder and the fewest tools the job needs.'; }
+  }
+  scoreTri();
+
+  /* ---------- model comparison (A = Opus, B = Haiku) ---------- */
+  const SRC = {A:'demo/opus.html', B:'demo/haiku.html'};
+  document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click', async ()=>{
+    const k = b.getAttribute('data-play'); const stage = $('#stage'+k); b.disabled = true; b.textContent = 'Loading…';
+    try { const html = await (await fetch(SRC[k])).text(); const f = el('iframe',{title:'Version '+k+' animation',sandbox:'allow-scripts'}); f.srcdoc = html; stage.textContent=''; stage.append(f); }
+    catch(e){ b.disabled=false; b.textContent='Couldn’t load. Try again'; }
+  }));
+  $('#revealModels').addEventListener('click',()=>{
+    $('#labA').textContent = 'Version A · Opus, high effort'; $('#labB').textContent = 'Version B · Haiku, low effort';
+    const r = $('#modelReveal'); r.hidden = false;
+    r.textContent = 'Haiku took about 2 minutes and wrote a 12 KB file. Opus took about 8 minutes and wrote a 31 KB file with a quantitative chart. At current API prices, Opus 5.5 costs about 40 times as much per token as Haiku 5.5. Both are usable; the question is whether the extra quality is worth it for your task.';
+  });
+
+  /* ---------- prompts ---------- */
+  const LABS = [
+    {t:'Session 1 · Your AI use policy', time:'9:35 to 9:45', steps:['Use + › Add files to attach AI_Use_Policy_Starter.docx.','Paste the prompt and answer one question at a time.','Ask for the finished policy as a Word file.'], prompts:[
+      ['Interview prompt','Interview me, one question at a time, to complete this AI use policy for my nonprofit. Ask about our mission, the data we handle, the tools staff already use, and where AI should never be used. Then fill in every section in plain language, keep it under four pages, and list the decisions I still need to make with my board.'],
+      ['Follow-up','What are the three weakest parts of this policy, and what would a skeptical board member ask about each?']]},
+    {t:'Lab 1 · Find funders with connectors', time:'10:15 to 10:30', steps:['Customize › Connectors › Discover. Add Candid (sign-in) or, with no Candid account, Kindora or Granted (no sign-in).','Optional: add NorthStar as a custom connector: Customize › Connectors › + Add › Add custom connector, URL https://www.northstartoolkit.com/api/mcp, No sign in. It is not reviewed by Anthropic.','Check two results yourself on the funder’s own website.'], prompts:[
+      ['Funder search','Using the Candid connector, find 10 U.S. foundations that have funded community-led work on technology in K-12 education in the last three years. Read the attached proposal first. For each funder give location, typical grant size, one recent relevant grant, and why it fits. Put it in a table, cite where each fact came from, and mark anything you could not verify.'],
+      ['990 follow-up (NorthStar)','Using NorthStar, pull the most recent 990-PF for [foundation name] and list its ten largest grants, with recipient, amount, purpose and year.']]},
+    {t:'Lab 2 · Make a draft funder-ready', time:'10:30 to 10:50', steps:['Attach Fernway_HumanityAI_Draft_Proposal.docx (or your own draft and the call’s guidelines).','Run the four prompts in order.','Compare what Claude found with what you found.'], prompts:[
+      ['1 · Reviewer','Act as a reviewer for the Humanity AI “Communities Leading on AI” open call (https://humanityai.ai/open-call/). Score this draft 0 to 3 on each of the five published criteria and quote the sentences that drive each score.'],
+      ['2 · Compliance','Count the words in each narrative answer with code, not by estimating, and compare each to its limit. Then check every activity against the call’s out-of-scope list.'],
+      ['3 · Facts','List every factual claim and citation in this draft that would need a source. Search for each citation and mark any you cannot verify. Also check that the budget adds up and that dates and counts match across sections.'],
+      ['4 · Editor','Cut Q21 to 200 words or fewer in the author’s voice, keeping the named community. Make the edits as tracked changes in the Word file so I can accept or reject each one.']]},
+    {t:'Lab 3 · Build a grant-writing skill', time:'10:50 to 11:05', steps:['Run the prompt and answer Claude’s questions.','Install: Customize › Skills › + › Create skill › Upload a skill (ZIP).','Compare with the grant-editor example in the kit. Only install skills you trust, and read them first.'], prompts:[
+      ['Make the skill','Help me make a skill called grant-editor. Interview me about our voice, the phrases we avoid, and the checks I run on every proposal. Include a script that counts words per section against limits. Package it so I can install it, then test it on the Fernway draft.']]},
+    {t:'Lab 4 · Re-engage lapsed donors', time:'11:05 to 11:25', steps:['Attach fernway_donors_export_2026-11-03.csv.','Connect Gmail and set any send tool to Needs approval, or ask only for drafts.','Review every draft before it goes anywhere.'], prompts:[
+      ['1 · Clean and find','Attached is our CRM export. Today is November 5, 2026. Find LYBUNT donors (gave in 2025, nothing yet in 2026) and SYBUNT donors (gave in some year from 2021 to 2024, but not in 2025 or 2026). Leave out anyone marked deceased or Do not solicit, merge likely duplicates, and list every data problem you notice. State your definitions, then give me counts by segment and the top 25 by lifetime giving.'],
+      ['2 · See it','Build an interactive artifact for our development team: search by name, filter by segment and engagement level, and chart donors by last gift date and lifetime giving. Show each donor’s contact restrictions clearly.'],
+      ['3 · Reach out','For the ten LYBUNT donors with the highest lifetime giving and no email restrictions, create Gmail drafts. Do not send anything. Each note thanks them for what their past gifts funded, shares one specific update, and invites them to stay involved. Under 150 words, warm, no guilt, and never use the words “lapsed” or “we miss you.” Then list the drafts for me to review.']]},
+    {t:'Lab 5 · Turn program data into impact', time:'11:25 to 11:40', steps:['Attach nsf_science_of_science_awards.csv, the synthetic LinkedIn export and the kit README (or your own program data and social media export).','Ask for a plan first, then build.','Check three numbers and two quotes against the files yourself, then share your artifact.'], prompts:[
+      ['Program view','Using nsf_science_of_science_awards.csv and the LinkedIn export sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx, build an interactive artifact a board could read in two minutes. Cover funding by year and where the money went. Then read the Project Outcomes Reports and show what grantees found, grouped by theme with a short quote and a link for each, what they built (datasets, tools, websites) and who used the work outside universities. Add how the work reached people on LinkedIn: impressions, engagement rate, follower growth and which kinds of posts did best, linked to the awards they featured. Structure it like an impact report: a short opening note, how we measure, goal-by-goal sections that each lead with a headline and a number, partners, and what’s next. State the data caveats from the README. Propose a plan and wait for my OK before building.']]},
+    {t:'Lab 6 · Schedule a recurring workflow', time:'11:40 to 11:50', steps:['Type the prompt in a conversation, answer Claude’s questions, then click Schedule. Or: Scheduled › New task › Set up manually.','Start simple. Keep sensitive data and irreversible actions out.','Review the first runs, and pause tasks you don’t use.'], prompts:[
+      ['Weekly gift acknowledgments','Every Monday at 8 AM, read the newest gift export in my Workshop folder and find gifts not yet acknowledged. Draft a thank-you letter for each in our voice. For any single gift of $250 or more, state the amount and whether we provided any goods or services in return. For any payment over $75 that included goods or services, state the deductible amount and a good-faith estimate of their value. Save the drafts in a folder named Acknowledgments with today’s date. Do not send anything.'],
+      ['Daily newsletter mentions','Every weekday at 7 AM, search my Gmail for newsletters from the last 24 hours that mention [organization], [program names] or [partner names]. Create one draft email to me listing each mention with the newsletter name, date, a one-sentence quote and a link. If there are none, say so in one line. Do not send anything.'],
+      ['Monthly board update','On the first weekday of each month, read the program trackers in my Workshop folder and last month’s board update. Draft a one-page board update as a Word file: three highlights with numbers, one risk, and next month’s priorities. Compare each number with last month and flag any change over 20%. Save it to a Board Updates folder. Do not send it.']]}
+  ];
+  const labsBox = $('#labs');
+  LABS.forEach(L=>{
+    const box = el('div',{class:'lab'}, el('p',{class:'time',text:L.time}), el('h3',{text:L.t}));
+    const ol = el('ol',{class:'steps'}); L.steps.forEach(s=>ol.append(el('li',{text:s}))); box.append(ol);
+    L.prompts.forEach(([name,text])=>{
+      const pre = el('pre',{text:text});
+      const btn = el('button',{class:'copy',type:'button',text:'Copy'});
+      btn.addEventListener('click', ()=>{
+        const done = ()=>{ btn.textContent='Copied'; setTimeout(()=>btn.textContent='Copy',1600); };
+        const fallback = ()=>{ const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Selected, press Ctrl/Cmd+C'; setTimeout(()=>btn.textContent='Copy',2600); };
+        try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
+      });
+      box.append(el('div',{class:'prompt'}, el('header',{}, el('span',{class:'label',text:name}), btn), pre));
+    });
+    labsBox.append(box);
+  });
+
+  /* ---------- sources ---------- */
+  const SRCS = [
+    ['Fast Forward, Nonprofit AI Policy Builder (free)','https://www.ffwd.org/nonprofit-ai-policy-builder'],
+    ['NTEN, AI for Nonprofits resource hub','https://www.nten.org/learn/resource-hubs/artificial-intelligence'],
+    ['Candid, How to create a responsible AI use policy','https://candid.org/blogs/how-to-create-responsible-ai-use-policy-for-nonprofits/'],
+    ['NIST AI Risk Management Framework','https://www.nist.gov/itl/ai-risk-management-framework'],
+    ['Claude for Nonprofits','https://claude.com/solutions/nonprofits'],
+    ['Use Claude Cowork safely','https://support.claude.com/en/articles/13364135-use-claude-cowork-safely'],
+    ['Schedule recurring tasks in Claude Cowork','https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork'],
+    ['What are skills?','https://support.claude.com/en/articles/12512176-what-are-skills'],
+    ['Use plugins in Claude','https://support.claude.com/en/articles/13837440-use-plugins-in-claude'],
+    ['Custom connectors using remote MCP','https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp'],
+    ['Claude privacy: is my data used for training?','https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training'],
+    ['Claude models overview','https://platform.claude.com/docs/en/models/overview'],
+    ['Model Context Protocol','https://modelcontextprotocol.io/docs/getting-started/intro'],
+    ['NorthStar MCP setup','https://www.northstartoolkit.com/mcp-setup'],
+    ['OpenAI, Why language models hallucinate','https://openai.com/index/why-language-models-hallucinate/'],
+    ['Epoch AI, Capabilities Index','https://epoch.ai/benchmarks/eci'],
+    ['METR, Time horizons','https://metr.org/time-horizons/'],
+    ['Mercor, APEX leaderboard','https://mercor.com/apex/apex-v1-leaderboard/'],
+    ['SemiAnalysis, GDPx','https://gdpx.semianalysis.com'],
+    ['Harvard and BCG, Navigating the jagged technological frontier','https://aiinstitute.hbs.edu/navigating-the-jagged-technological-frontier/'],
+    ['Queen and Zou, The shelf life of LLM findings','https://zou-group.github.io/llm-claims-shelf-life/'],
+    ['Narayanan and Kapoor, AI as Normal Technology','https://knightcolumbia.org/content/ai-as-normal-technology'],
+    ['Anthropic, Building effective agents','https://www.anthropic.com/engineering/building-effective-agents'],
+    ['Anthropic, Effective context engineering for AI agents','https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents'],
+    ['Simon Willison, The lethal trifecta','https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/'],
+    ['Anthropic, Mitigating prompt injections in browser use','https://www.anthropic.com/research/prompt-injection-defenses'],
+    ['Axios, How Andy’s Pizza uses AI','https://www.axios.com/local/washington-dc/2026/05/12/andys-pizza-ai-dc-restaurants'],
+    ['Jasmine Sun, Why LLMs are bad writers but good editors','https://jasmi.news/p/ai-writing'],
+    ['Chicago Booth Review, Do AI detectors work well enough to trust?','https://www.chicagobooth.edu/review/do-ai-detectors-work-well-enough-trust'],
+    ['Humanity AI, Communities Leading on AI open call','https://humanityai.ai/open-call/'],
+    ['Fundraising Effectiveness Project reports','https://publications.fepreports.org/'],
+    ['Bloomerang, Re-engage lapsed donors','https://bloomerang.com/blog/strategies-to-re-engage-your-lapsed-donors'],
+    ['IRS Publication 1771, Charitable contributions','https://www.irs.gov/pub/irs-pdf/p1771.pdf'],
+    ['NSF Impacts','https://www.nsf.gov/impacts'],
+    ['NSF TIP 2024 Annual Impact Report','https://nsf-gov-resources.nsf.gov/files/NSF_TIP_2024_Annual_Impact_Report.pdf'],
+    ['Hamel Husain, Evals FAQ','https://hamel.dev/blog/posts/evals-faq/']
+  ];
+  const sl = $('#sourceList'); SRCS.forEach(([t,u])=>sl.append(el('li',{}, el('a',{href:u,text:t}))));
+})();
+</script>
+
+</body></html>
