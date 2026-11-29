@@ -14,12 +14,24 @@ Kokoro (Apache 2.0), run locally with `kokoro-onnx`: narrator `af_heart`, Pip `a
 
 ## Rebuild
 
-Run from `source/`. Needs ffmpeg, node + Playwright, python3.
+One command, from `source/`: `bash rebuild.sh` writes `final.mp4`. Needs ffmpeg, node + Playwright, python3, and `kokoro-onnx` + `soundfile` (set `KOKORO_PY` to the python that has them; default `python3`).
 
-1. Voices: `python3 kokoro_voices.py` writes `vo/<frame>_<n>_<speaker>.wav` (needs `kokoro-onnx`, `soundfile`, `kokoro-v1.0.onnx`, `voices-v1.0.bin`; free download, not in the repo).
-2. Render: `node render.js video` writes `out.mp4` (it also muxes `vo.wav` if present; `mix.sh` replaces that audio).
-3. Mix: put the music loop at `source/music.wav` (at least as long as the video), then `bash mix.sh [out.mp4] [final.mp4]`. It places each clip at its `timing.json` time, ducks music about 12 dB under speech, normalizes to -16 LUFS with true peak -1.5 dB, copies the video stream and encodes aac 160k. It exits with a list of missing inputs if any are absent.
-4. Check captions: `python3 check_captions.py` compares the SRT to `timing.json` and exits 1 if any cue is more than 0.2 s off.
+Put `kokoro-v1.0.onnx` and `voices-v1.0.bin` (kokoro-onnx releases) in `~/fernway-tools/kokoro-models/` and point to them:
+
+    KOKORO_MODEL=~/fernway-tools/kokoro-models/kokoro-v1.0.onnx KOKORO_VOICES=~/fernway-tools/kokoro-models/voices-v1.0.bin bash rebuild.sh
+
+Model files are never committed (`.gitignore` blocks `*.onnx` and `*.bin`). Neither are `vo/`, `music.wav`, `out.mp4` or `final.mp4`.
+
+Order is voices, music, render, mix. The brief said voices, mix, render, but `mix.sh` needs the render's `out.mp4`, so render comes first. `rebuild.sh` stops at the first missing tool, model file or step.
+
+Steps it runs:
+
+1. Voices: `kokoro_voices.py` writes `vo/<frame>_<n>_<speaker>.wav`. Pip is pitched up 6% with ffmpeg.
+2. Music: `music.py` writes `music.wav` (96 BPM plucked loop, trailer length plus 2 s).
+3. Render: `node render.js video` writes `out.mp4`. It reads `vo.wav`, so `rebuild.sh` makes a silent placeholder if none exists; `mix.sh` replaces that audio.
+4. Mix: `mix.sh` places each clip at its `timing.json` time, ducks music about 12 dB under speech, normalizes to -16 LUFS with true peak -1.5 dB, copies the video stream and encodes aac 160k.
+
+Check captions afterwards: `python3 check_captions.py` compares the SRT to `timing.json` and exits 1 if any cue is more than 0.2 s off.
 
 ## Re-render
 
