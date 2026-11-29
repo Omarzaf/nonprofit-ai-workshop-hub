@@ -34,7 +34,7 @@ pub struct ItemState {
     pub done: bool,
 }
 
-#[derive(Clone, PartialEq, Serialize, Deserialize, Default, Debug)]
+#[derive(Clone, PartialEq, Serialize, Deserialize, Debug)]
 pub struct Settings {
     pub reduced_motion: bool,
     pub easy_read: bool,
@@ -43,6 +43,19 @@ pub struct Settings {
     /// Guided mode: a guide panel explains each step and the best choice.
     #[serde(default)]
     pub guided: bool,
+    /// Single-key shortcuts (A, S, G). Off lets users avoid accidental key presses (WCAG 2.1.4).
+    #[serde(default = "yes")]
+    pub shortcuts: bool,
+}
+
+fn yes() -> bool {
+    true
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Settings { reduced_motion: false, easy_read: false, confident: false, guided: false, shortcuts: true }
+    }
 }
 
 #[derive(Clone, PartialEq, Serialize, Deserialize, Debug)]
@@ -681,6 +694,19 @@ mod tests {
         let back: Game = serde_json::from_value(v).unwrap();
         assert!(back.valid());
         assert!(!back.guided_day(0));
+    }
+
+    #[test]
+    fn shortcuts_default_on_and_survive_a_save() {
+        let mut g = Game::new(0, Settings::default(), no_shuffle);
+        assert!(g.settings.shortcuts);
+        g.settings.shortcuts = false;
+        let back: Game = serde_json::from_str(&serde_json::to_string(&g).unwrap()).unwrap();
+        assert!(!back.settings.shortcuts);
+        let mut v = serde_json::to_value(&g).unwrap();
+        v["settings"].as_object_mut().unwrap().remove("shortcuts");
+        let old: Game = serde_json::from_value(v).unwrap();
+        assert!(old.settings.shortcuts);
     }
 
     #[test]

@@ -131,7 +131,7 @@ fn App() -> impl IntoView {
 
     // A and S stamp shortcuts.
     let _ = window_event_listener(ev::keydown, move |e| {
-        if e.ctrl_key() || e.meta_key() || e.alt_key() || e.repeat() {
+        if e.ctrl_key() || e.meta_key() || e.alt_key() || e.repeat() || !game.with_untracked(|g| g.settings.shortcuts) {
             return;
         }
         if let Some(t) = e.target().and_then(|t| t.dyn_into::<web_sys::Element>().ok()) {
@@ -308,6 +308,12 @@ fn SettingsPanel(ctx: Ctx, open: RwSignal<bool>) -> impl IntoView {
                 "A guide explains each step, the best choice and why. Press G to jump to it.",
             )}
             {toggle(
+                "Keyboard shortcuts",
+                |s, v| s.shortcuts = v,
+                |s| s.shortcuts,
+                "Single keys: A approve, S send back, G jump to the guide. Turn off if keys trigger by accident.",
+            )}
+            {toggle(
                 "Confident Pip",
                 |s, v| s.confident = v,
                 |s| s.confident,
@@ -476,7 +482,7 @@ fn title_screen(ctx: Ctx) -> impl IntoView {
             <ul class="howto">
                 <li>"Read Pip's work and compare it with the record beside it."</li>
                 <li>"Mark anything wrong with the red pen: click it, or press Enter or Space."</li>
-                <li>"Then stamp it: Approve (key A) or Send back (key S)."</li>
+                <li>"Then stamp it: Approve (key A) or Send back (key S). These single-key shortcuts can be turned off in Settings."</li>
                 <li>"Each problem you catch is worth 10 points, or 5 if Frond had to give a hint. Some drafts are fine as they are."</li>
                 <li>"There are no timers. Take as long as you like."</li>
                 <li>"New to this? Play with a guide: it explains every step, the best choice and why. You can turn it off in Settings."</li>
