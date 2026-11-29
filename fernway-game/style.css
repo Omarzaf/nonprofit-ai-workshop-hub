@@ -461,6 +461,11 @@ h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
   align-items: center;
   gap: var(--space-sm);
 }
+.comic.day-0 figure { background: linear-gradient(var(--tint-moss), var(--tint-moss)), var(--color-sheet); }
+.comic.day-1 figure { background: linear-gradient(var(--tint-clay), var(--tint-clay)), var(--color-sheet); }
+.comic.day-2 figure { background: linear-gradient(var(--tint-pen), var(--tint-pen)), var(--color-sheet); }
+.comic.day-3 figure { background: var(--color-hint); }
+.comic.day-4 figure { background: var(--color-paper-2); }
 .comic figcaption { text-align: center; color: var(--color-ink-2); }
 .fix { padding: var(--space-sm) var(--space-md); background: var(--tint-moss); border-radius: var(--radius-card); max-width: var(--measure); }
 .fix strong { color: var(--color-ink); }

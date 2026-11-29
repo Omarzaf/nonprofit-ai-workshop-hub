@@ -2,11 +2,11 @@ mod art;
 mod data;
 mod state;
 
-use art::{Envelope, Frond, Logo, Marisol, Pip, Walt};
+use art::{ComicProp, Frond, Logo, Marisol, Pip, Walt};
 use data::{DAYS, EXTRAS, Item, Line, Part, total_traps};
 use leptos::ev;
 use leptos::prelude::*;
-use state::{Game, HINT_POINTS, POINTS, Settings, Stage};
+use state::{comic_panels, Game, Panel, HINT_POINTS, POINTS, Settings, Stage};
 use wasm_bindgen::JsCast;
 
 const SAVE_KEY: &str = "fernway-save-v1";
@@ -908,22 +908,24 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
 fn comic_screen(ctx: Ctx) -> impl IntoView {
     let (d, item, t) = ctx.game.with_untracked(|g| (g.day, g.item(), g.comic_trap));
     let trap = &item.traps[t];
-    let third = if d == 3 {
-        view! { <Walt size=90 /> }.into_any()
-    } else {
-        view! { <Marisol size=90 worried=true /> }.into_any()
+    let [_, _, third] = comic_panels(d, &trap.comic);
+    let third = match third {
+        Panel::Walt => view! { <Walt size=90 /> }.into_any(),
+        Panel::Frond => view! { <Frond caught=Signal::stored(3) missed=Signal::stored(0) gold=Signal::stored(false) /> }.into_any(),
+        Panel::Prop(d) => view! { <ComicProp day=d /> }.into_any(),
+        _ => view! { <Marisol size=90 worried=true /> }.into_any(),
     };
     view! {
         <section class="panel comic-screen" aria-labelledby="screen-title">
             {heading(format!("What went wrong: {}", trap.name))}
             <p class="lede">"You approved it. Here's what happens next."</p>
-            <div class="comic">
+            <div class=format!("comic day-{d}")>
                 <figure class="panel-1">
                     <Pip size=90 />
                     <figcaption>{trap.comic[0].as_str()}</figcaption>
                 </figure>
                 <figure class="panel-2">
-                    <Envelope />
+                    <ComicProp day=d />
                     <figcaption>{trap.comic[1].as_str()}</figcaption>
                 </figure>
                 <figure class="panel-3">

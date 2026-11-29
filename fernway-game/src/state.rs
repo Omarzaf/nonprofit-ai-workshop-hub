@@ -72,6 +72,49 @@ pub struct Game {
     pub guide_last: String,
 }
 
+/// One comic panel's drawing. `Prop(day)` is that day's work item.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Panel {
+    Pip,
+    Marisol,
+    Walt,
+    Frond,
+    Prop(usize),
+}
+
+impl Panel {
+    /// Text alternative: names only who or what is drawn.
+    pub fn alt(self) -> &'static str {
+        match self {
+            Panel::Pip => "Pip, the AI intern",
+            Panel::Marisol => "Marisol, the executive director, looking worried",
+            Panel::Walt => "Walt, the board chair",
+            Panel::Frond => "Frond, the fern",
+            Panel::Prop(d) => ["An envelope leaving the building", "A grant proposal page", "A spreadsheet of email addresses", "A bar chart", "A donation receipt"][d],
+        }
+    }
+}
+
+/// Panel 3 shows whoever the third caption names first. Ana has no drawing, so she gets the prop.
+pub fn comic_panels(day: usize, captions: &[String]) -> [Panel; 3] {
+    let cap = captions.get(2).map_or("", |c| c.as_str());
+    let at = |n: &str| {
+        cap.match_indices(n)
+            .find(|(i, _)| {
+                let before = cap[..*i].chars().next_back();
+                let after = cap[i + n.len()..].chars().next();
+                !before.is_some_and(char::is_alphanumeric) && !after.is_some_and(char::is_alphanumeric)
+            })
+            .map(|(i, _)| i)
+    };
+    let third = [("Marisol", Panel::Marisol), ("Walt", Panel::Walt), ("Ana", Panel::Prop(day)), ("Frond", Panel::Frond)]
+        .into_iter()
+        .filter_map(|(n, p)| at(n).map(|i| (i, p)))
+        .min_by_key(|(i, _)| *i)
+        .map_or(if day == 3 { Panel::Walt } else { Panel::Marisol }, |(_, p)| p);
+    [Panel::Pip, Panel::Prop(day), third]
+}
+
 pub const HINT_AFTER: u32 = 2;
 pub const POINTS: u32 = 10;
 pub const HINT_POINTS: u32 = 5;
@@ -664,5 +707,39 @@ mod tests {
         let mut bad = g.clone();
         bad.comic_trap = 99;
         assert!(!bad.valid());
+    }
+
+    #[test]
+    fn comic_panels_match_captions_and_days_differ() {
+        let names = ["Pip", "Marisol", "Walt", "Ana", "Frond"];
+        let mut props = vec![];
+        for (d, day) in DAYS.iter().enumerate() {
+            for item in &day.items {
+                for t in &item.traps {
+                    let p = comic_panels(d, &t.comic);
+                    assert_eq!(p[0], Panel::Pip);
+                    props.push((d, p[1]));
+                    let alt = p.iter().map(|x| x.alt()).collect::<Vec<_>>().join(" ");
+                    let drawn: Vec<&str> = names.iter().copied().filter(|n| alt.contains(n)).collect();
+                    let expect = match p[2] {
+                        Panel::Marisol => "Marisol",
+                        Panel::Walt => "Walt",
+                        Panel::Frond => "Frond",
+                        _ => "",
+                    };
+                    assert_eq!(drawn.iter().filter(|n| **n != "Pip").copied().collect::<Vec<_>>(), if expect.is_empty() { vec![] } else { vec![expect] }, "{}/{}", day.id, t.id);
+                    let first = ["Marisol", "Walt", "Ana"].into_iter().filter_map(|n| t.comic[2].find(n).map(|i| (i, n))).min();
+                    if let Some((_, n)) = first {
+                        assert_eq!(expect, if n == "Ana" { "" } else { n }, "{}/{}: {}", day.id, t.id, t.comic[2]);
+                    }
+                }
+            }
+        }
+        props.dedup();
+        assert_eq!(props.len(), 5);
+        let caps = |c: &str| ["a".to_string(), "b".to_string(), c.to_string()];
+        assert_eq!(comic_panels(0, &caps("Ana is sad")), [Panel::Pip, Panel::Prop(0), Panel::Prop(0)]);
+        assert_eq!(comic_panels(3, &caps("nobody")), [Panel::Pip, Panel::Prop(3), Panel::Walt]);
+        assert_eq!(comic_panels(1, &caps("Banana, then Frond")), [Panel::Pip, Panel::Prop(1), Panel::Frond]);
     }
 }
