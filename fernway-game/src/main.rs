@@ -40,6 +40,12 @@ fn save(g: &Game) {
     }
 }
 
+/// Replaces the game with a fresh, reshuffled one that keeps `settings` and starts at `stage`.
+fn restart(g: &mut Game, plays: u32, settings: Settings, stage: Stage) {
+    *g = Game::new(plays, settings, shuffle);
+    g.stage = stage;
+}
+
 fn focus_by_id(id: &str) {
     if let Some(el) = document().get_element_by_id(id) {
         if let Ok(h) = el.dyn_into::<web_sys::HtmlElement>() {
@@ -313,7 +319,7 @@ fn SettingsPanel(ctx: Ctx, open: RwSignal<bool>) -> impl IntoView {
                 class="link-btn danger"
                 on:click=move |_| {
                     if confirm_reset.get_untracked() {
-                        game.update(|g| *g = Game::new(0, g.settings.clone(), shuffle));
+                        game.update(|g| restart(g, 0, g.settings.clone(), Stage::Title));
                         confirm_reset.set(false);
                         open.set(false);
                         ctx.say("Progress reset. Back to the title screen.");
@@ -425,8 +431,7 @@ fn title_screen(ctx: Ctx) -> impl IntoView {
             let plays = if g.has_progress() || g.stage == Stage::Card { g.plays + 1 } else { g.plays };
             let mut settings = g.settings.clone();
             settings.guided = guided;
-            *g = Game::new(plays, settings, shuffle);
-            g.stage = Stage::Morning;
+            restart(g, plays, settings, Stage::Morning);
             if guided {
                 "Monday morning, with the guide on. An email from Marisol.".into()
             } else {
@@ -659,6 +664,33 @@ fn kind_label(kind: &str) -> &'static str {
     }
 }
 
+/// A markable part of an item: a button that toggles its flag with a click, Enter or Space.
+fn mark_btn(ctx: Ctx, i: usize, class: &'static str, body: impl IntoView + 'static) -> impl IntoView {
+    let game = ctx.game;
+    let flagged = move || game.with(|g| g.cur().flags.get(i).copied().unwrap_or(false));
+    view! {
+        <span
+            role="button"
+            tabindex="0"
+            class=class
+            class=("marked", flagged)
+            aria-pressed=move || flagged().to_string()
+            on:click=move |_| ctx.act(move |g| g.flag(i))
+            on:keydown=move |e| {
+                let k = e.key();
+                if k == "Enter" || k == " " {
+                    e.prevent_default();
+                    if !e.repeat() {
+                        ctx.act(move |g| g.flag(i));
+                    }
+                }
+            }
+        >
+            {body}
+        </span>
+    }
+}
+
 fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
     let game = ctx.game;
     let (d, pos, item): (usize, usize, &'static Item) = game.with_untracked(|g| (g.day, g.pos, g.item()));
@@ -666,30 +698,7 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
     let n_paras: usize = item.paras.iter().map(|p| p.len()).sum();
     let n_rows: usize = item.rows.iter().map(|r| r.len()).sum();
 
-    let seg = move |i: usize, p: &'static Part, class: &'static str| {
-        let flagged = move || game.with(|g| g.cur().flags.get(i).copied().unwrap_or(false));
-        view! {
-            <span
-                role="button"
-                tabindex="0"
-                class=class
-                class=("marked", flagged)
-                aria-pressed=move || flagged().to_string()
-                on:click=move |_| ctx.act(move |g| g.flag(i))
-                on:keydown=move |e| {
-                    let k = e.key();
-                    if k == "Enter" || k == " " {
-                        e.prevent_default();
-                        if !e.repeat() {
-                            ctx.act(move |g| g.flag(i));
-                        }
-                    }
-                }
-            >
-                {p.text.as_str()}
-            </span>
-        }
-    };
+    let seg = move |i: usize, p: &'static Part, class: &'static str| mark_btn(ctx, i, class, p.text.as_str());
 
     let paras = {
         let mut off = 0;
@@ -756,30 +765,16 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
                     .enumerate()
                     .map(|(k, b)| {
                         let i = start + k;
-                        let flagged = move || game.with(|g| g.cur().flags.get(i).copied().unwrap_or(false));
                         let h = b.value.unwrap_or(0.0) / max * 100.0;
-                        view! {
-                            <span
-                                role="button"
-                                tabindex="0"
-                                class="bar-btn"
-                                class=("marked", flagged)
-                                aria-pressed=move || flagged().to_string()
-                                on:click=move |_| ctx.act(move |g| g.flag(i))
-                                on:keydown=move |e| {
-                                    let key = e.key();
-                                    if key == "Enter" || key == " " {
-                                        e.prevent_default();
-                                        if !e.repeat() {
-                                            ctx.act(move |g| g.flag(i));
-                                        }
-                                    }
-                                }
-                            >
+                        mark_btn(
+                            ctx,
+                            i,
+                            "bar-btn",
+                            view! {
                                 <span class="bar-fill" style:height=format!("{h}%")></span>
                                 <span class="bar-text">{b.text.as_str()}</span>
-                            </span>
-                        }
+                            },
+                        )
                     })
                     .collect_view()}
             </div>
@@ -1281,8 +1276,7 @@ fn card_screen(ctx: Ctx) -> impl IntoView {
                     class="stamp ghost"
                     on:click=move |_| {
                         ctx.act(|g| {
-                            *g = Game::new(g.plays + 1, g.settings.clone(), shuffle);
-                            g.stage = Stage::Morning;
+                            restart(g, g.plays + 1, g.settings.clone(), Stage::Morning);
                             "A new week. The items come in a new order. Turn on Confident Pip in Settings for no hints.".into()
                         })
                     }
