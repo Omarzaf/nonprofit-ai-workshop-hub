@@ -91,7 +91,7 @@ Today you check a $350,000 grant proposal before Ana submits it. Look for filler
 
 Problems to catch:
 
-- **Filler opening.** Grant reviewers read hundreds of openings. Starting with the real problem and who it affects earns their attention; filler words spend it. Fix: Open with the problem and who it affects, in plain words.
+- **Filler opening.** Grant reviewers read hundreds of openings. Starting with the real problem and who it affects earns their attention. Filler words spend it. Fix: Open with the problem and who it affects, in plain words.
 - **Grammar slips.** Small errors signal a careless applicant. Funders wonder whether the project will be run as carelessly as the proposal was checked. Fix: "an Arlington", "principal investigator", "its renewal".
 - **Citation nobody can find.** AI tools can invent sources that look real. Citing one nobody can open is a credibility risk, and reviewers do check. Fix: Find the source and check it says this, or remove it. Never cite a paper nobody can open.
 
@@ -181,7 +181,7 @@ Problems to catch:
 
 **Best choice:** Delete the win-back email and thank Leon, or check the whole list against the gift export. Both are right; checking the whole list also finds the other three recent donors.
 
-**Why:** Recent donors deserve thanks, not a "we miss you" ask. Comparing the two files fixes the cause, not just this one email.
+**Why:** Recent donors deserve thanks, not a "we miss you" ask. Comparing the two files fixes the cause for all 4 donors, where deleting one email fixes only Leon's.
 
 ### Item 2: Win-back letter draft
 

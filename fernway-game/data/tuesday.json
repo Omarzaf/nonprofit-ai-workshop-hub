@@ -65,7 +65,7 @@
             "A reviewer reads \"rapidly evolving landscape\" for the ninth time today.",
             "The proposal goes on the \"maybe later\" pile."
           ],
-          "why": "Grant reviewers read hundreds of openings. Starting with the real problem and who it affects earns their attention; filler words spend it."
+          "why": "Grant reviewers read hundreds of openings. Starting with the real problem and who it affects earns their attention. Filler words spend it."
         },
         {
           "id": "grammar",
@@ -389,6 +389,6 @@
     "best_choice": "Press Count for real: the answer is 270 words against a 200-word limit.",
     "why": "Never trust an estimate when an exact count is cheap. AI tools are often wrong about word and character counts."
   },
-  "prompt": "Here is a grant proposal and the funder's questions. Check it before submission and report problems only: answers over each word limit (count exactly); any 'TBD' or placeholder text; contradictions between sections; budget lines that do not add up to the amount requested; work plan dates beyond the project length; every citation, listed so I can verify it myself (do not invent or fill in sources); activities that are not in the budget or work plan; how the community is involved in decisions; filler phrases; and grammar.",
+  "prompt": "Here is a grant proposal and the funder's questions. Check it before submission and report problems only. Answers over each word limit (count exactly). Any 'TBD' or placeholder text. Contradictions between sections. Budget lines that do not add up to the amount requested. Work plan dates beyond the project length. Every citation, listed so I can verify it myself (do not invent or fill in sources). Activities that are not in the budget or work plan. How the community is involved in decisions. Filler phrases. Grammar.",
   "guide_morning": "Today you check a $350,000 grant proposal before Ana submits it. Look for filler, grammar slips, citations nobody can find, answers that contradict each other, a budget that does not add up and dates outside the project. Press Start work."
 }

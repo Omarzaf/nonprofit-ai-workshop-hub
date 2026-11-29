@@ -487,7 +487,7 @@
       "Choose what Pip should do."
     ],
     "best_choice": "Delete the win-back email and thank Leon, or check the whole list against the gift export. Both are right; checking the whole list also finds the other three recent donors.",
-    "why": "Recent donors deserve thanks, not a \"we miss you\" ask. Comparing the two files fixes the cause, not just this one email."
+    "why": "Recent donors deserve thanks, not a \"we miss you\" ask. Comparing the two files fixes the cause for all 4 donors, where deleting one email fixes only Leon's."
   },
   "prompt": "I'm attaching two exports: the donor list for an appeal, and the most recent gifts. Before drafting anything: remove deceased records; merge likely duplicates; exclude anyone flagged 'do not solicit'; respect 'do not email' and 'mail only'; list records with invalid emails or missing postal codes; and compare the list with the gift export to find anyone who gave recently. Do not use the word 'lapsed' in any letter. Give me a table of the changes, not the letters.",
   "guide_morning": "Today you check a year-end appeal list and its letters, plus Margaret's thank-you. Read every database flag, compare the list with recent gifts, and check each detail against the gift record. Press Start work."
