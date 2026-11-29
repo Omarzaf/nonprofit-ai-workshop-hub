@@ -693,7 +693,7 @@ fn mark_btn(ctx: Ctx, i: usize, class: &'static str, body: impl IntoView + 'stat
 
 fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
     let game = ctx.game;
-    let (d, pos, item): (usize, usize, &'static Item) = game.with_untracked(|g| (g.day, g.pos, g.item()));
+    let (d, pos, item, order) = game.with_untracked(|g| (g.day, g.pos, g.item(), g.part_order[g.day][g.item_index()].clone()));
     let day = &DAYS[d];
     let n_paras: usize = item.paras.iter().map(|p| p.len()).sum();
     let n_rows: usize = item.rows.iter().map(|r| r.len()).sum();
@@ -721,7 +721,7 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
     };
 
     let table = (!item.rows.is_empty()).then(|| {
-        let mut off = n_paras;
+        let starts: Vec<usize> = item.rows.iter().scan(n_paras, |off, r| { *off += r.len(); Some(*off - r.len()) }).collect();
         view! {
             <div class="table-wrap">
                 <table class="sheet">
@@ -730,15 +730,13 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
                         <tr>{item.head.iter().map(|h| view! { <th scope="col">{h.as_str()}</th> }).collect_view()}</tr>
                     </thead>
                     <tbody>
-                        {item
-                            .rows
+                        {order
                             .iter()
-                            .map(|row| {
-                                let start = off;
-                                off += row.len();
+                            .map(|&r| {
+                                let start = starts[r];
                                 view! {
                                     <tr>
-                                        {row
+                                        {item.rows[r]
                                             .iter()
                                             .enumerate()
                                             .map(|(k, p)| view! { <td>{seg(start + k, p, "seg cell")}</td> })
@@ -759,12 +757,10 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
         view! {
             <p class="chart-unit">{item.unit.as_str()}</p>
             <div class="chart" role="group" aria-label=format!("Bar chart: {}", item.title)>
-                {item
-                    .bars
+                {order
                     .iter()
-                    .enumerate()
-                    .map(|(k, b)| {
-                        let i = start + k;
+                    .map(|&k| {
+                        let (i, b) = (start + k, &item.bars[k]);
                         let h = b.value.unwrap_or(0.0) / max * 100.0;
                         mark_btn(
                             ctx,

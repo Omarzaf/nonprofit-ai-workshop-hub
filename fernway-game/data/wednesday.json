@@ -17,6 +17,7 @@
     {
       "id": "winback-list",
       "kind": "table",
+      "shuffle_parts": true,
       "title": "Win-back list: 322 donors, grouped by database flag",
       "meta": "Source: donor export, 1 Nov · Plan: email every group a win-back ask",
       "pip": "All 322 donors are ready for the win-back email. One big send!",
@@ -261,10 +262,10 @@
       "guide_steps": [
         "Read the Database flag column, row by row.",
         "For each flag, ask whether an email ask is allowed.",
-        "Compare the last row with the gift export on the right.",
+        "Compare the \"Last gift 13 months ago\" row with the gift export on the right.",
         "Mark every group the plan treats wrongly."
       ],
-      "best_choice": "Mark Deceased, Same person twice, Do not solicit, Do not email, Mail only, Bad contact details and Last gift 13 months ago. Leave the first row alone. Then press Send back.",
+      "best_choice": "Mark Deceased, Same person twice, Do not solicit, Do not email, Mail only, Bad contact details and Last gift 13 months ago. Leave the \"Last gift 2 or more years ago\" row alone. Then press Send back.",
       "why": "Every flag is a promise to a donor or a fact about them. Ignoring flags hurts families, breaks consent and wastes the goodwill the appeal depends on."
     },
     {

@@ -16,6 +16,7 @@
     {
       "id": "chart",
       "kind": "chart",
+      "shuffle_parts": true,
       "title": "Award totals by NSF program",
       "meta": "Source: NSF awards export, 674 rows",
       "pip": "The chart is done! SciSIP is the clear winner!",

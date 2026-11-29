@@ -55,6 +55,9 @@ pub struct Game {
     pub order: Vec<Vec<usize>>,
     /// Item state per day, indexed by the item's position in the JSON file.
     pub items: Vec<Vec<ItemState>>,
+    /// Display order of each item's table rows or chart bars (shuffled on replays).
+    #[serde(default = "natural_parts")]
+    pub part_order: Vec<Vec<Vec<usize>>>,
     pub sig_done: Vec<bool>,
     pub sig_choice: Option<usize>,
     pub comic_trap: usize,
@@ -119,6 +122,30 @@ pub const HINT_AFTER: u32 = 2;
 pub const POINTS: u32 = 10;
 pub const HINT_POINTS: u32 = 5;
 
+fn part_orders(plays: u32, shuffle: fn(&mut Vec<usize>)) -> Vec<Vec<Vec<usize>>> {
+    DAYS.iter()
+        .map(|d| {
+            d.items
+                .iter()
+                .map(|i| {
+                    let mut o: Vec<usize> = (0..i.rows.len().max(i.bars.len())).collect();
+                    if plays > 0 && i.shuffle_parts {
+                        let tail = o.split_off(o.len() - i.sum_check.is_some() as usize);
+                        shuffle(&mut o);
+                        o.extend(tail);
+                    }
+                    o
+                })
+                .collect()
+        })
+        .collect()
+}
+
+/// Saves from before part shuffling load in authored order.
+fn natural_parts() -> Vec<Vec<Vec<usize>>> {
+    part_orders(0, |_| {})
+}
+
 impl Game {
     pub fn new(plays: u32, settings: Settings, shuffle: fn(&mut Vec<usize>)) -> Game {
         let order = DAYS
@@ -150,6 +177,7 @@ impl Game {
             pos: 0,
             order,
             items,
+            part_order: part_orders(plays, shuffle),
             sig_done: vec![false; DAYS.len()],
             sig_choice: None,
             comic_trap: 0,
@@ -168,10 +196,16 @@ impl Game {
             && self.order.len() == DAYS.len()
             && self.items.len() == DAYS.len()
             && self.sig_done.len() == DAYS.len()
+            && self.part_order.len() == DAYS.len()
             && DAYS.iter().enumerate().all(|(d, day)| {
                 self.order[d].len() == day.items.len()
                     && (0..day.items.len()).all(|i| self.order[d].contains(&i))
                     && self.items[d].len() == day.items.len()
+                    && self.part_order[d].len() == day.items.len()
+                    && day.items.iter().zip(&self.part_order[d]).all(|(i, o)| {
+                        let n = i.rows.len().max(i.bars.len());
+                        o.len() == n && (0..n).all(|k| o.contains(&k))
+                    })
                     && day.items.iter().zip(&self.items[d]).all(|(i, s)| {
                         s.flags.len() == i.parts().len() && s.traps.len() == i.traps.len()
                     })
@@ -657,6 +691,55 @@ mod tests {
         let g = Game::new(1, Settings::default(), reverse);
         assert_eq!(g.order[0], vec![3, 2, 1, 0]);
         assert!(g.valid());
+    }
+
+    fn reverse(v: &mut Vec<usize>) {
+        v.reverse()
+    }
+
+    fn orders(g: &Game, day: usize, id: &str) -> Vec<usize> {
+        g.part_order[day][DAYS[day].items.iter().position(|i| i.id == id).unwrap()].clone()
+    }
+
+    #[test]
+    fn replay_reorders_rows_and_bars_but_keeps_totals_and_ordered_tables_fixed() {
+        let g = Game::new(1, Settings::default(), reverse);
+        assert_eq!(orders(&g, 1, "budget"), vec![4, 3, 2, 1, 0, 5]); // total row stays last
+        assert_eq!(orders(&g, 2, "winback-list"), vec![7, 6, 5, 4, 3, 2, 1, 0]);
+        assert_eq!(orders(&g, 3, "chart"), vec![3, 2, 1, 0]);
+        for (d, id) in [(3, "linkedin"), (4, "gifts"), (1, "workplan")] {
+            assert_eq!(orders(&g, d, id), (0..orders(&g, d, id).len()).collect::<Vec<_>>(), "{id} is ordered");
+        }
+        assert!(g.valid());
+        let first = Game::new(0, Settings::default(), reverse);
+        assert_eq!(orders(&first, 3, "chart"), vec![0, 1, 2, 3]);
+        // The flagged part is addressed by its authored index, so it follows its content.
+        let chart = &DAYS[3].items[0];
+        let bar = chart.bars.iter().position(|b| b.trap.as_deref() == Some("contracts")).unwrap();
+        assert_eq!(orders(&g, 3, "chart").iter().position(|&k| k == bar), Some(3));
+        assert_eq!(chart.parts()[chart.paras.iter().map(Vec::len).sum::<usize>() + bar].text, chart.bars[bar].text);
+    }
+
+    #[test]
+    fn part_order_survives_a_save_and_bad_orders_are_rejected() {
+        let g = Game::new(1, Settings::default(), reverse);
+        let back: Game = serde_json::from_str(&serde_json::to_string(&g).unwrap()).unwrap();
+        assert!(back.valid());
+        assert_eq!(back.part_order, g.part_order);
+        let mut old = serde_json::to_value(&g).unwrap();
+        old.as_object_mut().unwrap().remove("part_order");
+        let old: Game = serde_json::from_value(old).unwrap();
+        assert!(old.valid());
+        assert_eq!(old.part_order[3][0], vec![0, 1, 2, 3]);
+        let mut bad = g.clone();
+        bad.part_order[3][0][1] = bad.part_order[3][0][0]; // duplicate
+        assert!(!bad.valid());
+        let mut bad = g.clone();
+        bad.part_order[3][0].pop(); // wrong length
+        assert!(!bad.valid());
+        let mut bad = g.clone();
+        bad.part_order[1][DAYS[1].items.iter().position(|i| i.id == "budget").unwrap()][0] = 99; // out of range
+        assert!(!bad.valid());
     }
 
     #[test]

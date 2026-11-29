@@ -68,6 +68,9 @@ pub struct Item {
     /// Table only: button label that adds column 2 of every row but the last.
     #[serde(default)]
     pub sum_check: Option<String>,
+    /// Replays may reorder this table's rows or chart's bars (never the last row of a `sum_check` table).
+    #[serde(default)]
+    pub shuffle_parts: bool,
     pub traps: Vec<Trap>,
     /// Guided mode: short numbered steps, shown first.
     #[serde(default)]

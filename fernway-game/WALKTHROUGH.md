@@ -157,10 +157,10 @@ Today you check a year-end appeal list and its letters, plus Margaret's thank-yo
 
 1. Read the Database flag column, row by row.
 2. For each flag, ask whether an email ask is allowed.
-3. Compare the last row with the gift export on the right.
+3. Compare the "Last gift 13 months ago" row with the gift export on the right.
 4. Mark every group the plan treats wrongly.
 
-**Best choice:** Mark Deceased, Same person twice, Do not solicit, Do not email, Mail only, Bad contact details and Last gift 13 months ago. Leave the first row alone. Then press Send back.
+**Best choice:** Mark Deceased, Same person twice, Do not solicit, Do not email, Mail only, Bad contact details and Last gift 13 months ago. Leave the "Last gift 2 or more years ago" row alone. Then press Send back.
 
 **Why:** Every flag is a promise to a donor or a fact about them. Ignoring flags hurts families, breaks consent and wastes the goodwill the appeal depends on.
 

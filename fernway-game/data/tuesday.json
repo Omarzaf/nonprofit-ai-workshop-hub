@@ -194,6 +194,7 @@
     {
       "id": "budget",
       "kind": "table",
+      "shuffle_parts": true,
       "title": "Budget sheet",
       "meta": "Request must equal the total",
       "pip": "The budget's done. Total: $350,000, exactly what we asked for!",
