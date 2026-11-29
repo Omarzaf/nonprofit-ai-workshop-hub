@@ -29,6 +29,9 @@ pub struct ItemState {
     pub flags: Vec<bool>,
     /// Flags placed on fine parts.
     pub wrong: u32,
+    /// Fine parts already counted in `wrong`, so re-marking one does not count again.
+    #[serde(default)]
+    pub wrong_parts: Vec<usize>,
     pub hint: bool,
     pub traps: Vec<TrapState>,
     pub done: bool,
@@ -303,7 +306,10 @@ impl Game {
                 self.pip = "Red pen mark removed.".into();
                 return format!("Mark removed: {}", p.text);
             }
-            st.wrong += 1;
+            if !st.wrong_parts.contains(&part) {
+                st.wrong_parts.push(part);
+                st.wrong += 1;
+            }
             let hint_now = st.wrong >= HINT_AFTER && !st.hint && !confident;
             if hint_now {
                 st.hint = true;
@@ -566,6 +572,17 @@ mod tests {
         assert!(msg.contains("Frond has a hint"));
         g.flag(part_of(&g, Some("personal-account")));
         assert_eq!(g.score(), 5);
+    }
+
+    #[test]
+    fn re_marking_the_same_fine_part_counts_once() {
+        let mut g = started();
+        let p = part_of(&g, None);
+        g.flag(p);
+        g.flag(p);
+        g.flag(p);
+        assert_eq!(g.cur().wrong, 1);
+        assert!(!g.cur().hint);
     }
 
     #[test]
