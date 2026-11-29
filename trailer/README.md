@@ -12,6 +12,15 @@ A 2:15 animated trailer that introduces the course game to staff at small nonpro
 
 Kokoro (Apache 2.0), run locally with `kokoro-onnx`: narrator `af_heart`, Pip `af_bella`, Marisol `af_sarah`, Walt `am_michael`. Music is a generated plucked loop, ducked under speech.
 
+## Rebuild
+
+Run from `source/`. Needs ffmpeg, node + Playwright, python3.
+
+1. Voices: `python3 kokoro_voices.py` writes `vo/<frame>_<n>_<speaker>.wav` (needs `kokoro-onnx`, `soundfile`, `kokoro-v1.0.onnx`, `voices-v1.0.bin`; free download, not in the repo).
+2. Render: `node render.js video` writes `out.mp4` (it also muxes `vo.wav` if present; `mix.sh` replaces that audio).
+3. Mix: put the music loop at `source/music.wav` (at least as long as the video), then `bash mix.sh [out.mp4] [final.mp4]`. It places each clip at its `timing.json` time, ducks music about 12 dB under speech, normalizes to -16 LUFS with true peak -1.5 dB, copies the video stream and encodes aac 160k. It exits with a list of missing inputs if any are absent.
+4. Check captions: `python3 check_captions.py` compares the SRT to `timing.json` and exits 1 if any cue is more than 0.2 s off.
+
 ## Re-render
 
 1. Edit lines in `source/script.json`, then run `source/kokoro_voices.py` (needs `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the kokoro-onnx releases).
