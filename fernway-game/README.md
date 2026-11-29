@@ -90,7 +90,19 @@ FERNWAY_WRITE_WALKTHROUGH=1 cargo test walkthrough
 
 ## Accessibility
 
-Keyboard-only play (Tab, Enter or Space to mark, A to approve, S to send back), a visible focus ring, focus moves to each new screen's heading, a live region announces marks, results and points, text is 16px or larger, there are no timers, and the layout works at phone width. Settings include Reduced motion (the system setting is also respected), an Easy-read font, and Confident Pip mode (no hints).
+Keyboard-only play (Tab, Enter or Space to mark, A to approve, S to send back), a visible focus ring, focus moves to each new screen's heading, a live region announces marks, results and points, text is 16px or larger, there are no timers, and the layout works at phone width. Settings include Reduced motion (the system setting is also respected), an Easy-read font, Keyboard shortcuts (turn off the single keys A, S and G) and Confident Pip mode (no hints).
+
+## Browser tests
+
+The Playwright suite in `e2e/` plays the week by keyboard, compares screenshots, runs axe and checks comic contrast. It needs Google Chrome and a built `dist/`; no browser download.
+
+```sh
+trunk build --release --public-url ./
+cd e2e && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install
+npm test
+```
+
+Screenshot baselines are macOS Chrome (`*-darwin.png`). After an intended visual change, run `npx playwright test screenshots --update-snapshots`.
 
 ## Licences
 
