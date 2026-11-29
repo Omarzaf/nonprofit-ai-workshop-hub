@@ -17,5 +17,11 @@ Every file matches the published artifact's SHA-256 checksum.
 
     python3 -m http.server 8000
 
-Then open http://localhost:8000. Features that use the Claude artifact runtime
-(window.claude APIs) work only when published as an artifact.
+Then open http://localhost:8000.
+
+## Live site
+
+https://omarzaf.github.io/nonprofit-ai-workshop-hub/ (GitHub Pages, from `main`).
+
+`index.html` differs from the artifact in one place: outside the Claude artifact
+runtime, the kit download buttons fall back to plain browser downloads.

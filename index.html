@@ -291,7 +291,13 @@ footer { padding-block: 48px 64px; color: var(--muted); font-size: 0.9rem; displ
       document.querySelectorAll('#files button').forEach(b=>{ b.disabled = !d; });
       setStatus(d ? '' : 'Downloads aren’t available in this view. Ask Nick for the files by email.');
     });
-  } else { setStatus('Downloads aren’t available in this view. Ask Nick for the files by email.'); }
+  } else {
+    /* Outside the Claude artifact runtime (e.g. GitHub Pages): save through a plain browser download. */
+    downloads = { save: async ({filename, data}) => { const u = URL.createObjectURL(data); const a = el('a',{href:u, download:filename}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 1000); } };
+    dlReady = true;
+    document.querySelectorAll('#files button').forEach(b=>{ b.disabled = false; });
+    setStatus('');
+  }
   filesBox.addEventListener('click', async (ev)=>{
     const b = ev.target.closest('button[data-path]'); if (!b || !downloads) return;
     const path = b.getAttribute('data-path'); b.disabled = true; setStatus('Fetching ' + path.split('/').pop() + '…');
