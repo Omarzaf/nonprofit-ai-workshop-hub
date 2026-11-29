@@ -5,6 +5,9 @@
 /* Hallmark · answered garden motion "no reveal": kept three state moves (Pip's reply, the word counter, the switch knob), each 0.3s or less, none on load */
 /* Hallmark · dropped eyebrows ("Monday morning · Inbox", "Thursday · item 1 of 3 · Chart", the review and scene labels) · 9 names them; the facts moved into headings, a meta list and the week strip */
 
+@font-face { font-family: "Vollkorn"; font-weight: 600; font-display: swap; src: url("fonts/vollkorn-600.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400 600; font-display: swap; src: url("fonts/hanken-grotesk.woff2") format("woff2"); }
+
 :root {
   /* Garden palette */
   --color-paper: oklch(95.8% 0.024 90);

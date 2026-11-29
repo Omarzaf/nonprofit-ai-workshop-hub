@@ -10,10 +10,9 @@ export const maxScore = days.flatMap((d) => d.items).reduce((n, i) => n + i.trap
 
 const flat = (item: any): any[] => [...(item.paras ?? []).flat(), ...(item.rows ?? []).flat(), ...(item.bars ?? [])];
 
-/** Fresh game: fonts blocked (offline-stable), storage cleared, fixed viewport. */
+/** Fresh game: storage cleared, fixed viewport. */
 export async function open(page: Page, width = 1280) {
   await page.setViewportSize({ width, height: width < 600 ? 800 : 900 });
-  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('reset')) (localStorage.clear(), sessionStorage.setItem('reset', '1')); // once per test, so reloads keep the save
   });
