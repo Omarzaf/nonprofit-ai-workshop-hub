@@ -463,6 +463,17 @@ fn title_screen(ctx: Ctx) -> impl IntoView {
         }
     });
     let resuming = resume.is_some() && has_progress;
+    // Some(guided): the New week click waiting for confirmation, because it erases progress.
+    let pending = RwSignal::new(None::<bool>);
+    let start = move |guided: bool| {
+        if has_progress {
+            pending.set(Some(guided));
+            ctx.say("Starting a new week erases your current progress. Confirm or cancel.");
+            request_animation_frame(|| focus_by_id("new-week-confirm"));
+        } else {
+            new_week(guided)
+        }
+    };
     view! {
         <section class="panel title-screen" aria-labelledby="screen-title">
             {heading("Welcome to Fernway".into())}
@@ -489,11 +500,29 @@ fn title_screen(ctx: Ctx) -> impl IntoView {
             </ul>
             <div class="actions">
                 {resume_btn}
-                <button type="button" class=if resuming { "stamp ghost" } else { "stamp approve" } on:click=move |_| new_week(true)>
+                <button id="nw-guide" type="button" class=if resuming { "stamp ghost" } else { "stamp approve" } on:click=move |_| start(true)>
                     {if resuming { "New week with a guide" } else { "Play with a guide" }}
                 </button>
-                <button type="button" class="stamp ghost" on:click=move |_| new_week(false)>
+                <button id="nw-own" type="button" class="stamp ghost" on:click=move |_| start(false)>
                     {if resuming { "New week on my own" } else { "Play on my own" }}
+                </button>
+            </div>
+            <div id="new-week-confirm" class="confirm" role="group" aria-labelledby="new-week-confirm-text" tabindex="-1" hidden=move || pending.get().is_none()>
+                <p id="new-week-confirm-text">"Start a new week? This erases your current progress."</p>
+                <button type="button" class="stamp send-back" on:click=move |_| { if let Some(g) = pending.get_untracked() { new_week(g) } }>
+                    "Yes, start a new week"
+                </button>
+                <button
+                    type="button"
+                    class="stamp ghost"
+                    on:click=move |_| {
+                        let back = if pending.get_untracked() == Some(true) { "nw-guide" } else { "nw-own" };
+                        pending.set(None);
+                        ctx.say("Cancelled. Your progress is kept.");
+                        request_animation_frame(move || focus_by_id(back));
+                    }
+                >
+                    "Cancel"
                 </button>
             </div>
         </section>
