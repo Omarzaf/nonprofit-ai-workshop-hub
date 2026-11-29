@@ -112,9 +112,13 @@ pub struct Trap {
 
 #[derive(Deserialize, Debug)]
 pub struct Signature {
-    /// Position in the day's item order this scene plays before.
-    /// Equal to the item count means "after the last item".
-    pub before_item: usize,
+    /// Item id this scene plays right before, wherever shuffling puts that item.
+    /// Exactly one of `before_id` and `after_id` is set.
+    #[serde(default)]
+    pub before_id: Option<String>,
+    /// Item id this scene plays right after.
+    #[serde(default)]
+    pub after_id: Option<String>,
     /// "plugs", "counter", "choice", "bars" or "switch".
     pub kind: String,
     pub title: String,
@@ -207,7 +211,7 @@ pub fn walkthrough_markdown() -> String {
     for day in DAYS.iter() {
         out.push_str(&format!("\n## {}: {}\n\n{}\n", day.name, day.title, day.guide_morning));
         for (n, item) in day.items.iter().enumerate() {
-            if let Some(sig) = day.signature.as_ref().filter(|s| s.before_item == n) {
+            if let Some(sig) = day.signature.as_ref().filter(|s| s.before_id.as_deref() == Some(&item.id)) {
                 push_scene(&mut out, sig);
             }
             out.push_str(&format!("\n### Item {}: {}\n\n", n + 1, item.title));
@@ -221,9 +225,9 @@ pub fn walkthrough_markdown() -> String {
                     out.push_str(&format!("- **{}.** {} Fix: {}\n", t.name, t.why, t.fix));
                 }
             }
-        }
-        if let Some(sig) = day.signature.as_ref().filter(|s| s.before_item == day.items.len()) {
-            push_scene(&mut out, sig);
+            if let Some(sig) = day.signature.as_ref().filter(|s| s.after_id.as_deref() == Some(&item.id)) {
+                push_scene(&mut out, sig);
+            }
         }
     }
     out
@@ -318,7 +322,15 @@ mod tests {
                 }
             }
             if let Some(s) = &d.signature {
-                assert!(s.before_item <= d.items.len());
+                let anchor = match (&s.before_id, &s.after_id) {
+                    (Some(id), None) | (None, Some(id)) => id,
+                    _ => panic!("{}: scene needs exactly one of before_id/after_id", d.id),
+                };
+                assert!(
+                    d.items.iter().any(|i| &i.id == anchor),
+                    "{}: scene anchor '{anchor}' is not an item id",
+                    d.id
+                );
                 assert!(s.choices.iter().any(|c| c.good));
             }
         }

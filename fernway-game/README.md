@@ -56,7 +56,7 @@ Each item has:
 - `sum_check` (tables only): a button that adds column 2 of every row except the last.
 - `traps`: each has an `id`, a `name`, the `fix`, Pip's `sorry`, and 3 `comic` captions.
 
-A signature scene has a `kind` (`plugs`, `counter`, `choice`, `bars` or `switch`), `lines`, a `prompt` and `choices`. Each choice has a `response` and `good`. `before_item` is the position in the day it plays before; the number of items means "after the last item".
+A signature scene has a `kind` (`plugs`, `counter`, `choice`, `bars` or `switch`), `lines`, a `prompt` and `choices`. Each choice has a `response` and `good`. Set exactly one of `before_id` or `after_id` to an item id. The scene plays right before or right after that item, wherever replay shuffling puts it.
 
 Tone guide: warm workplace comedy. Jokes land on Pip and office life, never on donors or the people Fernway serves. Grief and money mistakes get a gentle tone and no punchline.
 

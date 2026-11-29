@@ -308,7 +308,7 @@
     }
   ],
   "signature": {
-    "before_item": 2,
+    "after_id": "settings",
     "kind": "switch",
     "title": "The big switch",
     "lines": [

@@ -280,7 +280,7 @@
     }
   ],
   "signature": {
-    "before_item": 0,
+    "before_id": "chart",
     "kind": "bars",
     "title": "Walt squints at the chart",
     "lines": [

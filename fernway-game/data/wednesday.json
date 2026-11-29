@@ -443,7 +443,7 @@
     }
   ],
   "signature": {
-    "before_item": 1,
+    "after_id": "winback-list",
     "kind": "choice",
     "title": "Gift alert",
     "lines": [

@@ -297,7 +297,10 @@ impl Game {
         let day = &DAYS[self.day];
         let n = day.items.len();
         if let Some(sig) = &day.signature {
-            if sig.before_item == self.pos && !self.sig_done[self.day] {
+            let id = |p: usize| day.items[self.order[self.day][p]].id.as_str();
+            let at = (self.pos < n && sig.before_id.as_deref() == Some(id(self.pos)))
+                || (self.pos > 0 && sig.after_id.as_deref() == Some(id(self.pos - 1)));
+            if at && !self.sig_done[self.day] {
                 self.stage = Stage::Signature;
                 self.sig_choice = None;
                 return;
@@ -607,5 +610,35 @@ mod tests {
         let g = Game::new(1, Settings::default(), reverse);
         assert_eq!(g.order[0], vec![3, 2, 1, 0]);
         assert!(g.valid());
+    }
+
+    #[test]
+    fn scenes_follow_their_anchor_item_when_order_is_reversed() {
+        fn reverse(v: &mut Vec<usize>) {
+            v.reverse()
+        }
+        for d in 0..DAYS.len() {
+            let mut g = Game::new(1, Settings::default(), reverse);
+            g.day = d;
+            g.start_day();
+            let sig = DAYS[d].signature.as_ref().unwrap();
+            let (mut prev, mut scenes) = (None::<String>, 0);
+            while g.stage != Stage::Review {
+                if g.stage == Stage::Signature {
+                    scenes += 1;
+                    let next = DAYS[d].items.get(g.order[d].get(g.pos).copied().unwrap_or(usize::MAX));
+                    match (&sig.before_id, &sig.after_id) {
+                        (Some(b), _) => assert_eq!(next.map(|i| &i.id), Some(b), "day {d}"),
+                        (_, Some(a)) => assert_eq!(prev.as_ref(), Some(a), "day {d}"),
+                        _ => unreachable!(),
+                    }
+                    g.sig_continue();
+                } else {
+                    prev = Some(g.item().id.clone());
+                    g.skip_item();
+                }
+            }
+            assert_eq!(scenes, 1, "day {d}");
+        }
     }
 }
