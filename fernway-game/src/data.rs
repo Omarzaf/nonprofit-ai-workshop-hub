@@ -355,4 +355,43 @@ mod tests {
         let sum: u32 = list.rows.iter().map(|r| r[1].text.parse::<u32>().unwrap()).sum();
         assert_eq!(sum, 322);
     }
+
+    const BANNED: [&str; 8] =
+        ["delve", "tapestry", "landscape", "transformative", "seamless", "leverage", "robust", "in today's"];
+    /// (phrase, reason): a banned word is allowed when it sits inside this phrase.
+    const ALLOWED: [(&str, &str); 2] = [
+        ("rapidly evolving landscape", "Frond and the guide quote Pip's planted opening cliche"),
+        ("'delve'", "Pip's joke about its own tic, in the same planted-mistake item"),
+    ];
+
+    fn collect(v: &serde_json::Value, strings: &mut Vec<String>, traps: &mut Vec<String>) {
+        use serde_json::Value::*;
+        match v {
+            String(s) => strings.push(s.to_lowercase()),
+            Array(a) => a.iter().for_each(|x| collect(x, strings, traps)),
+            Object(o) if o.contains_key("trap") && o.contains_key("text") => {
+                if let Some(t) = o["text"].as_str() {
+                    traps.push(t.to_lowercase());
+                }
+            }
+            Object(o) => o.values().for_each(|x| collect(x, strings, traps)),
+            _ => {}
+        }
+    }
+
+    #[test]
+    fn player_facing_text_has_no_banned_words() {
+        let (mut strings, mut traps) = (vec![], vec![]);
+        for f in DAY_FILES.iter().copied().chain([include_str!("../data/extras.json")]) {
+            collect(&serde_json::from_str(f).unwrap(), &mut strings, &mut traps);
+        }
+        assert!(!traps.is_empty());
+        let hits: Vec<_> = strings
+            .iter()
+            .filter(|s| !traps.iter().any(|t| s.contains(t.as_str())))
+            .flat_map(|s| BANNED.iter().filter(move |b| s.contains(**b)).map(move |b| (*b, s.as_str())))
+            .filter(|(b, s)| !ALLOWED.iter().any(|(a, _)| a.contains(b) && s.contains(a)))
+            .collect();
+        assert!(hits.is_empty(), "banned words in story copy: {hits:#?}");
+    }
 }
