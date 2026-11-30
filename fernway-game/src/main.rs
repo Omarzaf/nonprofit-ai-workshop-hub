@@ -12,11 +12,42 @@ use wasm_bindgen::JsCast;
 const SAVE_KEY: &str = "fernway-save-v1";
 
 fn main() {
-    // index.html shows a loading line until the game starts; remove it once mounted.
-    if let Some(el) = document().get_element_by_id("loading") {
-        el.remove();
+    // Fetch the story files, then start the game. index.html shows a loading line meanwhile.
+    wasm_bindgen_futures::spawn_local(async {
+        match load_data().await {
+            Ok(raw) => {
+                let _ = data::RAW.set(raw);
+                if let Some(el) = document().get_element_by_id("loading") {
+                    el.remove();
+                }
+                leptos::mount::mount_to_body(App);
+            }
+            Err(_) => {
+                if let Some(el) = document().get_element_by_id("loading") {
+                    el.set_text_content(Some("The game files didn't load. Check your connection and reload the page."));
+                }
+            }
+        }
+    });
+}
+
+/// Fetches every file in data/ at once and returns their text in DATA_FILES order.
+async fn load_data() -> Result<Vec<String>, wasm_bindgen::JsValue> {
+    use wasm_bindgen_futures::JsFuture;
+    let pending: Vec<_> = data::DATA_FILES
+        .iter()
+        .map(|name| window().fetch_with_str(&format!("data/{name}.json?v={:x}", data::DATA_VERSION)))
+        .collect();
+    let mut out = Vec::with_capacity(pending.len());
+    for p in pending {
+        let resp: web_sys::Response = JsFuture::from(p).await?.dyn_into()?;
+        if !resp.ok() {
+            return Err(wasm_bindgen::JsValue::from_str("HTTP error"));
+        }
+        let text = JsFuture::from(resp.text()?).await?;
+        out.push(text.as_string().unwrap_or_default());
     }
-    leptos::mount::mount_to_body(App);
+    Ok(out)
 }
 
 // ---------- Browser helpers ----------

@@ -14,8 +14,6 @@ On that date every file matched the published artifact's SHA-256 checksum. `inde
 - `fernway-game/`: source of the game A Week at Fernway (Leptos). See `fernway-game/README.md`.
 - `play/`: the release build of the game, linked from the hub. Rebuild it with `scripts/sync-play.sh`.
 - `kit/`: the sample nonprofit kit (see `kit/README.md`). Fernway Institute and all names in it are fictional.
-  - `*.b64.txt` files are base64-encoded binaries (.docx, .zip, .xlsx). Decode with
-    `base64 -d kit/NAME.b64.txt > kit/NAME` (macOS: `base64 -D -i kit/NAME.b64.txt -o kit/NAME`).
 
 ## Run locally
 
@@ -27,4 +25,4 @@ Then open http://localhost:8000.
 
 https://omarzaf.github.io/nonprofit-ai-workshop-hub/ (GitHub Pages, from `main`).
 
-Outside the Claude artifact runtime, the kit download buttons fall back to plain browser downloads.
+The kit download buttons are plain links to the files in `kit/`.
