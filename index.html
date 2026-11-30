@@ -242,7 +242,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   <div class="head">
     <div class="titlerow"><span class="n num" aria-hidden="true">1</span><h2>Fernway Institute, a fictional research nonprofit</h2></div>
     <p class="learn"><strong>What you will learn:</strong> what is in the sample kit and how to use it for practice.</p>
-    <div class="vslot"><video controls preload="none"><source src="videos/section-01.mp4" type="video/mp4"><track kind="captions" src="videos/section-01.vtt" srclang="en" label="English" default></video></div>
+    <div class="vslot" data-video="01"></div>
     <p class="muted">Use these if you’d rather not bring your own files. Fernway, its donors and partners are made up; emails use the reserved example.org domain. The NSF award data is real public data.</p></div>
   <div class="files panel" id="files"></div>
   <p class="status" id="dlStatus" role="status"></p>
@@ -253,7 +253,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   <div class="head">
     <div class="titlerow"><span class="n num" aria-hidden="true">2</span><h2>Agent, fixed automation, or a person?</h2></div>
     <p class="learn"><strong>What you will learn:</strong> how to tell when a task needs an agent, a fixed automation or a person.</p>
-    <div class="vslot"><video controls preload="none"><source src="videos/section-02.mp4" type="video/mp4"><track kind="captions" src="videos/section-02.vtt" srclang="en" label="English" default></video></div>
+    <div class="vslot" data-video="02"></div>
     <p class="muted">Pick an answer for each task, then reveal a suggested answer. Reasonable people disagree on some of these.</p></div>
   <div class="sorter panel" id="sorter"></div>
 </section>
@@ -262,7 +262,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   <div class="head">
     <div class="titlerow"><span class="n num" aria-hidden="true">3</span><h2>Would this agent have the lethal trifecta?</h2></div>
     <p class="learn"><strong>What you will learn:</strong> how to spot the three conditions that make an agent unsafe.</p>
-    <div class="vslot"><video controls preload="none"><source src="videos/section-03.mp4" type="video/mp4"><track kind="captions" src="videos/section-03.vtt" srclang="en" label="English" default></video></div>
+    <div class="vslot" data-video="03"></div>
     <p class="muted">Private data, untrusted content, and a way to send data out. All three at once, with no human approving, means hidden instructions could leak your data. Turn tools on and off.</p></div>
   <div class="tri panel">
     <div class="tools" id="tools"></div>
@@ -274,7 +274,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   <div class="head">
     <div class="titlerow"><span class="n num" aria-hidden="true">4</span><h2>“Make a 30-second animation explaining why the sky is blue”</h2></div>
     <p class="learn"><strong>What you will learn:</strong> how model size and effort change the quality of a result.</p>
-    <div class="vslot"><video controls preload="none"><source src="videos/section-04.mp4" type="video/mp4"><track kind="captions" src="videos/section-04.vtt" srclang="en" label="English" default></video></div>
+    <div class="vslot" data-video="04"></div>
     <p class="muted">Two AI assistants got the identical prompt. One was a small, fast model at low effort. The other was a large model at high effort. Play both, guess which is which, then reveal.</p></div>
   <div class="compare">
     <div class="panel"><h3 id="labA">Version A</h3><div class="stage" id="stageA"><button type="button" data-play="A">Play version A</button></div></div>
@@ -288,7 +288,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   <div class="head">
     <div class="titlerow"><span class="n num" aria-hidden="true">5</span><h2>Every prompt in the course</h2></div>
     <p class="learn"><strong>What you will learn:</strong> how to adapt ready-made prompts to your own organization and files.</p>
-    <div class="vslot"><video controls preload="none"><source src="videos/section-05.mp4" type="video/mp4"><track kind="captions" src="videos/section-05.vtt" srclang="en" label="English" default></video></div>
+    <div class="vslot" data-video="05"></div>
     <p class="muted">Swap in your own organization and files. Replace anything in [brackets].</p></div>
   <div id="labs"></div>
 </section>
@@ -297,7 +297,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   <div class="head">
     <div class="titlerow"><span class="n num" aria-hidden="true">6</span><h2>Free resources and sources</h2></div>
     <p class="learn"><strong>What you will learn:</strong> where to read more, and which sources the course relies on.</p>
-    <div class="vslot"><video controls preload="none"><source src="videos/section-06.mp4" type="video/mp4"><track kind="captions" src="videos/section-06.vtt" srclang="en" label="English" default></video></div>
+    <div class="vslot" data-video="06"></div>
     <p class="muted">All accessed November 3, 2026.</p></div>
   <ul class="sources" id="sourceList"></ul>
 </section>
@@ -321,10 +321,16 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   tocWrap.addEventListener('keydown', ev=>{ if (ev.key === 'Escape' && tocWrap.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
 
   /* ---------- section videos: show the player only when the file exists ---------- */
-  document.querySelectorAll('.vslot').forEach(slot=>{
-    const src = slot.querySelector('source').getAttribute('src');
-    const soon = ()=>{ slot.classList.add('empty'); slot.innerHTML = '<div class="soon" role="note"><strong>Video coming soon</strong><span>The written steps below cover the same ground.</span></div>'; };
-    fetch(src, {method:'HEAD'}).then(r=>{ if (r.status===200) slot.classList.add('ready'); else soon(); }, soon);
+  // videos/manifest.json lists the section numbers that have a video, so missing files never 404.
+  const slots = document.querySelectorAll('.vslot');
+  const soon = slot=>{ slot.classList.add('empty'); slot.innerHTML = '<div class="soon" role="note"><strong>Video coming soon</strong><span>The written steps below cover the same ground.</span></div>'; };
+  fetch('videos/manifest.json').then(r=>r.ok ? r.json() : []).catch(()=>[]).then(list=>{
+    slots.forEach(slot=>{
+      const n = slot.dataset.video;
+      if (!Array.isArray(list) || !list.includes(n)) return soon(slot);
+      slot.innerHTML = `<video controls preload="none"><source src="videos/section-${n}.mp4" type="video/mp4"><track kind="captions" src="videos/section-${n}.vtt" srclang="en" label="English" default></video>`;
+      slot.classList.add('ready');
+    });
   });
 
   /* ---------- downloads ---------- */

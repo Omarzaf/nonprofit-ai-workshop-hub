@@ -62,6 +62,24 @@ test('each section has a video slot that shows a placeholder when the file is mi
   }
 });
 
+test('a section listed in videos/manifest.json gets a captioned player', async ({ page }) => {
+  await page.route('**/videos/manifest.json', r => r.fulfill({ json: ['02'] }));
+  const errors: string[] = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto('http://127.0.0.1:4174/index.html');
+  await expect(page.locator('#sort .vslot video source')).toHaveAttribute('src', 'videos/section-02.mp4');
+  await expect(page.locator('#sort .vslot track[kind="captions"]')).toHaveAttribute('src', 'videos/section-02.vtt');
+  await expect(page.locator('#kit .vslot')).toContainText('Video coming soon');
+});
+
+test('hub loads with no console errors when no videos exist', async ({ page }) => {
+  const errors: string[] = [];
+  // The trailer MP4 lives on the trailer branch (PR #7), so its 404 is expected here.
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.location().url || m.text()); });
+  await page.goto('http://127.0.0.1:4174/index.html', { waitUntil: 'networkidle' });
+  expect(errors.filter(u => !/favicon|fernway-trailer-1080p/.test(u))).toEqual([]);
+});
+
 test('hub has no horizontal scroll at 360px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('http://127.0.0.1:4174/index.html');
