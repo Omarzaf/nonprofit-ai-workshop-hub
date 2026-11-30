@@ -39,7 +39,7 @@ IRS rules for the acknowledgment task (Publication 1771): a single gift of $250 
 
 ## LinkedIn analytics export (synthetic)
 
-**Every number in this file is invented for the workshop.** It is not real NSF or LinkedIn data. Its layout copies a real LinkedIn analytics export so you can practice with one; the posts it lists point to real SoS:DCI awards and their findings.
+**Every number in this file is invented for this course.** It is not real NSF or LinkedIn data. Its layout copies a real LinkedIn analytics export so you can practice with one; the posts it lists point to real SoS:DCI awards and their findings.
 
 Sheets: `DISCOVERY` (total impressions and members reached), `ENGAGEMENT` (daily impressions and engagements), `TOP POSTS` (two side-by-side lists, top posts by engagements and by impressions), `FOLLOWERS` (total followers, then new followers per day), `AUDIENCE DEMOGRAPHICS` and `CONTENT DEMOGRAPHICS` (company, job title, location, industry, seniority and company size, as percentages).
 
