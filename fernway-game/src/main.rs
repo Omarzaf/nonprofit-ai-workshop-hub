@@ -1,0 +1,1233 @@
+mod art;
+mod data;
+mod state;
+
+use art::{Envelope, Frond, Logo, Marisol, Pip, Walt};
+use data::{DAYS, EXTRAS, Item, Line, Part, total_traps};
+use leptos::ev;
+use leptos::prelude::*;
+use state::{Game, HINT_POINTS, POINTS, Settings, Stage};
+use wasm_bindgen::JsCast;
+
+const SAVE_KEY: &str = "fernway-save-v1";
+
+fn main() {
+    leptos::mount::mount_to_body(App);
+}
+
+// ---------- Browser helpers ----------
+
+fn shuffle(v: &mut Vec<usize>) {
+    for i in (1..v.len()).rev() {
+        let j = (js_sys::Math::random() * (i + 1) as f64) as usize;
+        v.swap(i, j.min(i));
+    }
+}
+
+fn storage() -> Option<web_sys::Storage> {
+    window().local_storage().ok().flatten()
+}
+
+fn load() -> Option<Game> {
+    let s = storage()?.get_item(SAVE_KEY).ok()??;
+    let g: Game = serde_json::from_str(&s).ok()?;
+    g.valid().then_some(g)
+}
+
+fn save(g: &Game) {
+    if let (Some(st), Ok(s)) = (storage(), serde_json::to_string(g)) {
+        let _ = st.set_item(SAVE_KEY, &s);
+    }
+}
+
+fn focus_by_id(id: &str) {
+    if let Some(el) = document().get_element_by_id(id) {
+        if let Ok(h) = el.dyn_into::<web_sys::HtmlElement>() {
+            let _ = h.focus();
+        }
+    }
+}
+
+fn copy_text(s: &str) {
+    let _ = window().navigator().clipboard().write_text(s);
+}
+
+// ---------- Shared context ----------
+
+#[derive(Clone, Copy)]
+struct Ctx {
+    game: RwSignal<Game>,
+    announce: RwSignal<String>,
+}
+
+impl Ctx {
+    fn act(self, f: impl FnOnce(&mut Game) -> String) {
+        let mut msg = String::new();
+        self.game.update(|g| msg = f(g));
+        if !msg.is_empty() {
+            self.say(msg);
+        }
+    }
+
+    /// Announce through the live region. Repeating a message still re-announces.
+    fn say(self, msg: impl Into<String>) {
+        let msg = msg.into();
+        self.announce.update(|a| *a = if *a == msg { format!("{msg}\u{a0}") } else { msg });
+    }
+}
+
+// ---------- App ----------
+
+#[component]
+fn App() -> impl IntoView {
+    let start = match load() {
+        Some(mut g) => {
+            if g.stage != Stage::Title {
+                g.resume = Some(g.stage);
+                g.stage = Stage::Title;
+            }
+            g
+        }
+        None => Game::new(0, Settings::default(), shuffle),
+    };
+    let game = RwSignal::new(start);
+    let announce = RwSignal::new(String::new());
+    let ctx = Ctx { game, announce };
+    let jar_open = RwSignal::new(false);
+    let settings_open = RwSignal::new(false);
+
+    Effect::new(move |_| game.with(save));
+
+    // Move focus to each new screen's heading.
+    let key = Memo::new(move |_| game.with(|g| (g.stage, g.day, g.pos)));
+    Effect::new(move |prev: Option<()>| {
+        key.track();
+        if prev.is_some() {
+            request_animation_frame(|| focus_by_id("screen-title"));
+        }
+    });
+
+    // A and S stamp shortcuts.
+    let _ = window_event_listener(ev::keydown, move |e| {
+        if e.ctrl_key() || e.meta_key() || e.alt_key() || e.repeat() {
+            return;
+        }
+        if let Some(t) = e.target().and_then(|t| t.dyn_into::<web_sys::Element>().ok()) {
+            if matches!(t.tag_name().as_str(), "INPUT" | "TEXTAREA" | "SELECT") {
+                return;
+            }
+        }
+        if game.with_untracked(|g| g.stage) != Stage::Item {
+            return;
+        }
+        match e.key().as_str() {
+            "a" | "A" => ctx.act(|g| g.approve()),
+            "s" | "S" => ctx.act(|g| g.send_back()),
+            _ => {}
+        }
+    });
+
+    let status = move || {
+        game.with(|g| match g.stage {
+            Stage::Title => "Five days. One very keen intern.".to_string(),
+            Stage::Finale | Stage::Card => "The week is done.".to_string(),
+            _ => format!("{}: {}", DAYS[g.day].name, DAYS[g.day].title),
+        })
+    };
+    let score = move || {
+        game.with(|g| match g.stage {
+            Stage::Title => None,
+            _ => Some(format!("{} of {} points", g.score(), total_traps() as u32 * POINTS)),
+        })
+    };
+
+    view! {
+        <div
+            class="app"
+            class=("reduce-motion", move || game.with(|g| g.settings.reduced_motion))
+            class=("easy-read", move || game.with(|g| g.settings.easy_read))
+        >
+            <a class="skip-link" href="#main">"Skip to the game"</a>
+            <header class="top">
+                <Logo />
+                <div class="brand">
+                    <h1>"A Week at Fernway"</h1>
+                    <p class="status">
+                        <span>{status}</span>
+                        {move || score().map(|s| view! { <span class="score num">{s}</span> })}
+                    </p>
+                </div>
+                <nav class="tools" aria-label="Game tools">
+                    <button
+                        type="button"
+                        class="tool-btn"
+                        aria-expanded=move || jar_open.get().to_string()
+                        aria-controls="jar"
+                        on:click=move |_| jar_open.update(|o| *o = !*o)
+                    >
+                        "Jargon Jar"
+                    </button>
+                    <button
+                        type="button"
+                        class="tool-btn"
+                        aria-expanded=move || settings_open.get().to_string()
+                        aria-controls="settings"
+                        on:click=move |_| settings_open.update(|o| *o = !*o)
+                    >
+                        "Settings"
+                    </button>
+                </nav>
+            </header>
+            <JargonJar open=jar_open />
+            <SettingsPanel ctx open=settings_open />
+            {move || week_strip(ctx)}
+            <main id="main" class="screen">
+                {move || {
+                    let (stage, _, _) = key.get();
+                    match stage {
+                        Stage::Title => title_screen(ctx).into_any(),
+                        Stage::Morning => morning_screen(ctx).into_any(),
+                        Stage::Signature => signature_screen(ctx).into_any(),
+                        Stage::Item => item_screen(ctx).into_any(),
+                        Stage::Comic => comic_screen(ctx).into_any(),
+                        Stage::Review => review_screen(ctx).into_any(),
+                        Stage::Finale => finale_screen(ctx).into_any(),
+                        Stage::Card => card_screen(ctx).into_any(),
+                    }
+                }}
+            </main>
+            <p class="sr-only" aria-live="polite" role="status">{move || announce.get()}</p>
+            <footer class="foot">
+                "Code: MIT licence. Story and art: CC BY-SA 4.0. All people and organisations are fictional."
+            </footer>
+        </div>
+    }
+}
+
+// ---------- Panels ----------
+
+#[component]
+fn JargonJar(open: RwSignal<bool>) -> impl IntoView {
+    view! {
+        <section id="jar" class="drawer" hidden=move || !open.get() aria-labelledby="jar-title">
+            <h2 id="jar-title">"Jargon Jar"</h2>
+            <p>"Tap a term to see what it means."</p>
+            <div class="terms">
+                {EXTRAS
+                    .jargon
+                    .iter()
+                    .map(|t| {
+                        view! {
+                            <details>
+                                <summary>{t.term.as_str()}</summary>
+                                <p>{t.meaning.as_str()}</p>
+                            </details>
+                        }
+                    })
+                    .collect_view()}
+            </div>
+            <button type="button" class="link-btn" on:click=move |_| open.set(false)>"Close the jar"</button>
+        </section>
+    }
+}
+
+#[component]
+fn SettingsPanel(ctx: Ctx, open: RwSignal<bool>) -> impl IntoView {
+    let game = ctx.game;
+    let confirm_reset = RwSignal::new(false);
+    let toggle = move |name: &'static str, set: fn(&mut Settings, bool), get: fn(&Settings) -> bool, help: &'static str| {
+        let id = format!("set-{}", name.replace(' ', "-").to_lowercase());
+        view! {
+            <div class="setting">
+                <input
+                    type="checkbox"
+                    id=id.clone()
+                    prop:checked=move || game.with(|g| get(&g.settings))
+                    on:change=move |e| {
+                        let on = event_target_checked(&e);
+                        game.update(|g| set(&mut g.settings, on));
+                        ctx.say(format!("{name} {}", if on { "on" } else { "off" }));
+                    }
+                />
+                <label for=id>{name}<span class="setting-help">{help}</span></label>
+            </div>
+        }
+    };
+    view! {
+        <section id="settings" class="drawer" hidden=move || !open.get() aria-labelledby="settings-title">
+            <h2 id="settings-title">"Settings"</h2>
+            {toggle(
+                "Reduced motion",
+                |s, v| s.reduced_motion = v,
+                |s| s.reduced_motion,
+                "Animations change instantly, with text instead.",
+            )}
+            {toggle(
+                "Easy-read font",
+                |s, v| s.easy_read = v,
+                |s| s.easy_read,
+                "A plain sans-serif font with wider letter and line spacing.",
+            )}
+            {toggle(
+                "Confident Pip",
+                |s, v| s.confident = v,
+                |s| s.confident,
+                "Frond gives no hints. For replays.",
+            )}
+            <p class="setting-help">"Your progress saves in this browser only. Nothing is sent anywhere."</p>
+            <button
+                type="button"
+                class="link-btn danger"
+                on:click=move |_| {
+                    if confirm_reset.get_untracked() {
+                        game.update(|g| *g = Game::new(0, g.settings.clone(), shuffle));
+                        confirm_reset.set(false);
+                        open.set(false);
+                        ctx.say("Progress reset. Back to the title screen.");
+                    } else {
+                        confirm_reset.set(true);
+                        ctx.say("Press Reset again to confirm. This erases your week.");
+                    }
+                }
+            >
+                {move || if confirm_reset.get() { "Press again to erase your week" } else { "Reset progress" }}
+            </button>
+            <button type="button" class="link-btn" on:click=move |_| open.set(false)>"Close settings"</button>
+        </section>
+    }
+}
+
+// ---------- Small pieces ----------
+
+fn frond(ctx: Ctx) -> impl IntoView {
+    let g = ctx.game;
+    view! {
+        <Frond
+            caught=Signal::derive(move || g.with(|g| g.caught()))
+            missed=Signal::derive(move || g.with(|g| g.missed()))
+            gold=Signal::derive(move || g.with(|g| g.gold_pot()))
+        />
+    }
+}
+
+fn speaker(who: &str, size: u32) -> AnyView {
+    match who {
+        "Pip" => view! { <Pip size /> }.into_any(),
+        "Marisol" => view! { <Marisol size /> }.into_any(),
+        "Walt" => view! { <Walt size /> }.into_any(),
+        _ => view! { <span class="speaker-icon" aria-hidden="true">"\u{2709}"</span> }.into_any(),
+    }
+}
+
+fn lines_view(lines: &'static [Line]) -> impl IntoView {
+    lines
+        .iter()
+        .map(|l| {
+            view! {
+                <div class="line">
+                    {speaker(&l.who, 48)}
+                    <p>
+                        <strong>{l.who.as_str()} ": "</strong>
+                        {l.text.as_str()}
+                    </p>
+                </div>
+            }
+        })
+        .collect_view()
+}
+
+fn heading(text: String) -> impl IntoView {
+    view! { <h2 id="screen-title" tabindex="-1">{text}</h2> }
+}
+
+/// The week as a ruled strip: each day, where you are, and what you caught.
+fn week_strip(ctx: Ctx) -> impl IntoView {
+    ctx.game.with(|g| {
+        let on_week = !matches!(g.stage, Stage::Title | Stage::Finale | Stage::Card);
+        on_week.then(|| {
+            let days = DAYS
+                .iter()
+                .enumerate()
+                .map(|(d, day)| {
+                    let s = g.day_stats(d);
+                    let state = if d < g.day || (d == g.day && g.stage == Stage::Review) {
+                        "done"
+                    } else if d == g.day {
+                        "today"
+                    } else {
+                        "later"
+                    };
+                    let note = match state {
+                        "done" => format!("{} of {} caught", s.caught, s.total),
+                        "today" => format!("{} problems to find", s.total),
+                        _ => day.title.clone(),
+                    };
+                    view! {
+                        <li class=state aria-current=(state == "today").then_some("step")>
+                            <span class="day-name">
+                                <span class="day-full">{day.name.as_str()}</span>
+                                <span class="day-short" aria-hidden="true">{day.name[..3].to_string()}</span>
+                            </span>
+                            <span class="day-note">{note}</span>
+                        </li>
+                    }
+                })
+                .collect_view();
+            view! {
+                <nav class="week" aria-label="Your week">
+                    <ol>{days}</ol>
+                </nav>
+            }
+        })
+    })
+}
+
+// ---------- Screens ----------
+
+fn title_screen(ctx: Ctx) -> impl IntoView {
+    let game = ctx.game;
+    let (resume, day, has_progress) = game.with_untracked(|g| (g.resume, g.day, g.has_progress()));
+    let new_week = move |_| {
+        ctx.act(|g| {
+            let plays = if g.has_progress() || g.stage == Stage::Card { g.plays + 1 } else { g.plays };
+            *g = Game::new(plays, g.settings.clone(), shuffle);
+            g.stage = Stage::Morning;
+            "Monday morning. An email from Marisol.".into()
+        })
+    };
+    let resume_btn = resume.filter(|_| has_progress).map(|s| {
+        view! {
+            <button
+                type="button"
+                class="stamp approve"
+                on:click=move |_| {
+                    ctx.act(move |g| {
+                        g.stage = s;
+                        g.resume = None;
+                        format!("Welcome back. {}", g.where_now())
+                    })
+                }
+            >
+                {format!("Continue {}", DAYS[day].name)}
+            </button>
+        }
+    });
+    let resuming = resume.is_some() && has_progress;
+    view! {
+        <section class="panel title-screen" aria-labelledby="screen-title">
+            {heading("Welcome to Fernway".into())}
+            <div class="cast">
+                <Pip />
+                <Marisol />
+                <Walt />
+                {frond(ctx)}
+            </div>
+            <p>
+                "You are the new program coordinator at Fernway, a small nonprofit that looks after the River Alder and the people who live along it."
+            </p>
+            <p>
+                "Pip, the AI intern, drafts the week's work. Pip is fast, cheerful and sometimes wrong. Nothing leaves the office until you approve it."
+            </p>
+            <h3>"How to play"</h3>
+            <ul class="howto">
+                <li>"Read Pip's work and compare it with the record beside it."</li>
+                <li>"Mark anything wrong with the red pen: click it, or press Enter or Space."</li>
+                <li>"Then stamp it: Approve (key A) or Send back (key S)."</li>
+                <li>"Each problem you catch is worth 10 points, or 5 if Frond had to give a hint. Some drafts are fine as they are."</li>
+                <li>"There are no timers. Take as long as you like."</li>
+            </ul>
+            <div class="actions">
+                {resume_btn}
+                <button type="button" class=if resuming { "stamp ghost" } else { "stamp approve" } on:click=new_week>
+                    {if resuming { "Start a new week" } else { "Start Monday" }}
+                </button>
+            </div>
+        </section>
+    }
+}
+
+fn morning_screen(ctx: Ctx) -> impl IntoView {
+    let d = ctx.game.with_untracked(|g| g.day);
+    let day = &DAYS[d];
+    view! {
+        <section class="panel morning" aria-labelledby="screen-title">
+            {heading(format!("{}: {}", day.name, day.title))}
+            <article class="mail">
+                <div class="mail-head">
+                    <Marisol size=64 />
+                    <dl class="mail-meta">
+                        <dt>"From"</dt>
+                        <dd>"Marisol, Executive Director"</dd>
+                        <dt>"Subject"</dt>
+                        <dd>{day.email.subject.as_str()}</dd>
+                    </dl>
+                </div>
+                <div class="mail-body">{day.email.body.iter().map(|p| view! { <p>{p.as_str()}</p> }).collect_view()}</div>
+            </article>
+            <div class="actions">
+                <button type="button" class="stamp approve" on:click=move |_| ctx.act(|g| g.start_day())>
+                    "Start work"
+                </button>
+            </div>
+        </section>
+    }
+}
+
+fn signature_screen(ctx: Ctx) -> impl IntoView {
+    let game = ctx.game;
+    let d = game.with_untracked(|g| g.day);
+    let sig = DAYS[d].signature.as_ref().expect("signature stage needs a signature");
+    let chosen = move || game.with(|g| g.sig_choice);
+    let good = move || chosen().map(|c| sig.choices[c].good).unwrap_or(false);
+    let choose = move |i: usize| ctx.act(move |g| g.choose(i));
+    let reduce = move || game.with(|g| g.settings.reduced_motion);
+
+    let choices = match sig.kind.as_str() {
+        "counter" => {
+            let c = &sig.choices[0];
+            let from = sig.from.unwrap_or(0.0);
+            let to = c.value.unwrap_or(0.0);
+            view! {
+                <div class="counter-box">
+                    <p class="counter-label">"Q21 word count"</p>
+                    <p class="counter" class=("rolled", move || chosen().is_some()) aria-hidden="true">
+                        {move || if chosen().is_some() { format!("{to}") } else { format!("~{from}") }}
+                    </p>
+                    <p class="sr-only">
+                        {move || if chosen().is_some() { format!("Real count: {to} words.") } else { format!("Pip's guess: about {from} words.") }}
+                    </p>
+                    <button type="button" class="stamp send-back" on:click=move |_| choose(0) disabled=move || chosen().is_some()>
+                        {c.label.as_str()}
+                    </button>
+                </div>
+            }
+            .into_any()
+        }
+        "bars" => {
+            let max = sig.choices.iter().filter_map(|c| c.value).fold(1.0, f64::max);
+            view! {
+                <div class="chart" role="group" aria-label="Board chart: award totals by program, in millions of dollars">
+                    {sig
+                        .choices
+                        .iter()
+                        .enumerate()
+                        .map(|(i, c)| {
+                            let v = c.value.unwrap_or(0.0);
+                            view! {
+                                <button
+                                    type="button"
+                                    class="bar-btn"
+                                    aria-pressed=move || (chosen() == Some(i)).to_string()
+                                    on:click=move |_| choose(i)
+                                >
+                                    <span class="bar-fill" style:height=format!("{}%", v / max * 100.0)></span>
+                                    <span class="bar-text">{format!("{}: ${v}M", c.label)}</span>
+                                </button>
+                            }
+                        })
+                        .collect_view()}
+                </div>
+            }
+            .into_any()
+        }
+        "switch" => {
+            let c = &sig.choices[0];
+            view! {
+                <div class="switch-box">
+                    <button
+                        type="button"
+                        role="switch"
+                        class="big-switch"
+                        class=("off", move || chosen().is_some())
+                        aria-checked=move || (chosen().is_none()).to_string()
+                        aria-label="Send automatically"
+                        on:click=move |_| {
+                            if chosen().is_none() {
+                                choose(0)
+                            }
+                        }
+                    >
+                        <span class="knob" aria-hidden="true"></span>
+                        <span class="switch-text">
+                            {move || if chosen().is_some() { c.label.as_str() } else { "SEND AUTOMATICALLY" }}
+                        </span>
+                    </button>
+                </div>
+            }
+            .into_any()
+        }
+        kind => {
+            let plugs = kind == "plugs";
+            view! {
+                <div class=if plugs { "plugs" } else { "choices" }>
+                    {sig
+                        .choices
+                        .iter()
+                        .enumerate()
+                        .map(|(i, c)| {
+                            view! {
+                                <button
+                                    type="button"
+                                    class=if plugs { "plug" } else { "choice" }
+                                    class=("pulled", move || chosen() == Some(i))
+                                    aria-pressed=move || (chosen() == Some(i)).to_string()
+                                    disabled=move || plugs && chosen().is_some()
+                                    on:click=move |_| choose(i)
+                                >
+                                    {if plugs { format!("Pull the {} plug", c.label.to_lowercase()) } else { c.label.clone() }}
+                                </button>
+                            }
+                        })
+                        .collect_view()}
+                </div>
+            }
+            .into_any()
+        }
+    };
+
+    view! {
+        <section class="panel signature" aria-labelledby="screen-title">
+            {heading(sig.title.clone())}
+            <div class="scene">{lines_view(&sig.lines)}</div>
+            <p class="prompt">{sig.prompt.as_str()}</p>
+            {choices}
+            <p class="response" class=("instant", reduce)>
+                {move || chosen().map(|c| sig.choices[c].response.clone())}
+            </p>
+            {move || good().then(|| view! { <div class="scene">{lines_view(&sig.after)}</div> })}
+            <div class="actions">
+                <button type="button" class="stamp approve" disabled=move || !good() on:click=move |_| ctx.act(|g| g.sig_continue())>
+                    "Continue"
+                </button>
+                <button type="button" class="link-btn" on:click=move |_| ctx.act(|g| g.sig_continue())>
+                    "Skip this scene"
+                </button>
+            </div>
+        </section>
+    }
+}
+
+fn kind_label(kind: &str) -> &'static str {
+    match kind {
+        "email" => "Email",
+        "table" => "Spreadsheet",
+        "chart" => "Chart",
+        _ => "Document",
+    }
+}
+
+fn item_screen(ctx: Ctx) -> impl IntoView {
+    let game = ctx.game;
+    let (d, pos, item): (usize, usize, &'static Item) = game.with_untracked(|g| (g.day, g.pos, g.item()));
+    let day = &DAYS[d];
+    let n_paras: usize = item.paras.iter().map(|p| p.len()).sum();
+    let n_rows: usize = item.rows.iter().map(|r| r.len()).sum();
+
+    let seg = move |i: usize, p: &'static Part, class: &'static str| {
+        let flagged = move || game.with(|g| g.cur().flags.get(i).copied().unwrap_or(false));
+        view! {
+            <span
+                role="button"
+                tabindex="0"
+                class=class
+                class=("marked", flagged)
+                aria-pressed=move || flagged().to_string()
+                on:click=move |_| ctx.act(move |g| g.flag(i))
+                on:keydown=move |e| {
+                    let k = e.key();
+                    if k == "Enter" || k == " " {
+                        e.prevent_default();
+                        if !e.repeat() {
+                            ctx.act(move |g| g.flag(i));
+                        }
+                    }
+                }
+            >
+                {p.text.as_str()}
+            </span>
+        }
+    };
+
+    let paras = {
+        let mut off = 0;
+        item.paras
+            .iter()
+            .map(|para| {
+                let start = off;
+                off += para.len();
+                view! {
+                    <p>
+                        {para
+                            .iter()
+                            .enumerate()
+                            .map(|(k, p)| view! { {seg(start + k, p, "seg")} " " })
+                            .collect_view()}
+                    </p>
+                }
+            })
+            .collect_view()
+    };
+
+    let table = (!item.rows.is_empty()).then(|| {
+        let mut off = n_paras;
+        view! {
+            <div class="table-wrap">
+                <table class="sheet">
+                    <caption class="sr-only">{item.title.as_str()}</caption>
+                    <thead>
+                        <tr>{item.head.iter().map(|h| view! { <th scope="col">{h.as_str()}</th> }).collect_view()}</tr>
+                    </thead>
+                    <tbody>
+                        {item
+                            .rows
+                            .iter()
+                            .map(|row| {
+                                let start = off;
+                                off += row.len();
+                                view! {
+                                    <tr>
+                                        {row
+                                            .iter()
+                                            .enumerate()
+                                            .map(|(k, p)| view! { <td>{seg(start + k, p, "seg cell")}</td> })
+                                            .collect_view()}
+                                    </tr>
+                                }
+                            })
+                            .collect_view()}
+                    </tbody>
+                </table>
+            </div>
+        }
+    });
+
+    let chart = (!item.bars.is_empty()).then(|| {
+        let start = n_paras + n_rows;
+        let max = item.bars.iter().filter_map(|b| b.value).fold(1.0, f64::max);
+        view! {
+            <p class="chart-unit">{item.unit.as_str()}</p>
+            <div class="chart" role="group" aria-label=format!("Bar chart: {}", item.title)>
+                {item
+                    .bars
+                    .iter()
+                    .enumerate()
+                    .map(|(k, b)| {
+                        let i = start + k;
+                        let flagged = move || game.with(|g| g.cur().flags.get(i).copied().unwrap_or(false));
+                        let h = b.value.unwrap_or(0.0) / max * 100.0;
+                        view! {
+                            <span
+                                role="button"
+                                tabindex="0"
+                                class="bar-btn"
+                                class=("marked", flagged)
+                                aria-pressed=move || flagged().to_string()
+                                on:click=move |_| ctx.act(move |g| g.flag(i))
+                                on:keydown=move |e| {
+                                    let key = e.key();
+                                    if key == "Enter" || key == " " {
+                                        e.prevent_default();
+                                        if !e.repeat() {
+                                            ctx.act(move |g| g.flag(i));
+                                        }
+                                    }
+                                }
+                            >
+                                <span class="bar-fill" style:height=format!("{h}%")></span>
+                                <span class="bar-text">{b.text.as_str()}</span>
+                            </span>
+                        }
+                    })
+                    .collect_view()}
+            </div>
+        }
+    });
+
+    let sum_result = RwSignal::new(None::<String>);
+    let sum_check = item.sum_check.as_ref().map(|label| {
+        let rows = &item.rows;
+        let digits = |s: &str| s.chars().filter(|c| c.is_ascii_digit()).collect::<String>().parse::<u64>().unwrap_or(0);
+        let sum: u64 = rows[..rows.len() - 1].iter().map(|r| digits(&r[1].text)).sum();
+        let claimed = &rows[rows.len() - 1][1].text;
+        let s = sum.to_string();
+        let mut grouped = String::new();
+        for (k, ch) in s.chars().enumerate() {
+            if k > 0 && (s.len() - k) % 3 == 0 {
+                grouped.push(',');
+            }
+            grouped.push(ch);
+        }
+        let msg = format!("The lines add up to ${grouped}. The total row says {claimed}.");
+        view! {
+            <div class="sum-check">
+                <button
+                    type="button"
+                    class="link-btn"
+                    on:click=move |_| {
+                        sum_result.set(Some(msg.clone()));
+                        ctx.say(msg.clone());
+                    }
+                >
+                    {label.as_str()}
+                </button>
+                <p class="sum-result">{move || sum_result.get()}</p>
+            </div>
+        }
+    });
+
+    let reference = (!item.reference.is_empty()).then(|| {
+        view! {
+            <section class="card reference" aria-labelledby="ref-title">
+                <h3 id="ref-title">{if item.reference_title.is_empty() { "Record" } else { item.reference_title.as_str() }}</h3>
+                <dl>
+                    {item
+                        .reference
+                        .iter()
+                        .map(|(k, v)| view! { <dt>{k.as_str()}</dt> <dd>{v.as_str()}</dd> })
+                        .collect_view()}
+                </dl>
+            </section>
+        }
+    });
+
+    let pip_worried = move || game.with(|g| g.item().traps.iter().any(|t| t.sorry == g.pip));
+    let hint = move || {
+        game.with(|g| {
+            if g.cur().hint {
+                view! { <p class="hint"><strong>"Frond's hint: "</strong>{item.hint.as_str()}</p> }.into_any()
+            } else if g.settings.confident {
+                view! { <p class="small">"Confident Pip mode: Frond keeps quiet."</p> }.into_any()
+            } else {
+                view! {
+                    <p class="small">
+                        "Frond grows a leaf for every problem you catch, and gives a hint after 2 marks on things that are fine."
+                    </p>
+                }
+                .into_any()
+            }
+        })
+    };
+
+    let marks = move || {
+        game.with(|g| {
+            let n = g.cur().flags.iter().filter(|f| **f).count();
+            match n {
+                0 => "No red pen marks yet.".to_string(),
+                1 => "1 red pen mark.".to_string(),
+                n => format!("{n} red pen marks."),
+            }
+        })
+    };
+
+    view! {
+        <div class="desk">
+            <article class=format!("paper kind-{}", item.kind) aria-labelledby="screen-title">
+                {heading(item.title.clone())}
+                <ul class="meta-list">
+                    <li>{format!("{}, item {} of {}", kind_label(&item.kind), pos + 1, day.items.len())}</li>
+                    {(!item.meta.is_empty()).then(|| item.meta.split(" \u{b7} ").map(|m| view! { <li>{m}</li> }).collect_view())}
+                </ul>
+                <p class="instructions">"Mark anything wrong with the red pen (click, or Enter or Space). Then stamp it."</p>
+                <div class="work">
+                    {chart}
+                    {table}
+                    <div class="text">{paras}</div>
+                    {sum_check}
+                </div>
+                <div class="stamps" role="group" aria-label="Stamp the draft">
+                    <button type="button" class="stamp approve" aria-keyshortcuts="A" on:click=move |_| ctx.act(|g| g.approve())>
+                        "Approve " <kbd>"A"</kbd>
+                    </button>
+                    <button type="button" class="stamp send-back" aria-keyshortcuts="S" on:click=move |_| ctx.act(|g| g.send_back())>
+                        "Send back " <kbd>"S"</kbd>
+                    </button>
+                </div>
+                <p class="small">{marks}</p>
+                <button type="button" class="link-btn" on:click=move |_| ctx.act(|g| g.skip_item())>
+                    "Skip this item (problems left in it count as missed)"
+                </button>
+            </article>
+            <aside class="side" aria-label="Pip, the record and Frond">
+                <section class="card pip-card" aria-labelledby="pip-title">
+                    <h3 id="pip-title">"Pip says"</h3>
+                    <div class="pip-row">
+                        {move || view! { <Pip size=64 worried=pip_worried() /> }}
+                        <p class="bubble">{move || game.with(|g| g.pip.clone())}</p>
+                    </div>
+                </section>
+                {reference}
+                <section class="card frond-card" aria-labelledby="frond-title">
+                    <h3 id="frond-title">"Frond"</h3>
+                    {frond(ctx)}
+                    {hint}
+                </section>
+            </aside>
+        </div>
+    }
+}
+
+fn comic_screen(ctx: Ctx) -> impl IntoView {
+    let (d, item, t) = ctx.game.with_untracked(|g| (g.day, g.item(), g.comic_trap));
+    let trap = &item.traps[t];
+    let third = if d == 3 {
+        view! { <Walt size=90 /> }.into_any()
+    } else {
+        view! { <Marisol size=90 worried=true /> }.into_any()
+    };
+    view! {
+        <section class="panel comic-screen" aria-labelledby="screen-title">
+            {heading(format!("What went wrong: {}", trap.name))}
+            <p class="lede">"You approved it. Here's what happens next."</p>
+            <div class="comic">
+                <figure class="panel-1">
+                    <Pip size=90 />
+                    <figcaption>{trap.comic[0].as_str()}</figcaption>
+                </figure>
+                <figure class="panel-2">
+                    <Envelope />
+                    <figcaption>{trap.comic[1].as_str()}</figcaption>
+                </figure>
+                <figure class="panel-3">
+                    {third}
+                    <figcaption>{trap.comic[2].as_str()}</figcaption>
+                </figure>
+            </div>
+            <p class="fix">
+                <strong>"What should happen instead: "</strong>
+                {trap.fix.as_str()}
+            </p>
+            <p class="small">
+                "Rewind to fix the draft. Problems you approved now score 0, and Frond droops a little. Frond never dies."
+            </p>
+            <div class="actions">
+                <button type="button" class="stamp approve" on:click=move |_| ctx.act(|g| g.rewind())>
+                    "Rewind"
+                </button>
+            </div>
+        </section>
+    }
+}
+
+fn trap_outcome(points: u32, found: bool, missed: bool) -> (&'static str, &'static str) {
+    match (found, missed, points) {
+        (true, false, p) if p == POINTS => ("hit", "Caught, +10"),
+        (true, false, p) if p == HINT_POINTS => ("hit", "Caught after a hint, +5"),
+        (true, true, _) => ("miss", "Approved, then fixed, +0"),
+        _ => ("miss", "Missed, +0"),
+    }
+}
+
+fn badge_view(name: &str, earned: bool) -> impl IntoView {
+    let label = if earned { format!("{name} badge earned") } else { format!("{name} badge, not earned this time") };
+    view! {
+        <div class="badge" class=("earned", earned)>
+            <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+                <circle cx="20" cy="20" r="17" fill=if earned { "#e3b23c" } else { "#e6e1d4" } stroke="#23332A" stroke-width="2" />
+                <path d="M20 30 C19 24 21 16 19 9 M20 24 L14 20 M20 20 L26 16 M20 16 L15 13" stroke="#23332A" stroke-width="1.8" fill="none" />
+            </svg>
+            <span>{label}</span>
+        </div>
+    }
+}
+
+fn review_screen(ctx: Ctx) -> impl IntoView {
+    let g = ctx.game.get_untracked();
+    let d = g.day;
+    let day = &DAYS[d];
+    let s = g.day_stats(d);
+    let earned = g.badge_earned(d);
+    let rows = g.order[d]
+        .iter()
+        .flat_map(|&i| {
+            let item = &day.items[i];
+            let st = g.items[d][i].clone();
+            item.traps
+                .iter()
+                .zip(st.traps)
+                .map(|(t, ts)| {
+                    let (class, label) = trap_outcome(ts.points, ts.found, ts.missed);
+                    view! {
+                        <li class=class>
+                            <strong>{label} ": " {t.name.as_str()}</strong>
+                            <span class="fix-line">{t.fix.as_str()}</span>
+                        </li>
+                    }
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect_view();
+    let next_label = if d + 1 < DAYS.len() {
+        format!("Next: {} morning", DAYS[d + 1].name)
+    } else {
+        "Friday, 5 pm: Marisol wants a word".to_string()
+    };
+    let prompt = day.prompt.clone();
+    view! {
+        <section class="panel review" aria-labelledby="screen-title">
+            {heading(format!("{} review", day.name))}
+            <p class="big">
+                {format!("You caught {} of {} problems before approving. Points today: {}.", s.caught, s.total, s.points)}
+            </p>
+            <ul class="trap-list">{rows}</ul>
+            {badge_view(&day.badge, earned)}
+            {(!earned).then(|| view! { <p class="small">"Badges go to days where no problem got through an approval."</p> })}
+            <section class="card real" aria-labelledby="real-title">
+                <h3 id="real-title">"Do it for real"</h3>
+                <p>"Paste this into any AI assistant along with your own files. Then check its answer the way you checked Pip's."</p>
+                <blockquote class="prompt-text">{day.prompt.as_str()}</blockquote>
+                <button
+                    type="button"
+                    class="link-btn"
+                    on:click=move |_| {
+                        copy_text(&prompt);
+                        ctx.say("Prompt copied to your clipboard.");
+                    }
+                >
+                    "Copy prompt"
+                </button>
+            </section>
+            <div class="actions">
+                <button
+                    type="button"
+                    class="stamp approve"
+                    on:click=move |_| {
+                        ctx.act(|g| {
+                            g.review_next();
+                            if g.stage == Stage::Morning {
+                                format!("{} morning. An email from Marisol.", DAYS[g.day].name)
+                            } else {
+                                "Friday, 5 pm, in Marisol's office.".into()
+                            }
+                        })
+                    }
+                >
+                    {next_label}
+                </button>
+            </div>
+        </section>
+    }
+}
+
+fn review_letter(g: &Game) -> Vec<String> {
+    let total = total_traps();
+    let caught = g.caught();
+    let opening = if caught * 10 >= total * 9 {
+        "This was an exceptional first week. Almost nothing got past you, and Pip has started asking \"what would the coordinator check?\" before saying \"Done!\"."
+    } else if caught * 3 >= total * 2 {
+        "This was a strong first week. You caught most of what mattered, and when something slipped through, you rewound and fixed it."
+    } else if caught * 3 >= total {
+        "This was a real first week: some good catches and some things that got out the door. That's how everyone learns this job, me included."
+    } else {
+        "This week was hard, and Pip moved fast. The good news: every problem you missed is now one you'll recognise next time."
+    };
+    let mut out = vec![
+        opening.to_string(),
+        format!("You caught {caught} of {total} problems before approval, for {} of {} points.", g.score(), total as u32 * POINTS),
+    ];
+    for (d, day) in DAYS.iter().enumerate() {
+        let s = g.day_stats(d);
+        out.push(format!(
+            "{} ({}): {} of {} caught{}.",
+            day.name,
+            day.title,
+            s.caught,
+            s.total,
+            if g.badge_earned(d) { ", badge earned" } else { "" }
+        ));
+    }
+    let missed: Vec<String> = DAYS
+        .iter()
+        .enumerate()
+        .flat_map(|(d, day)| {
+            day.items.iter().enumerate().flat_map(move |(i, item)| {
+                item.traps.iter().enumerate().filter_map(move |(t, trap)| {
+                    let ts = &g.items[d][i].traps[t];
+                    (ts.missed || !ts.found).then(|| format!("{}: {}", trap.name, trap.fix))
+                })
+            })
+        })
+        .collect();
+    if missed.is_empty() {
+        out.push("To practise: nothing from this week. Teach someone else what you did.".into());
+    } else {
+        out.push(format!("To practise ({} item{}):", missed.len(), if missed.len() == 1 { "" } else { "s" }));
+        out.extend(missed);
+    }
+    out.push("Pip has asked to keep working with you. I said yes. Marisol 🌿".into());
+    out
+}
+
+fn finale_screen(ctx: Ctx) -> impl IntoView {
+    let g = ctx.game.get_untracked();
+    let fri = &DAYS[DAYS.len() - 1];
+    let letter = review_letter(&g);
+    view! {
+        <section class="panel finale" aria-labelledby="screen-title">
+            {heading("One more thing".into())}
+            <p class="lede">"Friday, 5 pm, in Marisol's office."</p>
+            <div class="scene">{lines_view(&fri.finale)}</div>
+            <section class="card letter" aria-labelledby="letter-title">
+                <h3 id="letter-title">"Your performance review"</h3>
+                {letter.into_iter().map(|p| view! { <p>{p}</p> }).collect_view()}
+            </section>
+            <div class="actions">
+                <button
+                    type="button"
+                    class="stamp approve"
+                    on:click=move |_| {
+                        ctx.act(|g| {
+                            g.stage = Stage::Card;
+                            "Your Employee of the Week card.".into()
+                        })
+                    }
+                >
+                    "See your Employee of the Week card"
+                </button>
+            </div>
+        </section>
+    }
+}
+
+fn fern_size(g: &Game) -> &'static str {
+    let (c, t) = (g.caught(), total_traps());
+    if g.gold_pot() {
+        "A full fern in a gold pot"
+    } else if c * 3 >= t {
+        "A healthy young fern"
+    } else {
+        "A brave little sprout"
+    }
+}
+
+fn pip_quote(g: &Game) -> &'static str {
+    let q = &EXTRAS.quotes;
+    q[(g.score() as usize / 10 + g.missed()) % q.len()].as_str()
+}
+
+fn card_text(g: &Game) -> String {
+    let badges: Vec<&str> = (0..DAYS.len()).filter(|&d| g.badge_earned(d)).map(|d| DAYS[d].badge.as_str()).collect();
+    format!(
+        "Employee of the Week at Fernway\nScore: {} of {}\nProblems caught: {} of {}\nFrond: {}\nBadges: {}\nPip says: \"{}\"\nA Week at Fernway, a game about checking AI work.",
+        g.score(),
+        total_traps() as u32 * POINTS,
+        g.caught(),
+        total_traps(),
+        fern_size(g),
+        if badges.is_empty() { "none yet".to_string() } else { badges.join(", ") },
+        pip_quote(g)
+    )
+}
+
+fn download_card(g: &Game) -> Result<(), wasm_bindgen::JsValue> {
+    use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement, HtmlElement};
+    let doc = document();
+    let canvas: HtmlCanvasElement = doc.create_element("canvas")?.dyn_into()?;
+    canvas.set_width(1200);
+    canvas.set_height(675);
+    let cx: CanvasRenderingContext2d = canvas.get_context("2d")?.ok_or("no 2d context")?.dyn_into()?;
+    cx.set_fill_style_str("#f7f1e3");
+    cx.fill_rect(0.0, 0.0, 1200.0, 675.0);
+    cx.set_fill_style_str("#ffffff");
+    cx.fill_rect(40.0, 40.0, 1120.0, 595.0);
+    cx.set_stroke_style_str("#23332A");
+    cx.set_line_width(4.0);
+    cx.stroke_rect(40.0, 40.0, 1120.0, 595.0);
+    // Frond: pot, stem and one leaf per catch.
+    cx.set_fill_style_str(if g.gold_pot() { "#e3b23c" } else { "#b86b45" });
+    cx.fill_rect(150.0, 470.0, 140.0, 120.0);
+    cx.stroke_rect(150.0, 470.0, 140.0, 120.0);
+    let leaves = g.caught().min(36);
+    cx.set_stroke_style_str("#2d5a3d");
+    cx.begin_path();
+    cx.move_to(220.0, 470.0);
+    cx.line_to(220.0, 450.0 - 11.0 * (leaves / 2) as f64);
+    cx.stroke();
+    cx.set_fill_style_str("#3f7a52");
+    for k in 0..leaves {
+        let side = if k % 2 == 0 { -1.0 } else { 1.0 };
+        let y = 455.0 - (k / 2) as f64 * 11.0;
+        cx.begin_path();
+        cx.ellipse(220.0 + side * 26.0, y, 28.0, 7.0, side * 0.45, 0.0, std::f64::consts::TAU)?;
+        cx.fill();
+    }
+    cx.set_fill_style_str("#2d5a3d");
+    cx.set_font("bold 60px Georgia, serif");
+    cx.fill_text("Employee of the Week", 360.0, 150.0)?;
+    cx.set_fill_style_str("#23332A");
+    cx.set_font("30px Georgia, serif");
+    for (k, line) in card_text(g).lines().skip(1).enumerate() {
+        cx.fill_text(line, 360.0, 230.0 + k as f64 * 56.0)?;
+    }
+    let url = canvas.to_data_url()?;
+    let a: HtmlElement = doc.create_element("a")?.dyn_into()?;
+    a.set_attribute("href", &url)?;
+    a.set_attribute("download", "fernway-employee-of-the-week.png")?;
+    doc.body().ok_or("no body")?.append_child(&a)?;
+    a.click();
+    a.remove();
+    Ok(())
+}
+
+fn card_screen(ctx: Ctx) -> impl IntoView {
+    let game = ctx.game;
+    let g = game.get_untracked();
+    let badges = (0..DAYS.len()).map(|d| badge_view(&DAYS[d].badge, g.badge_earned(d))).collect_view();
+    let text = card_text(&g);
+    let text_copy = text.clone();
+    view! {
+        <section class="panel card-screen" aria-labelledby="screen-title">
+            {heading("Employee of the Week".into())}
+            <div class="eow" role="group" aria-label="Employee of the Week card">
+                <div class="eow-fern">{frond(ctx)}</div>
+                <div class="eow-body">
+                    <p class="eow-role">"Program coordinator, Fernway"</p>
+                    <p class="big">{format!("{} of {} points", g.score(), total_traps() as u32 * POINTS)}</p>
+                    <p>{format!("Problems caught: {} of {}", g.caught(), total_traps())}</p>
+                    <p>{format!("Frond: {}", fern_size(&g))}</p>
+                    <div class="badges">{badges}</div>
+                    <blockquote class="quote">
+                        <Pip size=48 />
+                        <p>"Pip says: \u{201c}" {pip_quote(&g)} "\u{201d}"</p>
+                    </blockquote>
+                </div>
+            </div>
+            <div class="actions">
+                <button
+                    type="button"
+                    class="stamp approve"
+                    on:click=move |_| {
+                        let ok = game.with_untracked(download_card).is_ok();
+                        ctx.say(if ok { "Card image downloaded." } else { "Sorry, the card image couldn't be made in this browser. Try Copy text." });
+                    }
+                >
+                    "Download card"
+                </button>
+                <button
+                    type="button"
+                    class="stamp ghost"
+                    on:click=move |_| {
+                        copy_text(&text_copy);
+                        ctx.say("Card text copied to your clipboard.");
+                    }
+                >
+                    "Copy text"
+                </button>
+                <button
+                    type="button"
+                    class="stamp ghost"
+                    on:click=move |_| {
+                        ctx.act(|g| {
+                            *g = Game::new(g.plays + 1, g.settings.clone(), shuffle);
+                            g.stage = Stage::Morning;
+                            "A new week. The items come in a new order. Turn on Confident Pip in Settings for no hints.".into()
+                        })
+                    }
+                >
+                    "Play the week again"
+                </button>
+            </div>
+            <p class="small">"The card has no personal data. Copy text gives:"</p>
+            <pre class="card-text">{text}</pre>
+        </section>
+    }
+}

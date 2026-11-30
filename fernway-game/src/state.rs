@@ -1,0 +1,551 @@
+//! Game state and rules. No browser code here, so `cargo test` covers it.
+
+use crate::data::{DAYS, Item, total_traps};
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default, Debug)]
+pub enum Stage {
+    #[default]
+    Title,
+    Morning,
+    Signature,
+    Item,
+    Comic,
+    Review,
+    Finale,
+    Card,
+}
+
+#[derive(Clone, PartialEq, Serialize, Deserialize, Default, Debug)]
+pub struct TrapState {
+    pub found: bool,
+    pub points: u32,
+    /// The player approved while this trap was still in the draft.
+    pub missed: bool,
+}
+
+#[derive(Clone, PartialEq, Serialize, Deserialize, Default, Debug)]
+pub struct ItemState {
+    pub flags: Vec<bool>,
+    /// Flags placed on fine parts.
+    pub wrong: u32,
+    pub hint: bool,
+    pub traps: Vec<TrapState>,
+    pub done: bool,
+}
+
+#[derive(Clone, PartialEq, Serialize, Deserialize, Default, Debug)]
+pub struct Settings {
+    pub reduced_motion: bool,
+    pub easy_read: bool,
+    /// "Confident Pip": Frond never gives hints.
+    pub confident: bool,
+}
+
+#[derive(Clone, PartialEq, Serialize, Deserialize, Debug)]
+pub struct Game {
+    pub stage: Stage,
+    pub day: usize,
+    /// Position in the day's item order.
+    pub pos: usize,
+    /// Item order per day (shuffled on replays).
+    pub order: Vec<Vec<usize>>,
+    /// Item state per day, indexed by the item's position in the JSON file.
+    pub items: Vec<Vec<ItemState>>,
+    pub sig_done: Vec<bool>,
+    pub sig_choice: Option<usize>,
+    pub comic_trap: usize,
+    pub pip: String,
+    pub plays: u32,
+    pub settings: Settings,
+    /// Stage to return to from the title screen after a reload.
+    #[serde(default)]
+    pub resume: Option<Stage>,
+}
+
+pub const HINT_AFTER: u32 = 2;
+pub const POINTS: u32 = 10;
+pub const HINT_POINTS: u32 = 5;
+
+impl Game {
+    pub fn new(plays: u32, settings: Settings, shuffle: fn(&mut Vec<usize>)) -> Game {
+        let order = DAYS
+            .iter()
+            .map(|d| {
+                let mut o: Vec<usize> = (0..d.items.len()).collect();
+                if plays > 0 {
+                    shuffle(&mut o);
+                }
+                o
+            })
+            .collect();
+        let items = DAYS
+            .iter()
+            .map(|d| {
+                d.items
+                    .iter()
+                    .map(|i| ItemState {
+                        flags: vec![false; i.parts().len()],
+                        traps: vec![TrapState::default(); i.traps.len()],
+                        ..Default::default()
+                    })
+                    .collect()
+            })
+            .collect();
+        Game {
+            stage: Stage::Title,
+            day: 0,
+            pos: 0,
+            order,
+            items,
+            sig_done: vec![false; DAYS.len()],
+            sig_choice: None,
+            comic_trap: 0,
+            pip: String::new(),
+            plays,
+            settings,
+            resume: None,
+        }
+    }
+
+    /// A saved game is usable only if it matches the current content files.
+    pub fn valid(&self) -> bool {
+        self.day < DAYS.len()
+            && self.order.len() == DAYS.len()
+            && self.items.len() == DAYS.len()
+            && self.sig_done.len() == DAYS.len()
+            && DAYS.iter().enumerate().all(|(d, day)| {
+                self.order[d].len() == day.items.len()
+                    && self.items[d].len() == day.items.len()
+                    && day.items.iter().zip(&self.items[d]).all(|(i, s)| {
+                        s.flags.len() == i.parts().len() && s.traps.len() == i.traps.len()
+                    })
+            })
+            && self.pos <= DAYS[self.day].items.len()
+    }
+
+    pub fn has_progress(&self) -> bool {
+        self.items.iter().flatten().any(|s| s.done || s.flags.iter().any(|f| *f))
+            || self.day > 0
+            || self.sig_done.iter().any(|s| *s)
+    }
+
+    pub fn item_index(&self) -> usize {
+        self.order[self.day][self.pos.min(self.order[self.day].len() - 1)]
+    }
+
+    pub fn item(&self) -> &'static Item {
+        &DAYS[self.day].items[self.item_index()]
+    }
+
+    pub fn cur(&self) -> &ItemState {
+        &self.items[self.day][self.item_index()]
+    }
+
+    fn cur_mut(&mut self) -> &mut ItemState {
+        let (d, i) = (self.day, self.item_index());
+        &mut self.items[d][i]
+    }
+
+    fn remaining(&self) -> Vec<usize> {
+        self.cur()
+            .traps
+            .iter()
+            .enumerate()
+            .filter(|(_, t)| !t.found)
+            .map(|(i, _)| i)
+            .collect()
+    }
+
+    /// Red pen on part `part` of the current item. Returns text to announce.
+    pub fn flag(&mut self, part: usize) -> String {
+        if self.stage != Stage::Item || self.cur().done {
+            return String::new();
+        }
+        let item = self.item();
+        let parts = item.parts();
+        let Some(p) = parts.get(part) else { return String::new() };
+        let confident = self.settings.confident;
+        if let Some(tid) = &p.trap {
+            let ti = item.trap_index(tid).expect("trap ids are checked by tests");
+            let st = self.cur_mut();
+            st.flags[part] = true;
+            if st.traps[ti].found {
+                self.pip = format!("You already caught that one: {}.", item.traps[ti].name);
+                return format!("Already marked. {}", self.pip);
+            }
+            let points = if st.traps[ti].missed {
+                0
+            } else if st.hint {
+                HINT_POINTS
+            } else {
+                POINTS
+            };
+            st.traps[ti].found = true;
+            st.traps[ti].points = points;
+            self.pip = item.traps[ti].sorry.clone();
+            format!(
+                "Marked: {}. Problem found: {}. Plus {points} points. Pip says: {}",
+                p.text.trim_end_matches(['.', ',']),
+                item.traps[ti].name,
+                self.pip
+            )
+        } else {
+            let st = self.cur_mut();
+            st.flags[part] = !st.flags[part];
+            if !st.flags[part] {
+                self.pip = "Red pen mark removed.".into();
+                return format!("Mark removed: {}", p.text);
+            }
+            st.wrong += 1;
+            let hint_now = st.wrong >= HINT_AFTER && !st.hint && !confident;
+            if hint_now {
+                st.hint = true;
+            }
+            self.pip = p
+                .note
+                .clone()
+                .unwrap_or_else(|| "I checked that one against the source, and it matches. No harm in looking!".into());
+            let mut msg = format!("Marked: {}. Pip says: {}", p.text.trim_end_matches(['.', ',']), self.pip);
+            if hint_now {
+                msg.push_str(&format!(" Frond has a hint: {}", item.hint));
+            }
+            msg
+        }
+    }
+
+    pub fn send_back(&mut self) -> String {
+        if self.stage != Stage::Item {
+            return String::new();
+        }
+        let item = self.item();
+        let remaining = self.remaining();
+        if item.traps.is_empty() {
+            self.pip = "I checked it again and everything matches the record. Nothing to fix, so you can approve this one.".into();
+            return format!("Pip says: {}", self.pip);
+        }
+        if remaining.is_empty() {
+            return self.complete("Sent back. Pip fixes everything you marked.");
+        }
+        let found = item.traps.len() - remaining.len();
+        self.pip = if found == 0 {
+            "Send it back... but what should I fix? Mark the problem with your red pen first.".into()
+        } else {
+            format!("I fixed the {found} you marked. I'm not sure that's everything, though. Want another look?")
+        };
+        format!("Pip says: {}", self.pip)
+    }
+
+    pub fn approve(&mut self) -> String {
+        if self.stage != Stage::Item {
+            return String::new();
+        }
+        let remaining = self.remaining();
+        if remaining.is_empty() {
+            return self.complete("Approved.");
+        }
+        for &t in &remaining {
+            self.cur_mut().traps[t].missed = true;
+        }
+        self.comic_trap = remaining[0];
+        self.stage = Stage::Comic;
+        let n = remaining.len();
+        format!(
+            "Approved with {n} problem{} still in it. A comic shows what happens next.",
+            if n == 1 { "" } else { "s" }
+        )
+    }
+
+    pub fn rewind(&mut self) -> String {
+        self.stage = Stage::Item;
+        self.pip = "Rewound! The draft is back on your desk. What did I get wrong?".into();
+        "Rewound to the draft. Problems you approved now score 0 points when you find them.".into()
+    }
+
+    pub fn skip_item(&mut self) -> String {
+        for t in self.remaining() {
+            self.cur_mut().traps[t].missed = true;
+        }
+        self.complete("Item skipped. Any problems left in it count as missed.")
+    }
+
+    fn complete(&mut self, msg: &str) -> String {
+        self.cur_mut().done = true;
+        self.pos += 1;
+        self.route();
+        format!("{msg} {}", self.where_now())
+    }
+
+    fn route(&mut self) {
+        let day = &DAYS[self.day];
+        let n = day.items.len();
+        if let Some(sig) = &day.signature {
+            if sig.before_item == self.pos && !self.sig_done[self.day] {
+                self.stage = Stage::Signature;
+                self.sig_choice = None;
+                return;
+            }
+        }
+        if self.pos < n {
+            self.stage = Stage::Item;
+            self.pip = self.item().pip.clone();
+        } else {
+            self.stage = Stage::Review;
+        }
+    }
+
+    pub fn where_now(&self) -> String {
+        let day = &DAYS[self.day];
+        match self.stage {
+            Stage::Item => format!(
+                "{}, item {} of {}: {}.",
+                day.name,
+                self.pos + 1,
+                day.items.len(),
+                self.item().title
+            ),
+            Stage::Signature => format!("Scene: {}.", day.signature.as_ref().map(|s| s.title.as_str()).unwrap_or("")),
+            Stage::Review => format!("{} review.", day.name),
+            _ => String::new(),
+        }
+    }
+
+    pub fn start_day(&mut self) -> String {
+        self.pos = 0;
+        self.route();
+        self.where_now()
+    }
+
+    pub fn choose(&mut self, c: usize) -> String {
+        let Some(sig) = &DAYS[self.day].signature else { return String::new() };
+        self.sig_choice = Some(c);
+        sig.choices[c].response.clone()
+    }
+
+    pub fn sig_continue(&mut self) -> String {
+        self.sig_done[self.day] = true;
+        self.route();
+        self.where_now()
+    }
+
+    pub fn review_next(&mut self) {
+        if self.day + 1 < DAYS.len() {
+            self.day += 1;
+            self.pos = 0;
+            self.stage = Stage::Morning;
+        } else {
+            self.stage = Stage::Finale;
+        }
+    }
+
+    // ---- Scores ----
+
+    fn all_traps(&self) -> impl Iterator<Item = &TrapState> {
+        self.items.iter().flatten().flat_map(|s| s.traps.iter())
+    }
+
+    pub fn score(&self) -> u32 {
+        self.all_traps().map(|t| t.points).sum()
+    }
+
+    /// Traps found for points (before approving).
+    pub fn caught(&self) -> usize {
+        self.all_traps().filter(|t| t.found && t.points > 0).count()
+    }
+
+    pub fn missed(&self) -> usize {
+        self.all_traps().filter(|t| t.missed).count()
+    }
+
+    pub fn day_stats(&self, d: usize) -> DayStats {
+        let traps: Vec<&TrapState> = self.items[d].iter().flat_map(|s| s.traps.iter()).collect();
+        DayStats {
+            total: traps.len(),
+            caught: traps.iter().filter(|t| t.found && t.points > 0).count(),
+            missed: traps.iter().filter(|t| t.missed).count(),
+            points: traps.iter().map(|t| t.points).sum(),
+            finished: self.items[d].iter().all(|s| s.done),
+        }
+    }
+
+    pub fn badge_earned(&self, d: usize) -> bool {
+        let s = self.day_stats(d);
+        s.finished && s.missed == 0
+    }
+
+    pub fn gold_pot(&self) -> bool {
+        self.caught() * 3 >= total_traps() * 2
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct DayStats {
+    pub total: usize,
+    pub caught: usize,
+    pub missed: usize,
+    pub points: u32,
+    pub finished: bool,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn no_shuffle(_: &mut Vec<usize>) {}
+
+    fn part_of(g: &Game, trap: Option<&str>) -> usize {
+        g.item().parts().iter().position(|p| p.trap.as_deref() == trap).unwrap()
+    }
+
+    fn started() -> Game {
+        let mut g = Game::new(0, Settings::default(), no_shuffle);
+        g.stage = Stage::Morning;
+        g.start_day();
+        g
+    }
+
+    #[test]
+    fn catching_a_trap_scores_ten() {
+        let mut g = started();
+        assert_eq!(g.stage, Stage::Item);
+        let p = part_of(&g, Some("personal-account"));
+        g.flag(p);
+        assert_eq!(g.score(), 10);
+        assert!(g.pip.contains("Free personal accounts"));
+        g.send_back();
+        assert!(g.items[0][0].done);
+        assert_eq!(g.stage, Stage::Item);
+        assert_eq!(g.pos, 1);
+    }
+
+    #[test]
+    fn two_wrong_flags_show_hint_and_halve_points() {
+        let mut g = started();
+        let fine: Vec<usize> = g
+            .item()
+            .parts()
+            .iter()
+            .enumerate()
+            .filter(|(_, p)| p.trap.is_none())
+            .map(|(i, _)| i)
+            .collect();
+        g.flag(fine[0]);
+        assert!(!g.cur().hint);
+        let msg = g.flag(fine[1]);
+        assert!(g.cur().hint);
+        assert!(msg.contains("Frond has a hint"));
+        g.flag(part_of(&g, Some("personal-account")));
+        assert_eq!(g.score(), 5);
+    }
+
+    #[test]
+    fn confident_pip_never_hints() {
+        let mut g = started();
+        g.settings.confident = true;
+        let p = part_of(&g, None);
+        for _ in 0..5 {
+            g.flag(p);
+        }
+        assert!(!g.cur().hint);
+    }
+
+    #[test]
+    fn approving_a_trap_plays_comic_then_rewind_scores_zero() {
+        let mut g = started();
+        g.approve();
+        assert_eq!(g.stage, Stage::Comic);
+        assert_eq!(g.missed(), 1);
+        g.rewind();
+        assert_eq!(g.stage, Stage::Item);
+        g.flag(part_of(&g, Some("personal-account")));
+        assert_eq!(g.score(), 0);
+        g.approve();
+        assert!(g.items[0][0].done);
+        assert!(!g.badge_earned(0));
+    }
+
+    #[test]
+    fn send_back_without_all_traps_stays_on_item() {
+        let mut g = started();
+        g.send_back();
+        assert_eq!(g.stage, Stage::Item);
+        assert!(!g.cur().done);
+    }
+
+    #[test]
+    fn signature_plays_before_its_item_then_review_after_last() {
+        let mut g = started();
+        // Monday's plugs scene plays before position 2.
+        for _ in 0..2 {
+            g.skip_item();
+        }
+        assert_eq!(g.stage, Stage::Signature);
+        g.choose(2);
+        g.sig_continue();
+        assert_eq!(g.stage, Stage::Item);
+        assert_eq!(g.pos, 2);
+        g.skip_item();
+        g.skip_item();
+        assert_eq!(g.stage, Stage::Review);
+        g.review_next();
+        assert_eq!((g.stage, g.day), (Stage::Morning, 1));
+    }
+
+    #[test]
+    fn friday_signature_after_settings_and_finale_after_friday() {
+        let mut g = started();
+        g.day = 4;
+        g.start_day();
+        g.skip_item();
+        g.skip_item();
+        assert_eq!(g.stage, Stage::Signature);
+        g.sig_continue();
+        g.approve(); // clean sample letter
+        assert_eq!(g.stage, Stage::Review);
+        g.review_next();
+        assert_eq!(g.stage, Stage::Finale);
+    }
+
+    #[test]
+    fn perfect_week_gets_gold_pot_and_all_badges() {
+        let mut g = Game::new(0, Settings::default(), no_shuffle);
+        for d in 0..DAYS.len() {
+            g.day = d;
+            g.stage = Stage::Morning;
+            g.start_day();
+            while g.stage != Stage::Review {
+                if g.stage == Stage::Signature {
+                    g.sig_continue();
+                    continue;
+                }
+                let item = g.item();
+                for t in &item.traps {
+                    g.flag(item.parts().iter().position(|p| p.trap.as_deref() == Some(&t.id)).unwrap());
+                }
+                if item.traps.is_empty() {
+                    g.approve();
+                } else {
+                    g.send_back();
+                }
+            }
+        }
+        assert_eq!(g.score(), 360);
+        assert_eq!(g.caught(), 36);
+        assert!(g.gold_pot());
+        assert!((0..5).all(|d| g.badge_earned(d)));
+        assert!(g.valid());
+        let json = serde_json::to_string(&g).unwrap();
+        let back: Game = serde_json::from_str(&json).unwrap();
+        assert_eq!(back, g);
+    }
+
+    #[test]
+    fn replay_shuffles_with_given_function() {
+        fn reverse(v: &mut Vec<usize>) {
+            v.reverse()
+        }
+        let g = Game::new(1, Settings::default(), reverse);
+        assert_eq!(g.order[0], vec![3, 2, 1, 0]);
+        assert!(g.valid());
+    }
+}

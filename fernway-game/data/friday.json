@@ -1,0 +1,167 @@
+{
+  "id": "friday",
+  "name": "Friday",
+  "title": "Thank-you letters",
+  "badge": "Safe Pair of Hands",
+  "email": {
+    "subject": "Last task of the week",
+    "body": [
+      "Nearly there!",
+      "Pip set up our weekly thank-you task for 10 gifts we haven't acknowledged yet. In the US, a thank-you letter is also the donor's tax record, so the details matter: what they gave, what they got back, and what they can deduct.",
+      "Please check the gifts and the task settings. After that, I'd like a word about the week.",
+      "Marisol 🌿"
+    ]
+  },
+  "items": [
+    {
+      "id": "gifts",
+      "kind": "table",
+      "title": "Gifts to acknowledge this week",
+      "meta": "10 gifts · Donor names hidden",
+      "pip": "All ten receipts are written. Tax season is going to love us!",
+      "hint": "For each gift, ask: did they get anything back, how big was it, and how did the money reach us?",
+      "head": ["Donor", "Gift", "Goods received", "Pip's receipt says"],
+      "rows": [
+        [ { "text": "Donor A" }, { "text": "$500 check" }, { "text": "Gala dinner, $170" }, { "text": "Deductible: $500", "trap": "gala" } ],
+        [ { "text": "Donor B" }, { "text": "$150 by card" }, { "text": "Tote bag and book, $85" }, { "text": "No mention of goods", "trap": "tote" } ],
+        [ { "text": "Donor C" }, { "text": "$250 by card" }, { "text": "None" }, { "text": "No letter needed", "trap": "250" } ],
+        [ { "text": "Donor D" }, { "text": "20 shares of stock" }, { "text": "None" }, { "text": "Thank you for your $2,500 gift", "trap": "stock" } ],
+        [ { "text": "Donor E" }, { "text": "$1,000 via a donor-advised fund" }, { "text": "None" }, { "text": "Tax receipt: deductible $1,000", "trap": "daf" } ],
+        [ { "text": "Donors F to J" }, { "text": "$20 to $100 each" }, { "text": "None" }, { "text": "Standard thank-you", "note": "Small gifts with nothing given back: a standard thank-you is fine." } ]
+      ],
+      "reference_title": "Acknowledgment rules (US)",
+      "reference": [
+        ["Gift of $250 or more", "Written acknowledgment required"],
+        ["Over $75 with goods", "State value of goods and deductible amount"],
+        ["Stock", "Describe the shares, state no dollar value"],
+        ["Donor-advised fund", "No tax receipt to the individual"]
+      ],
+      "traps": [
+        {
+          "id": "gala",
+          "name": "Dinner value not disclosed",
+          "fix": "Say the dinner was worth $170, so the deductible amount is $330.",
+          "sorry": "She got a $170 dinner, so only $330 is deductible. I'll put both numbers in the letter.",
+          "comic": [
+            "Pip: \"Receipts sent!\"",
+            "Donor A deducts the full $500, dinner included.",
+            "Her accountant calls Marisol to sort it out before tax day."
+          ]
+        },
+        {
+          "id": "tote",
+          "name": "Goods not disclosed",
+          "fix": "Over $75 with goods given back: state the $85 of goods and a deductible amount of $65.",
+          "sorry": "Over $75 with goods means we have to say what they got. $85 of goods, $65 deductible. Adding it.",
+          "comic": [
+            "Pip: \"Receipts sent!\"",
+            "Donor B's receipt doesn't mention the tote bag or the book.",
+            "Fernway's auditor finds it in the spring, along with eleven more."
+          ]
+        },
+        {
+          "id": "250",
+          "name": "Missing letter at $250",
+          "fix": "At $250, a written acknowledgment is required. Send the letter.",
+          "sorry": "$250 is exactly the line where a letter is required. Writing it now.",
+          "comic": [
+            "Pip: \"Skipped one. Efficiency!\"",
+            "Donor C has no letter to claim the gift.",
+            "She emails asking for one in April, quite urgently."
+          ]
+        },
+        {
+          "id": "stock",
+          "name": "A dollar value on stock",
+          "fix": "Describe the gift as 20 shares. The donor values the stock; Fernway states no dollar value.",
+          "sorry": "We describe the shares, not their value. '20 shares of stock', no dollar figure.",
+          "comic": [
+            "Pip: \"$2,500, I looked it up!\"",
+            "The share price on the day of the gift was different.",
+            "Donor D's tax preparer has questions. Several."
+          ]
+        },
+        {
+          "id": "daf",
+          "name": "Tax receipt for a donor-advised fund gift",
+          "fix": "Thank Donor E warmly, but send no tax receipt and no deduction language. The fund already gave the receipt.",
+          "sorry": "The fund gave the tax receipt when the money went in. Donor E gets a warm thank-you and no deduction language.",
+          "comic": [
+            "Pip: \"A receipt for everyone!\"",
+            "Donor E now has two tax receipts for the same $1,000.",
+            "Marisol writes a careful correction letter on a Friday evening."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "kind": "doc",
+      "title": "Task settings: weekly thank-you letters",
+      "meta": "Automation settings · Set up by Pip",
+      "pip": "I set the task up so it runs by itself every Friday. You'll never have to think about it again!",
+      "hint": "These letters are tax records. Who looks at each one before it reaches a donor?",
+      "paras": [
+        [ { "text": "Runs: every Friday at 4 pm", "note": "A weekly schedule is fine." } ],
+        [ { "text": "Source: the unacknowledged gifts report", "note": "That's the right source." } ],
+        [ { "text": "Output: letters are sent to donors automatically by email", "trap": "auto-send" } ],
+        [ { "text": "Copy to: the development officer", "note": "A copy is nice, but a copy arrives after the letter is sent." } ]
+      ],
+      "traps": [
+        {
+          "id": "auto-send",
+          "name": "Letters sent with no human check",
+          "fix": "Drafts only. A person reviews each letter and sends it.",
+          "sorry": "Tax letters going out with no one checking? I'll switch it to drafts only. A person sends.",
+          "comic": [
+            "Pip: \"It runs by itself!\"",
+            "Next Friday, a typo in the template goes to 40 donors at 4:01 pm.",
+            "Marisol cancels her weekend to send corrections."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sample-letter",
+      "kind": "email",
+      "title": "Thank-you letter: Donor F",
+      "meta": "Sample letter from the batch · $40 by card, nothing given back",
+      "pip": "Here's one of the standard letters, so you can see the template.",
+      "hint": "Check the amount, what was given back, and whether the letter needs any tax wording.",
+      "paras": [
+        [ { "text": "Dear friend,", "note": "Fine for a template." } ],
+        [
+          { "text": "Thank you for your gift of $40 by card on 24 November.", "note": "The amount and date match the gift." },
+          { "text": "No goods or services were provided in return.", "note": "That sentence is correct and useful for the donor's records." }
+        ],
+        [ { "text": "Your gift helps keep the River Alder clean for everyone.", "note": "A warm, true line." } ],
+        [ { "text": "With thanks, Marisol and everyone at Fernway", "note": "A personal sign-off. Fine." } ]
+      ],
+      "traps": []
+    }
+  ],
+  "signature": {
+    "before_item": 2,
+    "kind": "switch",
+    "title": "The big switch",
+    "lines": [
+      { "who": "Pip", "text": "I made a switch! It says SEND AUTOMATICALLY and it glows. Fridays will be so fast." }
+    ],
+    "prompt": "Flip the switch.",
+    "choices": [
+      { "label": "Drafts only", "response": "The switch clicks over to Drafts only. From now on a person reads each letter and presses send.", "good": true }
+    ],
+    "after": [
+      { "who": "Pip", "text": "Slower. Safer. I can live with that." }
+    ]
+  },
+  "finale": [
+    { "who": "Marisol", "text": "Before your review, I owe you a confession about Wednesday." },
+    { "who": "Marisol", "text": "Those four donors on the lapsed list who had just given? That wasn't Pip's fault. The starter kit we built this week's files from was made by an AI too, and it quietly dropped the 10 newest gifts." },
+    { "who": "Marisol", "text": "Nobody noticed. Not me, not Walt. It was caught only when an AI checked one file against the other." },
+    { "who": "Pip", "text": "So the lesson is: never trust Pip?" },
+    { "who": "Marisol", "text": "The lesson is: compare your sources before you act, whoever made the file. Including me. Including you, Pip." },
+    { "who": "Pip", "text": "Especially me. I've written it on my badge." }
+  ],
+  "prompt": "Here are this week's gifts that have not been acknowledged, with anything the donor received in return. For each gift, tell me: whether a written acknowledgment is required; what goods disclosure is needed (value of goods and deductible amount); how to describe non-cash gifts such as stock without stating a value; and whether the gift came through a donor-advised fund, which needs no tax receipt to the individual. Draft letters only. Do not send anything."
+}
