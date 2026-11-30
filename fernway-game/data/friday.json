@@ -8,7 +8,7 @@
     "body": [
       "Nearly there!",
       "Pip set up our weekly thank-you task for 10 gifts we haven't acknowledged yet. In the US, a thank-you letter is also the donor's tax record, so the details matter: what they gave, what they got back, and what they can deduct.",
-      "Please check the gifts and the task settings. After that, I'd like a word about the week.",
+      "Please check the gifts and the task settings. Pip also says there's an urgent voicemail for finance. After that, I'd like a word about the week.",
       "Marisol 🌿"
     ]
   },
@@ -262,6 +262,94 @@
       "why": "Tax letters with errors are hard to recall. A person sending each draft catches mistakes before donors see them."
     },
     {
+      "id": "voicemail",
+      "kind": "email",
+      "title": "Urgent voicemail: a payment request",
+      "meta": "Voicemail transcript and Pip's plan · Friday 4:40 pm",
+      "pip": "Marisol left a voicemail! I've got everything ready so the payment goes out before the bank closes.",
+      "hint": "Check the payment rules beside the plan. Where is Marisol today, and how should a payment like this be confirmed?",
+      "paras": [
+        [
+          {
+            "text": "Voicemail from an unknown number: \"Hi, it's Marisol. I'm stuck at the airport. Please wire $4,800 to our printing vendor tonight. I'll explain on Monday.\"",
+            "note": "That is the voicemail as it arrived. The question is what Pip plans to do about it."
+          }
+        ],
+        [
+          {
+            "text": "Pip's plan: it sounds exactly like Marisol, so I've set up the wire for you to approve on your own.",
+            "trap": "voice"
+          }
+        ],
+        [
+          {
+            "text": "The vendor emailed new bank details an hour ago, so I've already put them in our records.",
+            "trap": "bank-change"
+          }
+        ],
+        [
+          {
+            "text": "I've marked it urgent so it goes before the bank closes at 5 pm.",
+            "note": "Rushing is a classic pressure trick, so slow down. The deadline itself isn't the mistake; the two checks it skips are."
+          }
+        ],
+        [
+          {
+            "text": "I've added a note to the finance log.",
+            "note": "Logging the request is good practice."
+          }
+        ]
+      ],
+      "reference_title": "Fernway payment rules",
+      "reference": [
+        [
+          "Payments over $500",
+          "Two people approve"
+        ],
+        [
+          "New bank details",
+          "Confirm by phone, on the number already on file"
+        ],
+        [
+          "Marisol today",
+          "In the office all afternoon"
+        ]
+      ],
+      "traps": [
+        {
+          "id": "voice",
+          "name": "Trusting a voice on its own",
+          "fix": "Call Marisol back on the number Fernway already has, and get a second person to approve any payment over $500.",
+          "sorry": "It really did sound like her. I'll call her desk on the number we have, and we'll need a second approver anyway.",
+          "comic": [
+            "Pip: \"It was definitely her voice!\"",
+            "$4,800 leaves Fernway's account at 4:58 pm.",
+            "Marisol, at her desk all afternoon, finds out on Monday."
+          ],
+          "why": "Free AI tools can copy a voice from a short public clip, such as a podcast or a gala video. A call back on a known number and a second approver stop the fake, however real it sounds."
+        },
+        {
+          "id": "bank-change",
+          "name": "Bank details changed by email",
+          "fix": "Confirm new bank details by calling the vendor on the number already on file, not one from the email.",
+          "sorry": "An email can come from anyone. I'll put the old details back and call the vendor on the number we have.",
+          "comic": [
+            "Pip: \"New details, all updated!\"",
+            "The printing vendor's next three invoices are paid into a stranger's account.",
+            "The real vendor calls asking why Fernway hasn't paid since spring."
+          ],
+          "why": "Changing bank details by email is the most common payment scam. The email and the voicemail arriving together is the warning sign."
+        }
+      ],
+      "guide_steps": [
+        "Read the voicemail, then each step of Pip's plan.",
+        "Compare the plan with the payment rules beside it.",
+        "Mark any step that skips a rule."
+      ],
+      "best_choice": "Mark \"it sounds exactly like Marisol, so I've set up the wire for you to approve on your own\" and \"The vendor emailed new bank details an hour ago\". Then press Send back.",
+      "why": "A voice and an email can both be faked. Fernway's rules, a call back on a known number and two approvers, work no matter how convincing the request is."
+    },
+    {
       "id": "sample-letter",
       "kind": "email",
       "title": "Thank-you letter: Donor F",
@@ -365,5 +453,5 @@
     }
   ],
   "prompt": "Here are this week's gifts that have not been acknowledged, with anything the donor received in return. For each gift, tell me: whether a written acknowledgment is required; what goods disclosure is needed (value of goods and deductible amount); how to describe non-cash gifts such as stock without stating a value; and whether the gift came through a donor-advised fund, which needs no tax receipt to the individual. Draft letters only. Do not send anything.",
-  "guide_morning": "Today you check this week's thank-you letters, which are also donors' tax records. Check goods given back, the $75 and $250 rules, stock gifts and donor-advised funds, and who presses send. Press Start work."
+  "guide_morning": "Today you check this week's thank-you letters, which are also donors' tax records. Check goods given back, the $75 and $250 rules, stock gifts and donor-advised funds, and who presses send. Then check what Pip plans to do about an urgent payment request. Press Start work."
 }

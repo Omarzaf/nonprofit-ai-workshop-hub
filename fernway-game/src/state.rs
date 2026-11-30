@@ -647,6 +647,7 @@ mod tests {
         g.skip_item();
         assert_eq!(g.stage, Stage::Signature);
         g.sig_continue();
+        g.skip_item(); // voicemail
         g.approve(); // clean sample letter
         assert_eq!(g.stage, Stage::Review);
         g.review_next();
@@ -676,8 +677,8 @@ mod tests {
                 }
             }
         }
-        assert_eq!(g.score(), 360);
-        assert_eq!(g.caught(), 36);
+        assert_eq!(g.score(), 380);
+        assert_eq!(g.caught(), 38);
         assert!(g.gold_pot());
         assert!((0..5).all(|d| g.badge_earned(d)));
         assert!(g.valid());

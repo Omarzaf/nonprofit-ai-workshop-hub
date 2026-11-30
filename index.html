@@ -271,6 +271,17 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="tools" id="tools"></div>
     <div><div class="legs" id="legs"></div><div class="verdict ok" id="verdict" role="status"></div></div>
   </div>
+  <div class="realfiles" role="note" aria-labelledby="connectTitle">
+    <h3 id="connectTitle">Before you connect a tool</h3>
+    <p>Connectors, plugins and browser agents give an assistant new powers. Check each one first:</p>
+    <ol>
+      <li>Find out who publishes it. Prefer the official one from the service itself. Stars and download counts do not prove a tool is safe.</li>
+      <li>Give it read-only access and only the folders or accounts the task needs.</li>
+      <li>Keep a person approving anything it sends, posts, pays or deletes.</li>
+      <li>Keep a short list of approved tools, and remove the ones you stop using.</li>
+      <li>Treat web pages, PDFs and incoming email as untrusted: any of them can hide instructions. If your assistant saves memories, read them now and then and delete anything you did not put there.</li>
+    </ol>
+  </div>
 </section>
 
 <section id="models">
@@ -458,9 +469,9 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   /* ---------- prompts ---------- */
   const LABS = [
     {t:'Start · Your AI use policy', steps:['Attach AI_Use_Policy_Starter.docx to a chat with your assistant.','Paste the prompt and answer one question at a time.','Ask for the finished policy as a Word file.'], prompts:[
-      ['Interview prompt','Interview me, one question at a time, to complete this AI use policy for my nonprofit. Ask about our mission, the data we handle, the tools staff already use, and where AI should never be used. Then fill in every section in plain language, keep it under four pages, and list the decisions I still need to make with my board.'],
+      ['Interview prompt','Interview me, one question at a time, to complete this AI use policy for my nonprofit. Ask about our mission, the data we handle, the tools staff already use, and where AI should never be used. Include when and how we tell donors and the people we serve that AI helped, our rules for AI-made images of real people, and how staff confirm any urgent payment request by phone. Then fill in every section in plain language, keep it under four pages, and list the decisions I still need to make with my board.'],
       ['Follow-up','What are the three weakest parts of this policy, and what would a skeptical board member ask about each?']]},
-    {t:'Lab 1 · Find funders with connected tools', steps:['If your assistant supports connected tools, add Candid (sign-in) or, with no Candid account, Kindora or Granted (no sign-in). Otherwise paste in funder pages you find yourself.','Optional: add NorthStar as a custom MCP server, URL https://www.northstartoolkit.com/api/mcp, no sign-in. Check who runs any third-party tool before you connect it.','Check two results yourself on the funder’s own website.'], prompts:[
+    {t:'Lab 1 · Find funders with connected tools', steps:['Start without connected tools: paste in funder pages you find yourself.','If your assistant supports connected tools, check each one against “Before you connect a tool” above. Then you can add Candid (sign-in) or, with no Candid account, Kindora or Granted (no sign-in).','Optional: add NorthStar as a custom MCP server, URL https://www.northstartoolkit.com/api/mcp, no sign-in. Run the same check first.','Check two results yourself on the funder’s own website.'], prompts:[
       ['Funder search','Using Candid, find 10 U.S. foundations that have funded community-led work on technology in K-12 education in the last three years. Read the attached proposal first. For each funder give location, typical grant size, one recent relevant grant, and why it fits. Put it in a table, cite where each fact came from, and mark anything you could not verify.'],
       ['990 follow-up (NorthStar)','Using NorthStar, pull the most recent 990-PF for [foundation name] and list its ten largest grants, with recipient, amount, purpose and year.']]},
     {t:'Lab 2 · Make a draft funder-ready', steps:['Attach Fernway_HumanityAI_Draft_Proposal.docx (or your own draft and the call’s guidelines).','Run the four prompts in order.','Compare what your assistant found with what you found.'], prompts:[
