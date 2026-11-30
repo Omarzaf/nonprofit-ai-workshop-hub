@@ -54,12 +54,27 @@ test('course map links to the six sections in order', async ({ page }) => {
 
 test('each section has a video slot that shows a placeholder when the file is missing', async ({ page }) => {
   await page.goto('http://127.0.0.1:4174/index.html');
+  const ids = ['01', '02', '03', '04', '05a', '05b', '05c', '05d', '05e', '05f', '05g', '06'];
+  await expect(page.locator('.vslot')).toHaveCount(ids.length);
+  expect(await page.locator('.vslot').evaluateAll((s) => s.map((e) => (e as HTMLElement).dataset.video))).toEqual(ids);
   for (const id of SECTIONS) {
     const slot = page.locator(`#${id} .vslot`);
-    await expect(slot).toHaveCount(1);
-    await expect(slot).toContainText('Video coming soon');
-    await expect(slot.locator('video')).toHaveCount(0);
+    await expect(slot).toHaveCount(id === 'prompts' ? 7 : 1);
+    await expect(slot.first()).toContainText('Video coming soon');
   }
+  await expect(page.locator('.vslot video')).toHaveCount(0);
+});
+
+test('each lab has its own video slot, ids 05a to 05g in lab order', async ({ page }) => {
+  await page.route('**/videos/manifest.json', r => r.fulfill({ json: ['05c'] }));
+  await page.goto('http://127.0.0.1:4174/index.html');
+  const labs = page.locator('#labs .lab');
+  await expect(labs).toHaveCount(7);
+  const lab2 = labs.nth(2);
+  await expect(lab2.locator('h3')).toHaveText('Lab 2 · Make a draft funder-ready');
+  await expect(lab2.locator('.vslot video source')).toHaveAttribute('src', 'videos/section-05c.mp4');
+  await expect(lab2.locator('.vslot video')).toHaveAttribute('aria-label', 'Lab 2 · Make a draft funder-ready video');
+  await expect(labs.nth(0).locator('.vslot')).toContainText('Video coming soon');
 });
 
 test('a section listed in videos/manifest.json gets a captioned player', async ({ page }) => {

@@ -288,7 +288,6 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   <div class="head">
     <div class="titlerow"><span class="n num" aria-hidden="true">5</span><h2>Every prompt in the course</h2></div>
     <p class="learn"><strong>What you will learn:</strong> how to adapt ready-made prompts to your own organization and files.</p>
-    <div class="vslot" data-video="05"></div>
     <p class="muted">Swap in your own organization and files. Replace anything in [brackets].</p></div>
   <div id="labs"></div>
 </section>
@@ -322,13 +321,14 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
 
   /* ---------- section videos: show the player only when the file exists ---------- */
   // videos/manifest.json lists the section numbers that have a video, so missing files never 404.
-  const slots = document.querySelectorAll('.vslot');
   const soon = slot=>{ slot.classList.add('empty'); slot.innerHTML = '<div class="soon" role="note"><strong>Video coming soon</strong><span>The written steps below cover the same ground.</span></div>'; };
   fetch('videos/manifest.json').then(r=>r.ok ? r.json() : []).catch(()=>[]).then(list=>{
-    slots.forEach(slot=>{
+    // Queried here, after the labs below have rendered their slots.
+    document.querySelectorAll('.vslot').forEach(slot=>{
       const n = slot.dataset.video;
       if (!Array.isArray(list) || !list.includes(n)) return soon(slot);
-      slot.innerHTML = `<video controls preload="none"><source src="videos/section-${n}.mp4" type="video/mp4"><track kind="captions" src="videos/section-${n}.vtt" srclang="en" label="English" default></video>`;
+      const name = (slot.dataset.title || slot.closest('section')?.querySelector('h2')?.textContent || 'Section') + ' video';
+      slot.innerHTML = `<video controls preload="none" aria-label="${name.replace(/"/g,'&quot;')}"><source src="videos/section-${n}.mp4" type="video/mp4"><track kind="captions" src="videos/section-${n}.vtt" srclang="en" label="English" default></video>`;
       slot.classList.add('ready');
     });
   });
@@ -465,8 +465,9 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
       ['Monthly board update','On the first weekday of each month, read the program trackers in my Fernway folder and last month’s board update. Draft a one-page board update as a Word file: three highlights with numbers, one risk, and next month’s priorities. Compare each number with last month and flag any change over 20%. Save it to a Board Updates folder. Do not send it.']]}
   ];
   const labsBox = $('#labs');
-  LABS.forEach(L=>{
-    const box = el('div',{class:'lab'}, el('h3',{text:L.t}));
+  LABS.forEach((L,i)=>{
+    // Each lab gets its own video slot: 05a for the first lab, 05b for the next, and so on.
+    const box = el('div',{class:'lab'}, el('h3',{text:L.t}), el('div',{class:'vslot','data-video':'05'+'abcdefg'[i],'data-title':L.t}));
     const ol = el('ol',{class:'steps'}); L.steps.forEach(s=>ol.append(el('li',{text:s}))); box.append(ol);
     L.prompts.forEach(([name,text])=>{
       const pre = el('pre',{text:text});
