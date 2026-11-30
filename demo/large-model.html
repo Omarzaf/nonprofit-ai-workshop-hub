@@ -98,9 +98,14 @@
 
   .progress { position: absolute; left: 0; right: 0; bottom: 0; height: max(3px, 0.4cqw); background: rgba(255, 255, 255, 0.12); }
   .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4a8dff, #ffb35c, #ff5a3d); }
+  main { display: contents; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 </style>
 </head>
 <body>
+<main>
+<h1 class="sr-only">Why is the sky blue?</h1>
+
   <div class="stage" id="stage">
     <canvas id="c" role="img" aria-label="Animated explainer: sunlight is a mix of colors, air molecules scatter short blue waves the most, which makes the sky blue; at sunset light travels through more air, the blue is scattered away, and the sky looks red and orange."></canvas>
 
@@ -685,5 +690,6 @@
   else play(start);
 })();
 </script>
+</main>
 </body>
 </html>

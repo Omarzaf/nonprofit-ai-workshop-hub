@@ -6,12 +6,12 @@
   <title>A Week at Fernway</title>
   <meta name="description" content="A browser game about checking an AI intern's work at a small nonprofit, one red pen mark at a time." />
   
-  <link rel="stylesheet" href="./style-e37d555641f9ea16.css" integrity="sha384-mjdd8WDNe7JKpLhwvPCkFLKa1RTR5uvDG4PihFnSE4t+2gxMXBblBBPrAjX7tWIY"/>
+  <link rel="stylesheet" href="./style-a38617b2d5b4da9b.css" integrity="sha384-MgViVx33zIIn3K5saugx017UOq+GS8gLrkmDz4rIjNj+POGU5pjvQgT1UmtJqMQn"/>
   
 <script type="module">
-import init, * as bindings from './fernway-game-d06562addf9223fa.js';
+import init, * as bindings from './fernway-game-5748c8ce7a3e65f8.js';
 
-const wasm = await init({ module_or_path: './fernway-game-1da0ac63f8bc0719_bg.wasm' });
+const wasm = await init({ module_or_path: './fernway-game-42d75e953e225740_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -20,6 +20,9 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
-<link rel="modulepreload" href="./fernway-game-d06562addf9223fa.js" crossorigin="anonymous" integrity="sha384-C14zl+6NfBxJg5wESQRFdGSY2f14SibYbaqldAsJwzqtWzEg/u7USIP6759+8pqH"><link rel="preload" href="./fernway-game-1da0ac63f8bc0719_bg.wasm" crossorigin="anonymous" integrity="sha384-P6aaKRgx+KXbJpLIvLKVznkCFm81weJWPv3Q6xNo81p/ZZNP93xF2anZ6Yaztt5G" as="fetch" type="application/wasm"></head>
-<body></body>
+<link rel="modulepreload" href="./fernway-game-5748c8ce7a3e65f8.js" crossorigin="anonymous" integrity="sha384-6qftSu7LaCeY0dbpAe6Exmw6zYECOtegAq53q2siTQI7d8LEc3mONwXygPyqibaE"><link rel="preload" href="./fernway-game-42d75e953e225740_bg.wasm" crossorigin="anonymous" integrity="sha384-C3/+Hp1HAQAz7dsEuCNTYhMSF2WcNpUx11TeQW65UH6MS7M1527pHNiUhcfim1mr" as="fetch" type="application/wasm"></head>
+<body>
+  <p id="loading" class="loading" role="status">Loading the Fernway office…</p>
+  <noscript><p class="loading">A Week at Fernway needs JavaScript. Turn it on, or open this page in another browser.</p></noscript>
+</body>
 </html>

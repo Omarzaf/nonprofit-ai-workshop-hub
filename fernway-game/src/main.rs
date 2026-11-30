@@ -12,6 +12,10 @@ use wasm_bindgen::JsCast;
 const SAVE_KEY: &str = "fernway-save-v1";
 
 fn main() {
+    // index.html shows a loading line until the game starts; remove it once mounted.
+    if let Some(el) = document().get_element_by_id("loading") {
+        el.remove();
+    }
     leptos::mount::mount_to_body(App);
 }
 
@@ -103,7 +107,17 @@ fn App() -> impl IntoView {
             }
             g
         }
-        None => Game::new(0, Settings::default(), shuffle),
+        None => {
+            // The hub's "Play with a guide" link opens /play/?guide=1: a first visit starts
+            // the week with the guide on, so the learner doesn't choose twice.
+            let mut g = Game::new(0, Settings::default(), shuffle);
+            let wants_guide = window().location().search().is_ok_and(|q| q.contains("guide=1"));
+            if wants_guide {
+                g.settings.guided = true;
+                g.stage = Stage::Morning;
+            }
+            g
+        }
     };
     let game = RwSignal::new(start);
     let announce = RwSignal::new(String::new());
@@ -844,10 +858,12 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
         }
     });
 
-    let reference = (!item.reference.is_empty()).then(|| {
+    // The record shows twice: inline above the stamps on narrow screens, and in the side
+    // column on wide ones. CSS hides one of them, so a screen reader meets it once.
+    let ref_card = move |class: &'static str, id: &'static str| (!item.reference.is_empty()).then(|| {
         view! {
-            <section class="card reference" aria-labelledby="ref-title">
-                <h3 id="ref-title">{if item.reference_title.is_empty() { "Record" } else { item.reference_title.as_str() }}</h3>
+            <section class=class aria-labelledby=id>
+                <h3 id=id>{if item.reference_title.is_empty() { "Record" } else { item.reference_title.as_str() }}</h3>
                 <dl>
                     {item
                         .reference
@@ -858,6 +874,8 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
             </section>
         }
     });
+    let reference = ref_card("card reference reference-side", "ref-title");
+    let reference_inline = ref_card("card reference reference-inline", "ref-title-inline");
 
     let pip_worried = move || game.with(|g| g.item().traps.iter().any(|t| t.sorry == g.pip));
     let hint = move || {
@@ -903,6 +921,7 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
                     <div class="text">{paras}</div>
                     {sum_check}
                 </div>
+                {reference_inline}
                 <div class="stamps" role="group" aria-label="Stamp the draft">
                     <button type="button" class="stamp approve" aria-keyshortcuts="A" on:click=move |_| ctx.act(|g| g.approve())>
                         "Approve " <kbd>"A"</kbd>

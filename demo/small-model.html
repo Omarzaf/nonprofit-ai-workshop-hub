@@ -19,9 +19,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .replay{position:absolute;right:3cqw;top:3cqw;font:600 max(13px,1.3cqw) system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:.6cqw 1.5cqw;cursor:pointer;opacity:.5;transition:opacity .3s,background .3s}
 .replay:hover,.replay:focus-visible{opacity:1;background:rgba(255,255,255,.25);outline:none}
 .replay.ready{opacity:1}
+  main { display: contents; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 </style>
 </head>
 <body>
+<main>
+
 <div class="frame" id="frame">
   <canvas id="scene" role="img" aria-label="Animated explainer: sunlight splits into colors, air scatters blue light in every direction, and at sunset the blue is scattered away so red reaches your eyes."></canvas>
   <div class="caption" id="cap" aria-live="polite">
@@ -305,5 +309,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   restart();
 })();
 </script>
+</main>
 </body>
 </html>
