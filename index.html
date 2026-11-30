@@ -70,7 +70,6 @@ p, li { text-wrap: pretty; }
 p { margin: 0; }
 .num { font-variant-numeric: lining-nums tabular-nums; }
 .muted { color: var(--color-muted); }
-.small { font-size: var(--text-sm); }
 
 /* hero: text beside the trailer on wide screens, stacked on phones */
 .hero { border-bottom: var(--rule-hair) solid var(--color-rule); }
@@ -97,10 +96,20 @@ p { margin: 0; }
 .map .t { font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); }
 .map .m { grid-row: 1; grid-column: 3; font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
 .map .s { grid-column: 1 / -1; font-size: var(--text-sm); }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; }
 nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
 nav.toc ul { list-style: none; margin: 0; padding: var(--space-sm) 0; display: flex; gap: 2px var(--space-lg); flex-wrap: wrap; }
-nav.toc a { font-size: var(--text-sm); font-weight: 500; text-decoration: none; color: var(--color-muted); }
+nav.toc a { display: inline-block; padding-block: var(--space-xs); font-size: var(--text-sm); font-weight: 500; text-decoration: none; color: var(--color-muted); }
 nav.toc a:hover { color: var(--color-ink); text-decoration: underline; }
+.menu-btn { display: none; min-height: 40px; margin-block: var(--space-sm); padding: var(--space-sm) var(--space-md); background: transparent; color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); font-weight: 500; font-size: var(--text-sm); line-height: 1.2; }
+.menu-btn:hover { background: var(--color-paper-2); }
+.menu-btn[aria-expanded="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+@media (max-width: 640px) {
+  .menu-btn { display: inline-flex; align-items: center; }
+  nav.toc ul { display: none; flex-direction: column; flex-wrap: nowrap; gap: 0; padding-top: 0; max-height: 70vh; overflow-y: auto; }
+  nav.toc .open ul { display: flex; }
+  nav.toc a { display: block; padding-block: var(--space-sm); min-height: 44px; }
+}
 
 main section { padding-block: var(--space-xl) var(--space-sm); display: grid; gap: var(--space-md); }
 .head { display: grid; gap: var(--space-sm); }
@@ -207,11 +216,13 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     </div>
   </div>
 </header>
-<nav class="toc" aria-label="Sections"><div class="wrap"><ul>
-  <li><a href="#map">Course map</a></li><li><a href="#kit">Sample kit</a></li>
-  <li><a href="#sort">Agent or not?</a></li><li><a href="#trifecta">Trifecta check</a></li><li><a href="#models">Two models</a></li>
-  <li><a href="#prompts">Prompts</a></li><li><a href="#sources">Sources</a></li>
-</ul></div></nav>
+<nav class="toc" aria-label="Sections"><div class="wrap" id="tocWrap">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tocList">Sections</button>
+  <ul id="tocList">
+    <li><a href="#map">Course map</a></li><li><a href="#kit">Sample kit</a></li><li><a href="#sort">Agent or not</a></li>
+    <li><a href="#trifecta">Trifecta check</a></li><li><a href="#models">Two models</a></li><li><a href="#prompts">Prompts and labs</a></li><li><a href="#sources">Sources</a></li>
+  </ul>
+</div></nav>
 
 <main class="wrap">
 
@@ -301,6 +312,13 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
 (function(){
   const $ = (s, r=document) => r.querySelector(s);
   const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k==='text') e.textContent=v; else if (k==='html') e.innerHTML=v; else e.setAttribute(k,v); } kids.forEach(k=>e.append(k)); return e; };
+
+  /* ---------- phone menu: the button toggles the list; Escape and link clicks close it ---------- */
+  const menuBtn = $('.menu-btn'), tocWrap = $('#tocWrap');
+  const setMenu = open => { tocWrap.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+  menuBtn.addEventListener('click', ()=>setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  tocWrap.addEventListener('click', ev=>{ if (ev.target.closest('a')) setMenu(false); });
+  tocWrap.addEventListener('keydown', ev=>{ if (ev.key === 'Escape' && tocWrap.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
 
   /* ---------- section videos: show the player only when the file exists ---------- */
   document.querySelectorAll('.vslot').forEach(slot=>{
