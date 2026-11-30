@@ -41,3 +41,54 @@ test('models section is tool-neutral and the reveal works', async ({ page, reque
   await expect(page.locator('#labA')).toHaveText('Version A · a large model at high effort');
   await expect(page.locator('#labB')).toHaveText('Version B · a small, fast model at low effort');
 });
+
+const SECTIONS = ['kit', 'sort', 'trifecta', 'models', 'prompts', 'sources'];
+
+test('course map links to the six sections in order', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4174/index.html');
+  const links = page.locator('#map ol > li > a');
+  await expect(links).toHaveCount(6);
+  expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(SECTIONS.map((id) => `#${id}`));
+  for (const id of SECTIONS) await expect(page.locator(`section#${id}`)).toHaveCount(1);
+});
+
+test('each section has a video slot that shows a placeholder when the file is missing', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4174/index.html');
+  for (const id of SECTIONS) {
+    const slot = page.locator(`#${id} .vslot`);
+    await expect(slot).toHaveCount(1);
+    await expect(slot).toContainText('Video coming soon');
+    await expect(slot.locator('video')).toHaveCount(0);
+  }
+});
+
+test('hub has no horizontal scroll at 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('http://127.0.0.1:4174/index.html');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
+test('phone nav menu opens and closes by keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('http://127.0.0.1:4174/index.html');
+  const btn = page.locator('.menu-btn');
+  await expect(page.locator('#tocList')).toBeHidden();
+  await btn.focus();
+  await page.keyboard.press('Enter');
+  await expect(btn).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#tocList')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#tocList')).toBeHidden();
+});
+
+// Baselines on purpose: the hub redesign. The video is masked because the trailer MP4 is not on this branch.
+for (const width of [1280, 375]) {
+  test(`hub screenshot @${width} light`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('http://127.0.0.1:4174/index.html');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page).toHaveScreenshot(`hub-${width}.png`, { fullPage: true, mask: [page.locator('video')] });
+  });
+}
