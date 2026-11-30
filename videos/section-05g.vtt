@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:01.900 --> 00:00:07.304
+Some jobs come back every week: thank-you letters, newsletter mentions, the monthly
+
+2
+00:00:07.304 --> 00:00:11.210
+board update. Lab 6 turns one of them into a scheduled task.
+
+3
+00:00:13.210 --> 00:00:17.483
+The course gives you three to start from. Pick the one that would save you the most
+
+4
+00:00:17.483 --> 00:00:17.740
+time.
+
+5
+00:00:19.740 --> 00:00:25.167
+Type the prompt in a conversation and answer the assistant's questions. If it can run
+
+6
+00:00:25.167 --> 00:00:30.210
+scheduled tasks, schedule it there. If not, run the prompt by hand each Monday.
+
+7
+00:00:32.210 --> 00:00:37.594
+Thank-you letters also carry tax rules. Gifts of two hundred fifty dollars or more
+
+8
+00:00:37.594 --> 00:00:42.846
+need a written acknowledgment. Payments over seventy-five dollars that came with
+
+9
+00:00:42.846 --> 00:00:45.210
+goods or services need a disclosure.
+
+10
+00:00:45.810 --> 00:00:49.350
+Put the rules in the prompt, and check the first letters against them.
+
+11
+00:00:51.350 --> 00:00:55.931
+The second example watches your inbox. Every weekday morning, it looks for
+
+12
+00:00:55.931 --> 00:01:00.883
+newsletters that mention your organization, programs or partners, and drafts one
+
+13
+00:01:00.883 --> 00:01:03.730
+email to you with a quote and a link for each.
+
+14
+00:01:04.330 --> 00:01:08.160
+If there are none, it says so in one line. Short reports get read.
+
+15
+00:01:10.160 --> 00:01:15.372
+The third drafts a one-page board update each month: three highlights with numbers,
+
+16
+00:01:15.372 --> 00:01:20.521
+one risk, and next month's priorities. It compares each number with last month and
+
+17
+00:01:20.521 --> 00:01:24.980
+flags any change over twenty percent, so you check the surprises first.
+
+18
+00:01:26.980 --> 00:01:32.621
+Notice the last line of every example prompt: do not send anything. The task drafts.
+
+19
+00:01:32.621 --> 00:01:34.300
+A person reads and sends.
+
+20
+00:01:36.300 --> 00:01:41.707
+Start simple. Keep sensitive data and anything you can't undo out of scheduled tasks.
+
+21
+00:01:41.707 --> 00:01:43.870
+Review the first few runs closely.
+
+22
+00:01:44.470 --> 00:01:49.230
+And pause any task you stop reading. A report nobody opens is just noise.
+
+23
+00:01:51.230 --> 00:01:56.184
+Why automate the small weekly jobs? Thank-you letters and roundups come back every
+
+24
+00:01:56.184 --> 00:01:58.540
+week, and the hours add up over a year.
+
+25
+00:01:59.140 --> 00:02:04.272
+But a scheduled task runs when nobody is watching. That's why it drafts and never
+
+26
+00:02:04.272 --> 00:02:07.250
+sends, and why you pause anything nobody reads.
+
+27
+00:02:09.250 --> 00:02:14.134
+Pick one weekly job, keep it to drafts, and check the first runs. That's an hour back
+
+28
+00:02:14.134 --> 00:02:16.260
+every week, with you still in charge.

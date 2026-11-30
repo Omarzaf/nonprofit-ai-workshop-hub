@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:01.900 --> 00:00:07.057
+Finding the right funders takes hours of reading. In Lab 1, your AI assistant does
+
+2
+00:00:07.057 --> 00:00:09.510
+the first pass, and you check its work.
+
+3
+00:00:11.510 --> 00:00:16.329
+An assistant working from memory can sound confident and still invent a grant that
+
+4
+00:00:16.329 --> 00:00:17.210
+never happened.
+
+5
+00:00:17.810 --> 00:00:23.043
+So in this lab, you connect it to a real funder database. Then every claim can point
+
+6
+00:00:23.043 --> 00:00:23.790
+to a source.
+
+7
+00:00:25.790 --> 00:00:30.502
+If your assistant supports connected tools, add Candid if you have an account.
+
+8
+00:00:30.502 --> 00:00:33.100
+Kindora and Granted work without a sign-in.
+
+9
+00:00:33.700 --> 00:00:39.119
+NorthStar can pull a foundation's tax filings. And if your assistant can't connect to
+
+10
+00:00:39.119 --> 00:00:42.370
+anything, paste in funder pages you found yourself.
+
+11
+00:00:42.970 --> 00:00:46.010
+Before you connect any third-party tool, check who runs it.
+
+12
+00:00:48.010 --> 00:00:52.906
+Attach your proposal first, so the assistant knows what you do. Then ask for ten
+
+13
+00:00:52.906 --> 00:00:56.640
+foundations that funded similar work in the last three years.
+
+14
+00:00:57.240 --> 00:01:02.712
+Ask for a table: location, typical grant size, one recent grant, and why each one
+
+15
+00:01:02.712 --> 00:01:08.117
+fits. Ask it to cite where each fact came from, and to mark anything it couldn't
+
+16
+00:01:08.117 --> 00:01:08.590
+verify.
+
+17
+00:01:10.590 --> 00:01:15.717
+A good answer shows its sources. A row marked not verified isn't a failure. It's the
+
+18
+00:01:15.717 --> 00:01:18.830
+assistant being honest about what it couldn't find.
+
+19
+00:01:20.830 --> 00:01:27.310
+For a funder you like, go one step deeper. A foundation's 990-PF tax filing lists the
+
+20
+00:01:27.310 --> 00:01:29.140
+grants it actually made.
+
+21
+00:01:31.140 --> 00:01:36.075
+Then do the part only you can do. Pick two results and check them on the funder's own
+
+22
+00:01:36.075 --> 00:01:36.540
+website.
+
+23
+00:01:37.140 --> 00:01:41.657
+If both hold up, you can trust the shortlist more. If one doesn't, you've learned how
+
+24
+00:01:41.657 --> 00:01:42.560
+to read the rest.
+
+25
+00:01:44.560 --> 00:01:49.997
+Then make the prompt yours. Swap in your own mission area and region. Ask for grant
+
+26
+00:01:49.997 --> 00:01:55.369
+sizes that fit your budget, and for each funder's deadlines and whether it accepts
+
+27
+00:01:55.369 --> 00:01:56.810
+unsolicited proposals.
+
+28
+00:01:57.410 --> 00:02:01.940
+Keep the source and the date next to every row, so you know how fresh each fact is.
+
+29
+00:02:03.940 --> 00:02:09.245
+Why connect a tool at all? On its own, an assistant answers from memory, and memory
+
+30
+00:02:09.245 --> 00:02:12.760
+can invent a foundation or a grant that never happened.
+
+31
+00:02:13.360 --> 00:02:18.000
+With a real database, every claim comes with a source you can open in seconds.
+
+32
+00:02:18.000 --> 00:02:21.390
+Checking two results tells you how far to trust the rest.
+
+33
+00:02:23.390 --> 00:02:28.630
+Connect a real source. Ask for citations. Check two results yourself. That's how a
+
+34
+00:02:28.630 --> 00:02:30.930
+research assistant earns your trust.

@@ -53,6 +53,7 @@ test('course map links to the six sections in order', async ({ page }) => {
 });
 
 test('each section has a video slot that shows a placeholder when the file is missing', async ({ page }) => {
+  await page.route('**/videos/manifest.json', r => r.fulfill({ json: [] }));
   await page.goto('http://127.0.0.1:4174/index.html');
   const ids = ['01', '02', '03', '04', '05a', '05b', '05c', '05d', '05e', '05f', '05g', '06'];
   await expect(page.locator('.vslot')).toHaveCount(ids.length);
@@ -88,10 +89,34 @@ test('a section listed in videos/manifest.json gets a captioned player', async (
 });
 
 test('hub loads with no console errors when no videos exist', async ({ page }) => {
+  await page.route('**/videos/manifest.json', r => r.fulfill({ json: [] }));
   const errors: string[] = [];
   // The trailer MP4 lives on the trailer branch (PR #7), so its 404 is expected here.
   page.on('console', m => { if (m.type() === 'error') errors.push(m.location().url || m.text()); });
   await page.goto('http://127.0.0.1:4174/index.html', { waitUntil: 'networkidle' });
+  expect(errors.filter(u => !/favicon|fernway-trailer-1080p/.test(u))).toEqual([]);
+});
+
+test('every video in the shipped manifest plays with its English captions, no console errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.location().url || m.text()); });
+  await page.goto('http://127.0.0.1:4174/index.html', { waitUntil: 'networkidle' });
+  const ids: string[] = await (await page.request.get('http://127.0.0.1:4174/videos/manifest.json')).json();
+  expect(ids).toEqual(['01', '02', '03', '04', '05a', '05b', '05c', '05d', '05e', '05f', '05g', '06']);
+  for (const id of ids) {
+    const r = await page.locator(`.vslot[data-video="${id}"] video`).evaluate(async (v: HTMLVideoElement) => {
+      v.muted = true;
+      await v.play();
+      await new Promise(res => setTimeout(res, 1500));
+      v.pause();
+      const t = v.textTracks[0];
+      return { time: v.currentTime, w: v.videoWidth, h: v.videoHeight, label: t?.label, mode: t?.mode, cues: t?.cues?.length ?? 0 };
+    });
+    expect(r.time, id).toBeGreaterThan(0.5);
+    expect([r.w, r.h], id).toEqual([1280, 720]);
+    expect([r.label, r.mode], id).toEqual(['English', 'showing']);
+    expect(r.cues, id).toBeGreaterThan(0);
+  }
   expect(errors.filter(u => !/favicon|fernway-trailer-1080p/.test(u))).toEqual([]);
 });
 
@@ -115,7 +140,7 @@ test('phone nav menu opens and closes by keyboard', async ({ page }) => {
   await expect(page.locator('#tocList')).toBeHidden();
 });
 
-// Baselines on purpose: the hub redesign. The video is masked because the trailer MP4 is not on this branch.
+// Baselines on purpose: the hub redesign, then the 12 section players. Videos are masked so frames never flake.
 for (const width of [1280, 375]) {
   test(`hub screenshot @${width} light`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
