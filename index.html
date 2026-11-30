@@ -181,12 +181,12 @@ footer { padding-block: 48px 64px; color: var(--muted); font-size: 0.9rem; displ
 
 <section id="models">
   <div class="head"><p class="eyebrow">Same prompt, two models</p><h2>“Make a 30-second animation explaining why the sky is blue”</h2>
-    <p class="muted" style="max-width:68ch">Both were made on Nov 3, 2026 by Claude subagents given the identical prompt: one running Haiku at low effort, one running Opus at high effort. Play both, guess which is which, then reveal.</p></div>
+    <p class="muted" style="max-width:68ch">Two AI assistants got the identical prompt. One was a small, fast model at low effort. The other was a large model at high effort. Play both, guess which is which, then reveal.</p></div>
   <div class="compare">
     <div class="panel"><h3 id="labA">Version A</h3><div class="stage" id="stageA"><button type="button" data-play="A">Play version A</button></div></div>
     <div class="panel"><h3 id="labB">Version B</h3><div class="stage" id="stageB"><button type="button" data-play="B">Play version B</button></div></div>
   </div>
-  <div><button class="btn" id="revealModels" type="button">Reveal which model made each</button></div>
+  <div><button class="btn" id="revealModels" type="button">Reveal which version came from which setup</button></div>
   <p class="reveal" id="modelReveal" hidden></p>
 </section>
 
@@ -304,17 +304,17 @@ footer { padding-block: 48px 64px; color: var(--muted); font-size: 0.9rem; displ
   }
   scoreTri();
 
-  /* ---------- model comparison (A = Opus, B = Haiku) ---------- */
-  const SRC = {A:'demo/opus.html', B:'demo/haiku.html'};
+  /* ---------- model comparison (A = large model, B = small model) ---------- */
+  const SRC = {A:'demo/large-model.html', B:'demo/small-model.html'};
   document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click', async ()=>{
     const k = b.getAttribute('data-play'); const stage = $('#stage'+k); b.disabled = true; b.textContent = 'Loading…';
     try { const html = await (await fetch(SRC[k])).text(); const f = el('iframe',{title:'Version '+k+' animation',sandbox:'allow-scripts'}); f.srcdoc = html; stage.textContent=''; stage.append(f); }
     catch(e){ b.disabled=false; b.textContent='Couldn’t load. Try again'; }
   }));
   $('#revealModels').addEventListener('click',()=>{
-    $('#labA').textContent = 'Version A · Opus, high effort'; $('#labB').textContent = 'Version B · Haiku, low effort';
+    $('#labA').textContent = 'Version A · a large model at high effort'; $('#labB').textContent = 'Version B · a small, fast model at low effort';
     const r = $('#modelReveal'); r.hidden = false;
-    r.textContent = 'Haiku took about 2 minutes and wrote a 12 KB file. Opus took about 8 minutes and wrote a 31 KB file with a quantitative chart. At current API prices, Opus 5.5 costs about 40 times as much per token as Haiku 5.5. Both are usable; the question is whether the extra quality is worth it for your task.';
+    r.textContent = 'The small model took about 2 minutes and wrote a 12 KB file. The large model took about 8 minutes and wrote a 31 KB file with a quantitative chart. Large models also cost more per token. Both are usable; the question is whether the extra quality is worth it for your task.';
   });
 
   /* ---------- prompts ---------- */

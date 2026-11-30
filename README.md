@@ -9,7 +9,7 @@ On that date every file matched the published artifact's SHA-256 checksum. `inde
 
 - `index.html`: the hub page: course opening, trailer, sample kit, exercises, prompts and sources.
 - `trailer/`: captions (`fernway-trailer-captions.vtt`) for the trailer. The MP4 files are not on this branch.
-- `demo/haiku.html`, `demo/opus.html`: demo pages linked from the hub.
+- `demo/small-model.html`, `demo/large-model.html`: demo pages linked from the hub.
 - `ljai-logo-white.svg`: logo.
 - `fernway-game/`: source of the game A Week at Fernway (Leptos). See `fernway-game/README.md`.
 - `play/`: the release build of the game, linked from the hub. Rebuild it with `scripts/sync-play.sh`.
