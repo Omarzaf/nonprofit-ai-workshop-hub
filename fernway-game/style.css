@@ -567,3 +567,21 @@ h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 .guide-last { border-top: var(--rule-hair) solid var(--color-rule-2); margin-top: var(--space-md); }
 .guide .stamp { margin-top: var(--space-md); }
 .guided-tag { display: inline-block; margin: 0 0 var(--space-md); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--tint-moss); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); }
+
+/* Loading line in index.html, removed when the game mounts */
+.loading { max-width: 40rem; margin: 3rem auto; padding: 0 16px; font: 400 var(--text-md, 1.125rem)/1.5 var(--font-body, system-ui, sans-serif); }
+
+/* The record: inline above the stamps on narrow screens, in the side column on wide ones */
+.reference-inline { display: none; }
+@media (max-width: 860px) {
+  .reference-inline { display: block; margin-top: var(--space-lg); padding: var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: 8px; }
+  .reference-side { display: none; }
+}
+
+/* Title cast: one row of four on phones */
+@media (max-width: 640px) {
+  .cast { flex-wrap: nowrap; gap: var(--space-sm); justify-content: space-between; }
+  .cast > * { flex: 1 1 0; min-width: 0; }
+  .cast svg { width: 100%; height: auto; max-height: 96px; }
+}
+@media (max-width: 860px) { .reference-inline dl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
