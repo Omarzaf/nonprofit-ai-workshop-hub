@@ -16,3 +16,14 @@ for (const width of [1280, 375]) {
     });
   }
 }
+
+test('hub is self-paced: entry links present, event material gone', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4174/index.html');
+  await expect(page.locator('a[href="./play/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="#trailer"]').first()).toBeVisible();
+  await expect(page.locator('#trailer video[controls] track[kind="captions"]')).toHaveCount(1);
+  const html = await page.content();
+  for (const gone of ['Crystal Drive', '8:40', 'this morning', 'Session 1', 'Wi-Fi', 'seat card']) {
+    expect(html, gone).not.toContain(gone);
+  }
+});
