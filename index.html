@@ -83,6 +83,9 @@ p { margin: 0; }
 .hero-video video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--logo-bg); border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); }
 .cta { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); }
 .note { color: var(--color-muted); font-size: var(--text-sm); }
+.realfiles { border: 1px solid currentColor; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; }
+.realfiles h3 { margin-top: 0; }
+.realfiles ol { margin: .5rem 0 0; padding-left: 1.25rem; }
 
 /* section number chip, shared by the course map and the section headers */
 .n { grid-row: 1; min-width: 2em; padding: 0 var(--space-sm); text-align: center; background: var(--color-accent-2); color: var(--color-ink); border-radius: var(--radius-pill); font-weight: 600; }
@@ -289,6 +292,17 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="titlerow"><span class="n num" aria-hidden="true">5</span><h2>Every prompt in the course</h2></div>
     <p class="learn"><strong>What you will learn:</strong> how to adapt ready-made prompts to your own organization and files.</p>
     <p class="muted">Swap in your own organization and files. Replace anything in [brackets].</p></div>
+  <div class="realfiles" role="note" aria-labelledby="realfilesTitle">
+    <h3 id="realfilesTitle">Before you use real files</h3>
+    <p>The Fernway kit is made up, so you can paste it anywhere. Real donor or client files need five checks first:</p>
+    <ol>
+      <li>Use your organization’s approved account, with training on your data turned off. Never a personal free account.</li>
+      <li>Remove names, emails, addresses and notes the task does not need.</li>
+      <li>Keep health, case and student records out of AI tools unless your organization has a signed agreement with the vendor that covers them.</li>
+      <li>Keep anything the assistant builds from donor data private. Do not publish it or share a public link.</li>
+      <li>Delete the chat and any uploaded files when you are done, if your tool allows it.</li>
+    </ol>
+  </div>
   <div id="labs"></div>
 </section>
 
@@ -297,8 +311,11 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="titlerow"><span class="n num" aria-hidden="true">6</span><h2>Free resources and sources</h2></div>
     <p class="learn"><strong>What you will learn:</strong> where to read more, and which sources the course relies on.</p>
     <div class="vslot" data-video="06"></div>
-    <p class="muted">All accessed November 3, 2026.</p></div>
+    <p class="muted">Checked November 30, 2026.</p></div>
   <ul class="sources" id="sourceList"></ul>
+  <h3>Privacy and safety pages for common assistants</h3>
+  <p class="muted">Check the page for the tool you use before you add real data.</p>
+  <ul class="sources" id="toolList"></ul>
 </section>
 
 </main>
@@ -450,17 +467,17 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
       ['1 · Reviewer','Act as a reviewer for the Humanity AI “Communities Leading on AI” open call (https://humanityai.ai/open-call/). Score this draft 0 to 3 on each of the five published criteria and quote the sentences that drive each score.'],
       ['2 · Compliance','Count the words in each narrative answer with code, not by estimating, and compare each to its limit. Then check every activity against the call’s out-of-scope list.'],
       ['3 · Facts','List every factual claim and citation in this draft that would need a source. Search for each citation and mark any you cannot verify. Also check that the budget adds up and that dates and counts match across sections.'],
-      ['4 · Editor','Cut Q21 to 200 words or fewer in the author’s voice, keeping the named community. Make the edits as tracked changes in the Word file so I can accept or reject each one.']]},
+      ['4 · Editor','Cut Q21 to 200 words or fewer in the author’s voice, keeping the named community. Make the edits as tracked changes in the Word file so I can accept or reject each one. If you can’t edit Word files, list each change as before and after instead.']]},
     {t:'Lab 3 · Build reusable grant-writing instructions', steps:['Run the prompt and answer your assistant’s questions.','Save the result where your assistant keeps reusable instructions (a skill, custom GPT, Gem or project instructions).','Compare with the grant-editor example in the kit. Only use instructions you trust, and read them first.'], prompts:[
       ['Make the instructions','Help me make a reusable set of instructions called grant-editor. Interview me about our voice, the phrases we avoid, and the checks I run on every proposal. Include a script that counts words per section against limits. Package it so I can reuse it, then test it on the Fernway draft.']]},
-    {t:'Lab 4 · Re-engage lapsed donors', steps:['Attach fernway_donors_export_2026-11-03.csv.','If you connect email, require approval for every send, or ask only for drafts.','Review every draft before it goes anywhere.'], prompts:[
+    {t:'Lab 4 · Re-engage lapsed donors', steps:['Attach fernway_donors_export_2026-11-03.csv.','If you connect email, require approval for every send, or ask only for drafts.','Review every draft before it goes anywhere.','With your own donor file, follow “Before you use real files” above first.'], prompts:[
       ['1 · Clean and find','Attached is our CRM export. Today is [today’s date]. Find LYBUNT donors (gave in 2025, nothing yet in 2026) and SYBUNT donors (gave in some year from 2021 to 2024, but not in 2025 or 2026). Leave out anyone marked deceased or Do not solicit, merge likely duplicates, and list every data problem you notice. State your definitions, then give me counts by segment and the top 25 by lifetime giving.'],
-      ['2 · See it','Build an interactive web page for our development team: search by name, filter by segment and engagement level, and chart donors by last gift date and lifetime giving. Show each donor’s contact restrictions clearly.'],
+      ['2 · See it','Build an interactive web page for our development team: search by name, filter by segment and engagement level, and chart donors by last gift date and lifetime giving. Show each donor’s contact restrictions clearly. Keep the page private: do not publish it or create a shareable link, because it shows donor names.'],
       ['3 · Reach out','For the ten LYBUNT donors with the highest lifetime giving and no email restrictions, write email drafts. Do not send anything. Each note thanks them for what their past gifts funded, shares one specific update, and invites them to stay involved. Under 150 words, warm, no guilt, and never use the words “lapsed” or “we miss you.” Then list the drafts for me to review.']]},
     {t:'Lab 5 · Turn program data into impact', steps:['Attach nsf_science_of_science_awards.csv, the synthetic LinkedIn export and the kit README (or your own program data and social media export).','Ask for a plan first, then build.','Check three numbers and two quotes against the files yourself, then share your page.'], prompts:[
       ['Program view','Using nsf_science_of_science_awards.csv and the LinkedIn export sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx, build an interactive web page a board could read in two minutes. Cover funding by year and where the money went. Then read the Project Outcomes Reports and show what grantees found, grouped by theme with a short quote and a link for each, what they built (datasets, tools, websites) and who used the work outside universities. Add how the work reached people on LinkedIn: impressions, engagement rate, follower growth and which kinds of posts did best, linked to the awards they featured. Structure it like an impact report: a short opening note, how we measure, goal-by-goal sections that each lead with a headline and a number, partners, and what’s next. State the data caveats from the README. Propose a plan and wait for my OK before building.']]},
     {t:'Lab 6 · Schedule a recurring workflow', steps:['Type the prompt in a conversation and answer your assistant’s questions. If it can run scheduled tasks, schedule it there. Otherwise run the prompt by hand each time.','Start simple. Keep sensitive data and irreversible actions out.','Review the first runs, and pause tasks you don’t use.'], prompts:[
-      ['Weekly gift acknowledgments','Every Monday at 8 AM, read the newest gift export in my Fernway folder and find gifts not yet acknowledged. Draft a thank-you letter for each in our voice. For any single gift of $250 or more, state the amount and whether we provided any goods or services in return. For any payment over $75 that included goods or services, state the deductible amount and a good-faith estimate of their value. Save the drafts in a folder named Acknowledgments with today’s date. Do not send anything.'],
+      ['Weekly gift acknowledgments','Every Monday at 8 AM, read the newest gift export in my Fernway folder and find gifts not yet acknowledged. Draft a thank-you letter for each in our voice. For any single gift of $250 or more, say whether we provided any goods or services in return. For any payment over $75 that included goods or services, state a good-faith estimate of their value and the deductible amount. Describe non-cash gifts, such as stock, by what was given (for example, 20 shares) and never state a dollar value for them. If a gift came from a donor-advised fund, thank the donor warmly but include no tax receipt or deduction language. Save the drafts in a folder named Acknowledgments with today’s date. Do not send anything.'],
       ['Daily newsletter mentions','Every weekday at 7 AM, search my email for newsletters from the last 24 hours that mention [organization], [program names] or [partner names]. Create one draft email to me listing each mention with the newsletter name, date, a one-sentence quote and a link. If there are none, say so in one line. Do not send anything.'],
       ['Monthly board update','On the first weekday of each month, read the program trackers in my Fernway folder and last month’s board update. Draft a one-page board update as a Word file: three highlights with numbers, one risk, and next month’s priorities. Compare each number with last month and flag any change over 20%. Save it to a Board Updates folder. Do not send it.']]}
   ];
@@ -488,14 +505,9 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     ['NTEN, AI for Nonprofits resource hub','https://www.nten.org/learn/resource-hubs/artificial-intelligence'],
     ['Candid, How to create a responsible AI use policy','https://candid.org/blogs/how-to-create-responsible-ai-use-policy-for-nonprofits/'],
     ['NIST AI Risk Management Framework','https://www.nist.gov/itl/ai-risk-management-framework'],
-    ['Claude for Nonprofits','https://claude.com/solutions/nonprofits'],
-    ['Use Claude Cowork safely','https://support.claude.com/en/articles/13364135-use-claude-cowork-safely'],
-    ['Schedule recurring tasks in Claude Cowork','https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork'],
-    ['What are skills?','https://support.claude.com/en/articles/12512176-what-are-skills'],
-    ['Use plugins in Claude','https://support.claude.com/en/articles/13837440-use-plugins-in-claude'],
-    ['Custom connectors using remote MCP','https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp'],
-    ['Claude privacy: is my data used for training?','https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training'],
-    ['Claude models overview','https://platform.claude.com/docs/en/models/overview'],
+    ['OWASP, Top 10 for Agentic Applications (2026)','https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026'],
+    ['IRS, Charitable contributions: substantiation and disclosure','https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-organizations-substantiation-and-disclosure-requirements'],
+    ['NIH, Supporting fairness and originality in applications (NOT-OD-25-132)','https://www.grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html'],
     ['Model Context Protocol','https://modelcontextprotocol.io/docs/getting-started/intro'],
     ['NorthStar MCP setup','https://www.northstartoolkit.com/mcp-setup'],
     ['OpenAI, Why language models hallucinate','https://openai.com/index/why-language-models-hallucinate/'],
@@ -521,7 +533,16 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     ['NSF TIP 2024 Annual Impact Report','https://nsf-gov-resources.nsf.gov/files/NSF_TIP_2024_Annual_Impact_Report.pdf'],
     ['Hamel Husain, Evals FAQ','https://hamel.dev/blog/posts/evals-faq/']
   ];
+  const TOOL_PAGES = [
+    ['ChatGPT: how your data is used to improve model performance','https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance'],
+    ['Gemini Apps Privacy Hub','https://support.google.com/gemini/answer/13594961'],
+    ['Microsoft Copilot privacy controls','https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls'],
+    ['Claude privacy: is my data used for training?','https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training'],
+    ['Claude: Use Cowork safely','https://support.claude.com/en/articles/13364135-use-claude-cowork-safely'],
+    ['Claude: Custom connectors using remote MCP','https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp']
+  ];
   const sl = $('#sourceList'); SRCS.forEach(([t,u])=>sl.append(el('li',{}, el('a',{href:u,text:t}))));
+  const tl = $('#toolList'); TOOL_PAGES.forEach(([t,u])=>tl.append(el('li',{}, el('a',{href:u,text:t}))));
 })();
 </script>
 

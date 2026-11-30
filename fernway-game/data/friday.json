@@ -165,7 +165,7 @@
         {
           "id": "250",
           "name": "Missing letter at $250",
-          "fix": "At $250, a written acknowledgment is required. Send the letter.",
+          "fix": "At $250, a written acknowledgment is required. Send a letter that states the amount and says whether Fernway gave anything in return, before the donor files their taxes.",
           "sorry": "$250 is exactly the line where a letter is required. Writing it now.",
           "comic": [
             "Pip: \"Skipped one. Efficiency!\"",
