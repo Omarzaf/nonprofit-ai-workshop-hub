@@ -2,7 +2,7 @@
 //! Edit the JSON files to change story text, traps and answers.
 
 use serde::Deserialize;
-use std::sync::LazyLock;
+use std::sync::{LazyLock, OnceLock};
 
 #[derive(Deserialize, Debug)]
 pub struct DayData {
@@ -178,6 +178,40 @@ impl Item {
     }
 }
 
+/// The data files, in the order the game reads them: five days, then the extras.
+pub const DATA_FILES: [&str; 6] = ["monday", "tuesday", "wednesday", "thursday", "friday", "extras"];
+
+/// A hash of every data file, worked out while compiling. The game adds it to each
+/// file's URL, so a browser never pairs a new build with cached old text. Only the
+/// hash ends up in the game file, never the text.
+pub const DATA_VERSION: u64 = {
+    const FILES: [&[u8]; 6] = [
+        include_bytes!("../data/monday.json"),
+        include_bytes!("../data/tuesday.json"),
+        include_bytes!("../data/wednesday.json"),
+        include_bytes!("../data/thursday.json"),
+        include_bytes!("../data/friday.json"),
+        include_bytes!("../data/extras.json"),
+    ];
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    let mut f = 0;
+    while f < FILES.len() {
+        let mut i = 0;
+        while i < FILES[f].len() {
+            h ^= FILES[f][i] as u64;
+            h = h.wrapping_mul(0x0100_0000_01b3);
+            i += 1;
+        }
+        f += 1;
+    }
+    h
+};
+
+/// The text of each data file. In the browser, main() fetches them from data/ before
+/// the game starts, which keeps the story out of the WebAssembly file.
+pub static RAW: OnceLock<Vec<String>> = OnceLock::new();
+
+#[cfg(test)]
 const DAY_FILES: [&str; 5] = [
     include_str!("../data/monday.json"),
     include_str!("../data/tuesday.json"),
@@ -186,16 +220,21 @@ const DAY_FILES: [&str; 5] = [
     include_str!("../data/friday.json"),
 ];
 
-pub static DAYS: LazyLock<Vec<DayData>> = LazyLock::new(|| {
-    DAY_FILES
-        .iter()
-        .map(|s| serde_json::from_str(s).expect("day JSON is valid"))
-        .collect()
-});
+#[cfg(test)]
+fn raw(i: usize) -> &'static str {
+    if i < DAY_FILES.len() { DAY_FILES[i] } else { include_str!("../data/extras.json") }
+}
 
-pub static EXTRAS: LazyLock<Extras> = LazyLock::new(|| {
-    serde_json::from_str(include_str!("../data/extras.json")).expect("extras JSON is valid")
-});
+#[cfg(not(test))]
+fn raw(i: usize) -> &'static str {
+    RAW.get().expect("data files are loaded before the game starts")[i].as_str()
+}
+
+pub static DAYS: LazyLock<Vec<DayData>> =
+    LazyLock::new(|| (0..5).map(|i| serde_json::from_str(raw(i)).expect("day JSON is valid")).collect());
+
+pub static EXTRAS: LazyLock<Extras> =
+    LazyLock::new(|| serde_json::from_str(raw(5)).expect("extras JSON is valid"));
 
 pub fn total_traps() -> usize {
     DAYS.iter().flat_map(|d| &d.items).map(|i| i.traps.len()).sum()

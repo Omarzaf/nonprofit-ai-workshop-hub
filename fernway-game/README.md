@@ -35,7 +35,7 @@ trunk build --release
 
 ## Editing the story
 
-All story text lives in `data/`, one JSON file per day, plus `data/extras.json` for the Jargon Jar and Pip's quotes. You can change text without touching Rust. Run `cargo test` afterwards: it fails with a clear message if a trap has no phrase, a phrase points to a missing trap, or a comic doesn't have 3 panels.
+All story text lives in `data/`, one JSON file per day, plus `data/extras.json` for the Jargon Jar and Pip's quotes. You can change text without touching Rust. The game fetches these files from `data/` when it starts, so the text is not built into the WebAssembly file. Each URL carries a hash of the files from the last build, so rebuild after editing (`scripts/sync-play.sh`) and browsers fetch the new text. Run `cargo test` afterwards: it fails with a clear message if a trap has no phrase, a phrase points to a missing trap, or a comic doesn't have 3 panels.
 
 A day file holds:
 

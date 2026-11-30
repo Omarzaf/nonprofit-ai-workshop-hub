@@ -215,7 +215,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
         <track kind="captions" src="./trailer/fernway-trailer-captions.vtt" srclang="en" label="English" default>
         <p>This browser can’t play the video. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a>.</p>
       </video>
-      <p class="note">Captions are on by default. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a> or see the <a href="./trailer/fernway-trailer-1080p.mp4">original cut</a>.</p>
+      <p class="note">Captions are on by default. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a>.</p>
     </div>
   </div>
 </header>
@@ -248,7 +248,6 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="vslot" data-video="01"></div>
     <p class="muted">Use these if you’d rather not bring your own files. Fernway, its donors and partners are made up; emails use the reserved example.org domain. The NSF award data is real public data.</p></div>
   <div class="files panel" id="files"></div>
-  <p class="status" id="dlStatus" role="status"></p>
   <p class="muted">Practise on the same kit: <a href="./play/">play A Week at Fernway</a>, a short browser game where you check an AI intern’s work with a red pen.</p>
 </section>
 
@@ -373,43 +372,12 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     ["kit/sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx","LinkedIn analytics export (synthetic)","Lab 5. Invented page analytics, Jan to Oct 2026, laid out like a real LinkedIn export. Posts feature real awards."],
     ["kit/README.md","Kit README","What each file is, column definitions and caveats."]
   ];
-  let downloads = null, dlReady = false;
+  /* Plain links: GitHub Pages serves the real files, so a click saves them directly. */
   const filesBox = $('#files');
   FILES.forEach(([path,name,desc],i)=>{
-    const btn = el('button',{class: i===0 ? 'btn primary' : 'btn', type:'button', 'data-path':path, text:'Download'});
-    btn.disabled = true;
-    filesBox.append(el('div',{class:'file'}, el('div',{class:'meta'}, el('span',{class:'name',text:name}), el('span',{class:'muted',text:desc}), el('span',{class:'label',text:path.split('/').pop()})), btn));
-  });
-  const setStatus = t => { $('#dlStatus').textContent = t; };
-  setStatus('Preparing downloads…');
-  if (window.claude && claude.use) {
-    claude.use('downloads').then(d=>{
-      downloads = d; dlReady = !!d;
-      document.querySelectorAll('#files button').forEach(b=>{ b.disabled = !d; });
-      setStatus(d ? '' : 'Downloads aren’t available in this view. Open this page in a regular browser tab to download them.');
-    });
-  } else {
-    /* Outside the Claude artifact runtime (e.g. GitHub Pages): save through a plain browser download. */
-    downloads = { save: async ({filename, data}) => { const u = URL.createObjectURL(data); const a = el('a',{href:u, download:filename}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 1000); } };
-    dlReady = true;
-    document.querySelectorAll('#files button').forEach(b=>{ b.disabled = false; });
-    setStatus('');
-  }
-  filesBox.addEventListener('click', async (ev)=>{
-    const b = ev.target.closest('button[data-path]'); if (!b || !downloads) return;
-    const path = b.getAttribute('data-path'); b.disabled = true; setStatus('Fetching ' + path.split('/').pop() + '…');
-    try {
-      const b64 = /\.(zip|docx|xlsx)$/.test(path);
-      const res = await fetch(b64 ? path + '.b64.txt' : path); if (!res.ok) throw {code:'fetch', message: 'HTTP ' + res.status};
-      let data;
-      if (b64) { const bin = atob((await res.text()).trim()); const bytes = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i); data = new Blob([bytes]); }
-      else { data = await res.blob(); }
-      await downloads.save({ filename: path.split('/').pop(), data: data });
-      setStatus('Saved ' + path.split('/').pop() + '.');
-    } catch (e) {
-      const code = e && e.code;
-      setStatus(code === 'declined' ? 'Download cancelled.' : code === 'rate_limited' ? 'Another download prompt is open. Try again in a moment.' : 'That download didn’t work here. Try again, or open the file from the kit folder of this site.');
-    } finally { b.disabled = false; }
+    const file = path.split('/').pop();
+    const link = el('a',{class: i===0 ? 'btn primary' : 'btn', href:path, download:file, text:'Download', 'aria-label':'Download ' + name + ' (' + file + ')'});
+    filesBox.append(el('div',{class:'file'}, el('div',{class:'meta'}, el('span',{class:'name',text:name}), el('span',{class:'muted',text:desc}), el('span',{class:'label',text:file})), link));
   });
 
   /* ---------- sorter ---------- */
