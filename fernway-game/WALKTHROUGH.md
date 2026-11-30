@@ -194,7 +194,7 @@ Problems to catch:
 
 Problems to catch:
 
-- **Calling people "lapsed".** "Lapsed" is internal jargon that reads like a judgment. "We've missed you" says the same thing kindly. Fix: Rewrite it, for example: "We've missed you", or thank them for past support.
+- **Calling people "lapsed".** "Lapsed" is internal jargon that reads like a judgment. A thank-you for past gifts invites them back without a label or guilt. Fix: Rewrite it to thank them for past support, for example: "Thank you for everything your past gifts made possible."
 
 ### Item 3: Thank-you email to Margaret Ellis
 
@@ -288,7 +288,7 @@ Problems to catch:
 
 - **Dinner value not disclosed.** When a donor receives goods, only the amount above their value is deductible. Telling her she can deduct $500 gives her a wrong tax claim. Fix: Say the dinner was worth $170, so the deductible amount is $330.
 - **Goods not disclosed.** For gifts over $75 where the donor gets something back, the receipt must say what they received and what it was worth. Fix: Over $75 with goods given back: state the $85 of goods and a deductible amount of $65.
-- **Missing letter at $250.** A donor needs a written acknowledgment to deduct a single gift of $250 or more. Without it, Donor C cannot claim the gift. Fix: At $250, a written acknowledgment is required. Send the letter.
+- **Missing letter at $250.** A donor needs a written acknowledgment to deduct a single gift of $250 or more. Without it, Donor C cannot claim the gift. Fix: At $250, a written acknowledgment is required. Send a letter that states the amount and says whether Fernway gave anything in return, before the donor files their taxes.
 - **A dollar value on stock.** The donor and their adviser value donated stock. Fernway describes the shares and states no dollar value. Fix: Describe the gift as 20 shares. The donor values the stock; Fernway states no dollar value.
 - **Tax receipt for a donor-advised fund gift.** The donor-advised fund already issued the tax receipt when the money went in. A second receipt invites a double deduction. Fix: Thank Donor E warmly, but send no tax receipt and no deduction language. The fund already gave the receipt.
 
