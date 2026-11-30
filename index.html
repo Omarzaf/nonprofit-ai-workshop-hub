@@ -1,229 +1,310 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Nonprofit AI Workshop Hub</title>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>A Week at Fernway</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap">
 <style>
-/* Layout: a workshop companion. Navy masthead with a live "now" strip, then one reading column of
-   sections that follow the morning's timeline; interactive exercises sit in raised panels. */
+/* Garden theme, copied from the game's style.css so the hub and the game read as one product. */
+@font-face { font-family: "Vollkorn"; font-weight: 600; font-display: swap; src: url("fonts/vollkorn-600.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; font-display: swap; src: url("fonts/hanken-grotesk.woff2") format("woff2"); }
 :root {
-  --navy: #0D2747; --blue: #1F7FD6; --teal: #17B6A0; --coral: #EF6238;
-  --bg: #FFFFFF; --raised: #F5F8FB; --band: #0D2747; --fg: #0D2747; --muted: #5A6B82;
-  --eyebrow: #158181; --line: #E3E8EF; --link: #1F7FD6; --on-band: #FFFFFF; --on-band-muted: #AFB9C5;
-  --blue-soft: #DFECFA; --teal-soft: #E4F4F0; --coral-soft: #FFE9E2; --coral-text: #B8431F;
-  --display: "Bricolage Grotesque", "Arial Black", sans-serif;
-  --head: "Space Grotesk", Arial, sans-serif;
-  --body: "Hanken Grotesk", Arial, sans-serif;
-  --mono: "Space Mono", "Courier New", monospace;
+  --color-paper: oklch(95.8% 0.024 90);
+  --color-paper-2: oklch(92.6% 0.030 90);
+  --color-paper-3: oklch(89% 0.034 90);
+  --color-sheet: oklch(99.2% 0.008 95);
+  --color-ink: oklch(23% 0.050 152);
+  --color-ink-2: oklch(31% 0.048 150);
+  --color-muted: oklch(44% 0.034 142);
+  --color-rule: oklch(83% 0.024 112);
+  --color-rule-2: oklch(62% 0.042 138);
+  --color-accent: oklch(44% 0.135 142);
+  --color-accent-hover: oklch(37% 0.120 145);
+  --color-accent-2: oklch(86% 0.075 128);
+  --color-accent-ink: oklch(97% 0.015 95);
+  --color-focus: oklch(40% 0.160 255);
+  --color-pen: oklch(47% 0.165 28);
+  --tint-moss: oklch(46% 0.135 142 / 0.11);
+  --tint-pen: oklch(55% 0.170 28 / 0.13);
+  --logo-bg: oklch(23% 0.050 152);
+  --font-display: "Vollkorn", ui-serif, Georgia, serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 1rem; --text-base: 1.125rem; --text-md: 1.25rem; --text-lg: 1.5rem; --text-xl: 2rem; --text-xxl: 2.6rem;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px;
+  --radius-card: 4px; --radius-pill: 999px;
+  --rule-hair: 1px; --rule-ink: 2px;
+  --measure: 68ch; --container: 1120px;
+  --dur-micro: 0.12s; --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  color-scheme: light;
 }
+/* The game has no dark mode. These dark values are the hub's own, same token names. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0D2747; --raised: #0A1F3A; --band: #0A1F3A; --fg: #FFFFFF; --muted: #AFB9C5;
-    --eyebrow: #17B6A0; --line: #435872; --link: #97C0ED; --on-band: #FFFFFF; --on-band-muted: #AFB9C5;
-    --blue-soft: #16365C; --teal-soft: #0F3B42; --coral-soft: #4A2620; --coral-text: #F88D6E; color-scheme: dark;
+    --color-paper: oklch(19% 0.030 152); --color-paper-2: oklch(23% 0.032 152); --color-paper-3: oklch(27% 0.034 152);
+    --color-sheet: oklch(24.5% 0.030 150); --color-ink: oklch(95% 0.020 95); --color-ink-2: oklch(88% 0.022 95);
+    --color-muted: oklch(76% 0.030 120); --color-rule: oklch(36% 0.030 140); --color-rule-2: oklch(58% 0.045 138);
+    --color-accent: oklch(76% 0.140 140); --color-accent-hover: oklch(83% 0.130 138); --color-accent-2: oklch(33% 0.070 142);
+    --color-accent-ink: oklch(19% 0.040 152); --color-focus: oklch(78% 0.120 250); --color-pen: oklch(76% 0.130 28);
+    --tint-moss: oklch(70% 0.140 142 / 0.16); --tint-pen: oklch(65% 0.160 28 / 0.18); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0D2747; --raised: #0A1F3A; --band: #0A1F3A; --fg: #FFFFFF; --muted: #AFB9C5;
-  --eyebrow: #17B6A0; --line: #435872; --link: #97C0ED; --on-band: #FFFFFF; --on-band-muted: #AFB9C5;
-  --blue-soft: #16365C; --teal-soft: #0F3B42; --coral-soft: #4A2620; --coral-text: #F88D6E; color-scheme: dark;
+  --color-paper: oklch(19% 0.030 152); --color-paper-2: oklch(23% 0.032 152); --color-paper-3: oklch(27% 0.034 152);
+  --color-sheet: oklch(24.5% 0.030 150); --color-ink: oklch(95% 0.020 95); --color-ink-2: oklch(88% 0.022 95);
+  --color-muted: oklch(76% 0.030 120); --color-rule: oklch(36% 0.030 140); --color-rule-2: oklch(58% 0.045 138);
+  --color-accent: oklch(76% 0.140 140); --color-accent-hover: oklch(83% 0.130 138); --color-accent-2: oklch(33% 0.070 142);
+  --color-accent-ink: oklch(19% 0.040 152); --color-focus: oklch(78% 0.120 250); --color-pen: oklch(76% 0.130 28);
+  --tint-moss: oklch(70% 0.140 142 / 0.16); --tint-pen: oklch(65% 0.160 28 / 0.18); color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
-a { color: var(--link); text-underline-offset: 2px; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1 { font-family: var(--display); font-weight: 700; letter-spacing: -0.025em; line-height: 1.02; font-size: clamp(2.3rem, 6vw, 3.6rem); }
-h2 { font-family: var(--head); font-weight: 600; letter-spacing: -0.01em; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.15; }
-h3 { font-family: var(--head); font-weight: 600; font-size: 1.15rem; line-height: 1.25; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); font-family: var(--font-body); font-size: var(--text-base); line-height: 1.6; font-variant-numeric: oldstyle-nums; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--color-paper); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); }
+a { color: var(--color-ink); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-color: var(--color-accent); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.wrap { width: min(var(--container), 100% - 2 * var(--space-md)); margin-inline: auto; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 600; color: var(--color-ink); letter-spacing: -0.012em; line-height: 1.1; overflow-wrap: break-word; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-md); }
+p, li { text-wrap: pretty; }
 p { margin: 0; }
-.eyebrow { font-family: var(--body); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--eyebrow); }
-.label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.rule { width: 64px; height: 8px; background: var(--teal); }
-.muted { color: var(--muted); }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+.muted { color: var(--color-muted); }
 
-/* masthead */
-.mast { background: var(--band); color: var(--on-band); }
-.mast .wrap { padding-block: 40px 32px; display: grid; gap: 18px; }
-.mast img { width: 150px; height: auto; }
-.mast .eyebrow { color: var(--teal); }
-.mast .lede { color: var(--on-band-muted); max-width: 60ch; font-size: 1.1rem; }
-.mast .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-band-muted); }
-.now { background: var(--teal-soft); border-bottom: 1px solid var(--line); }
-.now .wrap { padding-block: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
-.now b { font-family: var(--head); }
-nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-nav.toc ul { list-style: none; margin: 0; padding-block: 10px; display: flex; gap: 6px 18px; flex-wrap: wrap; }
-nav.toc a { font-family: var(--head); font-weight: 500; font-size: 0.92rem; text-decoration: none; color: var(--muted); }
-nav.toc a:hover { color: var(--link); }
+/* hero: text beside the trailer on wide screens, stacked on phones */
+.hero { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.hero-grid { display: grid; gap: var(--space-lg); padding-block: var(--space-xl); align-items: center; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-xl); } }
+.hero-text { display: grid; gap: var(--space-md); justify-items: start; min-width: 0; }
+/* The logo is white, so it always sits on dark ink-green, in both themes. */
+.logo { width: 120px; height: auto; background: var(--logo-bg); padding: 8px 12px; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule-2); }
+.lede { max-width: var(--measure); font-size: var(--text-md); color: var(--color-ink-2); }
+.hero-video { display: grid; gap: var(--space-sm); min-width: 0; }
+.hero-video video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--logo-bg); border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); }
+.cta { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); }
+.note { color: var(--color-muted); font-size: var(--text-sm); }
 
-main section { padding-block: 48px 8px; display: grid; gap: 18px; }
-.head { display: grid; gap: 10px; }
-.panel { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; min-width: 0; }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+/* section number chip, shared by the course map and the section headers */
+.n { grid-row: 1; min-width: 2em; padding: 0 var(--space-sm); text-align: center; background: var(--color-accent-2); color: var(--color-ink); border-radius: var(--radius-pill); font-weight: 600; }
 
-/* agenda */
-.agenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.agenda ol { list-style: none; margin: 0; padding: 0; display: grid; }
-.agenda li { display: grid; grid-template-columns: 4.2em 1fr; gap: 10px; padding: 9px 10px; border-bottom: 1px solid var(--line); border-radius: 6px; }
-.agenda li time { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
-.agenda li.is-now { background: var(--blue-soft); border-bottom-color: transparent; }
-.agenda li.is-now span::after { content: "  Now"; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--link); }
+/* course map */
+.map { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+@media (min-width: 640px) { .map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.map a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-md); align-items: baseline; height: 100%; padding: var(--space-md); background: var(--color-sheet); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); text-decoration: none; color: var(--color-ink-2); transition: background-color var(--dur-micro) var(--ease-out); }
+.map a:hover { background: var(--color-paper-2); border-color: var(--color-ink); }
+.map .t { font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); }
+.map .m { grid-row: 1; grid-column: 3; font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
+.map .s { grid-column: 1 / -1; font-size: var(--text-sm); }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+nav.toc ul { list-style: none; margin: 0; padding: var(--space-sm) 0; display: flex; gap: 2px var(--space-lg); flex-wrap: wrap; }
+nav.toc a { display: inline-block; padding-block: var(--space-xs); font-size: var(--text-sm); font-weight: 500; text-decoration: none; color: var(--color-muted); }
+nav.toc a:hover { color: var(--color-ink); text-decoration: underline; }
+.menu-btn { display: none; min-height: 40px; margin-block: var(--space-sm); padding: var(--space-sm) var(--space-md); background: transparent; color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); font-weight: 500; font-size: var(--text-sm); line-height: 1.2; }
+.menu-btn:hover { background: var(--color-paper-2); }
+.menu-btn[aria-expanded="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+@media (max-width: 640px) {
+  .menu-btn { display: inline-flex; align-items: center; }
+  nav.toc ul { display: none; flex-direction: column; flex-wrap: nowrap; gap: 0; padding-top: 0; max-height: 70vh; overflow-y: auto; }
+  nav.toc .open ul { display: flex; }
+  nav.toc a { display: block; padding-block: var(--space-sm); min-height: 44px; }
+}
 
-/* checklist */
-.check { display: grid; gap: 8px; }
-.check label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
-.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--blue); flex: none; }
-.check label:has(input:checked) span { color: var(--muted); text-decoration: line-through; }
+main section { padding-block: var(--space-xl) var(--space-sm); display: grid; gap: var(--space-md); }
+.head { display: grid; gap: var(--space-sm); }
+.head p { max-width: var(--measure); }
+.titlerow { display: flex; gap: var(--space-md); align-items: center; }
+.titlerow .n { font-size: var(--text-md); line-height: 1.5; flex: none; }
+.learn { color: var(--color-ink); }
+
+/* video slot: 16:9 frame; the script swaps a missing video for a placeholder */
+.vslot { aspect-ratio: 16 / 9; width: 100%; max-width: 760px; display: grid; background: var(--logo-bg); border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); overflow: hidden; }
+.vslot video { width: 100%; height: 100%; display: block; visibility: hidden; }
+.vslot.ready video { visibility: visible; }
+.vslot.empty { background: var(--color-paper-2); border: var(--rule-hair) dashed var(--color-rule-2); }
+.soon { display: grid; place-content: center; gap: var(--space-xs); padding: var(--space-md); text-align: center; color: var(--color-ink-2); }
+.soon strong { font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); }
+.panel { background: var(--color-sheet); border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); padding: var(--space-lg); display: grid; gap: var(--space-md); min-width: 0; align-content: start; }
 
 /* buttons */
 button { font: inherit; cursor: pointer; }
-.btn { font-family: var(--head); font-weight: 600; font-size: 0.95rem; padding: 9px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); }
-.btn:hover { border-color: var(--blue); }
-.btn.primary { background: var(--coral); border-color: var(--coral); color: #0D2747; }
-.btn[disabled] { opacity: 0.55; cursor: default; }
-.files { display: grid; gap: 10px; }
-.file { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); border: var(--rule-ink) solid var(--color-ink); background: var(--color-sheet); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); line-height: 1.2; text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn.primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn[disabled] { opacity: 0.6; cursor: default; }
+.files { display: grid; }
+.file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm) var(--space-md); align-items: center; padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.file:first-child { border-top: none; padding-top: 0; }
+.files.panel { gap: 0; }
+.file:last-child { padding-bottom: 0; }
 .file .meta { min-width: 0; display: grid; gap: 2px; }
-.file .name { font-family: var(--head); font-weight: 600; overflow-wrap: anywhere; }
-.status { font-size: 0.9rem; color: var(--muted); min-height: 1.2em; }
+.file .name { font-weight: 600; color: var(--color-ink); overflow-wrap: anywhere; }
+.label { font-size: var(--text-sm); color: var(--color-muted); overflow-wrap: anywhere; }
+.status { font-size: var(--text-sm); color: var(--color-muted); min-height: 1.2em; }
 
 /* sorter */
-.sorter { display: grid; gap: 12px; }
-.card { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 16px; display: grid; gap: 10px; }
-.card .q { font-family: var(--head); font-weight: 600; }
-.choices { display: flex; flex-wrap: wrap; gap: 8px; }
-.choices button { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--raised); color: var(--fg); font-size: 0.9rem; }
-.choices button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); }
-.reveal { font-size: 0.95rem; border-left: 4px solid var(--teal); padding-left: 12px; }
+.sorter .card { display: grid; gap: var(--space-sm); padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.sorter .card:first-child { border-top: none; padding-top: 0; }
+.sorter .card:last-child { padding-bottom: 0; }
+.card .q { font-weight: 600; color: var(--color-ink); }
+.choices { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.choices button { min-height: 40px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule-2); background: transparent; color: var(--color-ink); font-size: var(--text-sm); }
+.choices button:hover { background: var(--color-paper-2); }
+.choices button[aria-pressed="true"] { background: var(--tint-moss); border: var(--rule-ink) solid var(--color-accent); }
+.reveal { font-size: var(--text-sm); border-left: 4px solid var(--color-accent); padding: var(--space-xs) 0 var(--space-xs) var(--space-md); max-width: var(--measure); }
 
 /* trifecta */
-.tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: start; }
-.tools { display: grid; gap: 8px; }
-.tool { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
-.tool input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--blue); flex: none; }
-.tool small { display: block; color: var(--muted); }
-.legs { display: grid; gap: 8px; }
-.leg { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
-.leg .st { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.leg.on { background: var(--blue-soft); border-color: transparent; }
-.leg.on .st { color: var(--link); }
-.verdict { padding: 14px 16px; border-radius: 10px; font-weight: 600; }
-.verdict.ok { background: var(--teal-soft); }
-.verdict.warn { background: var(--coral-soft); color: var(--fg); border: 2px solid var(--coral); }
+.tri { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-lg); align-items: start; }
+.tools, .legs { display: grid; gap: var(--space-sm); }
+.tool { display: flex; gap: var(--space-md); align-items: flex-start; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); cursor: pointer; color: var(--color-ink); }
+.tool input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--color-accent); flex: none; }
+.tool small { display: block; color: var(--color-muted); font-size: var(--text-sm); }
+.leg { display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); }
+.leg .st { font-size: var(--text-sm); color: var(--color-muted); }
+.leg.on { background: var(--tint-moss); border-color: var(--color-accent); }
+.leg.on .st { color: var(--color-ink); font-weight: 600; }
+.verdict { margin-top: var(--space-md); padding: var(--space-md); border-radius: var(--radius-card); font-weight: 600; color: var(--color-ink); }
+.verdict.ok { background: var(--tint-moss); }
+.verdict.warn { background: var(--tint-pen); border: var(--rule-ink) solid var(--color-pen); }
 
 /* model comparison */
-.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.stage { aspect-ratio: 16 / 9; max-width: 100%; width: 100%; border-radius: 10px; overflow: hidden; background: #0A1F3A; display: grid; place-items: center; border: 1px solid var(--line); }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-lg); }
+.stage { aspect-ratio: 16 / 9; width: 100%; border-radius: var(--radius-card); overflow: hidden; background: oklch(23% 0.050 152); display: grid; place-items: center; border: var(--rule-hair) solid var(--color-rule-2); }
 .stage iframe { width: 100%; height: 100%; border: 0; display: block; }
-.stage button { background: transparent; border: 1.5px solid #AFB9C5; color: #FFFFFF; border-radius: 999px; padding: 10px 18px; font-family: var(--head); font-weight: 600; }
+.stage button { background: transparent; border: var(--rule-ink) solid oklch(97% 0.015 95); color: oklch(97% 0.015 95); border-radius: var(--radius-pill); min-height: 44px; padding: var(--space-sm) var(--space-lg); font-weight: 600; }
+.stage button:hover { background: oklch(97% 0.015 95 / 0.12); }
 
 /* prompts */
-.prompt { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
-.prompt header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: var(--raised); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-.prompt pre { margin: 0; padding: 16px; white-space: pre-wrap; word-wrap: break-word; font-family: var(--body); font-size: 0.98rem; line-height: 1.55; }
-.copy { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); }
-.steps { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
-.lab { display: grid; gap: 12px; padding-block: 18px 6px; border-top: 1px solid var(--line); }
-.lab .time { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; }
+.prompt { border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); overflow: hidden; background: var(--color-sheet); }
+.prompt header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule); flex-wrap: wrap; }
+.prompt header .label { font-weight: 600; color: var(--color-ink); }
+.prompt pre { margin: 0; padding: var(--space-md); white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-body); font-size: var(--text-sm); line-height: 1.6; color: var(--color-ink); }
+.copy { min-height: 36px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule-2); background: transparent; color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; }
+.copy:hover { background: var(--color-paper-3); }
+.steps { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-xs); max-width: var(--measure); }
+.lab { display: grid; gap: var(--space-md); padding-block: var(--space-lg) var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.lab:first-child { border-top: none; padding-top: 0; }
 
-.sources { columns: 2 320px; column-gap: 28px; margin: 0; padding-left: 1.1em; }
-.sources li { break-inside: avoid; margin-bottom: 6px; font-size: 0.95rem; }
-footer { padding-block: 48px 64px; color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+.sources { columns: 2 320px; column-gap: var(--space-xl); margin: 0; padding-left: 1.1em; }
+.sources li { break-inside: avoid; margin-bottom: var(--space-sm); font-size: var(--text-sm); overflow-wrap: anywhere; }
+footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); display: grid; gap: var(--space-xs); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
 
-<header class="mast">
-  <div class="wrap">
-    <img src="ljai-logo-white.svg" alt="Learning Journey AI">
-    <p class="eyebrow">Workshop hub · Hands-on AI for nonprofits</p>
-    <h1>AI for Nonprofits with Claude</h1>
-    <div class="rule"></div>
-    <p class="lede">Everything for this morning in one place: the agenda, the sample files, every prompt we use, two quick interactive exercises, and the sources behind the slides.</p>
-    <div class="facts"><span>Thu Nov 5, 2026</span><span>8:30 AM to 12:00 PM ET</span><span>Spaces Crystal Drive, office 6.01</span><span>Nick Wagner</span></div>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <img class="logo" src="ljai-logo-white.svg" alt="Learning Journey AI" width="120">
+      <h1>A Week at Fernway</h1>
+      <p class="lede">A free, self-paced course on using AI well at a small nonprofit. It works with any AI assistant.</p>
+      <div class="cta">
+        <a class="btn primary" href="./play/">Play the game</a>
+        <a class="btn" href="./play/" aria-describedby="guideNote">Play with a guide</a>
+        <a class="btn" href="#trailer">Watch the trailer</a>
+      </div>
+      <p class="note" id="guideNote">For the guided version, choose Play with a guide on the title screen.</p>
+    </div>
+    <div class="hero-video" id="trailer">
+      <video controls preload="metadata" poster="./trailer/poster.jpg" aria-label="A Week at Fernway trailer">
+        <source src="./trailer/fernway-trailer-1080p-rebuilt.mp4" type="video/mp4">
+        <track kind="captions" src="./trailer/fernway-trailer-captions.vtt" srclang="en" label="English" default>
+        <p>This browser can’t play the video. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a>.</p>
+      </video>
+      <p class="note">Captions are on by default. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a> or see the <a href="./trailer/fernway-trailer-1080p.mp4">original cut</a>.</p>
+    </div>
   </div>
 </header>
-<div class="now" aria-live="polite"><div class="wrap"><span class="label">Right now</span><b id="nowText">Workshop runs Thursday, November 5, 8:30 AM to 12:00 PM ET</b><span class="muted" id="nowNext"></span></div></div>
-<nav class="toc" aria-label="Sections"><div class="wrap"><ul>
-  <li><a href="#start">Start here</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#kit">Sample kit</a></li>
-  <li><a href="#sort">Agent or not?</a></li><li><a href="#trifecta">Trifecta check</a></li><li><a href="#models">Two models</a></li>
-  <li><a href="#prompts">Prompts</a></li><li><a href="#sources">Sources</a></li>
-</ul></div></nav>
+<nav class="toc" aria-label="Sections"><div class="wrap" id="tocWrap">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tocList">Sections</button>
+  <ul id="tocList">
+    <li><a href="#map">Course map</a></li><li><a href="#kit">Sample kit</a></li><li><a href="#sort">Agent or not</a></li>
+    <li><a href="#trifecta">Trifecta check</a></li><li><a href="#models">Two models</a></li><li><a href="#prompts">Prompts and labs</a></li><li><a href="#sources">Sources</a></li>
+  </ul>
+</div></nav>
 
 <main class="wrap">
 
-<section id="start">
-  <div class="head"><p class="eyebrow">Before 8:40</p><h2>Get set up</h2></div>
-  <div class="check" id="checklist">
-    <label><input type="checkbox" id="c1"><span>Join the Wi-Fi (details on the card at your seat).</span></label>
-    <label><input type="checkbox" id="c2"><span>Install the Claude desktop app from <a href="https://claude.com/download">claude.com/download</a>, and only from there.</span></label>
-    <label><input type="checkbox" id="c3"><span>Sign in with a Pro or Team plan. Free plans can chat but can’t run Cowork or scheduled tasks.</span></label>
-    <label><input type="checkbox" id="c4"><span>Check Settings › Privacy › “Help improve our AI models” and decide whether you want it on.</span></label>
-    <label><input type="checkbox" id="c5"><span>Make a folder called “Workshop” and download the sample kit into it (below).</span></label>
-  </div>
-  <p class="muted">Your checkmarks are saved in this browser only.</p>
-</section>
-
-<section id="agenda">
-  <div class="head"><p class="eyebrow">Timeline</p><h2>The morning, block by block</h2></div>
-  <div class="agenda">
-    <div class="panel"><h3>Session 1 · Foundations</h3><ol id="ag1"></ol></div>
-    <div class="panel"><h3>Session 2 · Workflow lab</h3><ol id="ag2"></ol></div>
-  </div>
+<section id="map" aria-labelledby="mapTitle">
+  <h2 id="mapTitle">Course map</h2>
+  <ol class="map">
+    <li><a href="#kit"><span class="n num">1</span><span class="t">Sample kit</span><span class="s">Download the made-up nonprofit files used in the labs.</span><span class="m num">5 min</span></a></li>
+    <li><a href="#sort"><span class="n num">2</span><span class="t">Agent or not</span><span class="s">Sort six everyday tasks into agent, automation or person.</span><span class="m num">5 min</span></a></li>
+    <li><a href="#trifecta"><span class="n num">3</span><span class="t">Trifecta check</span><span class="s">Switch tools on and off to see when an agent becomes risky.</span><span class="m num">5 min</span></a></li>
+    <li><a href="#models"><span class="n num">4</span><span class="t">Two models</span><span class="s">Watch two animations and guess which model made which.</span><span class="m num">5 min</span></a></li>
+    <li><a href="#prompts"><span class="n num">5</span><span class="t">Prompts and labs</span><span class="s">Copy the prompts and work through six hands-on labs.</span><span class="m num">60 min</span></a></li>
+    <li><a href="#sources"><span class="n num">6</span><span class="t">Sources</span><span class="s">Read the free guides and papers behind the course.</span><span class="m num">5 min</span></a></li>
+  </ol>
 </section>
 
 <section id="kit">
-  <div class="head"><p class="eyebrow">Sample nonprofit kit</p><h2>Fernway Institute, a fictional research nonprofit</h2>
-    <p class="muted" style="max-width:68ch">Use these if you’d rather not bring your own files. Fernway, its donors and partners are made up; emails use the reserved example.org domain. The NSF award data is real public data.</p></div>
-  <div class="files" id="files"></div>
+  <div class="head">
+    <div class="titlerow"><span class="n num" aria-hidden="true">1</span><h2>Fernway Institute, a fictional research nonprofit</h2></div>
+    <p class="learn"><strong>What you will learn:</strong> what is in the sample kit and how to use it for practice.</p>
+    <div class="vslot" data-video="01"></div>
+    <p class="muted">Use these if you’d rather not bring your own files. Fernway, its donors and partners are made up; emails use the reserved example.org domain. The NSF award data is real public data.</p></div>
+  <div class="files panel" id="files"></div>
   <p class="status" id="dlStatus" role="status"></p>
+  <p class="muted">Practise on the same kit: <a href="./play/">play A Week at Fernway</a>, a short browser game where you check an AI intern’s work with a red pen.</p>
 </section>
 
 <section id="sort">
-  <div class="head"><p class="eyebrow">Quick game · 3 minutes</p><h2>Agent, fixed automation, or a person?</h2>
-    <p class="muted" style="max-width:68ch">Pick an answer for each task, then reveal a suggested answer. Reasonable people disagree on some of these.</p></div>
-  <div class="sorter" id="sorter"></div>
+  <div class="head">
+    <div class="titlerow"><span class="n num" aria-hidden="true">2</span><h2>Agent, fixed automation, or a person?</h2></div>
+    <p class="learn"><strong>What you will learn:</strong> how to tell when a task needs an agent, a fixed automation or a person.</p>
+    <div class="vslot" data-video="02"></div>
+    <p class="muted">Pick an answer for each task, then reveal a suggested answer. Reasonable people disagree on some of these.</p></div>
+  <div class="sorter panel" id="sorter"></div>
 </section>
 
 <section id="trifecta">
-  <div class="head"><p class="eyebrow">Safety check</p><h2>Would this agent have the lethal trifecta?</h2>
-    <p class="muted" style="max-width:68ch">Private data, untrusted content, and a way to send data out. All three at once, with no human approving, means hidden instructions could leak your data. Turn tools on and off.</p></div>
-  <div class="tri">
+  <div class="head">
+    <div class="titlerow"><span class="n num" aria-hidden="true">3</span><h2>Would this agent have the lethal trifecta?</h2></div>
+    <p class="learn"><strong>What you will learn:</strong> how to spot the three conditions that make an agent unsafe.</p>
+    <div class="vslot" data-video="03"></div>
+    <p class="muted">Private data, untrusted content, and a way to send data out. All three at once, with no human approving, means hidden instructions could leak your data. Turn tools on and off.</p></div>
+  <div class="tri panel">
     <div class="tools" id="tools"></div>
-    <div class="panel"><div class="legs" id="legs"></div><div class="verdict ok" id="verdict" role="status"></div></div>
+    <div><div class="legs" id="legs"></div><div class="verdict ok" id="verdict" role="status"></div></div>
   </div>
 </section>
 
 <section id="models">
-  <div class="head"><p class="eyebrow">Same prompt, two models</p><h2>“Make a 30-second animation explaining why the sky is blue”</h2>
-    <p class="muted" style="max-width:68ch">Both were made on Nov 3, 2026 by Claude subagents given the identical prompt: one running Haiku at low effort, one running Opus at high effort. Play both, guess which is which, then reveal.</p></div>
+  <div class="head">
+    <div class="titlerow"><span class="n num" aria-hidden="true">4</span><h2>“Make a 30-second animation explaining why the sky is blue”</h2></div>
+    <p class="learn"><strong>What you will learn:</strong> how model size and effort change the quality of a result.</p>
+    <div class="vslot" data-video="04"></div>
+    <p class="muted">Two AI assistants got the identical prompt. One was a small, fast model at low effort. The other was a large model at high effort. Play both, guess which is which, then reveal.</p></div>
   <div class="compare">
     <div class="panel"><h3 id="labA">Version A</h3><div class="stage" id="stageA"><button type="button" data-play="A">Play version A</button></div></div>
     <div class="panel"><h3 id="labB">Version B</h3><div class="stage" id="stageB"><button type="button" data-play="B">Play version B</button></div></div>
   </div>
-  <div><button class="btn" id="revealModels" type="button">Reveal which model made each</button></div>
+  <div><button class="btn" id="revealModels" type="button">Reveal which version came from which setup</button></div>
   <p class="reveal" id="modelReveal" hidden></p>
 </section>
 
 <section id="prompts">
-  <div class="head"><p class="eyebrow">Copy and adapt</p><h2>Every prompt from today</h2>
-    <p class="muted" style="max-width:68ch">Swap in your own organization and files. Replace anything in [brackets].</p></div>
+  <div class="head">
+    <div class="titlerow"><span class="n num" aria-hidden="true">5</span><h2>Every prompt in the course</h2></div>
+    <p class="learn"><strong>What you will learn:</strong> how to adapt ready-made prompts to your own organization and files.</p>
+    <p class="muted">Swap in your own organization and files. Replace anything in [brackets].</p></div>
   <div id="labs"></div>
 </section>
 
 <section id="sources">
-  <div class="head"><p class="eyebrow">Read more</p><h2>Free resources and sources</h2><p class="muted">All accessed November 3, 2026.</p></div>
+  <div class="head">
+    <div class="titlerow"><span class="n num" aria-hidden="true">6</span><h2>Free resources and sources</h2></div>
+    <p class="learn"><strong>What you will learn:</strong> where to read more, and which sources the course relies on.</p>
+    <div class="vslot" data-video="06"></div>
+    <p class="muted">All accessed November 3, 2026.</p></div>
   <ul class="sources" id="sourceList"></ul>
 </section>
 
 </main>
 <footer class="wrap">
   <p>Learning Journey AI · learningjourneyai.com · info@learningjourneyai.com</p>
-  <p>An independent workshop, not affiliated with or endorsed by Anthropic.</p>
+  <p>An independent course, not affiliated with or endorsed by Anthropic.</p>
 </footer>
 
 <script>
@@ -231,45 +312,33 @@ footer { padding-block: 48px 64px; color: var(--muted); font-size: 0.9rem; displ
   const $ = (s, r=document) => r.querySelector(s);
   const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k==='text') e.textContent=v; else if (k==='html') e.innerHTML=v; else e.setAttribute(k,v); } kids.forEach(k=>e.append(k)); return e; };
 
-  /* ---------- agenda + now ---------- */
-  const S1 = [["8:30","Welcome and setup",510],["8:40","How AI models work",520],["9:05","When to avoid AI; protecting data",545],["9:20","What goes in an AI use policy",560],["9:25","Tour of the Claude desktop app",565],["9:35","Draft your AI use policy",575],["9:45","Prompting, models and effort",585],["10:00","Break",600]];
-  const S2 = [["10:15","Lab 1 · Find funders with connectors",615],["10:30","Lab 2 · Edit a funder-ready proposal",630],["10:50","Lab 3 · Build a grant-writing skill",650],["11:05","Lab 4 · Re-engage lapsed donors",665],["11:25","Lab 5 · Turn program data into impact",685],["11:40","Lab 6 · Schedule a recurring workflow",700],["11:50","Wrap-up and next steps",710],["12:00","Done",720]];
-  const all = S1.concat(S2);
-  function fill(id, rows){ const ol=$(id); rows.forEach(r=>{ const li=el('li',{'data-min':r[2]}, el('time',{text:r[0]}), el('span',{text:r[1]})); ol.append(li); }); }
-  fill('#ag1', S1); fill('#ag2', S2);
-  function etNow(){
-    try {
-      const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-      const g = t => parts.find(p=>p.type===t).value;
-      return { date: g('year')+'-'+g('month')+'-'+g('day'), min: (+g('hour'))*60 + (+g('minute')) };
-    } catch(e) { return null; }
-  }
-  function tickNow(){
-    const n = etNow(); document.querySelectorAll('.agenda li').forEach(li=>li.classList.remove('is-now'));
-    if (!n || n.date !== '2026-11-05' || n.min < 480 || n.min >= 720) return;
-    let cur = null, next = null;
-    for (let i=0;i<all.length;i++){ if (n.min >= all[i][2]) { cur = i; } }
-    if (n.min < 510) { $('#nowText').textContent = 'Doors open. We start at 8:30.'; $('#nowNext').textContent=''; return; }
-    if (cur === null) return;
-    next = all[cur+1];
-    $('#nowText').textContent = all[cur][0] + ' · ' + all[cur][1];
-    $('#nowNext').textContent = next ? 'Next at ' + next[0] + ': ' + next[1] : '';
-    const li = document.querySelector('.agenda li[data-min="'+all[cur][2]+'"]'); if (li) li.classList.add('is-now');
-  }
-  tickNow(); setInterval(tickNow, 30000);
+  /* ---------- phone menu: the button toggles the list; Escape and link clicks close it ---------- */
+  const menuBtn = $('.menu-btn'), tocWrap = $('#tocWrap');
+  const setMenu = open => { tocWrap.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+  menuBtn.addEventListener('click', ()=>setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  tocWrap.addEventListener('click', ev=>{ if (ev.target.closest('a')) setMenu(false); });
+  tocWrap.addEventListener('keydown', ev=>{ if (ev.key === 'Escape' && tocWrap.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
 
-  /* ---------- checklist (per-viewer convenience) ---------- */
-  document.querySelectorAll('#checklist input').forEach(cb=>{
-    try { cb.checked = localStorage.getItem('hub-'+cb.id) === '1'; } catch(e) {}
-    cb.addEventListener('change', ()=>{ try { localStorage.setItem('hub-'+cb.id, cb.checked?'1':'0'); } catch(e) {} });
+  /* ---------- section videos: show the player only when the file exists ---------- */
+  // videos/manifest.json lists the section numbers that have a video, so missing files never 404.
+  const soon = slot=>{ slot.classList.add('empty'); slot.innerHTML = '<div class="soon" role="note"><strong>Video coming soon</strong><span>The written steps below cover the same ground.</span></div>'; };
+  fetch('videos/manifest.json').then(r=>r.ok ? r.json() : []).catch(()=>[]).then(list=>{
+    // Queried here, after the labs below have rendered their slots.
+    document.querySelectorAll('.vslot').forEach(slot=>{
+      const n = slot.dataset.video;
+      if (!Array.isArray(list) || !list.includes(n)) return soon(slot);
+      const name = (slot.dataset.title || slot.closest('section')?.querySelector('h2')?.textContent || 'Section') + ' video';
+      slot.innerHTML = `<video controls preload="none" aria-label="${name.replace(/"/g,'&quot;')}"><source src="videos/section-${n}.mp4" type="video/mp4"><track kind="captions" src="videos/section-${n}.vtt" srclang="en" label="English" default></video>`;
+      slot.classList.add('ready');
+    });
   });
 
   /* ---------- downloads ---------- */
   const FILES = [
     ["kit/Fernway_Sample_Nonprofit_Kit.zip","Everything below, in one ZIP","All files plus a README with column definitions and data caveats."],
-    ["kit/AI_Use_Policy_Starter.docx","AI use policy starter","Session 1. A fill-in template with an interview prompt for Claude."],
+    ["kit/AI_Use_Policy_Starter.docx","AI use policy starter","A fill-in template with an interview prompt for your AI assistant."],
     ["kit/Fernway_HumanityAI_Draft_Proposal.docx","Draft grant proposal","Lab 2. Five pages for the real, now-closed Humanity AI call, with deliberate problems to find."],
-    ["kit/grant-editor.zip","grant-editor skill","Lab 3. A working example skill: instructions, house style, rubric and a word-count script."],
+    ["kit/grant-editor.zip","grant-editor instructions","Lab 3. A working example of reusable instructions: house style, rubric and a word-count script."],
     ["kit/fernway_donors_export_2026-11-03.csv","Donor CRM export","Lab 4. 322 fictional constituents with giving history and a few realistic data problems."],
     ["kit/fernway_gifts_export_2026-11-03.csv","Gift export","Labs 4 and 6. 1,987 gifts, including 10 recent ones still to acknowledge."],
     ["kit/nsf_science_of_science_awards.csv","NSF Science of Science awards","Lab 5. 674 real awards from SoS:DCI and SciSIP, from the NSF Award API."],
@@ -289,7 +358,7 @@ footer { padding-block: 48px 64px; color: var(--muted); font-size: 0.9rem; displ
     claude.use('downloads').then(d=>{
       downloads = d; dlReady = !!d;
       document.querySelectorAll('#files button').forEach(b=>{ b.disabled = !d; });
-      setStatus(d ? '' : 'Downloads aren’t available in this view. Ask Nick for the files by email.');
+      setStatus(d ? '' : 'Downloads aren’t available in this view. Open this page in a regular browser tab to download them.');
     });
   } else {
     /* Outside the Claude artifact runtime (e.g. GitHub Pages): save through a plain browser download. */
@@ -311,16 +380,16 @@ footer { padding-block: 48px 64px; color: var(--muted); font-size: 0.9rem; displ
       setStatus('Saved ' + path.split('/').pop() + '.');
     } catch (e) {
       const code = e && e.code;
-      setStatus(code === 'declined' ? 'Download cancelled.' : code === 'rate_limited' ? 'Another download prompt is open. Try again in a moment.' : 'That download didn’t work here. Ask Nick for the file by email.');
+      setStatus(code === 'declined' ? 'Download cancelled.' : code === 'rate_limited' ? 'Another download prompt is open. Try again in a moment.' : 'That download didn’t work here. Try again, or open the file from the kit folder of this site.');
     } finally { b.disabled = false; }
   });
 
   /* ---------- sorter ---------- */
   const TASKS = [
     ["Send a receipt within a minute of every online gift","Fixed automation","Your payment tool or CRM already does this reliably, instantly and for almost nothing. No judgment needed."],
-    ["Find ten foundations that fund work like ours and explain why","Agent","Open-ended research with a connector like Candid, Instrumentl or NorthStar. Then a person checks the shortlist."],
+    ["Find ten foundations that fund work like ours and explain why","Agent","Open-ended research with a funder database like Candid, Instrumentl or NorthStar. Then a person checks the shortlist."],
     ["Decide whether a family qualifies for emergency rent help","Person","Eligibility decisions belong to people with clear written rules. AI can help draft the rules, never make the call."],
-    ["Summarize this week’s newsletters for mentions of our work","Agent","A classic scheduled task: reading messy text and judging relevance. Low risk if it only drafts a summary for you."],
+    ["Summarize this week’s newsletters for mentions of our work","Agent","A classic recurring task: reading messy text and judging relevance. Low risk if it only drafts a summary for you."],
     ["Add up monthly program attendance across five sites","Fixed automation","A formula or a short script gives the same right answer every time. Ask an agent to write it once."],
     ["Reply to a donor whose spouse just passed away","Person","Grief communication needs a human voice. AI can help with logistics, not the message."]
   ];
@@ -356,48 +425,49 @@ footer { padding-block: 48px 64px; color: var(--muted); font-size: 0.9rem; displ
   }
   scoreTri();
 
-  /* ---------- model comparison (A = Opus, B = Haiku) ---------- */
-  const SRC = {A:'demo/opus.html', B:'demo/haiku.html'};
+  /* ---------- model comparison (A = large model, B = small model) ---------- */
+  const SRC = {A:'demo/large-model.html', B:'demo/small-model.html'};
   document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click', async ()=>{
     const k = b.getAttribute('data-play'); const stage = $('#stage'+k); b.disabled = true; b.textContent = 'Loading…';
     try { const html = await (await fetch(SRC[k])).text(); const f = el('iframe',{title:'Version '+k+' animation',sandbox:'allow-scripts'}); f.srcdoc = html; stage.textContent=''; stage.append(f); }
     catch(e){ b.disabled=false; b.textContent='Couldn’t load. Try again'; }
   }));
   $('#revealModels').addEventListener('click',()=>{
-    $('#labA').textContent = 'Version A · Opus, high effort'; $('#labB').textContent = 'Version B · Haiku, low effort';
+    $('#labA').textContent = 'Version A · a large model at high effort'; $('#labB').textContent = 'Version B · a small, fast model at low effort';
     const r = $('#modelReveal'); r.hidden = false;
-    r.textContent = 'Haiku took about 2 minutes and wrote a 12 KB file. Opus took about 8 minutes and wrote a 31 KB file with a quantitative chart. At current API prices, Opus 5.5 costs about 40 times as much per token as Haiku 5.5. Both are usable; the question is whether the extra quality is worth it for your task.';
+    r.textContent = 'The small model took about 2 minutes and wrote a 12 KB file. The large model took about 8 minutes and wrote a 31 KB file with a quantitative chart. Large models also cost more per token. Both are usable; the question is whether the extra quality is worth it for your task.';
   });
 
   /* ---------- prompts ---------- */
   const LABS = [
-    {t:'Session 1 · Your AI use policy', time:'9:35 to 9:45', steps:['Use + › Add files to attach AI_Use_Policy_Starter.docx.','Paste the prompt and answer one question at a time.','Ask for the finished policy as a Word file.'], prompts:[
+    {t:'Start · Your AI use policy', steps:['Attach AI_Use_Policy_Starter.docx to a chat with your assistant.','Paste the prompt and answer one question at a time.','Ask for the finished policy as a Word file.'], prompts:[
       ['Interview prompt','Interview me, one question at a time, to complete this AI use policy for my nonprofit. Ask about our mission, the data we handle, the tools staff already use, and where AI should never be used. Then fill in every section in plain language, keep it under four pages, and list the decisions I still need to make with my board.'],
       ['Follow-up','What are the three weakest parts of this policy, and what would a skeptical board member ask about each?']]},
-    {t:'Lab 1 · Find funders with connectors', time:'10:15 to 10:30', steps:['Customize › Connectors › Discover. Add Candid (sign-in) or, with no Candid account, Kindora or Granted (no sign-in).','Optional: add NorthStar as a custom connector: Customize › Connectors › + Add › Add custom connector, URL https://www.northstartoolkit.com/api/mcp, No sign in. It is not reviewed by Anthropic.','Check two results yourself on the funder’s own website.'], prompts:[
-      ['Funder search','Using the Candid connector, find 10 U.S. foundations that have funded community-led work on technology in K-12 education in the last three years. Read the attached proposal first. For each funder give location, typical grant size, one recent relevant grant, and why it fits. Put it in a table, cite where each fact came from, and mark anything you could not verify.'],
+    {t:'Lab 1 · Find funders with connected tools', steps:['If your assistant supports connected tools, add Candid (sign-in) or, with no Candid account, Kindora or Granted (no sign-in). Otherwise paste in funder pages you find yourself.','Optional: add NorthStar as a custom MCP server, URL https://www.northstartoolkit.com/api/mcp, no sign-in. Check who runs any third-party tool before you connect it.','Check two results yourself on the funder’s own website.'], prompts:[
+      ['Funder search','Using Candid, find 10 U.S. foundations that have funded community-led work on technology in K-12 education in the last three years. Read the attached proposal first. For each funder give location, typical grant size, one recent relevant grant, and why it fits. Put it in a table, cite where each fact came from, and mark anything you could not verify.'],
       ['990 follow-up (NorthStar)','Using NorthStar, pull the most recent 990-PF for [foundation name] and list its ten largest grants, with recipient, amount, purpose and year.']]},
-    {t:'Lab 2 · Make a draft funder-ready', time:'10:30 to 10:50', steps:['Attach Fernway_HumanityAI_Draft_Proposal.docx (or your own draft and the call’s guidelines).','Run the four prompts in order.','Compare what Claude found with what you found.'], prompts:[
+    {t:'Lab 2 · Make a draft funder-ready', steps:['Attach Fernway_HumanityAI_Draft_Proposal.docx (or your own draft and the call’s guidelines).','Run the four prompts in order.','Compare what your assistant found with what you found.'], prompts:[
       ['1 · Reviewer','Act as a reviewer for the Humanity AI “Communities Leading on AI” open call (https://humanityai.ai/open-call/). Score this draft 0 to 3 on each of the five published criteria and quote the sentences that drive each score.'],
       ['2 · Compliance','Count the words in each narrative answer with code, not by estimating, and compare each to its limit. Then check every activity against the call’s out-of-scope list.'],
       ['3 · Facts','List every factual claim and citation in this draft that would need a source. Search for each citation and mark any you cannot verify. Also check that the budget adds up and that dates and counts match across sections.'],
       ['4 · Editor','Cut Q21 to 200 words or fewer in the author’s voice, keeping the named community. Make the edits as tracked changes in the Word file so I can accept or reject each one.']]},
-    {t:'Lab 3 · Build a grant-writing skill', time:'10:50 to 11:05', steps:['Run the prompt and answer Claude’s questions.','Install: Customize › Skills › + › Create skill › Upload a skill (ZIP).','Compare with the grant-editor example in the kit. Only install skills you trust, and read them first.'], prompts:[
-      ['Make the skill','Help me make a skill called grant-editor. Interview me about our voice, the phrases we avoid, and the checks I run on every proposal. Include a script that counts words per section against limits. Package it so I can install it, then test it on the Fernway draft.']]},
-    {t:'Lab 4 · Re-engage lapsed donors', time:'11:05 to 11:25', steps:['Attach fernway_donors_export_2026-11-03.csv.','Connect Gmail and set any send tool to Needs approval, or ask only for drafts.','Review every draft before it goes anywhere.'], prompts:[
-      ['1 · Clean and find','Attached is our CRM export. Today is November 5, 2026. Find LYBUNT donors (gave in 2025, nothing yet in 2026) and SYBUNT donors (gave in some year from 2021 to 2024, but not in 2025 or 2026). Leave out anyone marked deceased or Do not solicit, merge likely duplicates, and list every data problem you notice. State your definitions, then give me counts by segment and the top 25 by lifetime giving.'],
-      ['2 · See it','Build an interactive artifact for our development team: search by name, filter by segment and engagement level, and chart donors by last gift date and lifetime giving. Show each donor’s contact restrictions clearly.'],
-      ['3 · Reach out','For the ten LYBUNT donors with the highest lifetime giving and no email restrictions, create Gmail drafts. Do not send anything. Each note thanks them for what their past gifts funded, shares one specific update, and invites them to stay involved. Under 150 words, warm, no guilt, and never use the words “lapsed” or “we miss you.” Then list the drafts for me to review.']]},
-    {t:'Lab 5 · Turn program data into impact', time:'11:25 to 11:40', steps:['Attach nsf_science_of_science_awards.csv, the synthetic LinkedIn export and the kit README (or your own program data and social media export).','Ask for a plan first, then build.','Check three numbers and two quotes against the files yourself, then share your artifact.'], prompts:[
-      ['Program view','Using nsf_science_of_science_awards.csv and the LinkedIn export sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx, build an interactive artifact a board could read in two minutes. Cover funding by year and where the money went. Then read the Project Outcomes Reports and show what grantees found, grouped by theme with a short quote and a link for each, what they built (datasets, tools, websites) and who used the work outside universities. Add how the work reached people on LinkedIn: impressions, engagement rate, follower growth and which kinds of posts did best, linked to the awards they featured. Structure it like an impact report: a short opening note, how we measure, goal-by-goal sections that each lead with a headline and a number, partners, and what’s next. State the data caveats from the README. Propose a plan and wait for my OK before building.']]},
-    {t:'Lab 6 · Schedule a recurring workflow', time:'11:40 to 11:50', steps:['Type the prompt in a conversation, answer Claude’s questions, then click Schedule. Or: Scheduled › New task › Set up manually.','Start simple. Keep sensitive data and irreversible actions out.','Review the first runs, and pause tasks you don’t use.'], prompts:[
-      ['Weekly gift acknowledgments','Every Monday at 8 AM, read the newest gift export in my Workshop folder and find gifts not yet acknowledged. Draft a thank-you letter for each in our voice. For any single gift of $250 or more, state the amount and whether we provided any goods or services in return. For any payment over $75 that included goods or services, state the deductible amount and a good-faith estimate of their value. Save the drafts in a folder named Acknowledgments with today’s date. Do not send anything.'],
-      ['Daily newsletter mentions','Every weekday at 7 AM, search my Gmail for newsletters from the last 24 hours that mention [organization], [program names] or [partner names]. Create one draft email to me listing each mention with the newsletter name, date, a one-sentence quote and a link. If there are none, say so in one line. Do not send anything.'],
-      ['Monthly board update','On the first weekday of each month, read the program trackers in my Workshop folder and last month’s board update. Draft a one-page board update as a Word file: three highlights with numbers, one risk, and next month’s priorities. Compare each number with last month and flag any change over 20%. Save it to a Board Updates folder. Do not send it.']]}
+    {t:'Lab 3 · Build reusable grant-writing instructions', steps:['Run the prompt and answer your assistant’s questions.','Save the result where your assistant keeps reusable instructions (a skill, custom GPT, Gem or project instructions).','Compare with the grant-editor example in the kit. Only use instructions you trust, and read them first.'], prompts:[
+      ['Make the instructions','Help me make a reusable set of instructions called grant-editor. Interview me about our voice, the phrases we avoid, and the checks I run on every proposal. Include a script that counts words per section against limits. Package it so I can reuse it, then test it on the Fernway draft.']]},
+    {t:'Lab 4 · Re-engage lapsed donors', steps:['Attach fernway_donors_export_2026-11-03.csv.','If you connect email, require approval for every send, or ask only for drafts.','Review every draft before it goes anywhere.'], prompts:[
+      ['1 · Clean and find','Attached is our CRM export. Today is [today’s date]. Find LYBUNT donors (gave in 2025, nothing yet in 2026) and SYBUNT donors (gave in some year from 2021 to 2024, but not in 2025 or 2026). Leave out anyone marked deceased or Do not solicit, merge likely duplicates, and list every data problem you notice. State your definitions, then give me counts by segment and the top 25 by lifetime giving.'],
+      ['2 · See it','Build an interactive web page for our development team: search by name, filter by segment and engagement level, and chart donors by last gift date and lifetime giving. Show each donor’s contact restrictions clearly.'],
+      ['3 · Reach out','For the ten LYBUNT donors with the highest lifetime giving and no email restrictions, write email drafts. Do not send anything. Each note thanks them for what their past gifts funded, shares one specific update, and invites them to stay involved. Under 150 words, warm, no guilt, and never use the words “lapsed” or “we miss you.” Then list the drafts for me to review.']]},
+    {t:'Lab 5 · Turn program data into impact', steps:['Attach nsf_science_of_science_awards.csv, the synthetic LinkedIn export and the kit README (or your own program data and social media export).','Ask for a plan first, then build.','Check three numbers and two quotes against the files yourself, then share your page.'], prompts:[
+      ['Program view','Using nsf_science_of_science_awards.csv and the LinkedIn export sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx, build an interactive web page a board could read in two minutes. Cover funding by year and where the money went. Then read the Project Outcomes Reports and show what grantees found, grouped by theme with a short quote and a link for each, what they built (datasets, tools, websites) and who used the work outside universities. Add how the work reached people on LinkedIn: impressions, engagement rate, follower growth and which kinds of posts did best, linked to the awards they featured. Structure it like an impact report: a short opening note, how we measure, goal-by-goal sections that each lead with a headline and a number, partners, and what’s next. State the data caveats from the README. Propose a plan and wait for my OK before building.']]},
+    {t:'Lab 6 · Schedule a recurring workflow', steps:['Type the prompt in a conversation and answer your assistant’s questions. If it can run scheduled tasks, schedule it there. Otherwise run the prompt by hand each time.','Start simple. Keep sensitive data and irreversible actions out.','Review the first runs, and pause tasks you don’t use.'], prompts:[
+      ['Weekly gift acknowledgments','Every Monday at 8 AM, read the newest gift export in my Fernway folder and find gifts not yet acknowledged. Draft a thank-you letter for each in our voice. For any single gift of $250 or more, state the amount and whether we provided any goods or services in return. For any payment over $75 that included goods or services, state the deductible amount and a good-faith estimate of their value. Save the drafts in a folder named Acknowledgments with today’s date. Do not send anything.'],
+      ['Daily newsletter mentions','Every weekday at 7 AM, search my email for newsletters from the last 24 hours that mention [organization], [program names] or [partner names]. Create one draft email to me listing each mention with the newsletter name, date, a one-sentence quote and a link. If there are none, say so in one line. Do not send anything.'],
+      ['Monthly board update','On the first weekday of each month, read the program trackers in my Fernway folder and last month’s board update. Draft a one-page board update as a Word file: three highlights with numbers, one risk, and next month’s priorities. Compare each number with last month and flag any change over 20%. Save it to a Board Updates folder. Do not send it.']]}
   ];
   const labsBox = $('#labs');
-  LABS.forEach(L=>{
-    const box = el('div',{class:'lab'}, el('p',{class:'time',text:L.time}), el('h3',{text:L.t}));
+  LABS.forEach((L,i)=>{
+    // Each lab gets its own video slot: 05a for the first lab, 05b for the next, and so on.
+    const box = el('div',{class:'lab'}, el('h3',{text:L.t}), el('div',{class:'vslot','data-video':'05'+'abcdefg'[i],'data-title':L.t}));
     const ol = el('ol',{class:'steps'}); L.steps.forEach(s=>ol.append(el('li',{text:s}))); box.append(ol);
     L.prompts.forEach(([name,text])=>{
       const pre = el('pre',{text:text});

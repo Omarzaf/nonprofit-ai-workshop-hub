@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:01.900 --> 00:00:07.388
+If you explain your house style to an AI assistant every single time, you're doing
+
+2
+00:00:07.388 --> 00:00:12.140
+the same work over and over. Lab 3 turns it into reusable instructions.
+
+3
+00:00:14.140 --> 00:00:19.476
+Saved instructions carry your voice, the phrases you avoid, and the checks you run on
+
+4
+00:00:19.476 --> 00:00:23.620
+every proposal. Everyone on the team gets the same starting point.
+
+5
+00:00:25.620 --> 00:00:30.270
+Run the prompt and answer the questions. How do you sound? Which phrases make you
+
+6
+00:00:30.270 --> 00:00:33.600
+wince? What do you check before anything goes to a funder?
+
+7
+00:00:34.200 --> 00:00:39.290
+Ask for a small script that counts words per section. Counting is a job for code.
+
+8
+00:00:41.290 --> 00:00:46.276
+The sample kit includes a finished example called grant-editor: a house style, a
+
+9
+00:00:46.276 --> 00:00:50.140
+review rubric, and a word-count script. Compare yours with it.
+
+10
+00:00:52.140 --> 00:00:57.232
+Now test it. Run your new grant-editor on the Lab 2 proposal. Does it catch the
+
+11
+00:00:57.232 --> 00:01:01.680
+answer that runs seventy words over? Does it flag the filler opening?
+
+12
+00:01:02.280 --> 00:01:06.942
+Whenever it misses something, add that check to the instructions and run it again.
+
+13
+00:01:06.942 --> 00:01:09.330
+Two or three rounds usually gets it right.
+
+14
+00:01:11.330 --> 00:01:17.068
+Save the result wherever your assistant keeps reusable instructions. It might be
+
+15
+00:01:17.068 --> 00:01:22.950
+called a skill, a custom GPT, a Gem, or project instructions. Same idea, different
+
+16
+00:01:22.950 --> 00:01:23.380
+names.
+
+17
+00:01:25.380 --> 00:01:30.423
+Keep one copy in a shared place, with a date and one person who owns it. When a
+
+18
+00:01:30.423 --> 00:01:35.850
+funder changes its rules, update the instructions once, and everyone gets the change.
+
+19
+00:01:37.850 --> 00:01:39.620
+Walt: And who wrote these instructions?
+
+20
+00:01:40.220 --> 00:01:44.903
+Good question. Instructions tell the assistant what to do, so treat them like
+
+21
+00:01:44.903 --> 00:01:49.830
+software. Only use instructions you trust, and read them before you install them.
+
+22
+00:01:51.830 --> 00:01:56.779
+Why save instructions instead of retyping them? Because a check you have to remember
+
+23
+00:01:56.779 --> 00:01:58.900
+is a check you'll eventually forget.
+
+24
+00:01:59.500 --> 00:02:04.611
+Saved instructions run the same checks every time, give new staff your house style on
+
+25
+00:02:04.611 --> 00:02:08.820
+day one, and when a funder changes its rules, you fix it in one place.
+
+26
+00:02:10.820 --> 00:02:15.529
+Write your style down once, let code do the counting, and read any instructions
+
+27
+00:02:15.529 --> 00:02:19.880
+before you trust them. Next time, your first draft starts closer to done.

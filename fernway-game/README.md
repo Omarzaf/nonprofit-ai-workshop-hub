@@ -56,9 +56,29 @@ Each item has:
 - `sum_check` (tables only): a button that adds column 2 of every row except the last.
 - `traps`: each has an `id`, a `name`, the `fix`, Pip's `sorry`, and 3 `comic` captions.
 
-A signature scene has a `kind` (`plugs`, `counter`, `choice`, `bars` or `switch`), `lines`, a `prompt` and `choices`. Each choice has a `response` and `good`. `before_item` is the position in the day it plays before; the number of items means "after the last item".
+A signature scene has a `kind` (`plugs`, `counter`, `choice`, `bars` or `switch`), `lines`, a `prompt` and `choices`. Each choice has a `response` and `good`. Set exactly one of `before_id` or `after_id` to an item id. The scene plays right before or right after that item, wherever replay shuffling puts it.
 
 Tone guide: warm workplace comedy. Jokes land on Pip and office life, never on donors or the people Fernway serves. Grief and money mistakes get a gentle tone and no punchline.
+
+## Guided mode
+
+Choose **Play with a guide** on the title screen, or turn on **Guided mode** in Settings. A Guide panel sits beside the work on every screen:
+
+- **What to do now:** short numbered steps.
+- **Show best choice:** reveals which parts to mark, which stamp to press, and why that is the right call for a small nonprofit. On an item it also gives the reason behind each problem.
+- **Your last mark:** after each red pen mark, the guide says whether it was a real problem and why, or why the phrase is fine.
+
+Press G to jump to the guide. Scoring works as normal, and the day review and the card note which days were played with the guide. The guide's text lives in the day files as `guide_morning` (per day), `guide_steps`, `best_choice` and `why` (per item and per scene) and `why` (per trap).
+
+## Facilitator walkthrough
+
+`WALKTHROUGH.md` lists every day, item and scene with the steps, the best choice and why, plus the reason behind each of the 36 problems. It is generated from `data/*.json`; after editing the JSON, refresh it with:
+
+```bash
+FERNWAY_WRITE_WALKTHROUGH=1 cargo test walkthrough
+```
+
+`cargo test` fails if the file is out of date.
 
 ## Scoring
 
@@ -70,7 +90,19 @@ Tone guide: warm workplace comedy. Jokes land on Pip and office life, never on d
 
 ## Accessibility
 
-Keyboard-only play (Tab, Enter or Space to mark, A to approve, S to send back), a visible focus ring, focus moves to each new screen's heading, a live region announces marks, results and points, text is 16px or larger, there are no timers, and the layout works at phone width. Settings include Reduced motion (the system setting is also respected), an Easy-read font, and Confident Pip mode (no hints).
+Keyboard-only play (Tab, Enter or Space to mark, A to approve, S to send back), a visible focus ring, focus moves to each new screen's heading, a live region announces marks, results and points, text is 16px or larger, there are no timers, and the layout works at phone width. Settings include Reduced motion (the system setting is also respected), an Easy-read font, Keyboard shortcuts (turn off the single keys A, S and G) and Confident Pip mode (no hints).
+
+## Browser tests
+
+The Playwright suite in `e2e/` plays the week by keyboard, compares screenshots, runs axe and checks comic contrast. It needs Google Chrome and a built `dist/`; no browser download.
+
+```sh
+trunk build --release --public-url ./
+cd e2e && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install
+npm test
+```
+
+Screenshot baselines are macOS Chrome (`*-darwin.png`). After an intended visual change, run `npx playwright test screenshots --update-snapshots`.
 
 ## Licences
 

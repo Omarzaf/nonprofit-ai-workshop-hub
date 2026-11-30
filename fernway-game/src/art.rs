@@ -1,5 +1,6 @@
 //! Flat SVG cast. Ink outline #23332A, green #2d5a3d.
 
+use crate::state::Panel;
 use leptos::prelude::*;
 
 const INK: &str = "#23332A";
@@ -149,16 +150,31 @@ pub fn Logo() -> impl IntoView {
     }
 }
 
-/// Comic panel 2: the work leaving the building.
+/// Comic panel 2 and 3: the day's work leaving the building.
 #[component]
-pub fn Envelope() -> impl IntoView {
+pub fn ComicProp(day: usize) -> impl IntoView {
+    let paper = view! { <rect x="52" y="16" width="40" height="28" rx="2" fill="#fff" stroke=INK stroke-width="2" /> };
+    let shape = match day {
+        0 => view! { {paper}<path d="M52 16 L72 32 L92 16" fill="none" stroke=INK stroke-width="2" /> }.into_any(),
+        1 => view! { {paper}<path d="M58 24 H86 M58 30 H86 M58 36 H78" stroke="#8a948e" stroke-width="2" /> }.into_any(),
+        2 => view! { {paper}<path d="M52 25 H92 M52 35 H92 M65 16 V44 M79 16 V44" stroke=INK stroke-width="1.5" /> }.into_any(),
+        3 => view! {
+            {paper}
+            <rect x="58" y="32" width="7" height="8" fill="#3f7a52" />
+            <rect x="69" y="24" width="7" height="16" fill="#3f7a52" />
+            <rect x="80" y="20" width="7" height="20" fill="#3f7a52" />
+        }
+        .into_any(),
+        _ => view! {
+            <path d="M54 14 H90 V46 L84 42 L78 46 L72 42 L66 46 L60 42 L54 46 Z" fill="#fff" stroke=INK stroke-width="2" />
+            <path d="M60 22 H84 M60 29 H84 M60 36 H76" stroke="#8a948e" stroke-width="2" />
+        }
+        .into_any(),
+    };
     view! {
-        <svg class="art" viewBox="0 0 100 80" width="120" height="96" aria-hidden="true">
+        <svg class="art" viewBox="0 0 100 80" width="120" height="96" role="img" aria-label=Panel::Prop(day).alt()>
             <path d="M6 64 C30 60 40 40 60 30" stroke="#8a948e" stroke-width="2" stroke-dasharray="4 4" fill="none" />
-            <g transform="rotate(-14 70 30)">
-                <rect x="52" y="16" width="40" height="28" rx="2" fill="#fff" stroke=INK stroke-width="2" />
-                <path d="M52 16 L72 32 L92 16" fill="none" stroke=INK stroke-width="2" />
-            </g>
+            <g transform="rotate(-14 70 30)">{shape}</g>
             <path d="M84 52 L90 46 M88 58 L96 56" stroke="#c0392b" stroke-width="2" stroke-linecap="round" />
         </svg>
     }

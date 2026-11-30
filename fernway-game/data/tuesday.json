@@ -64,7 +64,8 @@
             "Pip: \"Ready to submit!\"",
             "A reviewer reads \"rapidly evolving landscape\" for the ninth time today.",
             "The proposal goes on the \"maybe later\" pile."
-          ]
+          ],
+          "why": "Grant reviewers read hundreds of openings. Starting with the real problem and who it affects earns their attention. Filler words spend it."
         },
         {
           "id": "grammar",
@@ -75,7 +76,8 @@
             "Pip: \"Spellcheck passed!\"",
             "The reviewer circles \"principle investigator\" in red.",
             "Ana gets an email asking whether anyone proofread this."
-          ]
+          ],
+          "why": "Small errors signal a careless applicant. Funders wonder whether the project will be run as carelessly as the proposal was checked."
         },
         {
           "id": "citation",
@@ -86,9 +88,17 @@
             "Pip: \"I added a citation for credibility!\"",
             "The reviewer searches for Thornbury & Okeke, 2025. Nothing exists.",
             "Ana has to explain where a made-up paper came from."
-          ]
+          ],
+          "why": "AI tools can invent sources that look real. Citing one nobody can open is a credibility risk, and reviewers do check."
         }
-      ]
+      ],
+      "guide_steps": [
+        "Read the opening as a tired grant reviewer would.",
+        "Check each sentence for plain words, correct grammar and a source you could open.",
+        "Mark filler, grammar slips and any citation you cannot verify."
+      ],
+      "best_choice": "Mark the \"rapidly evolving landscape\" opening, any one of the grammar slips (\"a Arlington\", \"principle investigator\" or \"it's renewal\"), and the Thornbury & Okeke citation. Then press Send back.",
+      "why": "Reviewers judge care from the first page. Filler and slips make a proposal look rushed, and one made-up citation can sink trust in the whole application."
     },
     {
       "id": "questions",
@@ -133,7 +143,8 @@
             "Pip: \"TBD means To Be Delightful!\"",
             "The reviewer notes that page 1 and Q20a describe two different projects.",
             "Ana's phone rings. It's the program officer, sounding puzzled."
-          ]
+          ],
+          "why": "The summary promises open-weight models on Fernway's servers so resident data stays home. Naming a different tool, or writing TBD, tells the funder the plan is not settled."
         },
         {
           "id": "wordcount",
@@ -144,7 +155,8 @@
             "Pip: \"About 198 words!\"",
             "The form silently cuts Q21 off after word 200, mid-sentence.",
             "The reviewer reads \"Our approach centres residents by\" and nothing else."
-          ]
+          ],
+          "why": "Online forms cut text at the limit. Everything past word 200 is lost, and the reviewer reads a broken answer."
         },
         {
           "id": "scope",
@@ -155,7 +167,8 @@
             "Pip: \"Bonus workshops! Funders love bonuses!\"",
             "The grant is awarded, including 200 teachers nobody budgeted for.",
             "Ana stares at a calendar with no room in it."
-          ]
+          ],
+          "why": "Adding 200 teachers with no budget or staff time sets Fernway up to fail. Funders hold you to every promise in an award."
         },
         {
           "id": "community",
@@ -166,13 +179,22 @@
             "Pip: \"Residents will be informed!\"",
             "The fund's guidance says community leadership is a third of the score.",
             "The proposal scores low on the section that matters most."
-          ]
+          ],
+          "why": "This funder scores community leadership. \"Informed and consulted\" means residents are told, not involved, so the proposal loses points where it matters most."
         }
-      ]
+      ],
+      "guide_steps": [
+        "Compare each answer with the summary you just read.",
+        "Check the word limit stated in Q21.",
+        "Ask whether each promise appears in the budget and the work plan."
+      ],
+      "best_choice": "Mark Q20a, Q21, Q22 and Q23. Then press Send back.",
+      "why": "Funders score each answer against their rules and against the rest of the proposal. Contradictions, overruns and unbudgeted promises all cost points, or the award."
     },
     {
       "id": "budget",
       "kind": "table",
+      "shuffle_parts": true,
       "title": "Budget sheet",
       "meta": "Request must equal the total",
       "pip": "The budget's done. Total: $350,000, exactly what we asked for!",
@@ -249,9 +271,17 @@
             "Pip: \"Total: $350,000!\"",
             "The fund's spreadsheet adds the lines and gets $365,750.",
             "The proposal is returned as \"incomplete\" the day after the deadline."
-          ]
+          ],
+          "why": "The lines add to $365,750, not $350,000. Either the request or the lines must change before submission."
         }
-      ]
+      ],
+      "guide_steps": [
+        "Press \"Add up the lines\".",
+        "Compare the result with the total row.",
+        "Mark the total if the two differ."
+      ],
+      "best_choice": "Mark the \"Total requested\" row. Then press Send back.",
+      "why": "A budget that does not add up is returned as incomplete. Funders check the arithmetic first because it is the quickest test of care."
     },
     {
       "id": "workplan",
@@ -313,13 +343,21 @@
             "Pip: \"Year 3 is a bonus year!\"",
             "The reviewer writes: \"Applicant appears unsure how long their own project is.\"",
             "Walt reads the feedback aloud at the board meeting."
-          ]
+          ],
+          "why": "The grant pays for 24 months. Work in a third year has no funding and would have to be dropped or paid for from somewhere else."
         }
-      ]
+      ],
+      "guide_steps": [
+        "Find the project length in the line under the title.",
+        "Read each row's time period.",
+        "Mark any row that falls outside the project."
+      ],
+      "best_choice": "Mark the \"Year 3\" row. Then press Send back.",
+      "why": "A work plan longer than the grant promises work nobody is paid for. Reviewers read it as a sign the applicant does not know their own project."
     }
   ],
   "signature": {
-    "before_item": 1,
+    "before_id": "questions",
     "kind": "counter",
     "title": "Pip's word count",
     "lines": [
@@ -343,7 +381,14 @@
         "who": "Pip",
         "text": "Two hundred and seventy. I counted by vibes. I'm so sorry."
       }
-    ]
+    ],
+    "guide_steps": [
+      "Read Pip's guess.",
+      "Press Count for real."
+    ],
+    "best_choice": "Press Count for real: the answer is 270 words against a 200-word limit.",
+    "why": "Never trust an estimate when an exact count is cheap. AI tools are often wrong about word and character counts."
   },
-  "prompt": "Here is a grant proposal and the funder's questions. Check it before submission and report problems only: answers over each word limit (count exactly); any 'TBD' or placeholder text; contradictions between sections; budget lines that do not add up to the amount requested; work plan dates beyond the project length; every citation, listed so I can verify it myself (do not invent or fill in sources); activities that are not in the budget or work plan; how the community is involved in decisions; filler phrases; and grammar."
+  "prompt": "Here is a grant proposal and the funder's questions. Check it before submission and report problems only. Answers over each word limit (count exactly). Any 'TBD' or placeholder text. Contradictions between sections. Budget lines that do not add up to the amount requested. Work plan dates beyond the project length. Every citation, listed so I can verify it myself (do not invent or fill in sources). Activities that are not in the budget or work plan. How the community is involved in decisions. Filler phrases. Grammar.",
+  "guide_morning": "Today you check a $350,000 grant proposal before Ana submits it. Look for filler, grammar slips, citations nobody can find, answers that contradict each other, a budget that does not add up and dates outside the project. Press Start work."
 }

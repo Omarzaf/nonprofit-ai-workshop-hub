@@ -20,6 +20,9 @@ pub struct DayData {
     /// Friday only: Marisol's reveal before the review.
     #[serde(default)]
     pub finale: Vec<Line>,
+    /// Guided mode: what the guide says on the morning email.
+    #[serde(default)]
+    pub guide_morning: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -65,7 +68,19 @@ pub struct Item {
     /// Table only: button label that adds column 2 of every row but the last.
     #[serde(default)]
     pub sum_check: Option<String>,
+    /// Replays may reorder this table's rows or chart's bars (never the last row of a `sum_check` table).
+    #[serde(default)]
+    pub shuffle_parts: bool,
     pub traps: Vec<Trap>,
+    /// Guided mode: short numbered steps, shown first.
+    #[serde(default)]
+    pub guide_steps: Vec<String>,
+    /// Guided mode: which parts to mark and which stamp to press.
+    #[serde(default)]
+    pub best_choice: String,
+    /// Guided mode: why that stamp is the right call.
+    #[serde(default)]
+    pub why: String,
 }
 
 /// A markable phrase, table cell or chart bar.
@@ -93,13 +108,20 @@ pub struct Trap {
     pub sorry: String,
     /// Three captions for the consequence comic.
     pub comic: Vec<String>,
+    /// Guided mode: why catching this matters for a small nonprofit.
+    #[serde(default)]
+    pub why: String,
 }
 
 #[derive(Deserialize, Debug)]
 pub struct Signature {
-    /// Position in the day's item order this scene plays before.
-    /// Equal to the item count means "after the last item".
-    pub before_item: usize,
+    /// Item id this scene plays right before, wherever shuffling puts that item.
+    /// Exactly one of `before_id` and `after_id` is set.
+    #[serde(default)]
+    pub before_id: Option<String>,
+    /// Item id this scene plays right after.
+    #[serde(default)]
+    pub after_id: Option<String>,
     /// "plugs", "counter", "choice", "bars" or "switch".
     pub kind: String,
     pub title: String,
@@ -111,6 +133,12 @@ pub struct Signature {
     pub from: Option<f64>,
     #[serde(default)]
     pub after: Vec<Line>,
+    #[serde(default)]
+    pub guide_steps: Vec<String>,
+    #[serde(default)]
+    pub best_choice: String,
+    #[serde(default)]
+    pub why: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -173,9 +201,85 @@ pub fn total_traps() -> usize {
     DAYS.iter().flat_map(|d| &d.items).map(|i| i.traps.len()).sum()
 }
 
+/// The facilitator walkthrough, built from the same JSON the game reads.
+#[cfg(test)]
+pub fn walkthrough_markdown() -> String {
+    let mut out = String::from(
+        "# A Week at Fernway: facilitator walkthrough\n\n\
+         Generated from `data/*.json` by `cargo test`. Edit the JSON, then run \
+         `FERNWAY_WRITE_WALKTHROUGH=1 cargo test walkthrough` to refresh this file.\n\n\
+         Each item lists the steps a player should take, the best choice, and why it is \
+         the right call for a small nonprofit. Every problem (trap) has its own reason.\n",
+    );
+    for day in DAYS.iter() {
+        out.push_str(&format!("\n## {}: {}\n\n{}\n", day.name, day.title, day.guide_morning));
+        for (n, item) in day.items.iter().enumerate() {
+            if let Some(sig) = day.signature.as_ref().filter(|s| s.before_id.as_deref() == Some(&item.id)) {
+                push_scene(&mut out, sig);
+            }
+            out.push_str(&format!("\n### Item {}: {}\n\n", n + 1, item.title));
+            for (k, step) in item.guide_steps.iter().enumerate() {
+                out.push_str(&format!("{}. {}\n", k + 1, step));
+            }
+            out.push_str(&format!("\n**Best choice:** {}\n\n**Why:** {}\n", item.best_choice, item.why));
+            if !item.traps.is_empty() {
+                out.push_str("\nProblems to catch:\n\n");
+                for t in &item.traps {
+                    out.push_str(&format!("- **{}.** {} Fix: {}\n", t.name, t.why, t.fix));
+                }
+            }
+            if let Some(sig) = day.signature.as_ref().filter(|s| s.after_id.as_deref() == Some(&item.id)) {
+                push_scene(&mut out, sig);
+            }
+        }
+    }
+    out
+}
+
+#[cfg(test)]
+fn push_scene(out: &mut String, sig: &Signature) {
+    out.push_str(&format!("\n### Scene: {}\n\n", sig.title));
+    for (k, step) in sig.guide_steps.iter().enumerate() {
+        out.push_str(&format!("{}. {}\n", k + 1, step));
+    }
+    out.push_str(&format!("\n**Best choice:** {}\n\n**Why:** {}\n", sig.best_choice, sig.why));
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_item_trap_and_scene_has_guide_text() {
+        for d in DAYS.iter() {
+            assert!(!d.guide_morning.trim().is_empty(), "{}: no guide_morning", d.id);
+            for item in &d.items {
+                assert!(!item.guide_steps.is_empty(), "{}/{}: no guide_steps", d.id, item.id);
+                assert!(item.guide_steps.iter().all(|s| !s.trim().is_empty()));
+                assert!(!item.best_choice.trim().is_empty(), "{}/{}: no best_choice", d.id, item.id);
+                assert!(!item.why.trim().is_empty(), "{}/{}: no why", d.id, item.id);
+                for t in &item.traps {
+                    assert!(!t.why.trim().is_empty(), "{}/{}: trap {} has no why", d.id, item.id, t.id);
+                }
+                let stamp = if item.traps.is_empty() { "Approve" } else { "Send back" };
+                assert!(item.best_choice.contains(stamp), "{}/{}: best_choice should name {stamp}", d.id, item.id);
+            }
+            let s = d.signature.as_ref().expect("every day has a scene");
+            assert!(!s.guide_steps.is_empty() && !s.best_choice.is_empty() && !s.why.is_empty(), "{}: scene guide", d.id);
+        }
+    }
+
+    #[test]
+    fn walkthrough_file_is_up_to_date() {
+        let md = walkthrough_markdown();
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/WALKTHROUGH.md");
+        if std::env::var("FERNWAY_WRITE_WALKTHROUGH").is_ok() {
+            std::fs::write(path, &md).unwrap();
+        }
+        let on_disk = std::fs::read_to_string(path).unwrap_or_default();
+        assert_eq!(on_disk, md, "WALKTHROUGH.md is stale: run FERNWAY_WRITE_WALKTHROUGH=1 cargo test walkthrough");
+        assert_eq!(md.matches("**Why:**").count(), 17 + 5);
+    }
 
     #[test]
     fn all_files_parse() {
@@ -221,7 +325,15 @@ mod tests {
                 }
             }
             if let Some(s) = &d.signature {
-                assert!(s.before_item <= d.items.len());
+                let anchor = match (&s.before_id, &s.after_id) {
+                    (Some(id), None) | (None, Some(id)) => id,
+                    _ => panic!("{}: scene needs exactly one of before_id/after_id", d.id),
+                };
+                assert!(
+                    d.items.iter().any(|i| &i.id == anchor),
+                    "{}: scene anchor '{anchor}' is not an item id",
+                    d.id
+                );
                 assert!(s.choices.iter().any(|c| c.good));
             }
         }
@@ -242,5 +354,44 @@ mod tests {
         let list = DAYS[2].items.iter().find(|i| i.id == "winback-list").unwrap();
         let sum: u32 = list.rows.iter().map(|r| r[1].text.parse::<u32>().unwrap()).sum();
         assert_eq!(sum, 322);
+    }
+
+    const BANNED: [&str; 8] =
+        ["delve", "tapestry", "landscape", "transformative", "seamless", "leverage", "robust", "in today's"];
+    /// (phrase, reason): a banned word is allowed when it sits inside this phrase.
+    const ALLOWED: [(&str, &str); 2] = [
+        ("rapidly evolving landscape", "Frond and the guide quote Pip's planted opening cliche"),
+        ("'delve'", "Pip's joke about its own tic, in the same planted-mistake item"),
+    ];
+
+    fn collect(v: &serde_json::Value, strings: &mut Vec<String>, traps: &mut Vec<String>) {
+        use serde_json::Value::*;
+        match v {
+            String(s) => strings.push(s.to_lowercase()),
+            Array(a) => a.iter().for_each(|x| collect(x, strings, traps)),
+            Object(o) if o.contains_key("trap") && o.contains_key("text") => {
+                if let Some(t) = o["text"].as_str() {
+                    traps.push(t.to_lowercase());
+                }
+            }
+            Object(o) => o.values().for_each(|x| collect(x, strings, traps)),
+            _ => {}
+        }
+    }
+
+    #[test]
+    fn player_facing_text_has_no_banned_words() {
+        let (mut strings, mut traps) = (vec![], vec![]);
+        for f in DAY_FILES.iter().copied().chain([include_str!("../data/extras.json")]) {
+            collect(&serde_json::from_str(f).unwrap(), &mut strings, &mut traps);
+        }
+        assert!(!traps.is_empty());
+        let hits: Vec<_> = strings
+            .iter()
+            .filter(|s| !traps.iter().any(|t| s.contains(t.as_str())))
+            .flat_map(|s| BANNED.iter().filter(move |b| s.contains(**b)).map(move |b| (*b, s.as_str())))
+            .filter(|(b, s)| !ALLOWED.iter().any(|(a, _)| a.contains(b) && s.contains(a)))
+            .collect();
+        assert!(hits.is_empty(), "banned words in story copy: {hits:#?}");
     }
 }

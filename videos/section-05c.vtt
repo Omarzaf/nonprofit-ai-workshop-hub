@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:01.900 --> 00:00:03.670
+Pip: The proposal is ready to submit!
+
+2
+00:00:04.270 --> 00:00:08.994
+Is it, though? In Lab 2, you take a five-page draft that looks finished and find out
+
+3
+00:00:08.994 --> 00:00:10.850
+what a reviewer would find first.
+
+4
+00:00:12.850 --> 00:00:17.936
+Use the sample Fernway proposal from the kit. It was written for a real call that has
+
+5
+00:00:17.936 --> 00:00:22.903
+since closed, and it has deliberate problems in it. Or bring your own draft and the
+
+6
+00:00:22.903 --> 00:00:24.100
+funder's guidelines.
+
+7
+00:00:26.100 --> 00:00:30.867
+You'll run four prompts, in order. Each one gives the assistant a different job, so
+
+8
+00:00:30.867 --> 00:00:33.050
+it looks at the draft with fresh eyes.
+
+9
+00:00:35.050 --> 00:00:39.924
+First, the reviewer. Score the draft against the funder's published criteria, and
+
+10
+00:00:39.924 --> 00:00:42.210
+quote the sentences behind each score.
+
+11
+00:00:42.810 --> 00:00:46.010
+Quotes matter. They show you exactly which sentence to fix.
+
+12
+00:00:48.010 --> 00:00:53.250
+Second, compliance. Ask the assistant to count words with code, not by estimating.
+
+13
+00:00:53.850 --> 00:00:57.080
+Pip: Question 21 is about one hundred ninety-eight words.
+
+14
+00:00:57.680 --> 00:01:02.555
+Counted for real, it's two hundred seventy. Then check every activity against the
+
+15
+00:01:02.555 --> 00:01:04.060
+call's out-of-scope list.
+
+16
+00:01:06.060 --> 00:01:11.306
+Third, the facts. List every claim and citation that needs a source, search for each
+
+17
+00:01:11.306 --> 00:01:14.990
+one, and check that the budget adds up and the dates match.
+
+18
+00:01:15.590 --> 00:01:20.827
+In the sample, the budget is over by fifteen thousand seven hundred fifty dollars,
+
+19
+00:01:20.827 --> 00:01:24.850
+the plan runs a year too long, and one citation can't be found.
+
+20
+00:01:26.850 --> 00:01:31.894
+The reviewer and compliance passes catch quieter problems too. An extra activity
+
+21
+00:01:31.894 --> 00:01:37.064
+that's probably out of scope. A community that's only informed and consulted, when
+
+22
+00:01:37.064 --> 00:01:39.460
+the call asks for communities leading.
+
+23
+00:01:40.060 --> 00:01:44.983
+An opening line that says nothing. And small grammar slips that make a reviewer trust
+
+24
+00:01:44.983 --> 00:01:46.720
+everything else a little less.
+
+25
+00:01:48.720 --> 00:01:53.946
+Fourth, the editor. Cut the long answer to the limit in the author's own voice, as
+
+26
+00:01:53.946 --> 00:01:57.770
+tracked changes, so you accept or reject each edit yourself.
+
+27
+00:01:59.770 --> 00:02:04.714
+Why use AI as an editor, not the author? Assistants are better at spotting gaps in
+
+28
+00:02:04.714 --> 00:02:08.030
+your draft than at knowing your program the way you do.
+
+29
+00:02:08.630 --> 00:02:13.811
+And word counts are exact rules, so a script should count them. Asking the assistant
+
+30
+00:02:13.811 --> 00:02:17.820
+to act like a tough reviewer finds problems before a funder does.
+
+31
+00:02:19.820 --> 00:02:24.689
+Compare what the assistant found with what you found. Each pass gets one job.
+
+32
+00:02:24.689 --> 00:02:28.610
+Counting is done with code. And you decide which changes stay.

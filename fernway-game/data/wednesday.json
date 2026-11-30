@@ -17,27 +17,173 @@
     {
       "id": "winback-list",
       "kind": "table",
+      "shuffle_parts": true,
       "title": "Win-back list: 322 donors, grouped by database flag",
       "meta": "Source: donor export, 1 Nov · Plan: email every group a win-back ask",
       "pip": "All 322 donors are ready for the win-back email. One big send!",
       "hint": "Read the flag column. Every flag is a promise about how we may contact that person. Then compare the list with the gift export.",
-      "head": ["Group", "Donors", "Database flag", "Pip's plan"],
+      "head": [
+        "Group",
+        "Donors",
+        "Database flag",
+        "Pip's plan"
+      ],
       "rows": [
-        [ { "text": "Last gift 2 or more years ago", "note": "Those 269 people are fine to invite back." }, { "text": "269" }, { "text": "None", "note": "No flag, so no restriction." }, { "text": "Email win-back ask", "note": "For this group an email ask is fine." } ],
-        [ { "text": "Deceased", "trap": "deceased" }, { "text": "3" }, { "text": "Deceased", "trap": "deceased" }, { "text": "Email win-back ask", "trap": "deceased" } ],
-        [ { "text": "Same person twice", "trap": "duplicates" }, { "text": "2" }, { "text": "Possible duplicate", "trap": "duplicates" }, { "text": "Email win-back ask", "trap": "duplicates" } ],
-        [ { "text": "Do not solicit", "trap": "dns" }, { "text": "14" }, { "text": "Do not solicit", "trap": "dns" }, { "text": "Email win-back ask", "trap": "dns" } ],
-        [ { "text": "Do not email", "trap": "channel" }, { "text": "18" }, { "text": "Do not email", "trap": "channel" }, { "text": "Email win-back ask", "trap": "channel" } ],
-        [ { "text": "Mail only", "trap": "channel" }, { "text": "10" }, { "text": "Mail only", "trap": "channel" }, { "text": "Email win-back ask", "trap": "channel" } ],
-        [ { "text": "Bad contact details", "trap": "contact" }, { "text": "2" }, { "text": "Invalid email / missing ZIP", "trap": "contact" }, { "text": "Email win-back ask", "trap": "contact" } ],
-        [ { "text": "Last gift 13 months ago", "trap": "recent" }, { "text": "4" }, { "text": "None", "trap": "recent" }, { "text": "Email win-back ask", "trap": "recent" } ]
+        [
+          {
+            "text": "Last gift 2 or more years ago",
+            "note": "Those 269 people are fine to invite back."
+          },
+          {
+            "text": "269"
+          },
+          {
+            "text": "None",
+            "note": "No flag, so no restriction."
+          },
+          {
+            "text": "Email win-back ask",
+            "note": "For this group an email ask is fine."
+          }
+        ],
+        [
+          {
+            "text": "Deceased",
+            "trap": "deceased"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "Deceased",
+            "trap": "deceased"
+          },
+          {
+            "text": "Email win-back ask",
+            "trap": "deceased"
+          }
+        ],
+        [
+          {
+            "text": "Same person twice",
+            "trap": "duplicates"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "Possible duplicate",
+            "trap": "duplicates"
+          },
+          {
+            "text": "Email win-back ask",
+            "trap": "duplicates"
+          }
+        ],
+        [
+          {
+            "text": "Do not solicit",
+            "trap": "dns"
+          },
+          {
+            "text": "14"
+          },
+          {
+            "text": "Do not solicit",
+            "trap": "dns"
+          },
+          {
+            "text": "Email win-back ask",
+            "trap": "dns"
+          }
+        ],
+        [
+          {
+            "text": "Do not email",
+            "trap": "channel"
+          },
+          {
+            "text": "18"
+          },
+          {
+            "text": "Do not email",
+            "trap": "channel"
+          },
+          {
+            "text": "Email win-back ask",
+            "trap": "channel"
+          }
+        ],
+        [
+          {
+            "text": "Mail only",
+            "trap": "channel"
+          },
+          {
+            "text": "10"
+          },
+          {
+            "text": "Mail only",
+            "trap": "channel"
+          },
+          {
+            "text": "Email win-back ask",
+            "trap": "channel"
+          }
+        ],
+        [
+          {
+            "text": "Bad contact details",
+            "trap": "contact"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "Invalid email / missing ZIP",
+            "trap": "contact"
+          },
+          {
+            "text": "Email win-back ask",
+            "trap": "contact"
+          }
+        ],
+        [
+          {
+            "text": "Last gift 13 months ago",
+            "trap": "recent"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "None",
+            "trap": "recent"
+          },
+          {
+            "text": "Email win-back ask",
+            "trap": "recent"
+          }
+        ]
       ],
       "reference_title": "Gift export, 27 Oct to 2 Nov",
       "reference": [
-        ["Gifts received", "10"],
-        ["From donors on this list", "4"],
-        ["Largest", "$2,500 in stock"],
-        ["Note", "The donor export was pulled before these gifts were entered"]
+        [
+          "Gifts received",
+          "10"
+        ],
+        [
+          "From donors on this list",
+          "4"
+        ],
+        [
+          "Largest",
+          "$2,500 in stock"
+        ],
+        [
+          "Note",
+          "The donor export was pulled before these gifts were entered"
+        ]
       ],
       "traps": [
         {
@@ -49,7 +195,8 @@
             "Pip: \"322 emails, queued!\"",
             "A widow opens an email asking her late husband to \"come back\".",
             "Marisol calls her personally to apologise, and the record is fixed for good."
-          ]
+          ],
+          "why": "Asking someone who has died for money causes real pain to their family, and it is one of the fastest ways to lose a community's trust."
         },
         {
           "id": "duplicates",
@@ -60,7 +207,8 @@
             "Pip: \"Double the emails, double the gifts!\"",
             "One donor gets the same appeal twice, four minutes apart.",
             "She replies: \"Twice? Really?\""
-          ]
+          ],
+          "why": "Two letters to one person look careless and double the postage. Merging the records also keeps their giving history right."
         },
         {
           "id": "dns",
@@ -71,7 +219,8 @@
             "Pip: \"Everyone gets an ask!\"",
             "Fourteen people who asked never to be asked are asked.",
             "Three of them unsubscribe from everything, including the newsletter they loved."
-          ]
+          ],
+          "why": "\"Do not solicit\" is a donor's own request. Ignoring it breaks their trust and goes against fundraising codes of practice."
         },
         {
           "id": "channel",
@@ -82,7 +231,8 @@
             "Pip: \"Email is faster than paper!\"",
             "Eighteen people who opted out of email get one anyway.",
             "One of them files a complaint, and Marisol spends an hour on it."
-          ]
+          ],
+          "why": "People who opted out of email have withdrawn consent for it. Emailing them can break anti-spam law; send printed letters only where mail is allowed."
         },
         {
           "id": "contact",
@@ -93,7 +243,8 @@
             "Pip: \"Sent to everyone!\"",
             "One email bounces and one letter wanders the postal system with no ZIP.",
             "The bounce report lands in Marisol's inbox on Friday afternoon."
-          ]
+          ],
+          "why": "A bad email bounces and a letter without a ZIP may never arrive. Fix them or hold them so the appeal reaches real people."
         },
         {
           "id": "recent",
@@ -104,9 +255,18 @@
             "Pip: \"We miss you! Come back!\"",
             "A donor who gave $2,500 in stock last Thursday reads that Fernway misses her.",
             "She forwards it to Marisol with one question mark."
-          ]
+          ],
+          "why": "These four gave last week; the export was pulled before their gifts were entered. Asking generous donors to \"come back\" insults them, so thank them instead."
         }
-      ]
+      ],
+      "guide_steps": [
+        "Read the Database flag column, row by row.",
+        "For each flag, ask whether an email ask is allowed.",
+        "Compare the \"Last gift 13 months ago\" row with the gift export on the right.",
+        "Mark every group the plan treats wrongly."
+      ],
+      "best_choice": "Mark Deceased, Same person twice, Do not solicit, Do not email, Mail only, Bad contact details and Last gift 13 months ago. Leave the \"Last gift 2 or more years ago\" row alone. Then press Send back.",
+      "why": "Every flag is a promise to a donor or a fact about them. Ignoring flags hurts families, breaks consent and wastes the goodwill the appeal depends on."
     },
     {
       "id": "winback-letter",
@@ -116,16 +276,38 @@
       "pip": "I wrote the letter! It's very honest.",
       "hint": "Read it as the person receiving it. Is there a word that only belongs in our database?",
       "paras": [
-        [ { "text": "Dear friend,", "note": "A warm, simple greeting. That's fine." } ],
         [
-          { "text": "Our records show you are now a lapsed donor,", "trap": "lapsed" },
-          { "text": "and we would love to have you back.", "note": "Saying we'd love them back is warm and fine." }
+          {
+            "text": "Dear friend,",
+            "note": "A warm, simple greeting. That's fine."
+          }
         ],
         [
-          { "text": "Your past gifts planted 120 trees along the River Alder this year.", "note": "That matches Tuesday's corrected programme figures." },
-          { "text": "Will you join us again with a gift of $50?", "note": "A clear, modest ask is fine for this group." }
+          {
+            "text": "Our records show you are now a lapsed donor,",
+            "trap": "lapsed"
+          },
+          {
+            "text": "and we would love to have you back.",
+            "note": "Saying we'd love them back is warm and fine."
+          }
         ],
-        [ { "text": "With thanks, The Fernway Team", "note": "A fine sign-off." } ]
+        [
+          {
+            "text": "Your past gifts planted 120 trees along the River Alder this year.",
+            "note": "That matches Tuesday's corrected programme figures."
+          },
+          {
+            "text": "Will you join us again with a gift of $50?",
+            "note": "A clear, modest ask is fine for this group."
+          }
+        ],
+        [
+          {
+            "text": "With thanks, The Fernway Team",
+            "note": "A fine sign-off."
+          }
+        ]
       ],
       "traps": [
         {
@@ -137,9 +319,16 @@
             "Pip: \"Honesty is the best policy!\"",
             "A retired teacher reads that she is \"lapsed\".",
             "She decides that is exactly what she'll stay."
-          ]
+          ],
+          "why": "\"Lapsed\" is internal jargon that reads like a judgment. \"We've missed you\" says the same thing kindly."
         }
-      ]
+      ],
+      "guide_steps": [
+        "Read the letter as the person receiving it would.",
+        "Look for any word that belongs in the database, not in a letter."
+      ],
+      "best_choice": "Mark \"Our records show you are now a lapsed donor,\". Then press Send back.",
+      "why": "Database labels can sound cold or accusing to a person. Warm, specific words keep the door open."
     },
     {
       "id": "margaret",
@@ -149,23 +338,63 @@
       "pip": "Margaret's thank-you is warm and ready!",
       "hint": "Pip writes warmly, and warm is not the same as true. Check every number, date and promise against the gift record.",
       "paras": [
-        [ { "text": "Dear Margaret,", "note": "Her name is right." } ],
         [
-          { "text": "Thank you so much for your generous gift of $5,000", "trap": "amount" },
-          { "text": "to Fernway's river cleanup fund", "note": "The fund matches the gift record." },
-          { "text": "this September.", "trap": "month" },
-          { "text": "As promised, your name will appear on our new visitor centre,", "trap": "naming" },
-          { "text": "opening next spring.", "note": "The visitor centre date isn't a promise to Margaret, so that's fine." }
+          {
+            "text": "Dear Margaret,",
+            "note": "Her name is right."
+          }
         ],
-        [ { "text": "With gratitude, The Fernway Team", "note": "A fine sign-off." } ]
+        [
+          {
+            "text": "Thank you so much for your generous gift of $5,000",
+            "trap": "amount"
+          },
+          {
+            "text": "to Fernway's river cleanup fund",
+            "note": "The fund matches the gift record."
+          },
+          {
+            "text": "this September.",
+            "trap": "month"
+          },
+          {
+            "text": "As promised, your name will appear on our new visitor centre,",
+            "trap": "naming"
+          },
+          {
+            "text": "opening next spring.",
+            "note": "The visitor centre date isn't a promise to Margaret, so that's fine."
+          }
+        ],
+        [
+          {
+            "text": "With gratitude, The Fernway Team",
+            "note": "A fine sign-off."
+          }
+        ]
       ],
       "reference_title": "Gift record",
       "reference": [
-        ["Donor", "Margaret Ellis"],
-        ["Amount", "$500"],
-        ["Date", "2026-10-14"],
-        ["Fund", "River cleanup"],
-        ["Promises", "No naming promise"]
+        [
+          "Donor",
+          "Margaret Ellis"
+        ],
+        [
+          "Amount",
+          "$500"
+        ],
+        [
+          "Date",
+          "2026-10-14"
+        ],
+        [
+          "Fund",
+          "River cleanup"
+        ],
+        [
+          "Promises",
+          "No naming promise"
+        ]
       ],
       "traps": [
         {
@@ -177,7 +406,8 @@
             "Pip: \"Sent!\"",
             "Margaret reads that she gave ten times what she gave.",
             "She calls the office, worried about her bank account."
-          ]
+          ],
+          "why": "Thanking Margaret for ten times her gift could worry her about her bank account and gives her a wrong record for her taxes."
         },
         {
           "id": "month",
@@ -188,7 +418,8 @@
             "Pip: \"Sent!\"",
             "Margaret checks her calendar. September? She was on holiday.",
             "She wonders who else's gift we're thanking her for."
-          ]
+          ],
+          "why": "A wrong date makes the letter useless as a receipt and makes Margaret wonder whose gift Fernway is thanking her for."
         },
         {
           "id": "naming",
@@ -199,28 +430,65 @@
             "Pip: \"Sent!\"",
             "Margaret asks where on the visitor centre her name will go.",
             "Walt asks Marisol why the board wasn't told about naming rights."
-          ]
+          ],
+          "why": "Naming rights are a board decision with real value. Promising them in a thank-you note creates an obligation nobody agreed to."
         }
-      ]
+      ],
+      "guide_steps": [
+        "Open the gift record on the right.",
+        "Compare the amount, the date and any promise with Pip's email.",
+        "Mark each detail that does not match."
+      ],
+      "best_choice": "Mark the $5,000 amount, \"this September.\" and the visitor centre naming promise. Then press Send back.",
+      "why": "A thank-you is also a record of the gift. Wrong amounts and dates confuse donors and their tax records, and an invented promise commits the board."
     }
   ],
   "signature": {
-    "before_item": 1,
+    "after_id": "winback-list",
     "kind": "choice",
     "title": "Gift alert",
     "lines": [
-      { "who": "Inbox", "text": "New gift recorded: $2,500 in stock from Leon Marsh, received 30 October." },
-      { "who": "Pip", "text": "Leon is on my lapsed list. His win-back email is queued for Monday... should I delete that email?" }
+      {
+        "who": "Inbox",
+        "text": "New gift recorded: $2,500 in stock from Leon Marsh, received 30 October."
+      },
+      {
+        "who": "Pip",
+        "text": "Leon is on my lapsed list. His win-back email is queued for Monday... should I delete that email?"
+      }
     ],
     "prompt": "What should Pip do?",
     "choices": [
-      { "label": "Send the win-back email anyway", "response": "Leon would hear \"we miss you\" a week after giving $2,500. Try another answer.", "good": false },
-      { "label": "Delete it and send Leon a thank-you", "response": "Pip deletes the ask and drafts a thank-you that describes the shares. Leon is thanked, not chased.", "good": true },
-      { "label": "Check the whole list against the gift export", "response": "Pip compares the two files and finds 3 more people who gave last week. All 4 move to the thank-you list.", "good": true }
+      {
+        "label": "Send the win-back email anyway",
+        "response": "Leon would hear \"we miss you\" a week after giving $2,500. Try another answer.",
+        "good": false
+      },
+      {
+        "label": "Delete it and send Leon a thank-you",
+        "response": "Pip deletes the ask and drafts a thank-you that describes the shares. Leon is thanked, not chased.",
+        "good": true
+      },
+      {
+        "label": "Check the whole list against the gift export",
+        "response": "Pip compares the two files and finds 3 more people who gave last week. All 4 move to the thank-you list.",
+        "good": true
+      }
     ],
     "after": [
-      { "who": "Pip", "text": "I'm going to compare files before every send from now on. Probably. Mostly. Yes." }
-    ]
+      {
+        "who": "Pip",
+        "text": "I'm going to compare files before every send from now on. Probably. Mostly. Yes."
+      }
+    ],
+    "guide_steps": [
+      "Read the gift alert.",
+      "Notice the donor is on Pip's lapsed list.",
+      "Choose what Pip should do."
+    ],
+    "best_choice": "Delete the win-back email and thank Leon, or check the whole list against the gift export. Both are right; checking the whole list also finds the other three recent donors.",
+    "why": "Recent donors deserve thanks, not a \"we miss you\" ask. Comparing the two files fixes the cause for all 4 donors, where deleting one email fixes only Leon's."
   },
-  "prompt": "I'm attaching two exports: the donor list for an appeal, and the most recent gifts. Before drafting anything: remove deceased records; merge likely duplicates; exclude anyone flagged 'do not solicit'; respect 'do not email' and 'mail only'; list records with invalid emails or missing postal codes; and compare the list with the gift export to find anyone who gave recently. Do not use the word 'lapsed' in any letter. Give me a table of the changes, not the letters."
+  "prompt": "I'm attaching two exports: the donor list for an appeal, and the most recent gifts. Before drafting anything: remove deceased records; merge likely duplicates; exclude anyone flagged 'do not solicit'; respect 'do not email' and 'mail only'; list records with invalid emails or missing postal codes; and compare the list with the gift export to find anyone who gave recently. Do not use the word 'lapsed' in any letter. Give me a table of the changes, not the letters.",
+  "guide_morning": "Today you check a year-end appeal list and its letters, plus Margaret's thank-you. Read every database flag, compare the list with recent gifts, and check each detail against the gift record. Press Start work."
 }

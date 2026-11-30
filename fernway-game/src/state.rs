@@ -29,17 +29,36 @@ pub struct ItemState {
     pub flags: Vec<bool>,
     /// Flags placed on fine parts.
     pub wrong: u32,
+    /// Fine parts already counted in `wrong`, so re-marking one does not count again.
+    #[serde(default)]
+    pub wrong_parts: Vec<usize>,
     pub hint: bool,
     pub traps: Vec<TrapState>,
     pub done: bool,
 }
 
-#[derive(Clone, PartialEq, Serialize, Deserialize, Default, Debug)]
+#[derive(Clone, PartialEq, Serialize, Deserialize, Debug)]
 pub struct Settings {
     pub reduced_motion: bool,
     pub easy_read: bool,
     /// "Confident Pip": Frond never gives hints.
     pub confident: bool,
+    /// Guided mode: a guide panel explains each step and the best choice.
+    #[serde(default)]
+    pub guided: bool,
+    /// Single-key shortcuts (A, S, G). Off lets users avoid accidental key presses (WCAG 2.1.4).
+    #[serde(default = "yes")]
+    pub shortcuts: bool,
+}
+
+fn yes() -> bool {
+    true
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Settings { reduced_motion: false, easy_read: false, confident: false, guided: false, shortcuts: true }
+    }
 }
 
 #[derive(Clone, PartialEq, Serialize, Deserialize, Debug)]
@@ -52,6 +71,9 @@ pub struct Game {
     pub order: Vec<Vec<usize>>,
     /// Item state per day, indexed by the item's position in the JSON file.
     pub items: Vec<Vec<ItemState>>,
+    /// Display order of each item's table rows or chart bars (shuffled on replays).
+    #[serde(default = "natural_parts")]
+    pub part_order: Vec<Vec<Vec<usize>>>,
     pub sig_done: Vec<bool>,
     pub sig_choice: Option<usize>,
     pub comic_trap: usize,
@@ -61,11 +83,84 @@ pub struct Game {
     /// Stage to return to from the title screen after a reload.
     #[serde(default)]
     pub resume: Option<Stage>,
+    /// Days played with Guided mode on at any point.
+    #[serde(default)]
+    pub guided_days: Vec<bool>,
+    /// Guided mode: the guide's note on the player's last red pen mark.
+    #[serde(default)]
+    pub guide_last: String,
+}
+
+/// One comic panel's drawing. `Prop(day)` is that day's work item.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Panel {
+    Pip,
+    Marisol,
+    Walt,
+    Frond,
+    Prop(usize),
+}
+
+impl Panel {
+    /// Text alternative: names only who or what is drawn.
+    pub fn alt(self) -> &'static str {
+        match self {
+            Panel::Pip => "Pip, the AI intern",
+            Panel::Marisol => "Marisol, the executive director, looking worried",
+            Panel::Walt => "Walt, the board chair",
+            Panel::Frond => "Frond, the fern",
+            Panel::Prop(d) => ["An envelope leaving the building", "A grant proposal page", "A spreadsheet of email addresses", "A bar chart", "A donation receipt"][d],
+        }
+    }
+}
+
+/// Panel 3 shows whoever the third caption names first. Ana has no drawing, so she gets the prop.
+pub fn comic_panels(day: usize, captions: &[String]) -> [Panel; 3] {
+    let cap = captions.get(2).map_or("", |c| c.as_str());
+    let at = |n: &str| {
+        cap.match_indices(n)
+            .find(|(i, _)| {
+                let before = cap[..*i].chars().next_back();
+                let after = cap[i + n.len()..].chars().next();
+                !before.is_some_and(char::is_alphanumeric) && !after.is_some_and(char::is_alphanumeric)
+            })
+            .map(|(i, _)| i)
+    };
+    let third = [("Marisol", Panel::Marisol), ("Walt", Panel::Walt), ("Ana", Panel::Prop(day)), ("Frond", Panel::Frond)]
+        .into_iter()
+        .filter_map(|(n, p)| at(n).map(|i| (i, p)))
+        .min_by_key(|(i, _)| *i)
+        .map_or(if day == 3 { Panel::Walt } else { Panel::Marisol }, |(_, p)| p);
+    [Panel::Pip, Panel::Prop(day), third]
 }
 
 pub const HINT_AFTER: u32 = 2;
 pub const POINTS: u32 = 10;
 pub const HINT_POINTS: u32 = 5;
+
+fn part_orders(plays: u32, shuffle: fn(&mut Vec<usize>)) -> Vec<Vec<Vec<usize>>> {
+    DAYS.iter()
+        .map(|d| {
+            d.items
+                .iter()
+                .map(|i| {
+                    let mut o: Vec<usize> = (0..i.rows.len().max(i.bars.len())).collect();
+                    if plays > 0 && i.shuffle_parts {
+                        let tail = o.split_off(o.len() - i.sum_check.is_some() as usize);
+                        shuffle(&mut o);
+                        o.extend(tail);
+                    }
+                    o
+                })
+                .collect()
+        })
+        .collect()
+}
+
+/// Saves from before part shuffling load in authored order.
+fn natural_parts() -> Vec<Vec<Vec<usize>>> {
+    part_orders(0, |_| {})
+}
 
 impl Game {
     pub fn new(plays: u32, settings: Settings, shuffle: fn(&mut Vec<usize>)) -> Game {
@@ -98,6 +193,7 @@ impl Game {
             pos: 0,
             order,
             items,
+            part_order: part_orders(plays, shuffle),
             sig_done: vec![false; DAYS.len()],
             sig_choice: None,
             comic_trap: 0,
@@ -105,6 +201,8 @@ impl Game {
             plays,
             settings,
             resume: None,
+            guided_days: vec![false; DAYS.len()],
+            guide_last: String::new(),
         }
     }
 
@@ -114,14 +212,24 @@ impl Game {
             && self.order.len() == DAYS.len()
             && self.items.len() == DAYS.len()
             && self.sig_done.len() == DAYS.len()
+            && self.part_order.len() == DAYS.len()
             && DAYS.iter().enumerate().all(|(d, day)| {
                 self.order[d].len() == day.items.len()
+                    && (0..day.items.len()).all(|i| self.order[d].contains(&i))
                     && self.items[d].len() == day.items.len()
+                    && self.part_order[d].len() == day.items.len()
+                    && day.items.iter().zip(&self.part_order[d]).all(|(i, o)| {
+                        let n = i.rows.len().max(i.bars.len());
+                        o.len() == n && (0..n).all(|k| o.contains(&k))
+                    })
                     && day.items.iter().zip(&self.items[d]).all(|(i, s)| {
                         s.flags.len() == i.parts().len() && s.traps.len() == i.traps.len()
                     })
             })
             && self.pos <= DAYS[self.day].items.len()
+            && self.sig_choice.map_or(true, |c| DAYS[self.day].signature.as_ref().map_or(false, |s| c < s.choices.len()))
+            && (self.stage != Stage::Comic
+                || (self.pos < self.order[self.day].len() && self.comic_trap < self.item().traps.len()))
     }
 
     pub fn has_progress(&self) -> bool {
@@ -184,6 +292,7 @@ impl Game {
             st.traps[ti].found = true;
             st.traps[ti].points = points;
             self.pip = item.traps[ti].sorry.clone();
+            self.guide_last = format!("Right call: {}. {}", item.traps[ti].name, item.traps[ti].why);
             format!(
                 "Marked: {}. Problem found: {}. Plus {points} points. Pip says: {}",
                 p.text.trim_end_matches(['.', ',']),
@@ -197,7 +306,10 @@ impl Game {
                 self.pip = "Red pen mark removed.".into();
                 return format!("Mark removed: {}", p.text);
             }
-            st.wrong += 1;
+            if !st.wrong_parts.contains(&part) {
+                st.wrong_parts.push(part);
+                st.wrong += 1;
+            }
             let hint_now = st.wrong >= HINT_AFTER && !st.hint && !confident;
             if hint_now {
                 st.hint = true;
@@ -206,6 +318,10 @@ impl Game {
                 .note
                 .clone()
                 .unwrap_or_else(|| "I checked that one against the source, and it matches. No harm in looking!".into());
+            self.guide_last = format!(
+                "That one is fine, so it costs nothing but it is not a problem. {} Leave it unmarked and keep comparing with the record.",
+                p.note.as_deref().unwrap_or("It matches the source.")
+            );
             let mut msg = format!("Marked: {}. Pip says: {}", p.text.trim_end_matches(['.', ',']), self.pip);
             if hint_now {
                 msg.push_str(&format!(" Frond has a hint: {}", item.hint));
@@ -271,6 +387,7 @@ impl Game {
 
     fn complete(&mut self, msg: &str) -> String {
         self.cur_mut().done = true;
+        self.guide_last.clear();
         self.pos += 1;
         self.route();
         format!("{msg} {}", self.where_now())
@@ -280,7 +397,10 @@ impl Game {
         let day = &DAYS[self.day];
         let n = day.items.len();
         if let Some(sig) = &day.signature {
-            if sig.before_item == self.pos && !self.sig_done[self.day] {
+            let id = |p: usize| day.items[self.order[self.day][p]].id.as_str();
+            let at = (self.pos < n && sig.before_id.as_deref() == Some(id(self.pos)))
+                || (self.pos > 0 && sig.after_id.as_deref() == Some(id(self.pos - 1)));
+            if at && !self.sig_done[self.day] {
                 self.stage = Stage::Signature;
                 self.sig_choice = None;
                 return;
@@ -310,8 +430,24 @@ impl Game {
         }
     }
 
+    /// Records that the current day was played with the guide on.
+    pub fn note_guided(&mut self) {
+        let in_day = !matches!(self.stage, Stage::Title | Stage::Finale | Stage::Card);
+        if self.settings.guided && in_day {
+            if self.guided_days.len() != DAYS.len() {
+                self.guided_days = vec![false; DAYS.len()];
+            }
+            self.guided_days[self.day] = true;
+        }
+    }
+
+    pub fn guided_day(&self, d: usize) -> bool {
+        self.guided_days.get(d).copied().unwrap_or(false)
+    }
+
     pub fn start_day(&mut self) -> String {
         self.pos = 0;
+        self.guide_last.clear();
         self.route();
         self.where_now()
     }
@@ -439,6 +575,17 @@ mod tests {
     }
 
     #[test]
+    fn re_marking_the_same_fine_part_counts_once() {
+        let mut g = started();
+        let p = part_of(&g, None);
+        g.flag(p);
+        g.flag(p);
+        g.flag(p);
+        assert_eq!(g.cur().wrong, 1);
+        assert!(!g.cur().hint);
+    }
+
+    #[test]
     fn confident_pip_never_hints() {
         let mut g = started();
         g.settings.confident = true;
@@ -540,6 +687,46 @@ mod tests {
     }
 
     #[test]
+    fn guided_mode_marks_the_day_and_explains_marks() {
+        let mut g = started();
+        g.settings.guided = true;
+        g.note_guided();
+        assert!(g.guided_day(0));
+        assert!(!g.guided_day(1));
+        g.flag(part_of(&g, None));
+        assert!(g.guide_last.starts_with("That one is fine"));
+        g.flag(part_of(&g, Some("personal-account")));
+        assert!(g.guide_last.starts_with("Right call: Donor data in a personal account."));
+        g.send_back();
+        assert!(g.guide_last.is_empty());
+    }
+
+    #[test]
+    fn old_saves_without_guide_fields_still_load() {
+        let g = Game::new(0, Settings::default(), no_shuffle);
+        let mut v: serde_json::Value = serde_json::to_value(&g).unwrap();
+        v.as_object_mut().unwrap().remove("guided_days");
+        v.as_object_mut().unwrap().remove("guide_last");
+        v["settings"].as_object_mut().unwrap().remove("guided");
+        let back: Game = serde_json::from_value(v).unwrap();
+        assert!(back.valid());
+        assert!(!back.guided_day(0));
+    }
+
+    #[test]
+    fn shortcuts_default_on_and_survive_a_save() {
+        let mut g = Game::new(0, Settings::default(), no_shuffle);
+        assert!(g.settings.shortcuts);
+        g.settings.shortcuts = false;
+        let back: Game = serde_json::from_str(&serde_json::to_string(&g).unwrap()).unwrap();
+        assert!(!back.settings.shortcuts);
+        let mut v = serde_json::to_value(&g).unwrap();
+        v["settings"].as_object_mut().unwrap().remove("shortcuts");
+        let old: Game = serde_json::from_value(v).unwrap();
+        assert!(old.settings.shortcuts);
+    }
+
+    #[test]
     fn replay_shuffles_with_given_function() {
         fn reverse(v: &mut Vec<usize>) {
             v.reverse()
@@ -547,5 +734,138 @@ mod tests {
         let g = Game::new(1, Settings::default(), reverse);
         assert_eq!(g.order[0], vec![3, 2, 1, 0]);
         assert!(g.valid());
+    }
+
+    fn reverse(v: &mut Vec<usize>) {
+        v.reverse()
+    }
+
+    fn orders(g: &Game, day: usize, id: &str) -> Vec<usize> {
+        g.part_order[day][DAYS[day].items.iter().position(|i| i.id == id).unwrap()].clone()
+    }
+
+    #[test]
+    fn replay_reorders_rows_and_bars_but_keeps_totals_and_ordered_tables_fixed() {
+        let g = Game::new(1, Settings::default(), reverse);
+        assert_eq!(orders(&g, 1, "budget"), vec![4, 3, 2, 1, 0, 5]); // total row stays last
+        assert_eq!(orders(&g, 2, "winback-list"), vec![7, 6, 5, 4, 3, 2, 1, 0]);
+        assert_eq!(orders(&g, 3, "chart"), vec![3, 2, 1, 0]);
+        for (d, id) in [(3, "linkedin"), (4, "gifts"), (1, "workplan")] {
+            assert_eq!(orders(&g, d, id), (0..orders(&g, d, id).len()).collect::<Vec<_>>(), "{id} is ordered");
+        }
+        assert!(g.valid());
+        let first = Game::new(0, Settings::default(), reverse);
+        assert_eq!(orders(&first, 3, "chart"), vec![0, 1, 2, 3]);
+        // The flagged part is addressed by its authored index, so it follows its content.
+        let chart = &DAYS[3].items[0];
+        let bar = chart.bars.iter().position(|b| b.trap.as_deref() == Some("contracts")).unwrap();
+        assert_eq!(orders(&g, 3, "chart").iter().position(|&k| k == bar), Some(3));
+        assert_eq!(chart.parts()[chart.paras.iter().map(Vec::len).sum::<usize>() + bar].text, chart.bars[bar].text);
+    }
+
+    #[test]
+    fn part_order_survives_a_save_and_bad_orders_are_rejected() {
+        let g = Game::new(1, Settings::default(), reverse);
+        let back: Game = serde_json::from_str(&serde_json::to_string(&g).unwrap()).unwrap();
+        assert!(back.valid());
+        assert_eq!(back.part_order, g.part_order);
+        let mut old = serde_json::to_value(&g).unwrap();
+        old.as_object_mut().unwrap().remove("part_order");
+        let old: Game = serde_json::from_value(old).unwrap();
+        assert!(old.valid());
+        assert_eq!(old.part_order[3][0], vec![0, 1, 2, 3]);
+        let mut bad = g.clone();
+        bad.part_order[3][0][1] = bad.part_order[3][0][0]; // duplicate
+        assert!(!bad.valid());
+        let mut bad = g.clone();
+        bad.part_order[3][0].pop(); // wrong length
+        assert!(!bad.valid());
+        let mut bad = g.clone();
+        bad.part_order[1][DAYS[1].items.iter().position(|i| i.id == "budget").unwrap()][0] = 99; // out of range
+        assert!(!bad.valid());
+    }
+
+    #[test]
+    fn scenes_follow_their_anchor_item_when_order_is_reversed() {
+        fn reverse(v: &mut Vec<usize>) {
+            v.reverse()
+        }
+        for d in 0..DAYS.len() {
+            let mut g = Game::new(1, Settings::default(), reverse);
+            g.day = d;
+            g.start_day();
+            let sig = DAYS[d].signature.as_ref().unwrap();
+            let (mut prev, mut scenes) = (None::<String>, 0);
+            while g.stage != Stage::Review {
+                if g.stage == Stage::Signature {
+                    scenes += 1;
+                    let next = DAYS[d].items.get(g.order[d].get(g.pos).copied().unwrap_or(usize::MAX));
+                    match (&sig.before_id, &sig.after_id) {
+                        (Some(b), _) => assert_eq!(next.map(|i| &i.id), Some(b), "day {d}"),
+                        (_, Some(a)) => assert_eq!(prev.as_ref(), Some(a), "day {d}"),
+                        _ => unreachable!(),
+                    }
+                    g.sig_continue();
+                } else {
+                    prev = Some(g.item().id.clone());
+                    g.skip_item();
+                }
+            }
+            assert_eq!(scenes, 1, "day {d}");
+        }
+    }
+
+    #[test]
+    fn saves_with_bad_order_choice_or_comic_are_invalid() {
+        let mut g = started();
+        g.approve();
+        assert_eq!(g.stage, Stage::Comic);
+        assert!(g.valid());
+        let mut bad = g.clone();
+        bad.order[0][1] = bad.order[0][0]; // duplicate index
+        assert!(!bad.valid());
+        let mut bad = g.clone();
+        bad.order[0][0] = 99; // out of range
+        assert!(!bad.valid());
+        let mut bad = g.clone();
+        bad.sig_choice = Some(99);
+        assert!(!bad.valid());
+        let mut bad = g.clone();
+        bad.comic_trap = 99;
+        assert!(!bad.valid());
+    }
+
+    #[test]
+    fn comic_panels_match_captions_and_days_differ() {
+        let names = ["Pip", "Marisol", "Walt", "Ana", "Frond"];
+        let mut props = vec![];
+        for (d, day) in DAYS.iter().enumerate() {
+            for item in &day.items {
+                for t in &item.traps {
+                    let p = comic_panels(d, &t.comic);
+                    assert_eq!(p[0], Panel::Pip);
+                    props.push((d, p[1]));
+                    let alt = p.iter().map(|x| x.alt()).collect::<Vec<_>>().join(" ");
+                    let drawn: Vec<&str> = names.iter().copied().filter(|n| alt.contains(n)).collect();
+                    let expect = match p[2] {
+                        Panel::Marisol => "Marisol",
+                        Panel::Walt => "Walt",
+                        Panel::Frond => "Frond",
+                        _ => "",
+                    };
+                    assert_eq!(drawn.iter().filter(|n| **n != "Pip").copied().collect::<Vec<_>>(), if expect.is_empty() { vec![] } else { vec![expect] }, "{}/{}", day.id, t.id);
+                    let first = ["Marisol", "Walt", "Ana"].into_iter().filter_map(|n| t.comic[2].find(n).map(|i| (i, n))).min();
+                    if let Some((_, n)) = first {
+                        assert_eq!(expect, if n == "Ana" { "" } else { n }, "{}/{}: {}", day.id, t.id, t.comic[2]);
+                    }
+                }
+            }
+        }
+        props.dedup();
+        assert_eq!(props.len(), 5);
+        let caps = |c: &str| ["a".to_string(), "b".to_string(), c.to_string()];
+        assert_eq!(comic_panels(0, &caps("Ana is sad")), [Panel::Pip, Panel::Prop(0), Panel::Prop(0)]);
+        assert_eq!(comic_panels(3, &caps("nobody")), [Panel::Pip, Panel::Prop(3), Panel::Walt]);
+        assert_eq!(comic_panels(1, &caps("Banana, then Frond")), [Panel::Pip, Panel::Prop(1), Panel::Frond]);
     }
 }
