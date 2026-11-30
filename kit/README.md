@@ -1,13 +1,11 @@
-# Sample nonprofit kit: AI for Nonprofits with Claude
+# Sample nonprofit kit: A Week at Fernway (self-paced course)
 
-Learning Journey AI · Workshop of Thursday, November 5, 2026 · Spaces Crystal Drive, Arlington
-
-Use these files if you would rather not bring your own organization's materials. **Fernway Institute for Community Research is fictional.** So are its donors, partners, staff, school district and every name and email address in these files (emails use the reserved example.org domain). The NSF award data is real public data.
+Use these files for the self-paced course "A Week at Fernway" if you would rather not bring your own organization's materials. **Fernway Institute for Community Research is fictional.** So are its donors, partners, staff, school district and every name and email address in these files (emails use the reserved example.org domain). The NSF award data is real public data.
 
 | File | Use it in | What it is |
 |---|---|---|
-| `AI_Use_Policy_Starter.docx` | Session 1: AI use policy | A fill-in policy template with an interview prompt for Claude |
-| `Fernway_HumanityAI_Draft_Proposal.docx` | Lab 2: grant proposal | A 5-page draft responding to the real (now closed) Humanity AI open call. It contains deliberate problems for you and Claude to find. |
+| `AI_Use_Policy_Starter.docx` | Session 1: AI use policy | A fill-in policy template with an interview prompt for your AI assistant |
+| `Fernway_HumanityAI_Draft_Proposal.docx` | Lab 2: grant proposal | A 5-page draft responding to the real (now closed) Humanity AI open call. It contains deliberate problems for you and your AI assistant to find. |
 | `grant-editor.zip` | Lab 3: skills | A working example skill: SKILL.md, a house style guide, a pass/fail rubric, a funder requirements template and a word-count script |
 | `fernway_donors_export_2026-11-03.csv` | Lab 4: lapsed donors | 322 constituents exported from a fictional CRM, with lifetime, last-year and year-to-date giving. Includes a few realistic data problems. |
 | `fernway_gifts_export_2026-11-03.csv` | Lab 4 and Lab 6 | 1,987 gift transactions, including 10 recent unacknowledged gifts for the weekly acknowledgment task |
@@ -22,7 +20,7 @@ Definitions you may want: **LYBUNT** = gave last year but not this year. **SYBUN
 
 Known data problems, on purpose: two duplicate constituents, three deceased constituents, one invalid email, one missing ZIP code, and donors with contact restrictions. A good workflow catches all of them before drafting any email.
 
-**One more mismatch, not on purpose.** The donor export does not include the 10 newest gifts (October 27 to November 2, 2026) that appear in the gift export, so four donors look like LYBUNT or SYBUNT when they have just given. One of them gave $2,500 in stock on October 29. Claude generated these sample files and introduced this mismatch by accident. Nobody noticed until Claude later ran Lab 4 itself and checked one file against the other. We left it in on purpose: it shows why AI-generated work needs checking, and why you compare exports before acting on either one.
+**One more mismatch, not on purpose.** The donor export does not include the 10 newest gifts (October 27 to November 2, 2026) that appear in the gift export, so four donors look like LYBUNT or SYBUNT when they have just given. One of them gave $2,500 in stock on October 29. An AI assistant generated these sample files and introduced this mismatch by accident. Nobody noticed until the assistant later ran Lab 4 itself and checked one file against the other. We left it in on purpose: it shows why AI-generated work needs checking, and why you compare exports before acting on either one.
 
 ## Gift export columns
 
