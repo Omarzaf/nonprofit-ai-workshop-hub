@@ -278,7 +278,7 @@ mod tests {
         }
         let on_disk = std::fs::read_to_string(path).unwrap_or_default();
         assert_eq!(on_disk, md, "WALKTHROUGH.md is stale: run FERNWAY_WRITE_WALKTHROUGH=1 cargo test walkthrough");
-        assert_eq!(md.matches("**Why:**").count(), 17 + 5);
+        assert_eq!(md.matches("**Why:**").count(), 18 + 5);
     }
 
     #[test]
@@ -295,8 +295,9 @@ mod tests {
             .map(|d| d.items.iter().map(|i| i.traps.len()).sum())
             .collect();
         // Brief: 5, 9, 7, 6, 6. Wednesday keeps the 3-trap Margaret email on top.
-        assert_eq!(per_day, vec![5, 9, 10, 6, 6]);
-        assert_eq!(total_traps(), 36);
+        // Friday adds the 2-trap voicemail item (voice clone, bank details by email).
+        assert_eq!(per_day, vec![5, 9, 10, 6, 8]);
+        assert_eq!(total_traps(), 38);
     }
 
     #[test]

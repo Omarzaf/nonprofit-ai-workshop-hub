@@ -272,7 +272,7 @@ Problems to catch:
 
 ## Friday: Thank-you letters
 
-Today you check this week's thank-you letters, which are also donors' tax records. Check goods given back, the $75 and $250 rules, stock gifts and donor-advised funds, and who presses send. Press Start work.
+Today you check this week's thank-you letters, which are also donors' tax records. Check goods given back, the $75 and $250 rules, stock gifts and donor-advised funds, and who presses send. Then check what Pip plans to do about an urgent payment request. Press Start work.
 
 ### Item 1: Gifts to acknowledge this week
 
@@ -314,7 +314,22 @@ Problems to catch:
 
 **Why:** Automation should prepare work, not send tax records unchecked. A human click before sending is cheap insurance.
 
-### Item 3: Thank-you letter: Donor F
+### Item 3: Urgent voicemail: a payment request
+
+1. Read the voicemail, then each step of Pip's plan.
+2. Compare the plan with the payment rules beside it.
+3. Mark any step that skips a rule.
+
+**Best choice:** Mark "it sounds exactly like Marisol, so I've set up the wire for you to approve on your own" and "The vendor emailed new bank details an hour ago". Then press Send back.
+
+**Why:** A voice and an email can both be faked. Fernway's rules, a call back on a known number and two approvers, work no matter how convincing the request is.
+
+Problems to catch:
+
+- **Trusting a voice on its own.** Free AI tools can copy a voice from a short public clip, such as a podcast or a gala video. A call back on a known number and a second approver stop the fake, however real it sounds. Fix: Call Marisol back on the number Fernway already has, and get a second person to approve any payment over $500.
+- **Bank details changed by email.** Changing bank details by email is the most common payment scam. The email and the voicemail arriving together is the warning sign. Fix: Confirm new bank details by calling the vendor on the number already on file, not one from the email.
+
+### Item 4: Thank-you letter: Donor F
 
 1. Check the amount, the date and what was given back.
 2. Check whether the letter needs any tax wording.

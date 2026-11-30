@@ -2,7 +2,7 @@
 
 A browser game about checking AI work. You are the new program coordinator at Fernway, a small nonprofit. Pip, the AI intern, drafts the week's work. You mark mistakes with a red pen, then approve the draft or send it back.
 
-Five days, 17 work items, 36 problems to catch, 5 signature scenes, a finale and an Employee of the Week card. It runs entirely in the browser: no server, no login, and progress saves in the browser's localStorage.
+Five days, 18 work items, 38 problems to catch, 5 signature scenes, a finale and an Employee of the Week card. It runs entirely in the browser: no server, no login, and progress saves in the browser's localStorage.
 
 Built with [Leptos](https://leptos.dev) 0.8 (client-side rendering) and [Trunk](https://trunkrs.dev).
 
@@ -72,7 +72,7 @@ Press G to jump to the guide. Scoring works as normal, and the day review and th
 
 ## Facilitator walkthrough
 
-`WALKTHROUGH.md` lists every day, item and scene with the steps, the best choice and why, plus the reason behind each of the 36 problems. It is generated from `data/*.json`; after editing the JSON, refresh it with:
+`WALKTHROUGH.md` lists every day, item and scene with the steps, the best choice and why, plus the reason behind each of the 38 problems. It is generated from `data/*.json`; after editing the JSON, refresh it with:
 
 ```bash
 FERNWAY_WRITE_WALKTHROUGH=1 cargo test walkthrough
