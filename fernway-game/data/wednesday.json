@@ -313,14 +313,14 @@
         {
           "id": "lapsed",
           "name": "Calling people \"lapsed\"",
-          "fix": "Rewrite it, for example: \"We've missed you\", or thank them for past support.",
-          "sorry": "'Lapsed' is our database word, not something to call a person. Rewriting it as 'We've missed you.'",
+          "fix": "Rewrite it to thank them for past support, for example: \"Thank you for everything your past gifts made possible.\"",
+          "sorry": "'Lapsed' is our database word, not something to call a person. Rewriting it as a thank-you for their past gifts.",
           "comic": [
             "Pip: \"Honesty is the best policy!\"",
             "A retired teacher reads that she is \"lapsed\".",
             "She decides that is exactly what she'll stay."
           ],
-          "why": "\"Lapsed\" is internal jargon that reads like a judgment. \"We've missed you\" says the same thing kindly."
+          "why": "\"Lapsed\" is internal jargon that reads like a judgment. A thank-you for past gifts invites them back without a label or guilt."
         }
       ],
       "guide_steps": [
