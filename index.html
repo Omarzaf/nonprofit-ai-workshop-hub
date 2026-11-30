@@ -328,7 +328,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
       const n = slot.dataset.video;
       if (!Array.isArray(list) || !list.includes(n)) return soon(slot);
       const name = (slot.dataset.title || slot.closest('section')?.querySelector('h2')?.textContent || 'Section') + ' video';
-      slot.innerHTML = `<video controls preload="none" aria-label="${name.replace(/"/g,'&quot;')}"><source src="videos/section-${n}.mp4" type="video/mp4"><track kind="captions" src="videos/section-${n}.vtt" srclang="en" label="English" default></video>`;
+      slot.innerHTML = `<video controls preload="metadata" poster="videos/section-${n}.jpg" aria-label="${name.replace(/"/g,'&quot;')}"><source src="videos/section-${n}.mp4" type="video/mp4"><track kind="captions" src="videos/section-${n}.vtt" srclang="en" label="English" default></video>`;
       slot.classList.add('ready');
     });
   });
