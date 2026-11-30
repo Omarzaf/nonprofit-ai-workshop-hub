@@ -72,14 +72,29 @@ p { margin: 0; }
 .muted { color: var(--color-muted); }
 .small { font-size: var(--text-sm); }
 
-/* masthead (reworked in the next commits) */
-.mast { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.mast .wrap { padding-block: var(--space-xl) var(--space-lg); display: grid; gap: var(--space-md); }
-.mast img { width: 150px; height: auto; background: var(--logo-bg); padding: 10px 14px; border-radius: var(--radius-card); }
-.mast .lede { max-width: var(--measure); font-size: var(--text-md); color: var(--color-ink-2); }
+/* hero: text beside the trailer on wide screens, stacked on phones */
+.hero { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.hero-grid { display: grid; gap: var(--space-lg); padding-block: var(--space-xl); align-items: center; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-xl); } }
+.hero-text { display: grid; gap: var(--space-md); justify-items: start; min-width: 0; }
+/* The logo is white, so it always sits on dark ink-green, in both themes. */
+.logo { width: 120px; height: auto; background: var(--logo-bg); padding: 8px 12px; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule-2); }
+.lede { max-width: var(--measure); font-size: var(--text-md); color: var(--color-ink-2); }
+.hero-video { display: grid; gap: var(--space-sm); min-width: 0; }
+.hero-video video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--logo-bg); border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); }
 .cta { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); }
 .note { color: var(--color-muted); font-size: var(--text-sm); }
-.eyebrow { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); }
+
+/* course map */
+.map { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+@media (min-width: 640px) { .map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.map a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-md); align-items: baseline; height: 100%; padding: var(--space-md); background: var(--color-sheet); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); text-decoration: none; color: var(--color-ink-2); transition: background-color var(--dur-micro) var(--ease-out); }
+.map a:hover { background: var(--color-paper-2); border-color: var(--color-ink); }
+.map .n { grid-row: 1; min-width: 2em; padding: 0 var(--space-sm); text-align: center; background: var(--color-accent-2); color: var(--color-ink); border-radius: var(--radius-pill); font-weight: 600; }
+.map .t { font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); }
+.map .m { grid-row: 1; grid-column: 3; font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
+.map .s { grid-column: 1 / -1; font-size: var(--text-sm); }
 nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
 nav.toc ul { list-style: none; margin: 0; padding: var(--space-sm) 0; display: flex; gap: 2px var(--space-lg); flex-wrap: wrap; }
 nav.toc a { font-size: var(--text-sm); font-weight: 500; text-decoration: none; color: var(--color-muted); }
@@ -156,37 +171,47 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
 
-<header class="mast">
-  <div class="wrap">
-    <img src="ljai-logo-white.svg" alt="Learning Journey AI">
-    <p class="eyebrow">Free · Self-paced</p>
-    <h1>A Week at Fernway</h1>
-    <div class="rule"></div>
-    <p class="lede">A free, self-paced course on using AI well at a small nonprofit. It works with any AI assistant.</p>
-    <div class="cta">
-      <a class="btn primary" href="./play/">Play the game</a>
-      <a class="btn" href="./play/" aria-describedby="guideNote">Play with a guide</a>
-      <a class="btn" href="#trailer">Watch the trailer</a>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <img class="logo" src="ljai-logo-white.svg" alt="Learning Journey AI" width="120">
+      <h1>A Week at Fernway</h1>
+      <p class="lede">A free, self-paced course on using AI well at a small nonprofit. It works with any AI assistant.</p>
+      <div class="cta">
+        <a class="btn primary" href="./play/">Play the game</a>
+        <a class="btn" href="./play/" aria-describedby="guideNote">Play with a guide</a>
+        <a class="btn" href="#trailer">Watch the trailer</a>
+      </div>
+      <p class="note" id="guideNote">For the guided version, choose Play with a guide on the title screen.</p>
     </div>
-    <p class="note" id="guideNote">For the guided version, choose Play with a guide on the title screen.</p>
+    <div class="hero-video" id="trailer">
+      <video controls preload="metadata" aria-label="A Week at Fernway trailer">
+        <source src="./trailer/fernway-trailer-1080p-rebuilt.mp4" type="video/mp4">
+        <track kind="captions" src="./trailer/fernway-trailer-captions.vtt" srclang="en" label="English" default>
+        <p>This browser can’t play the video. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a>.</p>
+      </video>
+      <p class="note">Captions are on by default. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a> or see the <a href="./trailer/fernway-trailer-1080p.mp4">original cut</a>.</p>
+    </div>
   </div>
 </header>
 <nav class="toc" aria-label="Sections"><div class="wrap"><ul>
-  <li><a href="#trailer">Trailer</a></li><li><a href="#kit">Sample kit</a></li>
+  <li><a href="#map">Course map</a></li><li><a href="#kit">Sample kit</a></li>
   <li><a href="#sort">Agent or not?</a></li><li><a href="#trifecta">Trifecta check</a></li><li><a href="#models">Two models</a></li>
   <li><a href="#prompts">Prompts</a></li><li><a href="#sources">Sources</a></li>
 </ul></div></nav>
 
 <main class="wrap">
 
-<section id="trailer">
-  <div class="head"><p class="eyebrow">Trailer</p><h2>Watch the trailer</h2></div>
-  <video controls preload="metadata">
-    <source src="./trailer/fernway-trailer-1080p-rebuilt.mp4" type="video/mp4">
-    <track kind="captions" src="./trailer/fernway-trailer-captions.vtt" srclang="en" label="English" default>
-    <p>This browser can’t play the video. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a>.</p>
-  </video>
-  <p class="muted">Captions are on by default. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a> or see the <a href="./trailer/fernway-trailer-1080p.mp4">original cut</a>.</p>
+<section id="map" aria-labelledby="mapTitle">
+  <h2 id="mapTitle">Course map</h2>
+  <ol class="map">
+    <li><a href="#kit"><span class="n num">1</span><span class="t">Sample kit</span><span class="s">Download the made-up nonprofit files used in the labs.</span><span class="m num">5 min</span></a></li>
+    <li><a href="#sort"><span class="n num">2</span><span class="t">Agent or not</span><span class="s">Sort six everyday tasks into agent, automation or person.</span><span class="m num">5 min</span></a></li>
+    <li><a href="#trifecta"><span class="n num">3</span><span class="t">Trifecta check</span><span class="s">Switch tools on and off to see when an agent becomes risky.</span><span class="m num">5 min</span></a></li>
+    <li><a href="#models"><span class="n num">4</span><span class="t">Two models</span><span class="s">Watch two animations and guess which model made which.</span><span class="m num">5 min</span></a></li>
+    <li><a href="#prompts"><span class="n num">5</span><span class="t">Prompts and labs</span><span class="s">Copy the prompts and work through six hands-on labs.</span><span class="m num">60 min</span></a></li>
+    <li><a href="#sources"><span class="n num">6</span><span class="t">Sources</span><span class="s">Read the free guides and papers behind the course.</span><span class="m num">5 min</span></a></li>
+  </ol>
 </section>
 
 <section id="kit">
