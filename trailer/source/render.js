@@ -2,7 +2,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 (async()=>{
  const mode=process.argv[2]||'stills';
  const T=JSON.parse(fs.readFileSync(__dirname+'/timing.json'));
- const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
+ const b=await chromium.launch({channel:process.env.PW_CHANNEL});const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
  await p.addInitScript(`window.TIMING=${JSON.stringify(T)}`);
  p.on('pageerror',e=>console.error('ERR',e.message));
  await p.goto('file://'+__dirname+'/scenes.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(800);

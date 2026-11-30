@@ -20,9 +20,11 @@ Put `kokoro-v1.0.onnx` and `voices-v1.0.bin` (kokoro-onnx releases) in `~/fernwa
 
     KOKORO_MODEL=~/fernway-tools/kokoro-models/kokoro-v1.0.onnx KOKORO_VOICES=~/fernway-tools/kokoro-models/voices-v1.0.bin bash rebuild.sh
 
+Without the model files, `rebuild.sh` decodes the committed clips in `source/vo-clips/` (Opus, 724 KB) instead, so the trailer rebuilds from the repo alone. If Playwright has no downloaded browser, add `PW_CHANNEL=chrome` to render with installed Google Chrome.
+
 Model files are never committed (`.gitignore` blocks `*.onnx` and `*.bin`). Neither are `vo/`, `music.wav`, `out.mp4` or `final.mp4`.
 
-Order is voices, music, render, mix. The brief said voices, mix, render, but `mix.sh` needs the render's `out.mp4`, so render comes first. `rebuild.sh` stops at the first missing tool, model file or step.
+Order is voices, music, render, mix: `mix.sh` needs the render's `out.mp4`. `rebuild.sh` stops at the first missing tool, model file or step.
 
 Steps it runs:
 

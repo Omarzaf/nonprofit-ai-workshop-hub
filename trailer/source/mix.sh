@@ -26,12 +26,19 @@ CLIPS=("${IN[@]:0:$sep}"); DELAYS="${IN[$((sep+1))]}"
 n=$(( ${#CLIPS[@]} / 2 ))
 fc=""; ids=""
 IFS=, read -r -a D <<< "$DELAYS"
-for ((i=0;i<n;i++)); do fc+="[$((i+1))]aresample=48000,aformat=channel_layouts=mono,adelay=${D[$i]}:all=1[v$i];"; ids+="[v$i]"; done
+for ((i=0;i<n;i++)); do fc+="[$((i+1))]aresample=48000,aformat=channel_layouts=mono,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=${D[$i]}:all=1[v$i];"; ids+="[v$i]"; done
 # Voice bus split: one copy keys the compressor (duck music ~12 dB), one is mixed in.
 fc+="${ids}amix=inputs=$n:normalize=0,apad,asplit=2[vo][key];"
 fc+="[0]aresample=48000,aformat=channel_layouts=mono,volume=-8dB[mu];"
 fc+="[mu][key]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[duck];"
-fc+="[vo][duck]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-16:TP=-1.5:LRA=7[a]"
+fc+="[vo][duck]amix=inputs=2:normalize=0:duration=longest,"
+LN="loudnorm=I=-16:TP=-1.5:LRA=7"
+# Two-pass loudnorm: single pass undershoots on this mix (-16.8 LUFS, -4.3 dBTP), so measure first.
+DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")"
+M=$(ffmpeg -hide_banner -nostats -i music.wav "${CLIPS[@]}" -filter_complex "${fc}${LN}:print_format=json" -t "$DUR" -f null - 2>&1 | python3 -c '
+import sys,json; t=sys.stdin.read(); j=json.loads(t[t.rindex("{"):t.rindex("}")+1])
+print(":measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true".format(**j))')
+fc+="${LN}${M}[a]"
 ffmpeg -y -hide_banner -v error -i music.wav "${CLIPS[@]}" -i "$V" -filter_complex "$fc" \
-  -map "$((n+1)):v" -map "[a]" -c:v copy -c:a aac -b:a 160k -ar 48000 -ac 2 -t "$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")" -movflags +faststart "$OUT"
+  -map "$((n+1)):v" -map "[a]" -c:v copy -c:a aac -b:a 160k -ar 48000 -ac 2 -t "$DUR" -movflags +faststart "$OUT"
 echo "wrote $OUT"; ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"
