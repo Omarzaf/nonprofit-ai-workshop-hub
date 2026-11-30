@@ -50,6 +50,12 @@ p { margin: 0; }
 .mast { background: var(--band); color: var(--on-band); }
 .mast .wrap { padding-block: 40px 32px; display: grid; gap: 18px; }
 .mast img { width: 150px; height: auto; }
+.mast .eyebrow { color: var(--teal); }
+.mast .lede { color: var(--on-band-muted); max-width: 60ch; font-size: 1.1rem; }
+.mast .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.mast .note { color: var(--on-band-muted); font-size: 0.95rem; }
+a.btn { display: inline-block; text-decoration: none; }
+video { width: 100%; max-width: 100%; border-radius: 10px; background: #0A1F3A; }
 nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
 nav.toc ul { list-style: none; margin: 0; padding-block: 10px; display: flex; gap: 6px 18px; flex-wrap: wrap; }
 nav.toc a { font-family: var(--head); font-weight: 500; font-size: 0.92rem; text-decoration: none; color: var(--muted); }
@@ -120,16 +126,35 @@ footer { padding-block: 48px 64px; color: var(--muted); font-size: 0.9rem; displ
 <header class="mast">
   <div class="wrap">
     <img src="ljai-logo-white.svg" alt="Learning Journey AI">
+    <p class="eyebrow">Free · Self-paced</p>
+    <h1>A Week at Fernway</h1>
     <div class="rule"></div>
+    <p class="lede">A free, self-paced course on using AI well at a small nonprofit. It works with any AI assistant.</p>
+    <div class="cta">
+      <a class="btn primary" href="./play/">Play the game</a>
+      <a class="btn" href="./play/" aria-describedby="guideNote">Play with a guide</a>
+      <a class="btn" href="#trailer">Watch the trailer</a>
+    </div>
+    <p class="note" id="guideNote">For the guided version, choose Play with a guide on the title screen.</p>
   </div>
 </header>
 <nav class="toc" aria-label="Sections"><div class="wrap"><ul>
-  <li><a href="#kit">Sample kit</a></li>
+  <li><a href="#trailer">Trailer</a></li><li><a href="#kit">Sample kit</a></li>
   <li><a href="#sort">Agent or not?</a></li><li><a href="#trifecta">Trifecta check</a></li><li><a href="#models">Two models</a></li>
   <li><a href="#prompts">Prompts</a></li><li><a href="#sources">Sources</a></li>
 </ul></div></nav>
 
 <main class="wrap">
+
+<section id="trailer">
+  <div class="head"><p class="eyebrow">Trailer</p><h2>Watch the trailer</h2></div>
+  <video controls preload="metadata">
+    <source src="./trailer/fernway-trailer-1080p-rebuilt.mp4" type="video/mp4">
+    <track kind="captions" src="./trailer/fernway-trailer-captions.vtt" srclang="en" label="English" default>
+    <p>This browser can’t play the video. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a>.</p>
+  </video>
+  <p class="muted">Captions are on by default. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a> or see the <a href="./trailer/fernway-trailer-1080p.mp4">original cut</a>.</p>
+</section>
 
 <section id="kit">
   <div class="head"><p class="eyebrow">Sample nonprofit kit</p><h2>Fernway Institute, a fictional research nonprofit</h2>
