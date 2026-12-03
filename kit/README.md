@@ -11,6 +11,8 @@ Use these files for the self-paced course "A Week at Fernway" if you would rathe
 | `fernway_gifts_export_2026-11-03.csv` | Lab 4 and Lab 6 | 1,987 gift transactions, including 10 recent unacknowledged gifts for the weekly acknowledgment task |
 | `nsf_science_of_science_awards.csv` | Lab 5: impact report | 674 real NSF awards from Science of Science: Discovery, Communication and Impact (SoS:DCI, program element 125Y00) and its predecessor SciSIP, pulled from the NSF Award API on Nov 3, 2026 |
 | `sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx` | Lab 5: impact report | **Synthetic** LinkedIn analytics export for a hypothetical SoS:DCI program page, Jan 1 to Oct 31, 2026: 43 posts that feature real awards, daily impressions and engagements, followers and audience demographics |
+| `nsf-search-practice.csv` | Funder desk | Two frozen December 2, 2026 first-page NSF search exports with record IDs and awardee names. |
+| `staff-pilot-brief.md` | Team assignment | Editable worksheet for a reviewer, evidence check and decision to continue, change or stop. |
 
 ## Donor export columns
 
@@ -20,13 +22,13 @@ Definitions you may want: **LYBUNT** = gave last year but not this year. **SYBUN
 
 Known data problems, on purpose: two duplicate constituents, three deceased constituents, one invalid email, one missing ZIP code, and donors with contact restrictions. A good workflow catches all of them before drafting any email.
 
-**One more mismatch, not on purpose.** The donor export does not include the 10 newest gifts (October 27 to November 2, 2026) that appear in the gift export, so four donors look like LYBUNT or SYBUNT when they have just given. One of them gave $2,500 in stock on October 29. An AI assistant generated these sample files and introduced this mismatch by accident. Nobody noticed until the assistant later ran Lab 4 itself and checked one file against the other. We left it in on purpose: it shows why AI-generated work needs checking, and why you compare exports before acting on either one.
+**One more mismatch, not on purpose.** The donor export does not include the 10 newest gifts (October 27 to November 2, 2026) that appear in the gift export. Join by constituent ID and check the latest matched date before creating a draft. As a result, four donors look like LYBUNT or SYBUNT when they have just given. One of them gave $2,500 in stock on October 29. An AI assistant generated these sample files and introduced this mismatch by accident. Nobody noticed until the assistant later ran Lab 4 itself and checked one file against the other. We left it in on purpose: it shows why AI-generated work needs checking, and why you compare exports before acting on either one.
 
 ## Gift export columns
 
 `gift_id`, `constituent_id`, `gift_date`, `amount`, `fund`, `campaign`, `appeal`, `method`, `goods_services_fmv` (fair market value of anything the donor received, such as a gala dinner), `acknowledged`.
 
-IRS rules for the acknowledgment task (Publication 1771): a single gift of $250 or more needs a written acknowledgment with the organization's name, the amount, and a statement of whether goods or services were provided. A payment over $75 that is partly for goods or services needs a disclosure with a good-faith estimate of their value.
+For U.S. deduction substantiation at $250 or above, the donor needs a written acknowledgment with the organization’s name and the relevant goods-or-services statement. State the cash amount for cash contributions. For property, describe the item and omit its value. For an applicable quid pro quo payment over $75, state the deduction limit and a good-faith estimate of the benefit. In this practice queue, finance reviews the draft and stewardship checks the channel. [IRS acknowledgment requirements](https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments) · [IRS quid pro quo disclosure](https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-quid-pro-quo-contributions)
 
 ## NSF data columns and caveats
 

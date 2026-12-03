@@ -65,8 +65,7 @@ fn storage() -> Option<web_sys::Storage> {
 
 fn load() -> Option<Game> {
     let s = storage()?.get_item(SAVE_KEY).ok()??;
-    let g: Game = serde_json::from_str(&s).ok()?;
-    g.valid().then_some(g)
+    Game::restore(&s)
 }
 
 fn save(g: &Game) {
@@ -276,7 +275,7 @@ fn App() -> impl IntoView {
             </main>
             <p class="sr-only" aria-live="polite" role="status">{move || announce.get()}</p>
             <footer class="foot">
-                "Code: MIT licence. Story and art: CC BY-SA 4.0. All people and organisations are fictional."
+                "Fernway and its staff are fictional. The NSF awards and Spencer Foundation policy are public sources. Game code: MIT. Original story and art: CC BY-SA 4.0."
             </footer>
         </div>
     }
@@ -539,10 +538,13 @@ fn title_screen(ctx: Ctx) -> impl IntoView {
                 <li>"Read Pip's work and compare it with the record beside it."</li>
                 <li>"Mark anything wrong with the red pen: click it, or press Enter or Space."</li>
                 <li>"Then stamp it: Approve (key A) or Send back (key S). These single-key shortcuts can be turned off in Settings."</li>
-                <li>"Each problem you catch is worth 10 points, or 5 if Frond had to give a hint. Some drafts are fine as they are."</li>
+                <li>"Return drafts that need corrections. Approving one costs all points on that draft, even after marking a problem. Approve drafts that match the source."</li>
                 <li>"There are no timers. Take as long as you like."</li>
                 <li>"New to this? Play with a guide: it explains every step, the best choice and why. You can turn it off in Settings."</li>
             </ul>
+            <details><summary>"How review points work"</summary>
+                <p>"A catch earns 10 points, or 5 after Frond’s hint. Each distinct mark on sound material costs 2. Returning a clean draft, skipping a draft or scene, or making an unsupported first scene choice costs 5 each. Skipped drafts earn no catch points. A day’s score stops at zero. You can always read the reference and use the navigation guide."</p>
+            </details>
             <div class="actions">
                 {resume_btn}
                 <button id="nw-guide" type="button" class=if resuming { "stamp ghost" } else { "stamp approve" } on:click=move |_| start(true)>
@@ -590,7 +592,9 @@ fn morning_screen(ctx: Ctx) -> impl IntoView {
                         <dd>{day.email.subject.as_str()}</dd>
                     </dl>
                 </div>
-                <div class="mail-body">{day.email.body.iter().map(|p| view! { <p>{p.as_str()}</p> }).collect_view()}</div>
+                <div class="mail-body">{day.email.body.iter().map(|p| view! { <p>{p.as_str()}</p> }).collect_view()}
+                    {(d == 4).then(|| view! { <p><strong>"From stewardship, re Wednesday: "</strong>{ctx.game.with_untracked(|g| g.stewardship_note())}</p> })}
+                </div>
             </article>
             <div class="actions">
                 <button type="button" class="stamp approve" on:click=move |_| ctx.act(|g| g.start_day())>
@@ -605,8 +609,9 @@ fn signature_screen(ctx: Ctx) -> impl IntoView {
     let game = ctx.game;
     let d = game.with_untracked(|g| g.day);
     let sig = DAYS[d].signature.as_ref().expect("signature stage needs a signature");
+    let options = game.with_untracked(|g| g.scene_choices(d));
     let chosen = move || game.with(|g| g.sig_choice);
-    let good = move || chosen().map(|c| sig.choices[c].good).unwrap_or(false);
+    let good = move || chosen().is_some_and(|c| options[c].good);
     let choose = move |i: usize| ctx.act(move |g| g.choose(i));
     let reduce = move || game.with(|g| g.settings.reduced_motion);
 
@@ -635,8 +640,7 @@ fn signature_screen(ctx: Ctx) -> impl IntoView {
             let max = sig.choices.iter().filter_map(|c| c.value).fold(1.0, f64::max);
             view! {
                 <div class="chart" role="group" aria-label="Board chart: award totals by program, in millions of dollars">
-                    {sig
-                        .choices
+                    {options
                         .iter()
                         .enumerate()
                         .map(|(i, c)| {
@@ -688,8 +692,7 @@ fn signature_screen(ctx: Ctx) -> impl IntoView {
             let plugs = kind == "plugs";
             view! {
                 <div class=if plugs { "plugs" } else { "choices" }>
-                    {sig
-                        .choices
+                    {options
                         .iter()
                         .enumerate()
                         .map(|(i, c)| {
@@ -699,7 +702,7 @@ fn signature_screen(ctx: Ctx) -> impl IntoView {
                                     class=if plugs { "plug" } else { "choice" }
                                     class=("pulled", move || chosen() == Some(i))
                                     aria-pressed=move || (chosen() == Some(i)).to_string()
-                                    disabled=move || plugs && chosen().is_some()
+                                    disabled=move || plugs && good()
                                     on:click=move |_| choose(i)
                                 >
                                     {if plugs { format!("Pull the {} plug", c.label.to_lowercase()) } else { c.label.clone() }}
@@ -717,18 +720,19 @@ fn signature_screen(ctx: Ctx) -> impl IntoView {
         <section class="panel signature" aria-labelledby="screen-title">
             {heading(sig.title.clone())}
             <div class="scene">{lines_view(&sig.lines)}</div>
+            {(d == 4).then(|| view! { <p><strong>"Wednesday’s handoff. "</strong>{game.with_untracked(|g| g.stewardship_note())}</p> })}
             <p class="prompt">{sig.prompt.as_str()}</p>
             {choices}
             <p class="response" class=("instant", reduce)>
-                {move || chosen().map(|c| sig.choices[c].response.clone())}
+                {move || chosen().map(|c| options[c].response.clone())}
             </p>
             {move || good().then(|| view! { <div class="scene">{lines_view(&sig.after)}</div> })}
             <div class="actions">
                 <button type="button" class="stamp approve" disabled=move || !good() on:click=move |_| ctx.act(|g| g.sig_continue())>
                     "Continue"
                 </button>
-                <button type="button" class="link-btn" on:click=move |_| ctx.act(|g| g.sig_continue())>
-                    "Skip this scene"
+                <button type="button" class="link-btn" on:click=move |_| ctx.act(|g| g.skip_scene())>
+                    "Skip this scene (−5)"
                 </button>
             </div>
         </section>
@@ -847,7 +851,7 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
                             i,
                             "bar-btn",
                             view! {
-                                <span class="bar-fill" style:height=format!("{h}%")></span>
+                                <span class="bar-fill" style=format!("--amount: {h}%")></span>
                                 <span class="bar-text">{b.text.as_str()}</span>
                             },
                         )
@@ -902,6 +906,7 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
                         .map(|(k, v)| view! { <dt>{k.as_str()}</dt> <dd>{v.as_str()}</dd> })
                         .collect_view()}
                 </dl>
+                {item.reference_links.iter().map(|(label,url)| view! { <p><a href=url.as_str()>{label.as_str()}</a></p> }).collect_view()}
             </section>
         }
     });
@@ -945,7 +950,7 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
                     <li>{format!("{}, item {} of {}", kind_label(&item.kind), pos + 1, day.items.len())}</li>
                     {(!item.meta.is_empty()).then(|| item.meta.split(" \u{b7} ").map(|m| view! { <li>{m}</li> }).collect_view())}
                 </ul>
-                <p class="instructions">"Mark anything wrong with the red pen (click, or Enter or Space). Then stamp it."</p>
+                <p class="instructions">"Compare the draft with the record. Mark errors, then Send back for correction. Approve only a draft that can stand as written."</p>
                 <div class="work">
                     {chart}
                     {table}
@@ -963,7 +968,7 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
                 </div>
                 <p class="small">{marks}</p>
                 <button type="button" class="link-btn" on:click=move |_| ctx.act(|g| g.skip_item())>
-                    "Skip this item (problems left in it count as missed)"
+                    "Skip this item (no catch points, −5)"
                 </button>
             </article>
             <aside class="side" aria-label="Guide, Pip, the record and Frond">
@@ -1034,7 +1039,7 @@ fn trap_outcome(points: u32, found: bool, missed: bool) -> (&'static str, &'stat
     match (found, missed, points) {
         (true, false, p) if p == POINTS => ("hit", "Caught, +10"),
         (true, false, p) if p == HINT_POINTS => ("hit", "Caught after a hint, +5"),
-        (true, true, _) => ("miss", "Approved, then fixed, +0"),
+        (true, true, _) => ("miss", "Unsafe approval, +0"),
         _ => ("miss", "Missed, +0"),
     }
 }
@@ -1052,12 +1057,47 @@ fn badge_view(name: &str, earned: bool) -> impl IntoView {
     }
 }
 
+fn role_replay() -> impl IntoView {
+    let reviewer = RwSignal::new(false);
+    let answer = RwSignal::new(None::<usize>);
+    let switch_role = move |is_reviewer| { reviewer.set(is_reviewer); answer.set(None); };
+    let feedback = move || match (reviewer.get(), answer.get()?) {
+        (false, 0) => Some("Check what the tool did. Generating substantive text triggers disclosure even when you edit the result."),
+        (false, 1) => Some("Yes. An applicant using generated prose must describe where and how they used it, verify the text and take responsibility for it. Ordinary assistive spelling and punctuation checks have a different rule."),
+        (false, _) => Some("Writing it yourself is available. In this case the applicant chose to use generated prose, so that use must be disclosed."),
+        (true, 2) => Some("Yes. Section 9 reserves proposal assessment and applicant feedback for human reviewers. The applicant’s disclosure option does not grant the reviewer permission."),
+        (true, _) => Some("Section 9 prohibits using generative AI to assess proposals or construct reviewer feedback. Disclosure cannot authorize that use."),
+    };
+    view! {
+        <section class="card" aria-labelledby="role-replay-title">
+            <h3 id="role-replay-title">"Try the same paragraph in another role"</h3>
+            <p>"The sample proposal says, “Residents will choose the interview questions.” Apply the real Spencer Foundation policy to this fictional paragraph."</p>
+            <div class="actions" role="group" aria-label="Role in this example">
+                <button type="button" aria-pressed=move || (!reviewer.get()).to_string() on:click=move |_| switch_role(false)>"Applicant"</button>
+                <button type="button" aria-pressed=move || reviewer.get().to_string() on:click=move |_| switch_role(true)>"Reviewer"</button>
+            </div>
+            <p>{move || if reviewer.get() { "You are assessing this paragraph. What can you do with Pip’s offer to write your feedback?" } else { "You choose to include prose Pip generated for this paragraph. What must you do before submitting?" }}</p>
+            <div class="choices" role="group" aria-label="Choose a response">
+                {["Use the generated prose silently.", "Verify the generated prose and disclose how it was used.", "Write the assessment yourself, without generative AI."].into_iter().enumerate().map(|(i, label)| view! {
+                    <button type="button" class="choice" aria-pressed=move || (answer.get() == Some(i)).to_string() on:click=move |_| answer.set(Some(i))>{label}</button>
+                }).collect_view()}
+            </div>
+            <p role="status">{feedback}</p>
+            <a href="https://www.spencer.org/resources/policy-on-the-use-of-generative-ai-at-the-spencer-foundation">"Spencer’s policy, sections 6, 7 and 9"</a>
+        </section>
+    }
+}
+
 fn review_screen(ctx: Ctx) -> impl IntoView {
     let g = ctx.game.get_untracked();
     let d = g.day;
     let day = &DAYS[d];
     let s = g.day_stats(d);
     let earned = g.badge_earned(d);
+    let record = &g.scenes[d];
+    let options = g.scene_choices(d);
+    let first = record.first.map(|i| options[i].label.as_str()).unwrap_or("No recorded choice");
+    let submitted = record.submitted.map(|i| options[i].label.as_str()).unwrap_or(if record.skipped { "Skipped" } else { "No recorded submission" });
     let rows = g.order[d]
         .iter()
         .flat_map(|&i| {
@@ -1067,7 +1107,7 @@ fn review_screen(ctx: Ctx) -> impl IntoView {
                 .iter()
                 .zip(st.traps)
                 .map(|(t, ts)| {
-                    let (class, label) = trap_outcome(ts.points, ts.found, ts.missed);
+                    let (class, label) = if st.skipped { ("miss", "Skipped draft, +0") } else { trap_outcome(ts.points, ts.found, ts.missed) };
                     view! {
                         <li class=class>
                             <strong>{label} ": " {t.name.as_str()}</strong>
@@ -1087,16 +1127,21 @@ fn review_screen(ctx: Ctx) -> impl IntoView {
     view! {
         <section class="panel review" aria-labelledby="screen-title">
             {heading(format!("{} review", day.name))}
+            {g.legacy_progress.then(|| view! { <p>"This week began in an earlier edition. Its completed work carries forward. Older scenes have no recorded submission. A fresh week uses the current cases throughout."</p> })}
             {g.guided_day(d).then(|| view! { <p class="guided-tag">"Played with the guide"</p> })}
+            {g.answer_days[d].then(|| view! { <p>"Opened a worked answer today."</p> })}
             <p class="big">
                 {format!("You caught {} of {} problems before approving. Points today: {}.", s.caught, s.total, s.points)}
             </p>
             <ul class="trap-list">{rows}</ul>
+            <p>{format!("Unsupported marks: {}. Clean drafts returned: {}. Unsafe approvals: {}. Skipped drafts: {}.", s.false_marks, s.clean_holds, s.unsafe_approvals, s.skipped)}</p>
+            <p><strong>"Scene · first choice. "</strong>{first}<br/><strong>"Submitted action. "</strong>{submitted}</p>
             {badge_view(&day.badge, earned)}
-            {(!earned).then(|| view! { <p class="small">"Badges go to days where no problem got through an approval."</p> })}
+            {(!earned).then(|| view! { <p class="small">"A badge requires every problem caught, clean records left clear, and a supported first scene choice submitted. Skipping or approving an uncorrected draft leaves the badge open for a replay."</p> })}
+            {(d == 0).then(role_replay)}
             <section class="card real" aria-labelledby="real-title">
                 <h3 id="real-title">"Do it for real"</h3>
-                <p>"Paste this into any AI assistant along with your own files. Then check its answer the way you checked Pip's."</p>
+                <p>"Try this with the fictional kit or approved sample records in a tool your organization has cleared for those records. Check the result against the source before acting."</p>
                 <blockquote class="prompt-text">{day.prompt.as_str()}</blockquote>
                 <button
                     type="button"
@@ -1133,14 +1178,14 @@ fn review_screen(ctx: Ctx) -> impl IntoView {
 fn review_letter(g: &Game) -> Vec<String> {
     let total = total_traps();
     let caught = g.caught();
-    let opening = if caught * 10 >= total * 9 {
+    let opening = if g.gold_pot() && g.score() * 10 >= total as u32 * POINTS * 9 {
         "This was an exceptional first week. Almost nothing got past you, and Pip has started asking \"what would the coordinator check?\" before saying \"Done!\"."
-    } else if caught * 3 >= total * 2 {
+    } else if g.gold_pot() {
         "This was a strong first week. You caught most of what mattered, and when something slipped through, you rewound and fixed it."
     } else if caught * 3 >= total {
         "This was a real first week: some good catches and some things that got out the door. That's how everyone learns this job, me included."
     } else {
-        "This week was hard, and Pip moved fast. The good news: every problem you missed is now one you'll recognise next time."
+        "Pip moved fast this week. Pick a decision to rehearse again with the source record open."
     };
     let mut out = vec![
         opening.to_string(),
@@ -1149,11 +1194,13 @@ fn review_letter(g: &Game) -> Vec<String> {
     for (d, day) in DAYS.iter().enumerate() {
         let s = g.day_stats(d);
         out.push(format!(
-            "{} ({}): {} of {} caught{}{}.",
+            "{} ({}): {} of {} caught. Unsupported marks: {}. Clean drafts returned: {}. Unsafe approvals: {}. Skipped drafts: {}{}{}{}.",
             day.name,
             day.title,
             s.caught,
             s.total,
+            s.false_marks, s.clean_holds, s.unsafe_approvals, s.skipped,
+            if s.scene_skipped { ", scene skipped" } else if s.first_scene_miss { ", scene choice revised" } else { "" },
             if g.badge_earned(d) { ", badge earned" } else { "" },
             if g.guided_day(d) { ", played with the guide" } else { "" }
         ));
@@ -1171,7 +1218,7 @@ fn review_letter(g: &Game) -> Vec<String> {
         })
         .collect();
     if missed.is_empty() {
-        out.push("To practise: nothing from this week. Teach someone else what you did.".into());
+        out.push("For practice, give a colleague one source record and ask them to reproduce the decision from your handoff.".into());
     } else {
         out.push(format!("To practise ({} item{}):", missed.len(), if missed.len() == 1 { "" } else { "s" }));
         out.extend(missed);
@@ -1200,11 +1247,11 @@ fn finale_screen(ctx: Ctx) -> impl IntoView {
                     on:click=move |_| {
                         ctx.act(|g| {
                             g.stage = Stage::Card;
-                            "Your Employee of the Week card.".into()
+                            "Your Fernway practice record.".into()
                         })
                     }
                 >
-                    "See your Employee of the Week card"
+                    "See your Fernway practice record"
                 </button>
             </div>
         </section>
@@ -1230,16 +1277,30 @@ fn pip_quote(g: &Game) -> &'static str {
 fn card_text(g: &Game) -> String {
     let badges: Vec<&str> = (0..DAYS.len()).filter(|&d| g.badge_earned(d)).map(|d| DAYS[d].badge.as_str()).collect();
     format!(
-        "Employee of the Week at Fernway\nScore: {} of {}\nProblems caught: {} of {}\nFrond: {}\nBadges: {}\nDays with the guide: {}\nPip says: \"{}\"\nA Week at Fernway, a game about checking AI work.",
+        "A week at Fernway: practice record\nScore: {} of {}\nProblems caught: {} of {}\n{}\nFrond: {}\nBadges: {}\nDays with the guide: {} · Worked answers opened on {} days\nPip says: \"{}\"",
         g.score(),
         total_traps() as u32 * POINTS,
         g.caught(),
         total_traps(),
+        practice_status(g),
         fern_size(g),
         if badges.is_empty() { "none yet".to_string() } else { badges.join(", ") },
         (0..DAYS.len()).filter(|&d| g.guided_day(d)).count(),
+        g.answer_days.iter().filter(|v| **v).count(),
         pip_quote(g)
     )
+}
+
+fn practice_status(g: &Game) -> &'static str {
+    if g.legacy_progress {
+        "Includes earlier-edition practice."
+    } else if g.items.iter().flatten().any(|s| s.unsafe_approval) {
+        "Unsafe approval recorded. Rehearse the release decision."
+    } else if g.scenes.iter().any(|s| s.skipped) || g.items.iter().flatten().any(|s| s.skipped) {
+        "Partial practice. Some decisions were skipped."
+    } else {
+        "Practice record for this fictional week."
+    }
 }
 
 /// Characters that fit the card's text column at 30px Georgia (about 800px).
@@ -1294,17 +1355,17 @@ fn download_card(g: &Game) -> Result<(), wasm_bindgen::JsValue> {
     }
     cx.set_fill_style_str("#2d5a3d");
     cx.set_font("bold 60px Georgia, serif");
-    cx.fill_text("Employee of the Week", 360.0, 150.0)?;
+    cx.fill_text("Fernway practice record", 360.0, 150.0)?;
     cx.set_fill_style_str("#23332A");
     cx.set_font("30px Georgia, serif");
     let rows = card_text(g).lines().skip(1).flat_map(|l| wrap(l, CARD_COLS)).collect::<Vec<_>>();
     for (k, line) in rows.iter().enumerate() {
-        cx.fill_text(line, 360.0, 230.0 + k as f64 * 42.0)?;
+        cx.fill_text(line, 360.0, 212.0 + k as f64 * ((590.0_f64 - 212.0) / (rows.len() - 1).max(1) as f64).min(42.0))?;
     }
     let url = canvas.to_data_url()?;
     let a: HtmlElement = doc.create_element("a")?.dyn_into()?;
     a.set_attribute("href", &url)?;
-    a.set_attribute("download", "fernway-employee-of-the-week.png")?;
+    a.set_attribute("download", "fernway-practice-record.png")?;
     doc.body().ok_or("no body")?.append_child(&a)?;
     a.click();
     a.remove();
@@ -1319,11 +1380,11 @@ fn card_screen(ctx: Ctx) -> impl IntoView {
     let text_copy = text.clone();
     view! {
         <section class="panel card-screen" aria-labelledby="screen-title">
-            {heading("Employee of the Week".into())}
-            <div class="eow" role="group" aria-label="Employee of the Week card">
+            {heading("Your Fernway practice record".into())}
+            <div class="eow" role="group" aria-label="Fernway practice record">
                 <div class="eow-fern">{frond(ctx)}</div>
                 <div class="eow-body">
-                    <p class="eow-role">"Program coordinator, Fernway"</p>
+                    <p class="eow-role">{practice_status(&g)}</p>
                     <p class="big">{format!("{} of {} points", g.score(), total_traps() as u32 * POINTS)}</p>
                     <p>{format!("Problems caught: {} of {}", g.caught(), total_traps())}</p>
                     <p>{format!("Frond: {}", fern_size(&g))}</p>
@@ -1416,7 +1477,8 @@ fn guide_text(g: &Game) -> GuideText {
         },
         Stage::Signature => {
             let s = day.signature.as_ref().expect("signature stage has a signature");
-            GuideText { steps: s.guide_steps.clone(), best: s.best_choice.clone(), why: s.why.clone(), item: None }
+            let (best, why) = g.incomplete_handoff(g.day).map_or((&s.best_choice, &s.why), |branch| (&branch.best_choice, &branch.why));
+            GuideText { steps: s.guide_steps.clone(), best: best.clone(), why: why.clone(), item: None }
         }
         Stage::Item => {
             let item = g.item();
@@ -1440,7 +1502,7 @@ fn guide_text(g: &Game) -> GuideText {
             &[
                 "Read each line: green was caught, red was missed.",
                 "Read the fix under anything you missed.",
-                "Copy the Do it for real prompt to try this check on your own files.",
+                "Copy the prompt to practise with fictional or approved sample records.",
                 "Press Next when you are ready.",
             ],
             "Looking back at misses is how the habit sticks. The prompt turns today's check into a routine you can run at work.",
@@ -1458,7 +1520,7 @@ fn guide_text(g: &Game) -> GuideText {
                 "Download or copy your card.",
                 "To test yourself, play again on your own, or turn on Confident Pip in Settings for no hints.",
             ],
-            "Playing once with the guide teaches the checks. Playing again without it shows whether they stuck.",
+            "Replay to practise the checks in a different order. A new example is a better way to see what you can do without the answer.",
         ),
     }
 }
@@ -1485,7 +1547,7 @@ fn guide_panel(ctx: Ctx) -> impl IntoView {
             }
         });
         view! {
-            <div class="guide-answer">
+            <div id="guide-answer" class="guide-answer" tabindex="-1">
                 <h4>"Best choice"</h4>
                 <p>{best.clone()}</p>
                 <h4>"Why"</h4>
@@ -1506,7 +1568,7 @@ fn guide_panel(ctx: Ctx) -> impl IntoView {
     view! {
         <section id="guide" class="guide" aria-labelledby="guide-title" tabindex="-1">
             <h3 id="guide-title">"Guide"</h3>
-            <p class="small">"Press G to jump here from anywhere."</p>
+            <p class="small">"Read these steps or open the worked answer. With single-key shortcuts enabled, G jumps here."</p>
             <h4>"What to do now"</h4>
             <ol class="guide-steps">{steps}</ol>
             {has_answer
@@ -1523,7 +1585,9 @@ fn guide_panel(ctx: Ctx) -> impl IntoView {
                                         class="stamp ghost"
                                         on:click=move |_| {
                                             revealed.set(true);
+                                            ctx.game.update(|g| g.answer_days[g.day] = true);
                                             ctx.say(msg.clone());
+                                            request_animation_frame(|| focus_by_id("guide-answer"));
                                         }
                                     >
                                         "Show best choice"

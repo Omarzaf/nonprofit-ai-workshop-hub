@@ -1,0 +1,10 @@
+fernway-game/target/
+fernway-game/dist/
+fernway-game/e2e/node_modules/
+fernway-game/e2e/test-results/
+fernway-game/e2e/tests/*-snapshots/*.png
+play/*.wasm
+videos/*.mp4
+videos/section-*.jpg
+trailer/*.mp4
+kit/*.zip

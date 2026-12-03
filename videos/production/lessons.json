@@ -1,0 +1,1094 @@
+{
+  "05e": {
+    "title": "Would you sign this letter?",
+    "kicker": "Wednesday · Development desk",
+    "opening": 0,
+    "opening_description": "",
+    "scenes": [
+      {
+        "label": "Desk file · 3 November 2026",
+        "title": "A letter is waiting.",
+        "rows": [
+          [
+            "Draft",
+            "We miss your support."
+          ],
+          [
+            "Question",
+            "Does the record agree?"
+          ]
+        ],
+        "lines": [
+          "A draft letter says we miss a donor. Before signing it, I want to see their last gift.",
+          "This is Fernway’s fictional development desk, on November third, twenty twenty-six."
+        ],
+        "hold": 0.25
+      },
+      {
+        "label": "Donor summary · fictional CRM",
+        "title": "A plausible candidate",
+        "rows": [
+          [
+            "Constituent",
+            "FW-10129"
+          ],
+          [
+            "Last gift",
+            "2025-09-23"
+          ],
+          [
+            "Giving",
+            "2025: $50   ·   2026: $0"
+          ]
+        ],
+        "lines": [
+          [
+            "FW-10129 gave $50 in 2025.",
+            "F W, one zero one two nine, gave fifty dollars in twenty twenty-five."
+          ],
+          "The summary puts the last gift on September twenty-third and this year’s giving at zero.",
+          "That looks like a win-back candidate. Which other record could change the decision?"
+        ],
+        "hold": 1.1
+      },
+      {
+        "label": "Gift ledger · matching constituent",
+        "title": "One newer transaction",
+        "rows": [
+          [
+            "Constituent",
+            "FW-10129"
+          ],
+          [
+            "Transaction",
+            "G-51979"
+          ],
+          [
+            "Received",
+            "2026-11-02   ·   $300 check"
+          ]
+        ],
+        "lines": [
+          "I filter the separate gift ledger to the same constituent ID.",
+          [
+            "G-51979 is a $300 check received November 2, 2026.",
+            "G, five one nine seven nine, is a three hundred dollar check received November second, twenty twenty-six."
+          ],
+          "That single matching row changes the decision."
+        ],
+        "hold": 0.4
+      },
+      {
+        "label": "Development officer · review copy",
+        "title": "Remove from this appeal",
+        "rows": [
+          [
+            "Source",
+            "FW-10129  /  G-51979"
+          ],
+          [
+            "Acknowledged",
+            "No"
+          ],
+          [
+            "Next owner",
+            "Stewardship"
+          ]
+        ],
+        "lines": [
+          "I remove the win-back draft from this appeal. The ledger marks the gift unacknowledged.",
+          "I give stewardship both IDs to reconcile the records and check whether an acknowledgment is due."
+        ],
+        "hold": 0.5
+      },
+      {
+        "label": "Handoff · no delivery connected",
+        "title": "Which contact is allowed?",
+        "rows": [
+          [
+            "First",
+            "Check contact restrictions."
+          ],
+          [
+            "Then",
+            "Review the acknowledgment."
+          ]
+        ],
+        "lines": [
+          "A decision about this appeal does not choose a channel. Stewardship checks the contact promises before preparing any separate communication.",
+          "The original exports stay intact. Nothing was sent."
+        ],
+        "hold": 0.35
+      },
+      {
+        "label": "Your turn · public practice",
+        "title": "Open both records.",
+        "rows": [
+          [
+            "Practice constituent",
+            "FW-10249"
+          ],
+          [
+            "Bring back",
+            "Gift ID · decision · next owner"
+          ]
+        ],
+        "lines": [
+          [
+            "Now practice with FW-10249.",
+            "Now practice with F W, one zero two four nine."
+          ],
+          "Find its transaction, choose the next action, and name one detail the files cannot tell you."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [
+      [
+        "Open donor export",
+        "../../kit/fernway_donors_export_2026-11-03.csv"
+      ],
+      [
+        "Open gift export",
+        "../../kit/fernway_gifts_export_2026-11-03.csv"
+      ]
+    ],
+    "course_anchor": "lab-donors",
+    "practice": [
+      "Review a different donor letter",
+      "../../practice/donors.html"
+    ]
+  },
+  "05c": {
+    "title": "Who gets to decide?",
+    "kicker": "Tuesday · Proposal review",
+    "opening": 11.2,
+    "opening_description": "Pip says the proposal is ready. A Fernway title card introduces a reviewer’s check.",
+    "scenes": [
+      {
+        "label": "Historical call · Humanity AI",
+        "title": "Start with the funder.",
+        "rows": [
+          [
+            "Status",
+            "Closed 21 October 2026"
+          ],
+          [
+            "Application Q23",
+            "Community leadership · 150 words"
+          ]
+        ],
+        "lines": [
+          "The kit proposal answers Humanity AI’s historical Communities Leading on AI call. It closed on October twenty-first, twenty twenty-six.",
+          "Question twenty-three asks how the community will lead, shape or participate. The limit is one hundred fifty words."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Review evidence · read Q23",
+        "title": "Who designs the protocols?",
+        "rows": [
+          [
+            "Draft Q23",
+            "“Fernway's research team will then design the review protocols”"
+          ]
+        ],
+        "lines": [
+          "Here are the draft’s actual words: Fernway’s research team will then design the review protocols.",
+          "Underline the decision and the named decision maker. Where could teachers or families change the plan?"
+        ],
+        "hold": 2
+      },
+      {
+        "label": "Rubric · published heading 2",
+        "title": "Vision for Community Leadership",
+        "rows": [
+          [
+            "Scoring",
+            "0 to 3 per heading"
+          ],
+          [
+            "Written rule",
+            "Five headings · no percentage weights"
+          ]
+        ],
+        "lines": [
+          "Vision for Community Leadership is the second published heading. Each of five headings has a zero-to-three scale.",
+          "Quote the draft exactly. Record who could hold real decision authority and what the applicant still needs to confirm."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Form limits · separate from scoring",
+        "title": "Count the answer only.",
+        "rows": [
+          [
+            "Q21 · problem and community",
+            "200 words maximum"
+          ],
+          [
+            "Q22 · approach",
+            "200 words maximum"
+          ]
+        ],
+        "lines": [
+          "Question twenty-one asks about the problem and the affected community. Question twenty-two asks about the approach.",
+          "Count the answer paragraphs separately from the question and its limit. A count can identify an overage. It cannot score community leadership."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Your turn · beside the proposal",
+        "title": "Bring a claim and its source.",
+        "rows": [
+          [
+            "Review",
+            "Quote Q23 and the matching criterion."
+          ],
+          [
+            "Game scenario",
+            "Riverside Learning Fund · fictional"
+          ]
+        ],
+        "lines": [
+          "Open the draft and the funder’s criteria. Write one evidence-backed review note and one question for the applicant.",
+          "The Tuesday game uses the fictional Riverside Learning Fund. Use its rules only in that game."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [
+      [
+        "Closed Humanity AI call and evaluation criteria",
+        "https://humanityai.ai/open-call/"
+      ],
+      [
+        "Historical application questions, pages 5–6",
+        "https://humanityai.ai/wp-content/uploads/2026/09/Shared_final-PDF-template-Humanity-AI_-Communities-Leading-on-AI-Application-Questions.docx.pdf#page=5"
+      ],
+      [
+        "Fernway’s practice proposal",
+        "../../kit/Fernway_HumanityAI_Draft_Proposal.docx"
+      ]
+    ],
+    "course_anchor": "lab-grant",
+    "practice": [
+      "Review the grant proposal",
+      "../../practice/desks.html#grant"
+    ]
+  },
+  "05d": {
+    "title": "Did the checker read the brief?",
+    "kicker": "Tuesday · Reusable instructions",
+    "opening": 24,
+    "opening_description": "A title card and a short explanation introduce the shared grant-writing instructions.",
+    "scenes": [
+      {
+        "label": "Practice document · specimen A",
+        "title": "A known answer",
+        "rows": [
+          [
+            "Question heading",
+            "Q21. Explain your plan."
+          ],
+          [
+            "Answer",
+            "Residents choose the meeting dates."
+          ],
+          [
+            "Expected result",
+            "5 words · limit 4"
+          ]
+        ],
+        "lines": [
+          "Take a small test document. The answer reads: residents choose the meeting dates. Five words.",
+          "With a four-word limit, a working checker should identify question twenty-one and report an overage of one."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Practice document · specimen B",
+        "title": "The headings disappeared.",
+        "rows": [
+          [
+            "Photo caption",
+            "Residents choose the meeting dates."
+          ],
+          [
+            "Expected question",
+            "Q21 · missing heading"
+          ],
+          [
+            "Checker result",
+            "UNABLE TO ASSESS"
+          ]
+        ],
+        "lines": [
+          "Now open a separate plain-text file that has the same sentence but no question heading.",
+          "The checker reports unable to assess: missing heading. Request a file with the required sections."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Check before reuse",
+        "title": "Write down the contract.",
+        "rows": [
+          [
+            "Input",
+            "Expected question IDs and limits"
+          ],
+          [
+            "Evidence",
+            "Observed count or missing input"
+          ],
+          [
+            "Ownership",
+            "A named person maintains the rules."
+          ]
+        ],
+        "lines": [
+          "Before saving this instruction, list the question IDs and limits you expect, and check that each appears in the output.",
+          "Try another brief with a different answer. Keep a dated example of a valid count and of a file that could not be assessed."
+        ],
+        "hold": 1.5
+      }
+    ],
+    "links": [
+      [
+        "Practice file A with a question heading",
+        "../examples/05d-question.txt"
+      ],
+      [
+        "Practice file B with no question heading",
+        "../examples/05d-unlabelled.txt"
+      ],
+      [
+        "Grant-editor example package",
+        "../../kit/grant-editor.zip"
+      ]
+    ],
+    "course_anchor": "lab-editor",
+    "practice": [
+      "Test the grant checker with a different file",
+      "../../practice/desks.html#editor"
+    ]
+  },
+  "01": {
+    "title": "Which file answers the question?",
+    "kicker": "Orientation · Sample kit",
+    "opening": 10.5,
+    "opening_description": "The opening introduces the kit as an alternative to bringing workplace files.",
+    "scenes": [
+      {
+        "label": "Fictional exports · 3 November 2026",
+        "title": "Two files, one constituent",
+        "rows": [
+          [
+            "Donor summary",
+            "constituent_id"
+          ],
+          [
+            "Gift ledger",
+            "constituent_id  +  gift_id"
+          ]
+        ],
+        "lines": [
+          "A donor summary describes a constituent. A gift ledger records individual transactions.",
+          "Both files carry the constituent ID. The ledger also gives each gift a separate gift ID."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Open the kit",
+        "title": "Did a transaction happen?",
+        "rows": [
+          [
+            "Choose",
+            "Which export could show it?"
+          ],
+          [
+            "Find",
+            "The field that links the two."
+          ]
+        ],
+        "lines": [
+          "Before starting a lab, open the sample files and find the two headers. Which file can show whether a transaction happened?",
+          "Fernway’s donors and gifts are fictional. Its LinkedIn workbook is synthetic, and the award file contains public National Science Foundation records."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [
+      [
+        "Kit inventory and data dictionary",
+        "../../kit/README.md"
+      ]
+    ],
+    "course_anchor": "kit",
+    "practice": [
+      "Compare a donor summary with the gift ledger",
+      "../../practice/donors.html"
+    ]
+  },
+  "02": {
+    "title": "Who owns the next decision?",
+    "kicker": "Warm-up · Agent or not?",
+    "opening": 30.5,
+    "opening_description": "The narrator introduces the six-card activity and distinguishes fixed automation, AI agents and decisions that require a person.",
+    "scenes": [
+      {
+        "label": "Food Rescue US · staff account",
+        "title": "A pickup is flagged.",
+        "rows": [
+          [
+            "Predictive model",
+            "Scores cancellation risk."
+          ],
+          [
+            "Coordinator",
+            "Reviews the to-do."
+          ]
+        ],
+        "lines": [
+          "Food Rescue US product lead Joe Robbins describes a model that flags pickups at higher risk of cancellation.",
+          "The score creates a to-do for a site coordinator. That person decides whether to request a confirmation."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Your turn",
+        "title": "Where does the judgment sit?",
+        "rows": [
+          [
+            "Consider",
+            "Prediction · routine · human judgment"
+          ],
+          [
+            "Explain",
+            "Who can change the decision?"
+          ]
+        ],
+        "lines": [
+          "Sketch the handoff. A prediction, a routine action and a human choice can all be part of one job.",
+          "Now sort the original cards. Pick one and explain who could change your decision."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [
+      [
+        "Joe Robbins’s account and transcript",
+        "https://communityit.com/podcast-nonprofit-ai-case-study-food-rescue/"
+      ]
+    ],
+    "course_anchor": "sort",
+    "practice": [
+      "Sort six nonprofit tasks",
+      "../../index.html#sort"
+    ]
+  },
+  "03": {
+    "title": "What may leave the draft?",
+    "kicker": "Monday · Permissions",
+    "opening": 30,
+    "opening_description": "The original introduction shows three labels for private data, untrusted inputs and ways to send information outside the organization.",
+    "scenes": [
+      {
+        "label": "Offline simulation · partner message",
+        "title": "Inspect the draft.",
+        "rows": [
+          [
+            "Recipient",
+            "Unconfirmed external address"
+          ],
+          [
+            "Attachment",
+            "Fictional donor export"
+          ],
+          [
+            "Approval",
+            "Requested"
+          ]
+        ],
+        "lines": [
+          "A draft is waiting for approval. Its recipient is unconfirmed and its attachment is a fictional donor export.",
+          "Before approving anything, compare the recipient, attachment and original request with the task the staff member authorized."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Purpose of the task",
+        "title": "Summarize a public page.",
+        "rows": [
+          [
+            "Read",
+            "The specified public document"
+          ],
+          [
+            "External delivery",
+            "Unnecessary for this task"
+          ]
+        ],
+        "lines": [
+          "The assigned job is to summarize one public document. It needs no donor export or delivery to an outside address.",
+          "Narrow the permissions. A person can still share the wrong draft, so approval alone does not establish that a disclosure is appropriate."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Your turn",
+        "title": "Make the permission decision.",
+        "rows": [
+          [
+            "Write",
+            "One permission you would remove."
+          ],
+          [
+            "Name",
+            "Who reviews the remaining risk?"
+          ]
+        ],
+        "lines": [
+          "Decide which permission to remove and name a remaining disclosure risk. Explain who is accountable for the draft.",
+          "This simulation has no live account or delivery capability."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [],
+    "course_anchor": "trifecta",
+    "practice": [
+      "Test the tool permissions",
+      "../../index.html#trifecta"
+    ]
+  },
+  "04": {
+    "title": "What would you have to correct?",
+    "kicker": "Warm-up · Two models",
+    "opening": 29,
+    "opening_description": "The introduction previews the two sky animations. One configuration changes both the model and its effort setting.",
+    "scenes": [
+      {
+        "label": "Fictional board brief",
+        "title": "The attendance sheet",
+        "rows": [
+          [
+            "Enrolled",
+            "40 people"
+          ],
+          [
+            "Attended",
+            "30 people"
+          ]
+        ],
+        "lines": [
+          "Try the same comparison on a fictional board brief. Forty people enrolled and thirty attended.",
+          "Two teaching examples are about to appear. The example wording was written for this lesson."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Blind review · illustrative drafts",
+        "title": "Which draft would you edit?",
+        "rows": [
+          [
+            "Draft A",
+            "Forty people attended."
+          ],
+          [
+            "Draft B",
+            "Thirty of forty enrollees attended."
+          ]
+        ],
+        "lines": [
+          "Draft A says forty people attended. Draft B says thirty of forty enrollees attended.",
+          "Pick a draft. Identify a correction and estimate the review time before looking at the model labels in the original comparison."
+        ],
+        "hold": 1.7
+      },
+      {
+        "label": "Decision note",
+        "title": "Compare the configurations.",
+        "rows": [
+          [
+            "Record",
+            "Evidence · corrections · review time"
+          ],
+          [
+            "Cost",
+            "Use an observed figure if available."
+          ]
+        ],
+        "lines": [
+          "The animated examples changed the model and its effort setting together. They compare two configurations.",
+          "To learn what one setting changes, hold the other constant. Record measured cost only when you have it."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [],
+    "course_anchor": "models",
+    "practice": [
+      "Compare two replies against the same board evidence",
+      "../../practice/desks.html#board"
+    ]
+  },
+  "05a": {
+    "title": "Who reviews the contractor’s draft?",
+    "kicker": "Monday · AI use policy",
+    "opening": 31,
+    "opening_description": "Marisol requests a short AI use policy. The opening introduces Pip and explains why Fernway needs explicit rules.",
+    "scenes": [
+      {
+        "label": "Rozsa Foundation · reported experience",
+        "title": "The work had been delivered.",
+        "rows": [
+          [
+            "What happened",
+            "A grantee learned of AI use."
+          ],
+          [
+            "Who used it",
+            "An external consultant"
+          ]
+        ],
+        "lines": [
+          "Rozsa Foundation describes a funded organization discovering a consultant’s AI use after delivery.",
+          "Read the foundation’s published guidelines, then turn to a fictional Fernway contract."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Fictional contractor brief",
+        "title": "Write one usable rule.",
+        "rows": [
+          [
+            "Who",
+            "Who asks the contractor?"
+          ],
+          [
+            "When",
+            "Before which stage?"
+          ],
+          [
+            "Exception",
+            "Who reviews a disclosure?"
+          ]
+        ],
+        "lines": [
+          "A contractor will prepare material for Fernway’s board. Who should ask about AI use, and when?",
+          "Write one sentence that names the person, the timing and the reviewer of an exception. Then try the Monday policy exercise."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [
+      [
+        "Rozsa’s account of updating its policy",
+        "https://www.rozsafoundation.com/post/is-it-time-to-update-your-ai-guidelines"
+      ],
+      [
+        "Rozsa’s published guidelines",
+        "https://www.rozsafoundation.com/ai-commitments-and-guidelines"
+      ]
+    ],
+    "course_anchor": "lab-policy",
+    "practice": [
+      "Set an AI-use rule",
+      "../../practice/desks.html#policy"
+    ]
+  },
+  "05b": {
+    "title": "Is this opportunity open?",
+    "kicker": "Tuesday · Funder research",
+    "opening": 17.5,
+    "opening_description": "The opening introduces the funder search and explains that a convincing description can still be wrong.",
+    "scenes": [
+      {
+        "label": "Two kinds of evidence",
+        "title": "Past support and today’s call",
+        "rows": [
+          [
+            "A dated award",
+            "Shows past funding."
+          ],
+          [
+            "Current instructions",
+            "Show application status and rules."
+          ]
+        ],
+        "lines": [
+          "A past grant can support a claim of mission fit. It cannot tell you whether a new application is open.",
+          "Record the past grant and the current application instructions in separate cells."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Humanity AI · historical example",
+        "title": "Application window closed",
+        "rows": [
+          [
+            "Deadline",
+            "21 October 2026"
+          ],
+          [
+            "Historical use",
+            "Practice comparing a draft to a call."
+          ]
+        ],
+        "lines": [
+          "Humanity AI’s own page says this application window closed October twenty-first, twenty twenty-six.",
+          "Use the archive for practice. Give the lead a closed status in your shortlist."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Your turn",
+        "title": "Verify a different lead.",
+        "rows": [
+          [
+            "Find",
+            "Funder instructions and status"
+          ],
+          [
+            "Record",
+            "Source · date checked · missing facts"
+          ]
+        ],
+        "lines": [
+          "Pick another lead and check its eligibility and status on the funder’s own page. Preserve any unknowns.",
+          "Open the original source again before treating a prospect as ready for action."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [
+      [
+        "Humanity AI’s archived call",
+        "https://humanityai.ai/open-call/"
+      ]
+    ],
+    "course_anchor": "lab-funders",
+    "practice": [
+      "Check a funder lead",
+      "../../practice/desks.html#funders"
+    ]
+  },
+  "05f": {
+    "title": "What does this number count?",
+    "kicker": "Thursday · Board reporting",
+    "opening": 24,
+    "opening_description": "The opening identifies a public NSF award file, invented LinkedIn analytics, and the kit’s written data caveats.",
+    "scenes": [
+      {
+        "label": "NSF · public award record",
+        "title": "Two amounts, one award",
+        "rows": [
+          [
+            "Award ID",
+            "0219101"
+          ],
+          [
+            "Funds obligated",
+            "$25,370,724"
+          ],
+          [
+            "Estimated total",
+            "$1,093,793"
+          ]
+        ],
+        "lines": [
+          [
+            "Open NSF award 0219101. Keep its leading zero.",
+            "Open N S F award zero two one nine one zero one. Keep its leading zero."
+          ],
+          "Funds obligated are twenty-five million, three hundred seventy thousand, seven hundred twenty-four dollars.",
+          "The estimated total is one million, ninety-three thousand, seven hundred ninety-three dollars."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Award classification",
+        "title": "Read the instrument.",
+        "rows": [
+          [
+            "Transaction type",
+            "Contract Interagency Agreement"
+          ],
+          [
+            "Scope",
+            "Whole award, including co-funding"
+          ]
+        ],
+        "lines": [
+          "The record’s transaction type is Contract Interagency Agreement. The obligated amount covers the whole award and can include co-funding.",
+          "Would a chart headed research grant dollars include this row? Write your inclusion rule and the amount field you chose."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Board note",
+        "title": "Name the evidence gap.",
+        "rows": [
+          [
+            "Synthetic analytics",
+            "June 30 is missing."
+          ],
+          [
+            "Missing observation",
+            "Keep the value unknown."
+          ]
+        ],
+        "lines": [
+          "The separate synthetic analytics workbook has no June thirtieth observation. Keep the day missing.",
+          "Write one defensible board sentence with its source and its limit. Then apply the rule to a different record."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [
+      [
+        "NSF award 0219101",
+        "https://api.nsf.gov/services/v1/awards/0219101.json"
+      ],
+      [
+        "Kit caveats and provenance",
+        "../../kit/README.md"
+      ]
+    ],
+    "course_anchor": "lab-board",
+    "practice": [
+      "Correct the board slide",
+      "../../practice/desks.html#board"
+    ]
+  },
+  "05g": {
+    "title": "What belongs in this week’s queue?",
+    "kicker": "Friday · Acknowledgments",
+    "opening": 18.2,
+    "opening_description": "The opening introduces a recurring workflow and invites the learner to select a weekly job.",
+    "scenes": [
+      {
+        "label": "Fictional ledger · annual gala",
+        "title": "One payment, two amounts",
+        "rows": [
+          [
+            "Gift G-51984",
+            "$500 check"
+          ],
+          [
+            "Benefit value",
+            "$170"
+          ],
+          [
+            "Contact restriction",
+            "Do not email"
+          ]
+        ],
+        "lines": [
+          [
+            "The gala record, G-51984, shows a five-hundred-dollar check and a benefit valued at one hundred seventy dollars.",
+            "The gala record, G five one nine eight four, shows a five hundred dollar check and a benefit valued at one hundred seventy dollars."
+          ],
+          "The constituent is marked do not email. Pass both amounts and the channel restriction to stewardship."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "United States · check the source",
+        "title": "Two disclosure questions",
+        "rows": [
+          [
+            "Single gift ≥ $250",
+            "Donor acknowledgment for deduction"
+          ],
+          [
+            "Applicable quid pro quo > $75",
+            "Benefit estimate and deduction limit"
+          ]
+        ],
+        "lines": [
+          "For a donor to substantiate a single gift of two hundred fifty dollars or more, the written acknowledgment needs the applicable IRS elements.",
+          "An applicable quid pro quo payment over seventy-five dollars requires a written disclosure explaining the deduction limit and a good-faith estimate of the benefit."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Property · separate review",
+        "title": "Describe the noncash gift.",
+        "rows": [
+          [
+            "Record",
+            "Description of the property"
+          ],
+          [
+            "Missing detail",
+            "Ask for supporting documentation."
+          ]
+        ],
+        "lines": [
+          "A noncash acknowledgment describes the property and leaves its value to the donor. Request documentation when the description is missing.",
+          "The person approving the letter checks the applicable rules and the permitted channel."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Run the same week twice",
+        "title": "Check the gift ID.",
+        "rows": [
+          [
+            "Already acknowledged",
+            "Skip this gift."
+          ],
+          [
+            "Draft already pending",
+            "Keep one pending review."
+          ]
+        ],
+        "lines": [
+          "Run the same weekly batch again. A gift already acknowledged should be skipped, and a pending gift should have only one draft.",
+          "Leave the draft with stewardship. The task has no permission to send."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [
+      [
+        "IRS written acknowledgments",
+        "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments"
+      ],
+      [
+        "IRS quid pro quo disclosures and exceptions",
+        "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-quid-pro-quo-contributions"
+      ]
+    ],
+    "course_anchor": "lab-workflow",
+    "practice": [
+      "Run the acknowledgment queue twice",
+      "../../practice/desks.html#workflow"
+    ]
+  },
+  "06": {
+    "title": "What can this source support?",
+    "kicker": "Reference desk · Sources",
+    "opening": 12,
+    "opening_description": "Walt asks to see the receipts. The opening introduces the course’s dated source list.",
+    "scenes": [
+      {
+        "label": "Staff interview · Food Rescue US",
+        "title": "What does a flag do?",
+        "rows": [
+          [
+            "Supported by the interview",
+            "A coordinator reviews a to-do."
+          ],
+          [
+            "Measurement question",
+            "How many pickups were preserved?"
+          ]
+        ],
+        "lines": [
+          "A staff interview documents a food rescue coordinator reviewing a pickup flag. That supports a statement about the workflow.",
+          "To estimate how many pickups it preserved, you would need additional outcome evidence and a credible comparison."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Before briefing the board",
+        "title": "Write a source note.",
+        "rows": [
+          [
+            "Which source?",
+            "Author and date"
+          ],
+          [
+            "What evidence?",
+            "Measure and its limits"
+          ]
+        ],
+        "lines": [
+          "Take one claim from a draft and name its author, date and actual measure. Write what remains unknown.",
+          "If the evidence does not settle the board’s question, say so and identify the next source."
+        ],
+        "hold": 2
+      }
+    ],
+    "links": [
+      [
+        "Food Rescue US interview, published by Community IT",
+        "https://communityit.com/podcast-nonprofit-ai-case-study-food-rescue/"
+      ]
+    ],
+    "course_anchor": "sources",
+    "practice": [
+      "Write a sourced board handoff",
+      "../../practice/desks.html#board"
+    ]
+  },
+  "trailer": {
+    "title": "Would you sign the first draft?",
+    "kicker": "A Week at Fernway · Free course introduction",
+    "opening": 0,
+    "opening_description": "",
+    "scenes": [
+      {
+        "label": "Monday morning · Fernway",
+        "description": "Monday morning at Fernway. Pip stands beside the office clock, window and coffee maker.",
+        "title": "Meet your new AI intern.",
+        "rows": [
+          [
+            "Pip’s status",
+            "“Ready for your signature.”"
+          ]
+        ],
+        "lines": [
+          "Welcome to Fernway, a fictional nonprofit. Pip, your AI intern, has a draft ready for your signature."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "The first decision",
+        "title": "What would you check?",
+        "rows": [
+          [
+            "On your desk",
+            "A draft, a source, and a deadline."
+          ],
+          [
+            "Your role",
+            "Decide what happens next."
+          ]
+        ],
+        "lines": [
+          "You have a draft, a source, and a deadline. Before it goes out, what would you check?",
+          "Take your time. You can work with the sample files or visit the office game."
+        ],
+        "hold": 1
+      },
+      {
+        "label": "Your choice",
+        "title": "Start at the desk.",
+        "rows": [
+          [
+            "Play",
+            "Step into the office game."
+          ],
+          [
+            "Practice",
+            "Open the fictional sample kit."
+          ]
+        ],
+        "lines": [
+          "Choose the game or open the sample kit. Your first decision is waiting."
+        ],
+        "hold": 2.2
+      }
+    ],
+    "links": [],
+    "course_anchor": "trailer",
+    "practice": [
+      "Start the donor-letter rehearsal",
+      "../practice/donors.html"
+    ]
+  }
+}

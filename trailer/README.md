@@ -1,4 +1,8 @@
-# A Week at Fernway: trailer
+# A Week at Fernway trailers
+
+The short course introduction is `fernway-practice-trailer.mp4`. Its matching `.jpg`, `.vtt` and `.html` files provide the poster, selectable English captions and descriptive transcript. This original Fernway teaching scene uses synthetic narration. It stops at the first decision. Its editable scenes and build instructions are in [the lesson production notes](../videos/README.md).
+
+## Original extended animation
 
 A 2:15 animated trailer that introduces the course game to staff at small nonprofits. 15 frames, 4 voices, burned-in captions.
 

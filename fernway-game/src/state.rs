@@ -1,6 +1,6 @@
 //! Game state and rules. No browser code here, so `cargo test` covers it.
 
-use crate::data::{DAYS, Item, total_traps};
+use crate::data::{Choice, DAYS, Handoff, Item, total_traps};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default, Debug)]
@@ -35,6 +35,19 @@ pub struct ItemState {
     pub hint: bool,
     pub traps: Vec<TrapState>,
     pub done: bool,
+    #[serde(default)]
+    pub unsafe_approval: bool,
+    #[serde(default)]
+    pub clean_hold: bool,
+    #[serde(default)]
+    pub skipped: bool,
+}
+
+#[derive(Clone, PartialEq, Serialize, Deserialize, Default, Debug)]
+pub struct SceneReview {
+    pub first: Option<usize>,
+    pub submitted: Option<usize>,
+    pub skipped: bool,
 }
 
 #[derive(Clone, PartialEq, Serialize, Deserialize, Debug)]
@@ -76,6 +89,13 @@ pub struct Game {
     pub part_order: Vec<Vec<Vec<usize>>>,
     pub sig_done: Vec<bool>,
     pub sig_choice: Option<usize>,
+    /// Old saves did not distinguish completing a scene from skipping it.
+    #[serde(default)]
+    pub scenes: [SceneReview; 5],
+    #[serde(default)]
+    pub rules_version: u8,
+    #[serde(default)]
+    pub legacy_progress: bool,
     pub comic_trap: usize,
     pub pip: String,
     pub plays: u32,
@@ -86,6 +106,9 @@ pub struct Game {
     /// Days played with Guided mode on at any point.
     #[serde(default)]
     pub guided_days: Vec<bool>,
+    /// Looking at ordinary instructions is distinct from opening the worked answer.
+    #[serde(default)]
+    pub answer_days: [bool; 5],
     /// Guided mode: the guide's note on the player's last red pen mark.
     #[serde(default)]
     pub guide_last: String,
@@ -196,14 +219,33 @@ impl Game {
             part_order: part_orders(plays, shuffle),
             sig_done: vec![false; DAYS.len()],
             sig_choice: None,
+            scenes: Default::default(),
+            rules_version: 2,
+            legacy_progress: false,
             comic_trap: 0,
             pip: String::new(),
             plays,
             settings,
             resume: None,
             guided_days: vec![false; DAYS.len()],
+            answer_days: [false; 5],
             guide_last: String::new(),
         }
+    }
+
+    /// Keep an older week's position and flags. A selection in an old scene is not evidence for a revised prompt.
+    pub fn restore(raw: &str) -> Option<Game> {
+        let mut game: Game = serde_json::from_str(raw).ok()?;
+        if game.rules_version < 2 {
+            game.sig_choice = None;
+            game.legacy_progress = game.has_progress();
+            game.guide_last.clear();
+            game.rules_version = 2;
+            if game.valid() && (game.stage == Stage::Item || game.resume == Some(Stage::Item)) {
+                game.pip = game.item().pip.clone();
+            }
+        }
+        game.valid().then_some(game)
     }
 
     /// A saved game is usable only if it matches the current content files.
@@ -227,7 +269,11 @@ impl Game {
                     })
             })
             && self.pos <= DAYS[self.day].items.len()
-            && self.sig_choice.map_or(true, |c| DAYS[self.day].signature.as_ref().map_or(false, |s| c < s.choices.len()))
+            && self.sig_choice.is_none_or(|c| c < self.scene_choices(self.day).len())
+            && self.scenes.iter().zip(DAYS.iter()).all(|(record, day)| {
+                [record.first, record.submitted].into_iter().flatten().all(|c|
+                    day.signature.as_ref().is_some_and(|s| c < s.choices.len()))
+            })
             && (self.stage != Stage::Comic
                 || (self.pos < self.order[self.day].len() && self.comic_trap < self.item().traps.len()))
     }
@@ -317,12 +363,12 @@ impl Game {
             self.pip = p
                 .note
                 .clone()
-                .unwrap_or_else(|| "I checked that one against the source, and it matches. No harm in looking!".into());
+                .unwrap_or_else(|| "I checked that part against the source. It matches the record.".into());
             self.guide_last = format!(
-                "That one is fine, so it costs nothing but it is not a problem. {} Leave it unmarked and keep comparing with the record.",
+                "That one is fine. Its first red mark costs 2 review points. {} Unmark it and keep comparing with the record.",
                 p.note.as_deref().unwrap_or("It matches the source.")
             );
-            let mut msg = format!("Marked: {}. Pip says: {}", p.text.trim_end_matches(['.', ',']), self.pip);
+            let mut msg = format!("Unsupported mark: {}. Each distinct unsupported mark costs 2 review points. Pip says: {}", p.text.trim_end_matches(['.', ',']), self.pip);
             if hint_now {
                 msg.push_str(&format!(" Frond has a hint: {}", item.hint));
             }
@@ -337,7 +383,8 @@ impl Game {
         let item = self.item();
         let remaining = self.remaining();
         if item.traps.is_empty() {
-            self.pip = "I checked it again and everything matches the record. Nothing to fix, so you can approve this one.".into();
+            self.cur_mut().clean_hold = true;
+            self.pip = "The draft matches its record. Returning it delayed a clean draft and costs 5 review points once. Approve it for human review.".into();
             return format!("Pip says: {}", self.pip);
         }
         if remaining.is_empty() {
@@ -357,19 +404,17 @@ impl Game {
             return String::new();
         }
         let remaining = self.remaining();
-        if remaining.is_empty() {
+        if self.item().traps.is_empty() {
             return self.complete("Approved.");
         }
-        for &t in &remaining {
-            self.cur_mut().traps[t].missed = true;
+        self.cur_mut().unsafe_approval = true;
+        self.comic_trap = remaining.first().copied().unwrap_or(0);
+        for trap in &mut self.cur_mut().traps {
+            trap.missed = true;
+            trap.points = 0;
         }
-        self.comic_trap = remaining[0];
         self.stage = Stage::Comic;
-        let n = remaining.len();
-        format!(
-            "Approved with {n} problem{} still in it. A comic shows what happens next.",
-            if n == 1 { "" } else { "s" }
-        )
+        "Approved an uncorrected draft. A red mark describes a needed fix. Only Send back asks Pip to make it. This draft earns no points. Rewind to repair the decision.".into()
     }
 
     pub fn rewind(&mut self) -> String {
@@ -379,6 +424,10 @@ impl Game {
     }
 
     pub fn skip_item(&mut self) -> String {
+        if !matches!(self.stage, Stage::Item | Stage::Comic) {
+            return String::new();
+        }
+        self.cur_mut().skipped = true;
         for t in self.remaining() {
             self.cur_mut().traps[t].missed = true;
         }
@@ -453,15 +502,56 @@ impl Game {
     }
 
     pub fn choose(&mut self, c: usize) -> String {
-        let Some(sig) = &DAYS[self.day].signature else { return String::new() };
+        let choices = self.scene_choices(self.day);
+        if self.stage != Stage::Signature || c >= choices.len() {
+            return String::new();
+        }
+        self.scenes[self.day].first.get_or_insert(c);
         self.sig_choice = Some(c);
-        sig.choices[c].response.clone()
+        choices[c].response.clone()
     }
 
     pub fn sig_continue(&mut self) -> String {
+        if self.stage != Stage::Signature || !self.sig_choice.is_some_and(|c| self.scene_choices(self.day).get(c).is_some_and(|v| v.good)) {
+            return "Choose a supported action, or skip this scene without credit.".into();
+        }
+        self.scenes[self.day].submitted = self.sig_choice;
+        self.finish_scene()
+    }
+
+    pub fn skip_scene(&mut self) -> String {
+        if self.stage != Stage::Signature {
+            return String::new();
+        }
+        self.scenes[self.day].skipped = true;
+        self.finish_scene()
+    }
+
+    fn finish_scene(&mut self) -> String {
         self.sig_done[self.day] = true;
+        self.sig_choice = None;
         self.route();
         self.where_now()
+    }
+
+    pub fn stewardship_note(&self) -> &'static str {
+        match self.scenes[2].submitted {
+            Some(2) => "Wednesday attached FW-10249 and G-51986, recorded a 29 October stock gift and suppressed the win-back. Stewardship can ask the custodian for the security and share count to finish the draft acknowledgment.",
+            Some(1) => "Wednesday held the win-back, but the ticket has no transaction ID. Stewardship must reopen the two 3 November exports, find the gift by constituent ID, and attach the evidence before requesting its description.",
+            _ => "There is no usable Wednesday ticket. Stewardship must pause the appeal and match the constituent to the gift export before deciding how to acknowledge it.",
+        }
+    }
+
+    pub fn incomplete_handoff(&self, d: usize) -> Option<&'static Handoff> {
+        DAYS[d].signature.as_ref()?.incomplete_handoff.as_ref().filter(|_| self.scenes[2].submitted != Some(2))
+    }
+
+    pub fn scene_choices(&self, d: usize) -> &'static [Choice] {
+        if let Some(branch) = self.incomplete_handoff(d) {
+            &branch.choices
+        } else {
+            DAYS[d].signature.as_ref().map_or(&[], |s| s.choices.as_slice())
+        }
     }
 
     pub fn review_next(&mut self) {
@@ -481,12 +571,12 @@ impl Game {
     }
 
     pub fn score(&self) -> u32 {
-        self.all_traps().map(|t| t.points).sum()
+        (0..DAYS.len()).map(|d| self.day_stats(d).points).sum()
     }
 
     /// Traps found for points (before approving).
     pub fn caught(&self) -> usize {
-        self.all_traps().filter(|t| t.found && t.points > 0).count()
+        (0..DAYS.len()).map(|d| self.day_stats(d).caught).sum()
     }
 
     pub fn missed(&self) -> usize {
@@ -495,22 +585,40 @@ impl Game {
 
     pub fn day_stats(&self, d: usize) -> DayStats {
         let traps: Vec<&TrapState> = self.items[d].iter().flat_map(|s| s.traps.iter()).collect();
+        let items = &self.items[d];
+        let false_marks = items.iter().map(|s| s.wrong).sum::<u32>();
+        let clean_holds = items.iter().filter(|s| s.clean_hold).count();
+        let skipped = items.iter().filter(|s| s.skipped).count();
+        let scene_skipped = self.scenes[d].skipped;
+        let first_scene_miss = self.scenes[d].first.is_some_and(|c| !self.scene_choices(d)[c].good);
+        let usable = || items.iter().filter(|s| !s.skipped && !s.unsafe_approval).flat_map(|s| &s.traps);
+        let raw: u32 = usable().map(|t| t.points).sum();
+        let deductions = 2 * false_marks + 5 * (clean_holds + skipped + usize::from(scene_skipped) + usize::from(first_scene_miss)) as u32;
         DayStats {
             total: traps.len(),
-            caught: traps.iter().filter(|t| t.found && t.points > 0).count(),
+            caught: usable().filter(|t| t.found && t.points > 0).count(),
             missed: traps.iter().filter(|t| t.missed).count(),
-            points: traps.iter().map(|t| t.points).sum(),
+            points: raw.saturating_sub(deductions),
             finished: self.items[d].iter().all(|s| s.done),
+            false_marks,
+            clean_holds,
+            skipped,
+            unsafe_approvals: items.iter().filter(|s| s.unsafe_approval).count(),
+            scene_skipped,
+            first_scene_miss,
         }
     }
 
     pub fn badge_earned(&self, d: usize) -> bool {
         let s = self.day_stats(d);
-        s.finished && s.missed == 0
+        s.finished && s.caught == s.total && s.false_marks == 0 && s.clean_holds == 0 && s.skipped == 0
+            && s.unsafe_approvals == 0 && !s.first_scene_miss && self.scenes[d].submitted.is_some()
     }
 
     pub fn gold_pot(&self) -> bool {
-        self.caught() * 3 >= total_traps() * 2
+        self.score() * 3 >= (total_traps() as u32 * POINTS) * 2
+            && self.items.iter().flatten().all(|s| s.done && !s.unsafe_approval && !s.skipped)
+            && self.scenes.iter().enumerate().all(|(d, s)| s.submitted.is_some() && !self.day_stats(d).first_scene_miss)
     }
 }
 
@@ -521,6 +629,12 @@ pub struct DayStats {
     pub missed: usize,
     pub points: u32,
     pub finished: bool,
+    pub false_marks: u32,
+    pub clean_holds: usize,
+    pub skipped: usize,
+    pub unsafe_approvals: usize,
+    pub scene_skipped: bool,
+    pub first_scene_miss: bool,
 }
 
 #[cfg(test)]
@@ -571,7 +685,7 @@ mod tests {
         assert!(g.cur().hint);
         assert!(msg.contains("Frond has a hint"));
         g.flag(part_of(&g, Some("personal-account")));
-        assert_eq!(g.score(), 5);
+        assert_eq!(g.score(), 1); // 5 after the hint, minus two distinct unsupported marks.
     }
 
     #[test]
@@ -606,7 +720,7 @@ mod tests {
         assert_eq!(g.stage, Stage::Item);
         g.flag(part_of(&g, Some("personal-account")));
         assert_eq!(g.score(), 0);
-        g.approve();
+        g.send_back();
         assert!(g.items[0][0].done);
         assert!(!g.badge_earned(0));
     }
@@ -646,7 +760,7 @@ mod tests {
         g.skip_item();
         g.skip_item();
         assert_eq!(g.stage, Stage::Signature);
-        g.sig_continue();
+        g.skip_scene();
         g.skip_item(); // voicemail
         g.approve(); // clean sample letter
         assert_eq!(g.stage, Stage::Review);
@@ -663,6 +777,7 @@ mod tests {
             g.start_day();
             while g.stage != Stage::Review {
                 if g.stage == Stage::Signature {
+                    g.choose(g.scene_choices(d).iter().position(|c| c.good).unwrap());
                     g.sig_continue();
                     continue;
                 }
@@ -685,6 +800,106 @@ mod tests {
         let json = serde_json::to_string(&g).unwrap();
         let back: Game = serde_json::from_str(&json).unwrap();
         assert_eq!(back, g);
+    }
+
+    #[test]
+    fn blanket_flagging_approval_and_skips_do_not_earn_credit() {
+        let mut g = started();
+        g.settings.confident = true;
+        for d in 0..DAYS.len() {
+            g.day = d;
+            g.start_day();
+            while g.stage != Stage::Review {
+                if g.stage == Stage::Signature {
+                    g.skip_scene();
+                    continue;
+                }
+                for p in 0..g.item().parts().len() {
+                    g.flag(p);
+                }
+                g.approve();
+                if g.stage == Stage::Comic {
+                    g.rewind();
+                    g.send_back();
+                }
+            }
+            assert!(g.day_stats(d).false_marks > 0);
+            assert!(g.day_stats(d).unsafe_approvals > 0);
+            assert!(!g.badge_earned(d));
+        }
+        assert_eq!(g.score(), 0);
+        assert_eq!(g.caught(), 0);
+        assert!(!g.gold_pot());
+    }
+
+    #[test]
+    fn skipped_or_held_clean_drafts_and_skipped_scenes_count_separately() {
+        let mut g = started();
+        g.day = 4;
+        g.start_day();
+        for t in &g.item().traps {
+            g.flag(part_of(&g, Some(&t.id)));
+        }
+        g.send_back();
+        let first = g.score();
+        g.skip_item();
+        assert_eq!(g.score(), first - 5);
+        g.choose(0);
+        g.skip_scene();
+        assert!(g.scenes[4].submitted.is_none());
+        assert_eq!(g.score(), first - 10);
+        g.skip_item();
+        g.send_back();
+        g.send_back();
+        g.approve();
+        let s = g.day_stats(4);
+        assert_eq!((s.clean_holds, s.unsafe_approvals, s.skipped), (1, 0, 2));
+        assert_eq!(g.score(), first - 20);
+        assert!(!g.badge_earned(4));
+    }
+
+    #[test]
+    fn gift_handoff_survives_reload_and_changes_the_friday_assignment() {
+        for submitted in [None, Some(1), Some(2)] {
+            let mut g = started();
+            g.day = 2;
+            g.start_day();
+            g.skip_item();
+            assert_eq!(g.stage, Stage::Signature);
+            g.choose(0);
+            g.sig_continue();
+            assert_eq!(g.stage, Stage::Signature);
+            if let Some(c) = submitted {
+                g.choose(c);
+                g.sig_continue();
+            } else {
+                g.skip_scene();
+            }
+            let saved = Game::restore(&serde_json::to_string(&g).unwrap()).unwrap();
+            assert_eq!(saved.scenes[2].first, Some(0));
+            assert_eq!(saved.scenes[2].submitted, submitted);
+            assert_eq!(saved.incomplete_handoff(4).is_some(), submitted != Some(2));
+            let task = &saved.scene_choices(4)[0].label;
+            assert_eq!(task.contains("custodian"), submitted == Some(2));
+            assert!(saved.scene_choices(4)[0].good);
+        }
+    }
+
+    #[test]
+    fn old_mid_scene_save_resumes_without_treating_old_answer_as_new_evidence() {
+        let mut g = started();
+        g.day = 3;
+        g.start_day();
+        let mut json = serde_json::to_value(&g).unwrap();
+        json.as_object_mut().unwrap().remove("rules_version");
+        json.as_object_mut().unwrap().remove("scenes");
+        json["sig_choice"] = 1.into();
+        let loaded = Game::restore(&json.to_string()).unwrap();
+        assert!(loaded.legacy_progress);
+        assert_eq!(loaded.stage, Stage::Signature);
+        assert_eq!(loaded.sig_choice, None);
+        assert_eq!(loaded.settings, g.settings);
+        assert!(!loaded.badge_earned(3));
     }
 
     #[test]
@@ -806,7 +1021,7 @@ mod tests {
                         (_, Some(a)) => assert_eq!(prev.as_ref(), Some(a), "day {d}"),
                         _ => unreachable!(),
                     }
-                    g.sig_continue();
+                    g.skip_scene();
                 } else {
                     prev = Some(g.item().id.clone());
                     g.skip_item();

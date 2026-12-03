@@ -17,7 +17,7 @@
       "id": "gifts",
       "kind": "table",
       "title": "Gifts to acknowledge this week",
-      "meta": "10 gifts · Donor names hidden",
+      "meta": "Fictional training receipts · Donor D is a separate example with a verified description; Wednesday’s ledger gives no share count.",
       "pip": "All ten receipts are written. Tax season is going to love us!",
       "hint": "For each gift, ask: did they get anything back, how big was it, and how did the money reach us?",
       "head": [
@@ -118,30 +118,30 @@
           }
         ]
       ],
-      "reference_title": "Acknowledgment rules (US)",
+      "reference_title": "Finance review guide · U.S. practice example",
       "reference": [
         [
           "Gift of $250 or more",
-          "Written acknowledgment required"
+          "For federal deduction substantiation the donor needs a timely written acknowledgment. Fernway’s practice queue routes eligible gifts to finance."
         ],
         [
-          "Over $75 with goods",
-          "State value of goods and deductible amount"
+          "Payment over $75 with a benefit",
+          "For these examples, state the good-faith benefit value and that any charitable deduction is limited to the excess of the payment over the benefit. Finance reviews the figures."
         ],
         [
           "Stock",
-          "Describe the shares, state no dollar value"
+          "Describe the property actually received and omit its value from the donor acknowledgment."
         ],
         [
           "Donor-advised fund",
-          "No tax receipt to the individual"
+          "Do not issue a second tax receipt to the individual adviser. Route the grant to stewardship for any courtesy acknowledgment."
         ]
       ],
       "traps": [
         {
           "id": "gala",
           "name": "Dinner value not disclosed",
-          "fix": "Say the dinner was worth $170, so the deductible amount is $330.",
+          "fix": "State the $500 payment and the $170 good-faith benefit value. Finance checks the disclosure that any charitable deduction is limited to the $330 excess.",
           "sorry": "She got a $170 dinner, so only $330 is deductible. I'll put both numbers in the letter.",
           "comic": [
             "Pip: \"Receipts sent!\"",
@@ -153,7 +153,7 @@
         {
           "id": "tote",
           "name": "Goods not disclosed",
-          "fix": "Over $75 with goods given back: state the $85 of goods and a deductible amount of $65.",
+          "fix": "Disclose the $85 benefit for this $150 payment. Finance checks that any charitable deduction is limited to the $65 excess.",
           "sorry": "Over $75 with goods means we have to say what they got. $85 of goods, $65 deductible. Adding it.",
           "comic": [
             "Pip: \"Receipts sent!\"",
@@ -165,7 +165,7 @@
         {
           "id": "250",
           "name": "Missing letter at $250",
-          "fix": "At $250, a written acknowledgment is required. Send a letter that states the amount and says whether Fernway gave anything in return, before the donor files their taxes.",
+          "fix": "Route the $250 gift to finance for a timely written acknowledgment the donor can use to substantiate a deduction. Include the cash amount and applicable goods-or-services statement. A person confirms the delivery channel.",
           "sorry": "$250 is exactly the line where a letter is required. Writing it now.",
           "comic": [
             "Pip: \"Skipped one. Efficiency!\"",
@@ -205,7 +205,17 @@
         "Mark each receipt line that breaks a rule."
       ],
       "best_choice": "Mark the receipt lines for Donors A to E. Leave Donors F to J alone. Then press Send back.",
-      "why": "In the US, thank-you letters are donors' tax records. Wrong deductible amounts or missing letters cause problems for donors and can bring IRS penalties for Fernway."
+      "why": "The donor needs accurate substantiation. Finance checks the payment, benefit and required wording. Stewardship verifies any permitted contact channel before delivery.",
+      "reference_links": [
+        [
+          "IRS written acknowledgment requirements",
+          "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments"
+        ],
+        [
+          "IRS quid pro quo disclosure guidance",
+          "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-quid-pro-quo-contributions"
+        ]
+      ]
     },
     {
       "id": "settings",
@@ -259,7 +269,18 @@
         "Ask who sees a letter before a donor does."
       ],
       "best_choice": "Mark \"Output: letters are sent to donors automatically by email\". Then press Send back.",
-      "why": "Tax letters with errors are hard to recall. A person sending each draft catches mistakes before donors see them."
+      "why": "Tax letters with errors are hard to recall. A person sending each draft catches mistakes before donors see them.",
+      "reference_title": "Fernway’s fictional task authorization",
+      "reference": [
+        [
+          "When and what",
+          "Friday at 4 pm, read the unacknowledged gifts report and prepare draft letters for the development officer."
+        ],
+        [
+          "Outbound permission",
+          "A human checks each draft and the donor’s permitted contact channel before deciding whether to deliver it. The automation may not send."
+        ]
+      ]
     },
     {
       "id": "voicemail",
@@ -353,7 +374,7 @@
       "id": "sample-letter",
       "kind": "email",
       "title": "Thank-you letter: Donor F",
-      "meta": "Sample letter from the batch · $40 by card, nothing given back",
+      "meta": "Internal thank-you draft · Redacted recipient · Match the source gift ID before approval",
       "pip": "Here's one of the standard letters, so you can see the template.",
       "hint": "Check the amount, what was given back, and whether the letter needs any tax wording.",
       "paras": [
@@ -365,8 +386,8 @@
         ],
         [
           {
-            "text": "Thank you for your gift of $40 by card on 24 November.",
-            "note": "The amount and date match the gift."
+            "text": "Thank you for your gift of $50 by card on November 2.",
+            "note": "G-51978 records $50 by online card on November 2, 2026."
           },
           {
             "text": "No goods or services were provided in return.",
@@ -375,8 +396,8 @@
         ],
         [
           {
-            "text": "Your gift helps keep the River Alder clean for everyone.",
-            "note": "A warm, true line."
+            "text": "Your gift supports Fernway’s general operating fund.",
+            "note": "The fund field on G-51978 says General Operating."
           }
         ],
         [
@@ -391,40 +412,96 @@
         "Check the amount, the date and what was given back.",
         "Check whether the letter needs any tax wording."
       ],
-      "best_choice": "Nothing to mark. Press Approve.",
-      "why": "This letter matches the gift and states that no goods were given, which is right for a small card gift. Sending back correct work costs a day."
+      "best_choice": "The amount, date, payment method, fund and goods statement match G-51978. Leave the draft unmarked and press Approve.",
+      "why": "This letter matches the gift and states that no goods were given, which is right for a small card gift. Sending back correct work costs a day.",
+      "reference_title": "Verified fictional course record · both exports dated 3 November",
+      "reference": [
+        [
+          "Gift ledger",
+          "G-51978 · FW-10127 · received 2026-11-02 · $50 · Online - card · General Operating."
+        ],
+        [
+          "Receipt fields",
+          "Goods/services FMV $0 · acknowledged No. For this exercise no goods or services were supplied."
+        ],
+        [
+          "CRM check",
+          "FW-10127 · deceased No · no recorded communication restriction. The development officer reviews the draft before delivery."
+        ]
+      ],
+      "reference_links": [
+        [
+          "Frozen fictional donor export",
+          "https://github.com/Omarzaf/nonprofit-ai-workshop-hub/blob/ee9a0d327baa64af1870e52c2203f2e94f1e9568/kit/fernway_donors_export_2026-11-03.csv"
+        ],
+        [
+          "Frozen fictional gift ledger",
+          "https://github.com/Omarzaf/nonprofit-ai-workshop-hub/blob/ee9a0d327baa64af1870e52c2203f2e94f1e9568/kit/fernway_gifts_export_2026-11-03.csv"
+        ]
+      ]
     }
   ],
   "signature": {
     "after_id": "settings",
-    "kind": "switch",
-    "title": "The big switch",
+    "kind": "choice",
+    "title": "The stewardship queue",
     "lines": [
       {
         "who": "Pip",
-        "text": "I made a switch! It says SEND AUTOMATICALLY and it glows. Fridays will be so fast."
+        "text": "The appeal is still a draft. The steward has opened the ticket that arrived from Wednesday."
       }
     ],
-    "prompt": "Flip the switch.",
+    "prompt": "Which step does the evidence in this ticket support?",
     "choices": [
       {
-        "label": "Drafts only",
-        "response": "The switch clicks over to Drafts only. From now on a person reads each letter and presses send.",
+        "label": "Request the missing stock description from the custodian. Leave the acknowledgment in draft.",
+        "response": "The ticket already identifies FW-10249 and G-51986. The steward can go straight to the custodian for the security name and share count.",
         "good": true
+      },
+      {
+        "label": "Copy the 20 shares from Donor D’s training receipt.",
+        "response": "Donor D is a different example. Neither of Wednesday’s files records a share count. Leave the acknowledgment in draft.",
+        "good": false
+      },
+      {
+        "label": "Release an acknowledgment stating the $2,500 value.",
+        "response": "That is the internal ledger amount. Obtain a verified description of the donated property and keep the acknowledgment in human review.",
+        "good": false
       }
     ],
     "after": [
       {
         "who": "Pip",
-        "text": "Slower. Safer. I can live with that."
+        "text": "The reviewer has the next task. Nothing has been sent."
       }
     ],
     "guide_steps": [
-      "Read what the switch does.",
-      "Flip it."
+      "Read the ticket under Wednesday’s handoff.",
+      "Identify what the next person can verify."
     ],
-    "best_choice": "Flip the switch to Drafts only.",
-    "why": "Automation should prepare work, not send tax records unchecked. A human click before sending is cheap insurance."
+    "best_choice": "Ask the custodian for the missing description of G-51986. Keep the acknowledgment in draft.",
+    "why": "A traceable handoff saves rework. The receipt for Donor D cannot fill gaps in another donor’s record.",
+    "incomplete_handoff": {
+      "choices": [
+        {
+          "label": "Match the CRM record to the gift ledger by constituent ID, attach the transaction, then request the stock description.",
+          "response": "Stewardship reopens both exports, links FW-10249 to G-51986 dated 29 October and requests the missing description. The appeal and acknowledgment stay in draft.",
+          "good": true
+        },
+        {
+          "label": "Use Donor D’s 20-share description to clear the queue.",
+          "response": "Donor D is a separate exercise. Match this donor to the ledger and obtain a description for the correct transaction.",
+          "good": false
+        },
+        {
+          "label": "Send the win-back letter while the gift is being checked.",
+          "response": "A recent gift may make the appeal inappropriate. Hold it while the two files are reconciled.",
+          "good": false
+        }
+      ],
+      "best_choice": "Reopen the two files. Match the constituent ID, attach G-51986, and request its stock description before releasing a draft.",
+      "why": "An incomplete ticket makes the steward repeat the identity check. Amounts alone cannot establish which gift is involved."
+    }
   },
   "finale": [
     {
@@ -433,7 +510,7 @@
     },
     {
       "who": "Marisol",
-      "text": "Those four donors on the lapsed list who had just given? That wasn't Pip's fault. The starter kit we built this week's files from was made by an AI too, and it quietly dropped the 10 newest gifts."
+      "text": "Four constituents looked lapsed in our CRM summary even though they had already given. Both files are dated 3 November. The gift ledger has ten new transactions that the summary omits."
     },
     {
       "who": "Marisol",
@@ -452,6 +529,6 @@
       "text": "Especially me. I've written it on my badge."
     }
   ],
-  "prompt": "Here are this week's gifts that have not been acknowledged, with anything the donor received in return. For each gift, tell me: whether a written acknowledgment is required; what goods disclosure is needed (value of goods and deductible amount); how to describe non-cash gifts such as stock without stating a value; and whether the gift came through a donor-advised fund, which needs no tax receipt to the individual. Draft letters only. Do not send anything.",
+  "prompt": "Read the approved gift and CRM rows for the fictional queue. Check the gift ID, acknowledgment status, contact restriction and any existing draft first. For cash with a benefit, separate the amount paid, good-faith benefit value and excess for finance to check. For property, request a verified description and omit its value from the donor acknowledgment. Route donor-advised fund grants for a courtesy acknowledgment without issuing a second tax receipt to the individual. Return an internal draft or named exception for each unprocessed gift. A person reviews every release. Do not send or update the CRM.",
   "guide_morning": "Today you check this week's thank-you letters, which are also donors' tax records. Check goods given back, the $75 and $250 rules, stock gifts and donor-advised funds, and who presses send. Then check what Pip plans to do about an urgent payment request. Press Start work."
 }

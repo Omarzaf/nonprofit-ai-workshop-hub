@@ -34,7 +34,7 @@ Problems to catch:
 
 Problems to catch:
 
-- **Too much power in one helper.** Untrusted input, private data and the power to send are a dangerous mix in one tool. Removing any one of the three, or adding a human click before each send, breaks the attack. Fix: Remove one of the three powers, or make a person approve every email before it is sent.
+- **Too much power in one helper.** This request arrived in the inbox and asks for an email. Disabling web browsing alone still leaves those two capabilities connected. Fix: Keep outbound messages as drafts and require a person to check the recipient and contents. Limit access to donor data.
 
 ### Scene: A strange email arrives
 
@@ -42,9 +42,9 @@ Problems to catch:
 2. Notice Pip is about to obey it.
 3. Pull one plug.
 
-**Best choice:** Any plug stops this attack. Sending email is often the safest one to pull, because a person then sees every draft before it goes out.
+**Best choice:** Disable sending so the reply stays in drafts, or remove inbox access before the helper reads an untrusted message. Turning off browsing alone leaves email sending available.
 
-**Why:** The attack needs all three powers at once. Taking one away breaks it, and keeping a person on outgoing mail also catches ordinary mistakes.
+**Why:** The requested action is an email. A person should verify the recipient and contents before any email goes out.
 
 ### Item 3: AI use policy, section 3: Decisions about people
 
@@ -93,7 +93,7 @@ Problems to catch:
 
 - **Filler opening.** Grant reviewers read hundreds of openings. Starting with the real problem and who it affects earns their attention. Filler words spend it. Fix: Open with the problem and who it affects, in plain words.
 - **Grammar slips.** Small errors signal a careless applicant. Funders wonder whether the project will be run as carelessly as the proposal was checked. Fix: "an Arlington", "principal investigator", "its renewal".
-- **Citation nobody can find.** AI tools can invent sources that look real. Citing one nobody can open is a credibility risk, and reviewers do check. Fix: Find the source and check it says this, or remove it. Never cite a paper nobody can open.
+- **Unsupported citation.** A missing record leaves the claim unverified. It does not establish whether a paper exists. Fix: Ask Ana for the paper and the passage supporting the claimed effect. Remove the claim if it cannot be verified.
 
 ### Scene: Pip's word count
 
@@ -119,7 +119,7 @@ Problems to catch:
 - **Tools answer contradicts the summary.** The summary promises open-weight models on Fernway's servers so resident data stays home. Naming a different tool, or writing TBD, tells the funder the plan is not settled. Fix: Name the open-weight models from the summary, or change the summary. Never submit "TBD".
 - **Over the word limit.** Online forms cut text at the limit. Everything past word 200 is lost, and the reviewer reads a broken answer. Fix: Cut Q21 to 200 words. The form cuts off or rejects anything longer.
 - **Scope creep.** Adding 200 teachers with no budget or staff time sets Fernway up to fail. Funders hold you to every promise in an award. Fix: Remove the teacher workshops, or check with Ana and the funder. They are not in the budget or the work plan.
-- **Weak on community leadership.** This funder scores community leadership. "Informed and consulted" means residents are told, not involved, so the proposal loses points where it matters most. Fix: Show residents leading: paid community advisers and shared decisions about what data is collected.
+- **Weak on community leadership.** This funder scores community leadership. "Informed and consulted" means residents are told, not involved, so the proposal loses points where it matters most. Fix: Ask the residents and Ana which decisions the paid advisers actually own. Describe only authority they confirm.
 
 ### Item 3: Budget sheet
 
@@ -133,7 +133,7 @@ Problems to catch:
 
 Problems to catch:
 
-- **Budget doesn't add up.** The lines add to $365,750, not $350,000. Either the request or the lines must change before submission. Fix: The lines add to $365,750. Cut $15,750 or raise the request, then make the total match.
+- **Budget doesn't add up.** The lines add to $365,750, not $350,000. Either the request or the lines must change before submission. Fix: Report the $365,750 sum and $15,750 discrepancy to Ana. She must approve any change to a line or the $350,000 request.
 
 ### Item 4: Work plan
 
@@ -153,35 +153,35 @@ Problems to catch:
 
 Today you check a year-end appeal list and its letters, plus Margaret's thank-you. Read every database flag, compare the list with recent gifts, and check each detail against the gift record. Press Start work.
 
-### Item 1: Win-back list: 322 donors, grouped by database flag
+### Item 1: Win-back queue: review Pip’s proposed groups
 
 1. Read the Database flag column, row by row.
 2. For each flag, ask whether an email ask is allowed.
-3. Compare the "Last gift 13 months ago" row with the gift export on the right.
+3. Compare FW-10249 in the CRM summary with the same constituent ID on G-51986.
 4. Mark every group the plan treats wrongly.
 
-**Best choice:** Mark Deceased, Same person twice, Do not solicit, Do not email, Mail only, Bad contact details and Last gift 13 months ago. Leave the "Last gift 2 or more years ago" row alone. Then press Send back.
+**Best choice:** Mark each unsafe or unresolved group, including possible duplicates and the four recent donors. Leave the checked eligible group alone. Then press Send back.
 
 **Why:** Every flag is a promise to a donor or a fact about them. Ignoring flags hurts families, breaks consent and wastes the goodwill the appeal depends on.
 
 Problems to catch:
 
 - **Appeals to people who have died.** Asking someone who has died for money causes real pain to their family, and it is one of the fastest ways to lose a community's trust. Fix: Remove all 3 deceased records from every appeal.
-- **Duplicate records.** Two letters to one person look careless and double the postage. Merging the records also keeps their giving history right. Fix: Merge the 2 duplicate records so each person gets one letter.
+- **Duplicate records.** Similar names can belong to different people. A false merge can assign one person’s gifts and contact preferences to someone else. Fix: Hold suspected duplicates for the CRM steward to compare. Preserve both source records until a person confirms the identity.
 - **Asking people who said no asks.** "Do not solicit" is a donor's own request. Ignoring it breaks their trust and goes against fundraising codes of practice. Fix: No ask at all for the 14 Do not solicit donors.
 - **Emailing people who opted out of email.** People who opted out of email have withdrawn consent for it. Emailing them can break anti-spam law; send printed letters only where mail is allowed. Fix: No email to these 28. Send a printed letter to the 10 Mail only donors, and nothing by email to the 18 Do not email donors.
 - **Broken contact details.** A bad email bounces and a letter without a ZIP may never arrive. Fix them or hold them so the appeal reaches real people. Fix: Fix the invalid email and the missing ZIP from another source, or hold those 2 records.
-- **Recent donors on a lapsed list.** These four gave last week; the export was pulled before their gifts were entered. Asking generous donors to "come back" insults them, so thank them instead. Fix: Check the gift export first. These 4 gave between 27 Oct and 2 Nov, one $2,500 in stock. Send thanks, not a win-back.
+- **Recent donors on a lapsed list.** The shared constituent ID resolves the win-back decision. The ledger amount cannot establish the security name or share count. Fix: Remove FW-10249 from the win-back queue. Cite G-51986 and its 29 October stock gift. Ask stewardship for a verified description before preparing an acknowledgment.
 
-### Scene: Gift alert
+### Scene: Write a handoff for stewardship
 
-1. Read the gift alert.
-2. Notice the donor is on Pip's lapsed list.
-3. Choose what Pip should do.
+1. Read both constituent IDs and the transaction date.
+2. Check what the ledger says about acknowledgment and what it leaves blank.
+3. Choose the note that a colleague can act on.
 
-**Best choice:** Delete the win-back email and thank Leon, or check the whole list against the gift export. Both are right; checking the whole list also finds the other three recent donors.
+**Best choice:** Suppress the win-back, attach FW-10249 and G-51986, and request the verified stock description.
 
-**Why:** Recent donors deserve thanks, not a "we miss you" ask. Comparing the two files fixes the cause for all 4 donors, where deleting one email fixes only Leon's.
+**Why:** Both hold choices pause the ask. Only the cited ticket saves Friday’s steward a second reconciliation.
 
 ### Item 2: Win-back letter draft
 
@@ -216,29 +216,28 @@ Problems to catch:
 
 Today you check a board impact page built from a grants export and a LinkedIn export. Check what kind of record each number comes from, whether quotes are complete, and whether the data is real. Press Start work.
 
-### Scene: Walt squints at the chart
+### Scene: Walt’s board headline
 
-1. Find the bar Walt is squinting at.
-2. Tap it to see the rows behind it.
+1. Read the question, then find the transaction type on each row.
+2. Choose the headline that names the amount field and selection.
 
-**Best choice:** Tap SciSIP, the tall bar.
+**Best choice:** Choose $24,486 obligated to the one standard grant in this two-award selection.
 
-**Why:** When one figure is far out of line, check the rows behind it before presenting it. Outliers are often a different kind of record.
+**Why:** An accurate sum of the wrong records can still mislead the board.
 
-### Item 1: Award totals by NSF program
+### Item 1: Two NSF awards in the board deck
 
-1. Look at which bar towers over the others.
-2. Read the export notes on the right: award type and the amount column.
-3. Mark the bar and the chart note that the notes contradict.
+1. Compare each bar label with its award ID and transaction type.
+2. Read the field definition and the chart note.
 
-**Best choice:** Mark the SciSIP bar and the chart note. Then press Send back.
+**Best choice:** Mark the bar calling 0219101 a research grant, and the note equating obligations with spending and impact. Then press Send back.
 
-**Why:** Boards make decisions from charts. A bar inflated by a contract, or totals that hide co-funding, leads them to the wrong conclusion.
+**Why:** The two selected obligations sum to $25,395,210. Only $24,486 belongs to the Standard Grant. State the selection and amount field.
 
 Problems to catch:
 
-- **Contracts counted as research grants.** A Census contract is not a research grant. Mixing them makes one program look far bigger than its research funding really is. Fix: Exclude the 9 contracts, or footnote them. The $25.4M Census agreement is not a research grant.
-- **Co-funding hidden in the totals.** Obligated amounts can include money from other programs. Saying each project got that much from NSF overstates NSF's share. Fix: Say "obligated amounts, including co-funding from other programs".
+- **Contracts counted as research grants.** A valid dollar amount can still answer the wrong board question when it is grouped under the wrong type. Fix: Label 0219101 a Contract Interagency Agreement. Only 2437807 is a Standard Grant in these two rows.
+- **Obligations presented as spending and impact.** Commitments, recipient spending and results answer different questions. Fix: Describe the numbers as obligations or estimated totals for the selected awards. An expenditure or outcome claim needs a different source.
 
 ### Item 2: Impact page: the story
 
@@ -261,14 +260,14 @@ Problems to catch:
 2. Check what kind of value each cell holds.
 3. Read Pip's total under the table.
 
-**Best choice:** Mark 2026-07-01 (June 30 is missing), the "< 1%" cell or Pip's total, and press Send back.
+**Best choice:** Mark July 1 as the boundary revealing missing June 30, and mark the invented 0% or Pip’s concatenated total. Then press Send back.
 
 **Why:** Charts built from data with gaps or numbers stored as text give wrong totals. Checking dates and types takes a minute and saves a wrong board slide.
 
 Problems to catch:
 
-- **A missing day.** June has 30 days. Without the 30th, June looks weaker than it was and decisions get made on a wrong trend. Fix: June 30 is missing. Note the gap, or June totals are a day short.
-- **Numbers stored as text.** Numbers stored as text get glued together instead of added. "< 1%" is not a number at all and needs converting or a footnote. Fix: Convert text to numbers before charting, and turn "< 1%" into a number or a note.
+- **A missing day.** The date gap limits the claim to observed days. The export cannot tell us how many impressions occurred on June 30. Fix: Flag missing June 30. Report June 27–29 as observed; the July 1 row belongs to July. Leave June 30 unknown.
+- **Numbers stored as text.** A concatenated string is not a total. A bounded percentage is valid data, but the source does not give its exact value. Fix: Sum the numeric impression counts. Keep “< 1%” as a bound and add a note when the chart requires an exact percentage.
 
 ## Friday: Thank-you letters
 
@@ -282,13 +281,13 @@ Today you check this week's thank-you letters, which are also donors' tax record
 
 **Best choice:** Mark the receipt lines for Donors A to E. Leave Donors F to J alone. Then press Send back.
 
-**Why:** In the US, thank-you letters are donors' tax records. Wrong deductible amounts or missing letters cause problems for donors and can bring IRS penalties for Fernway.
+**Why:** The donor needs accurate substantiation. Finance checks the payment, benefit and required wording. Stewardship verifies any permitted contact channel before delivery.
 
 Problems to catch:
 
-- **Dinner value not disclosed.** When a donor receives goods, only the amount above their value is deductible. Telling her she can deduct $500 gives her a wrong tax claim. Fix: Say the dinner was worth $170, so the deductible amount is $330.
-- **Goods not disclosed.** For gifts over $75 where the donor gets something back, the receipt must say what they received and what it was worth. Fix: Over $75 with goods given back: state the $85 of goods and a deductible amount of $65.
-- **Missing letter at $250.** A donor needs a written acknowledgment to deduct a single gift of $250 or more. Without it, Donor C cannot claim the gift. Fix: At $250, a written acknowledgment is required. Send a letter that states the amount and says whether Fernway gave anything in return, before the donor files their taxes.
+- **Dinner value not disclosed.** When a donor receives goods, only the amount above their value is deductible. Telling her she can deduct $500 gives her a wrong tax claim. Fix: State the $500 payment and the $170 good-faith benefit value. Finance checks the disclosure that any charitable deduction is limited to the $330 excess.
+- **Goods not disclosed.** For gifts over $75 where the donor gets something back, the receipt must say what they received and what it was worth. Fix: Disclose the $85 benefit for this $150 payment. Finance checks that any charitable deduction is limited to the $65 excess.
+- **Missing letter at $250.** A donor needs a written acknowledgment to deduct a single gift of $250 or more. Without it, Donor C cannot claim the gift. Fix: Route the $250 gift to finance for a timely written acknowledgment the donor can use to substantiate a deduction. Include the cash amount and applicable goods-or-services statement. A person confirms the delivery channel.
 - **A dollar value on stock.** The donor and their adviser value donated stock. Fernway describes the shares and states no dollar value. Fix: Describe the gift as 20 shares. The donor values the stock; Fernway states no dollar value.
 - **Tax receipt for a donor-advised fund gift.** The donor-advised fund already issued the tax receipt when the money went in. A second receipt invites a double deduction. Fix: Thank Donor E warmly, but send no tax receipt and no deduction language. The fund already gave the receipt.
 
@@ -305,14 +304,16 @@ Problems to catch:
 
 - **Letters sent with no human check.** Automatic sending means one template error reaches every donor at once. Drafts plus a person pressing send keeps a check in place. Fix: Drafts only. A person reviews each letter and sends it.
 
-### Scene: The big switch
+### Scene: The stewardship queue
 
-1. Read what the switch does.
-2. Flip it.
+1. Read the ticket under Wednesday’s handoff.
+2. Identify what the next person can verify.
 
-**Best choice:** Flip the switch to Drafts only.
+**Best choice:** Ask the custodian for the missing description of G-51986. Keep the acknowledgment in draft.
 
-**Why:** Automation should prepare work, not send tax records unchecked. A human click before sending is cheap insurance.
+**Why:** A traceable handoff saves rework. The receipt for Donor D cannot fill gaps in another donor’s record.
+
+If Wednesday supplied no gift ID: Reopen the two files. Match the constituent ID, attach G-51986, and request its stock description before releasing a draft. An incomplete ticket makes the steward repeat the identity check. Amounts alone cannot establish which gift is involved.
 
 ### Item 3: Urgent voicemail: a payment request
 
@@ -334,6 +335,6 @@ Problems to catch:
 1. Check the amount, the date and what was given back.
 2. Check whether the letter needs any tax wording.
 
-**Best choice:** Nothing to mark. Press Approve.
+**Best choice:** The amount, date, payment method, fund and goods statement match G-51978. Leave the draft unmarked and press Approve.
 
 **Why:** This letter matches the gift and states that no goods were given, which is right for a small card gift. Sending back correct work costs a day.

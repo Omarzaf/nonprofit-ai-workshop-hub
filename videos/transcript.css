@@ -1,0 +1,38 @@
+@font-face {
+  font-family: Hanken;
+  src: url("../fonts/hanken-grotesk.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Vollkorn;
+  src: url("../fonts/vollkorn-600.woff2") format("woff2");
+  font-display: swap;
+}
+:root { color-scheme: light; background: #f6f1e8; color: #18382d; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.07rem/1.55 Hanken, Arial, sans-serif; }
+main { max-width: 48rem; margin: auto; padding: 1.5rem clamp(1rem, 5vw, 3rem) 4rem; }
+nav { padding-bottom: 1rem; }
+a { color: #195645; text-decoration-thickness: .1em; text-underline-offset: .17em; }
+a:focus-visible { outline: .18rem solid #954c19; outline-offset: .22rem; }
+.kicker, .time, dt { font-weight: 650; }
+.kicker { margin: 1.8rem 0 .25rem; }
+h1, h2 { font-family: Vollkorn, Georgia, serif; line-height: 1.1; }
+h1 { font-size: clamp(2.4rem, 8vw, 4.1rem); margin: 0 0 1rem; }
+h2 { font-size: 1.65rem; margin: .45rem 0 .75rem; }
+h3 { font-size: 1rem; margin: 1.2rem 0 .25rem; }
+p { margin: .35rem 0 1rem; }
+section { border-top: 1px solid #b7b6a6; padding: 1.5rem 0 .7rem; }
+.practice { border-left: .25rem solid #244e40; padding: .3rem 1rem .8rem; margin: 1rem 0 1.8rem; }
+.practice a { font-weight: 650; }
+#transcript-player { margin: 1rem 0 1.5rem; }
+#transcript-player summary { width: fit-content; cursor: pointer; font-weight: 650; }
+#transcript-player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #18382d; margin-top: .75rem; }
+#transcript-player :focus-visible { outline: .18rem solid #954c19; outline-offset: .22rem; }
+dl { border: 1px solid #c7bca8; background: #fffdf7; margin: .7rem 0; }
+dl div { display: grid; grid-template-columns: minmax(7rem,1fr) 2fr; gap: .5rem; padding: .55rem .8rem; }
+dl div + div { border-top: 1px solid #ddd3c2; }
+dd { margin: 0; overflow-wrap: anywhere; }
+li { margin-bottom: .5rem; }
+@media (max-width: 32rem) { dl div { grid-template-columns: 1fr; gap: .1rem; } }
+@media print { :root { background: white; color: black; } nav, .time, #transcript-player { display: none; } section { break-inside: avoid; } main { max-width: none; } }

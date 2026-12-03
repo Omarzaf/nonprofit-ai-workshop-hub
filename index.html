@@ -114,8 +114,8 @@ nav.toc a:hover { color: var(--color-ink); text-decoration: underline; }
   nav.toc a { display: block; padding-block: var(--space-sm); min-height: 44px; }
 }
 
-main section { padding-block: var(--space-xl) var(--space-sm); display: grid; gap: var(--space-md); }
-.head { display: grid; gap: var(--space-sm); }
+main section { grid-template-columns: minmax(0,1fr); padding-block: var(--space-xl) var(--space-sm); display: grid; gap: var(--space-md); }
+.head { display: grid; grid-template-columns:minmax(0,1fr); gap: var(--space-sm); }
 .head p { max-width: var(--measure); }
 .titlerow { display: flex; gap: var(--space-md); align-items: center; }
 .titlerow .n { font-size: var(--text-md); line-height: 1.5; flex: none; }
@@ -179,6 +179,12 @@ button { font: inherit; cursor: pointer; }
 .stage button { background: transparent; border: var(--rule-ink) solid oklch(97% 0.015 95); color: oklch(97% 0.015 95); border-radius: var(--radius-pill); min-height: 44px; padding: var(--space-sm) var(--space-lg); font-weight: 600; }
 .stage button:hover { background: oklch(97% 0.015 95 / 0.12); }
 
+#labs,.prompt,.head > *, .lab > * { min-width:0; }
+.jobs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap:0 var(--space-lg); }
+.jobs a { display:grid; align-content:start; gap:.2rem; padding:.75rem .15rem; border-top:1px solid var(--color-rule); text-decoration:none; }
+.jobs strong { text-decoration:underline; text-underline-offset:.2em; }
+.jobs span { font-size:var(--text-sm); color:var(--color-muted); }
+.video-transcript { font-size:var(--text-sm); }
 /* prompts */
 .prompt { border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); overflow: hidden; background: var(--color-sheet); }
 .prompt header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule); flex-wrap: wrap; }
@@ -187,7 +193,7 @@ button { font: inherit; cursor: pointer; }
 .copy { min-height: 36px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule-2); background: transparent; color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; }
 .copy:hover { background: var(--color-paper-3); }
 .steps { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-xs); max-width: var(--measure); }
-.lab { display: grid; gap: var(--space-md); padding-block: var(--space-lg) var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.lab { display: grid; grid-template-columns:minmax(0,1fr); min-width:0; overflow-wrap:anywhere; gap: var(--space-md); padding-block: var(--space-lg) var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
 .lab:first-child { border-top: none; padding-top: 0; }
 
 .sources { columns: 2 320px; column-gap: var(--space-xl); margin: 0; padding-left: 1.1em; }
@@ -201,21 +207,22 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="hero-text">
       <img class="logo" src="ljai-logo-white.svg" alt="Learning Journey AI" width="120">
       <h1>A Week at Fernway</h1>
-      <p class="lede">A free, self-paced course on using AI well at a small nonprofit. It works with any AI assistant.</p>
+      <p class="lede">Practice using Claude, ChatGPT and draft-only agents on an 8–10-person nonprofit team. Start by deciding whether a donor letter belongs in the review queue.</p>
       <div class="cta">
-        <a class="btn primary" href="./play/">Play the game</a>
+        <a class="btn primary" href="practice/donors.html">Review a donor letter</a>
+        <a class="btn" href="./play/">Play the game</a>
         <a class="btn" href="./play/?guide=1" aria-describedby="guideNote">Play with a guide</a>
         <a class="btn" href="#trailer">Watch the trailer</a>
       </div>
       <p class="note" id="guideNote">The guide explains every step. If you already started a week, choose Play with a guide on the game’s title screen.</p>
     </div>
     <div class="hero-video" id="trailer">
-      <video controls preload="metadata" poster="./trailer/poster.jpg" aria-label="A Week at Fernway trailer">
-        <source src="./trailer/fernway-trailer-1080p-rebuilt.mp4" type="video/mp4">
-        <track kind="captions" src="./trailer/fernway-trailer-captions.vtt" srclang="en" label="English" default>
-        <p>This browser can’t play the video. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a>.</p>
+      <video controls preload="none" poster="./trailer/fernway-practice-trailer.jpg" aria-label="A Week at Fernway trailer">
+        <source src="./trailer/fernway-practice-trailer.mp4" type="video/mp4">
+        <track kind="captions" src="./trailer/fernway-practice-trailer.vtt" srclang="en" label="English" default>
+        <p>This browser can’t play the video. <a href="./trailer/fernway-practice-trailer.mp4" download>Download the trailer (MP4)</a>.</p>
       </video>
-      <p class="note">Captions are on by default. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a>.</p>
+      <p class="note">Captions are on by default. <a href="./trailer/fernway-practice-trailer.html">Read the descriptive transcript</a> · <a href="./trailer/fernway-practice-trailer.mp4" download>Download the trailer (MP4)</a>.</p>
     </div>
   </div>
 </header>
@@ -231,14 +238,41 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
 
 <section id="map" aria-labelledby="mapTitle">
   <h2 id="mapTitle">Course map</h2>
+  <p>Choose a job to practice. Each desk gives you the source records, a decision to make, and something you can hand to a colleague. You can work in an approved chat or use the written case.</p>
+  <nav class="jobs" aria-label="Choose a staff practice desk">
+    <a href="practice/desks.html#policy"><strong>Set an AI-use rule</strong><span>Decide when a grant writer or reviewer may use an assistant.</span></a>
+    <a href="practice/desks.html#funders"><strong>Check a funder lead</strong><span>Separate a past grant from a current opening.</span></a>
+    <a href="practice/desks.html#grant"><strong>Review a grant proposal</strong><span>Find out who gets to make a project decision.</span></a>
+    <a href="practice/desks.html#editor"><strong>Test a reusable instruction</strong><span>Give your grant checker the wrong file.</span></a>
+    <a href="practice/donors.html"><strong>Review a donor letter</strong><span>Compare a CRM record with the gift ledger before clearing a draft.</span></a>
+    <a href="practice/desks.html#board"><strong>Correct a board slide</strong><span>Defend a headline with two public award records.</span></a>
+    <a href="practice/desks.html#workflow"><strong>Run a draft-only agent</strong><span>Check what happens when the same gift file arrives twice.</span></a>
+  </nav>
+  <h3>Course materials</h3>
   <ol class="map">
-    <li><a href="#kit"><span class="n num">1</span><span class="t">Sample kit</span><span class="s">Download the made-up nonprofit files used in the labs.</span><span class="m num">5 min</span></a></li>
-    <li><a href="#sort"><span class="n num">2</span><span class="t">Agent or not</span><span class="s">Sort six everyday tasks into agent, automation or person.</span><span class="m num">5 min</span></a></li>
-    <li><a href="#trifecta"><span class="n num">3</span><span class="t">Trifecta check</span><span class="s">Switch tools on and off to see when an agent becomes risky.</span><span class="m num">5 min</span></a></li>
-    <li><a href="#models"><span class="n num">4</span><span class="t">Two models</span><span class="s">Watch two animations and guess which model made which.</span><span class="m num">5 min</span></a></li>
-    <li><a href="#prompts"><span class="n num">5</span><span class="t">Prompts and labs</span><span class="s">Copy the prompts and work through six hands-on labs.</span><span class="m num">60 min</span></a></li>
-    <li><a href="#sources"><span class="n num">6</span><span class="t">Sources</span><span class="s">Read the free guides and papers behind the course.</span><span class="m num">5 min</span></a></li>
+    <li><a href="#kit"><span class="n num">1</span><span class="t">Sample kit</span><span class="s">Download the made-up nonprofit files used in the labs.</span></a></li>
+    <li><a href="#sort"><span class="n num">2</span><span class="t">Agent or not</span><span class="s">Sort six everyday tasks into agent, automation or person.</span></a></li>
+    <li><a href="#trifecta"><span class="n num">3</span><span class="t">Trifecta check</span><span class="s">Switch tools on and off to see when an agent becomes risky.</span></a></li>
+    <li><a href="#models"><span class="n num">4</span><span class="t">Two models</span><span class="s">Watch two animations and guess which model made which.</span></a></li>
+    <li><a href="#prompts"><span class="n num">5</span><span class="t">Prompts and labs</span><span class="s">Find the videos and full-length prompts that accompany each practice desk.</span></a></li>
+    <li><a href="#sources"><span class="n num">6</span><span class="t">Sources</span><span class="s">Read the free guides and papers behind the course.</span></a></li>
   </ol>
+  <details id="transcripts"><summary>Read a lesson without playing video</summary>
+    <ul class="sources">
+      <li><a href="videos/transcripts/section-01.html">What is in the sample kit?</a></li>
+      <li><a href="videos/transcripts/section-02.html">Choose the agent, automation or person</a></li>
+      <li><a href="videos/transcripts/section-03.html">Check an agent’s permissions</a></li>
+      <li><a href="videos/transcripts/section-04.html">Compare two model outputs</a></li>
+      <li><a href="videos/transcripts/section-05a.html">Set an AI-use policy</a></li>
+      <li><a href="videos/transcripts/section-05b.html">Check a funder lead</a></li>
+      <li><a href="videos/transcripts/section-05c.html">Review a proposal</a></li>
+      <li><a href="videos/transcripts/section-05d.html">Test a reusable instruction</a></li>
+      <li><a href="videos/transcripts/section-05e.html">Review a donor letter</a></li>
+      <li><a href="videos/transcripts/section-05f.html">Correct a board claim</a></li>
+      <li><a href="videos/transcripts/section-05g.html">Prepare a recurring task</a></li>
+      <li><a href="videos/transcripts/section-06.html">Check a source before using it</a></li>
+    </ul>
+  </details>
 </section>
 
 <section id="kit">
@@ -295,13 +329,17 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   </div>
   <div><button class="btn" id="revealModels" type="button">Reveal which version came from which setup</button></div>
   <p class="reveal" id="modelReveal" hidden></p>
+  <details class="realfiles"><summary>Compare Claude and ChatGPT on a staff decision</summary>
+    <p>Give each assistant the same <a href="practice/desks.html#board">two public award rows and board prompt</a> in a fresh chat. Keep their first replies. Check three things on paper: did each reply preserve award ID 0219101, identify the contract, and distinguish obligated dollars from the estimated total? Record the sentence you would give the board and the one you would send back.</p>
+    <p>If you have access to one assistant, compare its reply with the desk’s sample instead. Name who would review a future output in your own office. An attractive slide alone cannot establish that a claim is right.</p>
+  </details>
 </section>
 
 <section id="prompts">
   <div class="head">
-    <div class="titlerow"><span class="n num" aria-hidden="true">5</span><h2>Every prompt in the course</h2></div>
+    <div class="titlerow"><span class="n num" aria-hidden="true">5</span><h2>Practice with Claude or ChatGPT</h2></div>
     <p class="learn"><strong>What you will learn:</strong> how to adapt ready-made prompts to your own organization and files.</p>
-    <p class="muted">Swap in your own organization and files. Replace anything in [brackets].</p></div>
+    <p class="muted">Start with the fictional or public records at each practice desk. Open a new chat in your organization’s approved Claude or ChatGPT account and use the same task and source packet. Check a decisive field in the reply before adopting it. You can complete each desk on paper as well.</p></div>
   <div class="realfiles" role="note" aria-labelledby="realfilesTitle">
     <h3 id="realfilesTitle">Before you use real files</h3>
     <p>The Fernway kit is made up, so you can paste it anywhere. Real donor or client files need five checks first:</p>
@@ -313,6 +351,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
       <li>Delete the chat and any uploaded files when you are done, if your tool allows it.</li>
     </ol>
   </div>
+  <noscript><p>The <a href="#map">seven practice desks</a> work as written cases without JavaScript. <a href="kit/Fernway_Sample_Nonprofit_Kit.zip" download>Download the sample kit</a>. Read the <a href="videos/transcripts/section-05e.html">worked donor example</a> or <a href="videos/transcripts/section-05g.html">agent workflow transcript</a>.</p></noscript>
   <div id="labs"></div>
 </section>
 
@@ -355,7 +394,9 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
       const n = slot.dataset.video;
       if (!Array.isArray(list) || !list.includes(n)) return soon(slot);
       const name = (slot.dataset.title || slot.closest('section')?.querySelector('h2')?.textContent || 'Section') + ' video';
-      slot.innerHTML = `<video controls preload="metadata" poster="videos/section-${n}.jpg" aria-label="${name.replace(/"/g,'&quot;')}"><source src="videos/section-${n}.mp4" type="video/mp4"><track kind="captions" src="videos/section-${n}.vtt" srclang="en" label="English" default></video>`;
+      slot.innerHTML = `<video controls preload="none" poster="videos/section-${n}.jpg" aria-label="${name.replace(/"/g,'&quot;')}"><source src="videos/section-${n}.mp4" type="video/mp4"><track kind="captions" src="videos/section-${n}.vtt" srclang="en" label="English" default></video>`;
+      const transcript = el('a', {class:'video-transcript', href:'videos/transcripts/section-' + n + '.html', text:'Read the descriptive transcript'});
+      slot.after(transcript);
       slot.classList.add('ready');
     });
   });
@@ -370,6 +411,8 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     ["kit/fernway_gifts_export_2026-11-03.csv","Gift export","Labs 4 and 6. 1,987 gifts, including 10 recent ones still to acknowledge."],
     ["kit/nsf_science_of_science_awards.csv","NSF Science of Science awards","Lab 5. 674 real awards from SoS:DCI and SciSIP, from the NSF Award API."],
     ["kit/sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx","LinkedIn analytics export (synthetic)","Lab 5. Invented page analytics, Jan to Oct 2026, laid out like a real LinkedIn export. Posts feature real awards."],
+    ["kit/nsf-search-practice.csv","NSF search practice","Lab 1. Two captured first pages, 25 award rows each."],
+    ["kit/staff-pilot-brief.md","Editable staff pilot brief","Take one recurring job to a colleague with an example, a stop condition and a decision."],
     ["kit/README.md","Kit README","What each file is, column definitions and caveats."]
   ];
   /* Plain links: GitHub Pages serves the real files, so a click saves them directly. */
@@ -439,31 +482,36 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     {t:'Start · Your AI use policy', steps:['Attach AI_Use_Policy_Starter.docx to a chat with your assistant.','Paste the prompt and answer one question at a time.','Ask for the finished policy as a Word file.'], prompts:[
       ['Interview prompt','Interview me, one question at a time, to complete this AI use policy for my nonprofit. Ask about our mission, the data we handle, the tools staff already use, and where AI should never be used. Include when and how we tell donors and the people we serve that AI helped, our rules for AI-made images of real people, and how staff confirm any urgent payment request by phone. Then fill in every section in plain language, keep it under four pages, and list the decisions I still need to make with my board.'],
       ['Follow-up','What are the three weakest parts of this policy, and what would a skeptical board member ask about each?']]},
-    {t:'Lab 1 · Find funders with connected tools', steps:['Start without connected tools: paste in funder pages you find yourself.','If your assistant supports connected tools, check each one against “Before you connect a tool” above. Then you can add Candid (sign-in) or, with no Candid account, Kindora or Granted (no sign-in).','Optional: add NorthStar as a custom MCP server, URL https://www.northstartoolkit.com/api/mcp, no sign-in. Run the same check first.','Check two results yourself on the funder’s own website.'], prompts:[
-      ['Funder search','Using Candid, find 10 U.S. foundations that have funded community-led work on technology in K-12 education in the last three years. Read the attached proposal first. For each funder give location, typical grant size, one recent relevant grant, and why it fits. Put it in a table, cite where each fact came from, and mark anything you could not verify.'],
-      ['990 follow-up (NorthStar)','Using NorthStar, pull the most recent 990-PF for [foundation name] and list its ten largest grants, with recipient, amount, purpose and year.']]},
+    {t:'Lab 1 · Find funders with connected tools', steps:['Start with the 50-row NSF practice file and Kresge source cards at the funder desk. Compare awardee names, then distinguish past awards from current opportunities.','For a separate live search, supply the fictional proposal or a two-sentence nonconfidential summary, and the actual funders’ pages. If using a connection, use an approved read-only source. Check its publisher and scope under “Before you connect a tool”.','Check two results yourself on the funder’s own website.'], prompts:[
+      ['Optional live search','Using today’s date and the supplied official foundation pages or approved research tool, find up to 10 U.S. foundations that have funded community-led work on technology in K-12 education in the last three years. Use the supplied proposal or mission summary. Zero verified leads is an acceptable result. Do not treat federal awards as foundation grants or an old grant as an open call. For each verified funder give location, typical grant size, one recent relevant grant, and why it fits. Put it in a table, cite where each fact came from, and mark anything you could not verify.'],
+      ['990 follow-up','Using the foundation’s own filing or your approved source, read the most recent 990-PF for [foundation name] and list its ten largest grants, with recipient, amount, purpose and year.']]},
     {t:'Lab 2 · Make a draft funder-ready', steps:['Attach Fernway_HumanityAI_Draft_Proposal.docx (or your own draft and the call’s guidelines).','Run the four prompts in order.','Compare what your assistant found with what you found.'], prompts:[
       ['1 · Reviewer','Act as a reviewer for the Humanity AI “Communities Leading on AI” open call (https://humanityai.ai/open-call/). Score this draft 0 to 3 on each of the five published criteria and quote the sentences that drive each score.'],
       ['2 · Compliance','Count the words in each narrative answer with code, not by estimating, and compare each to its limit. Then check every activity against the call’s out-of-scope list.'],
       ['3 · Facts','List every factual claim and citation in this draft that would need a source. Search for each citation and mark any you cannot verify. Also check that the budget adds up and that dates and counts match across sections.'],
       ['4 · Editor','Cut Q21 to 200 words or fewer in the author’s voice, keeping the named community. Make the edits as tracked changes in the Word file so I can accept or reject each one. If you can’t edit Word files, list each change as before and after instead.']]},
-    {t:'Lab 3 · Build reusable grant-writing instructions', steps:['Run the prompt and answer your assistant’s questions.','Save the result where your assistant keeps reusable instructions (a skill, custom GPT, Gem or project instructions).','Compare with the grant-editor example in the kit. Only use instructions you trust, and read them first.'], prompts:[
+    {t:'Lab 3 · Build reusable grant-writing instructions', steps:['Run the prompt and answer your assistant’s questions.','Save the result where your assistant keeps reusable instructions (a skill, custom GPT, Gem or project instructions).','Compare with the grant-editor example in the kit. Read the instructions first. Try the actual proposal and a meeting agenda. A file missing a required question must produce “unable to assess”.'], prompts:[
       ['Make the instructions','Help me make a reusable set of instructions called grant-editor. Interview me about our voice, the phrases we avoid, and the checks I run on every proposal. Include a script that counts words per section against limits. Package it so I can reuse it, then test it on the Fernway draft.']]},
-    {t:'Lab 4 · Re-engage lapsed donors', steps:['Attach fernway_donors_export_2026-11-03.csv.','If you connect email, require approval for every send, or ask only for drafts.','Review every draft before it goes anywhere.','With your own donor file, follow “Before you use real files” above first.'], prompts:[
-      ['1 · Clean and find','Attached is our CRM export. Today is [today’s date]. Find LYBUNT donors (gave in 2025, nothing yet in 2026) and SYBUNT donors (gave in some year from 2021 to 2024, but not in 2025 or 2026). Leave out anyone marked deceased or Do not solicit, merge likely duplicates, and list every data problem you notice. State your definitions, then give me counts by segment and the top 25 by lifetime giving.'],
+    {t:'Lab 4 · Re-engage lapsed donors', steps:['Compare both fernway_donors_export_2026-11-03.csv and fernway_gifts_export_2026-11-03.csv. The compact source cards at the donor desk work without uploads.','If you connect email, require approval for every send, or ask only for drafts.','Review every draft before it goes anywhere.','With your own donor file, follow “Before you use real files” above first.'], prompts:[
+      ['1 · Clean and find','Work as of November 3, 2026 on both attached fictional exports. Join by constituent ID. Use the latest matching gift date and check ledger coverage as well as the CRM snapshot. Find LYBUNT donors (gave in 2025, nothing yet in 2026) and SYBUNT donors (gave in some year from 2021 to 2024, but not in 2025 or 2026). Exclude deceased and Do not solicit records. Hold probable duplicates, missing identifiers and incomplete histories for the records lead. Leave source rows unchanged. Separate confirmed matches from unresolved ones, and cite the gift ID and decisive fields in each handoff. State your definitions, then give me counts by segment and the top 25 by lifetime giving.'],
       ['2 · See it','Build an interactive web page for our development team: search by name, filter by segment and engagement level, and chart donors by last gift date and lifetime giving. Show each donor’s contact restrictions clearly. Keep the page private: do not publish it or create a shareable link, because it shows donor names.'],
-      ['3 · Reach out','For the ten LYBUNT donors with the highest lifetime giving and no email restrictions, write email drafts. Do not send anything. Each note thanks them for what their past gifts funded, shares one specific update, and invites them to stay involved. Under 150 words, warm, no guilt, and never use the words “lapsed” or “we miss you.” Then list the drafts for me to review.']]},
-    {t:'Lab 5 · Turn program data into impact', steps:['Attach nsf_science_of_science_awards.csv, the synthetic LinkedIn export and the kit README (or your own program data and social media export).','Ask for a plan first, then build.','Check three numbers and two quotes against the files yourself, then share your page.'], prompts:[
+      ['3 · Reach out','For the ten LYBUNT donors with the highest lifetime giving and no email restrictions, write email drafts. Do not send anything. Each note thanks them for what their past gifts funded, shares one specific update, and invites them to stay involved. Use only verified fund or activity facts and the permitted channel. Stay under 150 words, use a warm tone, and avoid guilt. List the ID, latest matching gift, channel check and next reviewer with each draft.']]},
+    {t:'Lab 5 · Turn program data into impact', steps:['Attach nsf_science_of_science_awards.csv, the synthetic LinkedIn export and the kit README (or your own program data and social media export).','Ask for a plan first, then build.','Check three numbers and two quotes against the files yourself. Correct the headline, add one omitted caveat, and hand a private draft to the board-packet reviewer.'], prompts:[
       ['Program view','Using nsf_science_of_science_awards.csv and the LinkedIn export sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx, build an interactive web page a board could read in two minutes. Cover funding by year and where the money went. Then read the Project Outcomes Reports and show what grantees found, grouped by theme with a short quote and a link for each, what they built (datasets, tools, websites) and who used the work outside universities. Add how the work reached people on LinkedIn: impressions, engagement rate, follower growth and which kinds of posts did best, linked to the awards they featured. Structure it like an impact report: a short opening note, how we measure, goal-by-goal sections that each lead with a headline and a number, partners, and what’s next. State the data caveats from the README. Propose a plan and wait for my OK before building.']]},
     {t:'Lab 6 · Schedule a recurring workflow', steps:['Type the prompt in a conversation and answer your assistant’s questions. If it can run scheduled tasks, schedule it there. Otherwise run the prompt by hand each time.','Start simple. Keep sensitive data and irreversible actions out.','Review the first runs, and pause tasks you don’t use.'], prompts:[
-      ['Weekly gift acknowledgments','Every Monday at 8 AM, read the newest gift export in my Fernway folder and find gifts not yet acknowledged. Draft a thank-you letter for each in our voice. For any single gift of $250 or more, say whether we provided any goods or services in return. For any payment over $75 that included goods or services, state a good-faith estimate of their value and the deductible amount. Describe non-cash gifts, such as stock, by what was given (for example, 20 shares) and never state a dollar value for them. If a gift came from a donor-advised fund, thank the donor warmly but include no tax receipt or deduction language. Save the drafts in a folder named Acknowledgments with today’s date. Do not send anything.'],
+      ['Weekly gift acknowledgments','For this rehearsal, read the supplied gift and CRM rows. In a real approved workflow the trigger would be Monday at 8 AM. Look up each gift ID in the existing draft queue and skip acknowledged or already pending gifts. Prepare an internal review draft or a named exception. For a cash payment with a benefit, keep amount paid and benefit value separate for finance. For property, describe the property and omit its dollar value from the acknowledgment. Request missing property details from stewardship. Check channel restrictions before proposing contact. Route donor-advised fund gifts to the reviewer without tax-receipt language. Return gift ID, decisive field, permitted channel, owner and stop condition. Never send, issue a receipt, write to the CRM or mark a gift acknowledged.'],
       ['Daily newsletter mentions','Every weekday at 7 AM, search my email for newsletters from the last 24 hours that mention [organization], [program names] or [partner names]. Create one draft email to me listing each mention with the newsletter name, date, a one-sentence quote and a link. If there are none, say so in one line. Do not send anything.'],
       ['Monthly board update','On the first weekday of each month, read the program trackers in my Fernway folder and last month’s board update. Draft a one-page board update as a Word file: three highlights with numbers, one risk, and next month’s priorities. Compare each number with last month and flag any change over 20%. Save it to a Board Updates folder. Do not send it.']]}
   ];
+  const deskLinks = [['policy','Set an AI-use rule'],['funders','Check a funder lead'],['grant','Review a grant proposal'],['editor','Test a reusable instruction'],['donors','Review a donor letter'],['board','Correct a board slide'],['workflow','Run the acknowledgment queue']];
   const labsBox = $('#labs');
   LABS.forEach((L,i)=>{
     // Each lab gets its own video slot: 05a for the first lab, 05b for the next, and so on.
     const box = el('div',{class:'lab'}, el('h3',{text:L.t}), el('div',{class:'vslot','data-video':'05'+'abcdefg'[i],'data-title':L.t}));
+    const [slug, deskName] = deskLinks[i];
+    box.id = 'lab-' + slug;
+    const deskURL = slug === 'donors' ? 'practice/donors.html' : 'practice/desks.html#' + slug;
+    box.querySelector('h3').after(el('a',{href:deskURL, text:deskName + ' · open the practice desk'}));
     const ol = el('ol',{class:'steps'}); L.steps.forEach(s=>ol.append(el('li',{text:s}))); box.append(ol);
     L.prompts.forEach(([name,text])=>{
       const pre = el('pre',{text:text});

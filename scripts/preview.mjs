@@ -1,0 +1,56 @@
+// Serve the course locally, including byte-range requests from native media players.
+import { createReadStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { extname, resolve, sep } from 'node:path';
+import { pipeline } from 'node:stream/promises';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const directories = new Set(['practice', 'kit', 'videos', 'trailer', 'demo', 'fonts', 'play']);
+const types = {
+  '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript',
+  '.json':'application/json', '.wasm':'application/wasm', '.vtt':'text/vtt',
+  '.mp4':'video/mp4', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml',
+  '.woff2':'font/woff2', '.csv':'text/csv', '.md':'text/plain; charset=utf-8',
+  '.txt':'text/plain; charset=utf-8', '.zip':'application/zip'
+};
+const port = Number(process.argv[2] || 8746);
+
+function byteRange(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header);
+  if (!match || (!match[1] && !match[2])) return null;
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+  return Number.isSafeInteger(start) && Number.isSafeInteger(end) && start <= end && start >= 0 ? {start,end} : null;
+}
+
+createServer(async (request, response) => {
+  try {
+    if (!['GET','HEAD'].includes(request.method)) { response.writeHead(405,{Allow:'GET, HEAD'}).end(); return; }
+    const url = new URL(request.url, 'http://localhost');
+    const parts = decodeURIComponent(url.pathname).split('/').filter(Boolean);
+    if (parts.some(part => part.startsWith('.') || part.includes('\\'))) { response.writeHead(404).end(); return; }
+    if (parts.length && !directories.has(parts[0]) && !['index.html','ljai-logo-white.svg'].includes(parts.join('/'))) {
+      response.writeHead(404).end(); return;
+    }
+    let path = resolve(root, ...parts);
+    if (path !== resolve(root) && !path.startsWith(resolve(root) + sep)) { response.writeHead(404).end(); return; }
+    if ((await stat(path)).isDirectory()) {
+      if (!url.pathname.endsWith('/')) { response.writeHead(308,{Location:url.pathname + '/' + url.search}).end(); return; }
+      path = resolve(path,'index.html');
+    }
+    const file = await stat(path);
+    if (!file.isFile()) { response.writeHead(404).end(); return; }
+    const headers = {'Content-Type':types[extname(path)] || 'application/octet-stream', 'Accept-Ranges':'bytes', 'Cache-Control':'no-cache'};
+    const range = request.headers.range && byteRange(request.headers.range, file.size);
+    if (request.headers.range && !range) { response.writeHead(416,{'Content-Range':'bytes */' + file.size}).end(); return; }
+    headers['Content-Length'] = range ? range.end - range.start + 1 : file.size;
+    if (range) headers['Content-Range'] = 'bytes ' + range.start + '-' + range.end + '/' + file.size;
+    response.writeHead(range ? 206 : 200, headers);
+    if (request.method === 'HEAD') { response.end(); return; }
+    await pipeline(createReadStream(path, range || {}), response);
+  } catch (error) {
+    if (!response.headersSent && !response.destroyed) response.writeHead(error instanceof URIError ? 400 : 404).end();
+  }
+}).listen(port, '127.0.0.1', () => console.log('Course preview at http://localhost:' + port));

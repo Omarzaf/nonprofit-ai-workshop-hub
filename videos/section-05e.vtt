@@ -1,113 +1,97 @@
 WEBVTT
 
 1
-00:00:01.900 --> 00:00:07.862
-Lab 4 starts with a familiar file: a CRM export of three hundred twenty-two fictional
+00:00:00.280 --> 00:00:03.435
+A draft letter says we miss
+a donor. Before signing it,
 
 2
-00:00:07.862 --> 00:00:11.510
-donors, with a few realistic problems hidden inside.
+00:00:03.435 --> 00:00:05.442
+I want to see their last gift.
 
 3
-00:00:13.510 --> 00:00:19.170
-Attach the donor export. If you connect email, require approval for every send, or
+00:00:05.622 --> 00:00:08.408
+This is Fernway’s
+fictional development desk,
 
 4
-00:00:19.170 --> 00:00:20.550
-ask only for drafts.
+00:00:08.408 --> 00:00:10.730
+on November third, twenty twenty-six.
 
 5
-00:00:22.550 --> 00:00:27.957
-Two fundraising terms come up. LYBUNT means a donor gave last year, but not yet this
+00:00:11.447 --> 00:00:16.609
+FW-10129 gave $50 in 2025.
 
 6
-00:00:27.957 --> 00:00:32.270
-year. SYBUNT means they gave some year before that, but not lately.
+00:00:16.789 --> 00:00:19.508
+The summary puts the
+last gift on September
 
 7
-00:00:34.270 --> 00:00:40.129
-First, clean and find. Ask the assistant to state its definitions, leave out anyone
+00:00:19.508 --> 00:00:21.887
+twenty-third and this
+year’s giving at zero.
 
 8
-00:00:40.129 --> 00:00:45.987
-deceased or marked do not solicit, merge duplicates, and list every data problem it
+00:00:22.067 --> 00:00:26.715
+That looks like a win-back candidate. Which
+other record could change the decision?
 
 9
-00:00:45.987 --> 00:00:46.340
-sees.
+00:00:28.280 --> 00:00:32.162
+I filter the separate gift ledger
+to the same constituent ID.
 
 10
-00:00:46.940 --> 00:00:51.580
-Read that problem list carefully. It's often the most useful part of the answer.
+00:00:32.342 --> 00:00:39.272
+G-51979 is a $300 check
+received November 2, 2026.
 
 11
-00:00:53.580 --> 00:00:58.605
-Then compare against the gift export. In the sample, four donors look lapsed but gave
+00:00:39.452 --> 00:00:42.321
+That single matching row
+changes the decision.
 
 12
-00:00:58.605 --> 00:01:02.920
-in the last week, one of them two thousand five hundred dollars in stock.
+00:00:43.197 --> 00:00:48.475
+I remove the win-back draft from this appeal.
+The ledger marks the gift unacknowledged.
 
 13
-00:01:03.520 --> 00:01:05.140
-Pip: Should I, um, delete that email?
+00:00:48.655 --> 00:00:51.535
+I give stewardship both
+IDs to reconcile the
 
 14
-00:01:07.140 --> 00:01:12.697
-Contact rules come next. Fourteen donors are marked do not solicit, so they get no
+00:00:51.535 --> 00:00:54.415
+records and check whether
+an acknowledgment is due.
 
 15
-00:01:12.697 --> 00:01:18.321
-ask at all. Eighteen are do not email. Ten are mail only, so a letter is fine where
+00:00:55.405 --> 00:00:59.571
+A decision about this appeal
+does not choose a channel.
 
 16
-00:01:18.321 --> 00:01:19.270
-they allow it.
+00:00:59.571 --> 00:01:03.737
+Stewardship checks the contact promises
+before preparing any separate communication.
 
 17
-00:01:19.870 --> 00:01:24.617
-These flags are promises your organization made. The assistant should never quietly
+00:01:03.917 --> 00:01:07.330
+The original exports stay
+intact. Nothing was sent.
 
 18
-00:01:24.617 --> 00:01:27.420
-ignore them, and you should check that it didn't.
+00:01:08.155 --> 00:01:11.824
+Now practice with FW-10249.
 
 19
-00:01:29.420 --> 00:01:34.510
-Second, see it. Ask for a small interactive page your team can search and filter,
+00:01:12.004 --> 00:01:14.523
+Find its transaction,
+choose the next action,
 
 20
-00:01:34.510 --> 00:01:37.840
-with each donor's contact restrictions shown clearly.
-
-21
-00:01:39.840 --> 00:01:44.885
-Third, reach out. Ten drafts, warm and short. Each one thanks the donor for what
-
-22
-00:01:44.885 --> 00:01:48.290
-their past gifts made possible, and nothing gets sent.
-
-23
-00:01:50.290 --> 00:01:55.550
-Why clean before you reach out? A lapsed list with duplicates, deceased donors, or a
-
-24
-00:01:55.550 --> 00:01:59.620
-gift from last week turns a kind letter into an embarrassing one.
-
-25
-00:02:00.220 --> 00:02:05.664
-Do not contact flags are promises your organization made. And drafts only means a
-
-26
-00:02:05.664 --> 00:02:10.100
-person reads every letter, so one wrong row never reaches a donor.
-
-27
-00:02:12.100 --> 00:02:17.283
-Ask for definitions and a problem list. Compare one file against another before you
-
-28
-00:02:17.283 --> 00:02:20.530
-act. And review every draft before it goes anywhere.
+00:01:14.523 --> 00:01:17.763
+and name one detail the
+files cannot tell you.

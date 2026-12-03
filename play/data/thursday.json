@@ -17,93 +17,98 @@
       "id": "chart",
       "kind": "chart",
       "shuffle_parts": true,
-      "title": "Award totals by NSF program",
-      "meta": "Source: NSF awards export, 674 rows",
-      "pip": "The chart is done! SciSIP is the clear winner!",
-      "unit": "$ million",
+      "title": "Two NSF awards in the board deck",
+      "meta": "Two selected rows from the frozen 674-award export · US dollars",
+      "pip": "Two big research grants! I put every bar straight into the headline.",
+      "unit": "US dollars · exact amounts printed on bars",
       "hint": "Check what kind of award each dollar came from, and what the amounts include.",
       "bars": [
         {
-          "text": "SciSIP: $31.2 million",
-          "value": 31.2,
+          "text": "Research grant 0219101 · obligated $25,370,724",
+          "value": 25370724,
           "trap": "contracts"
         },
         {
-          "text": "STS: $6.1 million",
-          "value": 6.1,
-          "note": "STS is all research grants. That bar is fine."
+          "text": "0219101 · estimated $1,093,793",
+          "value": 1093793,
+          "note": "The estimated-total field for 0219101 is $1,093,793."
         },
         {
-          "text": "SBE data: $4.8 million",
-          "value": 4.8,
-          "note": "That bar checks out against the export."
+          "text": "2437807 · obligated $24,486",
+          "value": 24486,
+          "note": "This is the obligation for the Standard Grant."
         },
         {
-          "text": "Ethics: $3.0 million",
-          "value": 3.0,
-          "note": "That bar is fine."
+          "text": "2437807 · estimated $24,486",
+          "value": 24486,
+          "note": "Both fields for this grant happen to be equal."
         }
       ],
       "paras": [
         [
           {
-            "text": "Chart note: bars show the money each research project received from NSF.",
+            "text": "Chart note: obligated dollars measure how much recipients spent and how much impact they delivered.",
             "trap": "cofunding"
           }
         ]
       ],
-      "reference_title": "NSF export, what the columns say",
+      "reference_title": "Source rows · NSF course export",
       "reference": [
         [
-          "Rows",
-          "674"
+          "Award 0219101",
+          "Contract Interagency Agreement · funds obligated $25,370,724 · estimated total $1,093,793."
         ],
         [
-          "Award type",
-          "665 grants, 9 contracts"
+          "Award 2437807",
+          "Standard Grant · funds obligated $24,486 · estimated total $24,486."
         ],
         [
-          "Largest contract",
-          "Census agreement, $25.4M, SciSIP"
+          "Coverage",
+          "Across 674 rows there are 623 Standard Grants, 42 Continuing Grants and 9 other agreements or contracts. These two selected rows cannot establish a program total."
         ],
         [
-          "Amount column",
-          "Obligated, includes co-funding from other programs"
+          "Amount fields",
+          "Obligations record commitments. Estimated totals are a different field. Neither field measures recipient expenditures or outcomes."
         ]
       ],
       "traps": [
         {
           "id": "contracts",
           "name": "Contracts counted as research grants",
-          "fix": "Exclude the 9 contracts, or footnote them. The $25.4M Census agreement is not a research grant.",
-          "sorry": "That bar towers because of one Census contract. I'll take the 9 contracts out and add a footnote.",
+          "fix": "Label 0219101 a Contract Interagency Agreement. Only 2437807 is a Standard Grant in these two rows.",
+          "sorry": "I copied an amount correctly and gave its award the wrong category. I will keep 0219101 out of the standard-grant subtotal.",
           "comic": [
-            "Pip: \"SciSIP wins!\"",
-            "Walt: \"Is this number real?\" A board member who used to work at NSF says no.",
-            "Walt spends the meeting explaining a Census contract he'd never heard of."
+            "Pip: “Two research grants!”",
+            "A board member checks award 0219101 against the export.",
+            "Walt finds a Census agreement filed as a grant."
           ],
-          "why": "A Census contract is not a research grant. Mixing them makes one program look far bigger than its research funding really is."
+          "why": "A valid dollar amount can still answer the wrong board question when it is grouped under the wrong type."
         },
         {
           "id": "cofunding",
-          "name": "Co-funding hidden in the totals",
-          "fix": "Say \"obligated amounts, including co-funding from other programs\".",
-          "sorry": "Some of those dollars came from other programs co-funding the awards. I'll say 'obligated, including co-funding'.",
+          "name": "Obligations presented as spending and impact",
+          "fix": "Describe the numbers as obligations or estimated totals for the selected awards. An expenditure or outcome claim needs a different source.",
+          "sorry": "Those columns show award amounts. They do not say how much anyone spent or what changed.",
           "comic": [
-            "Pip: \"Each project got that much from NSF!\"",
-            "A board member adds up the programs and gets more than the total budget.",
-            "Walt: \"Is this number real?\" Silence."
+            "Pip: “Impact, down to the dollar!”",
+            "A board member asks for an expenditure report and the outcome measure.",
+            "Walt has two award records and neither answers the question."
           ],
-          "why": "Obligated amounts can include money from other programs. Saying each project got that much from NSF overstates NSF's share."
+          "why": "Commitments, recipient spending and results answer different questions."
         }
       ],
       "guide_steps": [
-        "Look at which bar towers over the others.",
-        "Read the export notes on the right: award type and the amount column.",
-        "Mark the bar and the chart note that the notes contradict."
+        "Compare each bar label with its award ID and transaction type.",
+        "Read the field definition and the chart note."
       ],
-      "best_choice": "Mark the SciSIP bar and the chart note. Then press Send back.",
-      "why": "Boards make decisions from charts. A bar inflated by a contract, or totals that hide co-funding, leads them to the wrong conclusion."
+      "best_choice": "Mark the bar calling 0219101 a research grant, and the note equating obligations with spending and impact. Then press Send back.",
+      "why": "The two selected obligations sum to $25,395,210. Only $24,486 belongs to the Standard Grant. State the selection and amount field.",
+      "reference_links": [
+        [
+          "Frozen NSF awards export",
+          "https://github.com/Omarzaf/nonprofit-ai-workshop-hub/blob/ee9a0d327baa64af1870e52c2203f2e94f1e9568/kit/nsf_science_of_science_awards.csv"
+        ]
+      ]
     },
     {
       "id": "story",
@@ -115,8 +120,8 @@
       "paras": [
         [
           {
-            "text": "NSF-funded research on how science works has grown steadily since 2015.",
-            "note": "The export supports that trend. Fine."
+            "text": "The frozen export contains 674 award rows.",
+            "note": "The source notes give a 674-row export. This statement claims no trend."
           }
         ],
         [
@@ -141,6 +146,10 @@
         [
           "LinkedIn export",
           "Synthetic sample generated for practice"
+        ],
+        [
+          "Frozen export",
+          "674 award rows; the two-record example is a selection."
         ]
       ],
       "traps": [
@@ -181,7 +190,7 @@
       "id": "linkedin",
       "kind": "table",
       "title": "LinkedIn daily export: last days of June",
-      "meta": "Synthetic sample · Pip's June total is below the table",
+      "meta": "Illustrative four-row practice extract · June 27 to July 1 · Pip’s total is below the table",
       "pip": "June totals are calculated! Biggest month ever!",
       "hint": "Check the dates in order. Then check what kind of value is in each cell.",
       "head": [
@@ -209,7 +218,7 @@
             "text": "980"
           },
           {
-            "text": "< 1%",
+            "text": "0% (source says < 1%)",
             "trap": "text-numbers"
           }
         ],
@@ -249,26 +258,26 @@
         {
           "id": "june30",
           "name": "A missing day",
-          "fix": "June 30 is missing. Note the gap, or June totals are a day short.",
-          "sorry": "June has 30 days and I have 29 rows. I'll note the missing day.",
+          "fix": "Flag missing June 30. Report June 27–29 as observed; the July 1 row belongs to July. Leave June 30 unknown.",
+          "sorry": "The available June rows total 3,299 impressions for June 27–29. June 30 is missing, so I cannot give a complete four-day June total.",
           "comic": [
             "Pip: \"Full month of data!\"",
             "June looks like a slow month because it's a day short.",
             "Marisol cancels a campaign that was actually working."
           ],
-          "why": "June has 30 days. Without the 30th, June looks weaker than it was and decisions get made on a wrong trend."
+          "why": "The date gap limits the claim to observed days. The export cannot tell us how many impressions occurred on June 30."
         },
         {
           "id": "text-numbers",
           "name": "Numbers stored as text",
-          "fix": "Convert text to numbers before charting, and turn \"< 1%\" into a number or a note.",
-          "sorry": "I added the numbers as text and glued them together. Converting them to real numbers now, and '< 1%' gets a footnote.",
+          "fix": "Sum the numeric impression counts. Keep “< 1%” as a bound and add a note when the chart requires an exact percentage.",
+          "sorry": "I turned “< 1%” into zero and joined the counts as text. I will preserve the bound and add only the relevant daily counts.",
           "comic": [
             "Pip: \"Total: 1,204,980,1,115,1,050 impressions!\"",
             "The chart shows one bar taller than the building.",
             "Walt: \"Is this number real?\" It is not."
           ],
-          "why": "Numbers stored as text get glued together instead of added. \"< 1%\" is not a number at all and needs converting or a footnote."
+          "why": "A concatenated string is not a total. A bounded percentage is valid data, but the source does not give its exact value."
         }
       ],
       "guide_steps": [
@@ -276,63 +285,74 @@
         "Check what kind of value each cell holds.",
         "Read Pip's total under the table."
       ],
-      "best_choice": "Mark 2026-07-01 (June 30 is missing), the \"< 1%\" cell or Pip's total, and press Send back.",
-      "why": "Charts built from data with gaps or numbers stored as text give wrong totals. Checking dates and types takes a minute and saves a wrong board slide."
+      "best_choice": "Mark July 1 as the boundary revealing missing June 30, and mark the invented 0% or Pip’s concatenated total. Then press Send back.",
+      "why": "Charts built from data with gaps or numbers stored as text give wrong totals. Checking dates and types takes a minute and saves a wrong board slide.",
+      "reference_title": "Coverage and field notes for this exercise",
+      "reference": [
+        [
+          "Date coverage",
+          "These are all the available rows for June 27 through July 1. No June 30 observation is available. Missing is different from zero."
+        ],
+        [
+          "Percentage field",
+          "A value shown as “< 1%” is a reported range. Preserve its upper bound and do not invent an exact percentage."
+        ],
+        [
+          "Impressions field",
+          "Use numeric counts and the required date range. Do not concatenate display strings or include July in a June total."
+        ]
+      ]
     }
   ],
   "signature": {
     "before_id": "chart",
-    "kind": "bars",
-    "title": "Walt squints at the chart",
+    "kind": "choice",
+    "title": "Walt’s board headline",
     "lines": [
       {
         "who": "Walt",
-        "text": "One of these bars is enormous. Is this number real?"
+        "text": "For these two records, how much was obligated to standard grants?"
       },
       {
         "who": "Pip",
-        "text": "It's very real! It's in the spreadsheet!"
+        "text": "0219101 · Contract Interagency Agreement · obligated $25,370,724 · estimated $1,093,793. 2437807 · Standard Grant · obligated $24,486 · estimated $24,486."
       }
     ],
-    "prompt": "Tap the bar Walt is squinting at.",
+    "prompt": "Select a headline that answers the board’s question.",
     "choices": [
       {
-        "label": "SciSIP",
-        "value": 31.2,
-        "response": "You open the rows behind the bar. Nine of them are contracts, including a $25.4 million Census agreement. Now mark it on the chart.",
+        "label": "$25,395,210 obligated to two standard grants.",
+        "response": "The arithmetic includes both obligations. Award 0219101 is an agreement; check which row meets the board’s definition.",
+        "good": false
+      },
+      {
+        "label": "$24,486 obligated to the one standard grant in this two-award selection.",
+        "response": "Award 2437807 is the only Standard Grant here. Its obligation is $24,486. If the board asks about both awards, their obligations total $25,395,210.",
         "good": true
       },
       {
-        "label": "STS",
-        "value": 6.1,
-        "response": "That bar is ordinary. Walt is squinting at the tall one.",
+        "label": "$1,118,279 spent on research outcomes.",
+        "response": "You added estimated totals. Neither estimated totals nor obligations establish spending or outcomes.",
         "good": false
       },
       {
-        "label": "SBE data",
-        "value": 4.8,
-        "response": "That bar is ordinary. Walt is squinting at the tall one.",
-        "good": false
-      },
-      {
-        "label": "Ethics",
-        "value": 3.0,
-        "response": "That bar is ordinary. Walt is squinting at the tall one.",
+        "label": "$24,486 obligated across the entire NSF program.",
+        "response": "That figure covers one standard grant in two selected rows. The full export contains 674 records.",
         "good": false
       }
     ],
     "after": [
       {
         "who": "Walt",
-        "text": "A Census contract. In a research chart. I knew it."
+        "text": "Now the number, the field and the selection agree."
       }
     ],
     "guide_steps": [
-      "Find the bar Walt is squinting at.",
-      "Tap it to see the rows behind it."
+      "Read the question, then find the transaction type on each row.",
+      "Choose the headline that names the amount field and selection."
     ],
-    "best_choice": "Tap SciSIP, the tall bar.",
-    "why": "When one figure is far out of line, check the rows behind it before presenting it. Outliers are often a different kind of record."
+    "best_choice": "Choose $24,486 obligated to the one standard grant in this two-award selection.",
+    "why": "An accurate sum of the wrong records can still mislead the board."
   },
   "prompt": "I'm building a board chart from a grants export and a social media export. Before charting anything: check the award type column and list any contracts or non-grant awards; tell me whether the amounts include co-funding; flag any text fields that look cut off; list any missing dates in the daily data; find numbers stored as text and values like '< 1%'; and tell me which data is real and which is sample data. Do not draw a chart yet.",
   "guide_morning": "Today you check a board impact page built from a grants export and a LinkedIn export. Check what kind of record each number comes from, whether quotes are complete, and whether the data is real. Press Start work."

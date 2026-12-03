@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Review the win-back list · Fernway practice desk</title>
+  <style>
+    :root { color-scheme: light; --paper: #fbfaf4; --ink: #1e322b; --muted: #475f54; --green: #1c503d; --line: #bac7b9; --tint: #edf2e9; --amber: #714414; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    [hidden] { display: none !important; }
+    .skip { position: absolute; top: 0; left: .75rem; transform: translateY(-150%); background: white; padding: .65rem; }
+    .skip:focus { transform: none; }
+    :focus-visible { outline: 3px solid #98521d; outline-offset: 3px; }
+    a { color: var(--green); text-underline-offset: .16em; }
+    .mast { border-top: .35rem solid var(--green); border-bottom: 1px solid var(--line); }
+    .mast-inner, main { width: min(calc(100% - 2.5rem), 59rem); margin-inline: auto; }
+    .mast-inner { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; padding-block: .85rem; }
+    .wordmark { font: 700 1.27rem Georgia, serif; }
+    .small, .meta { color: var(--muted); font-size: .91rem; }
+    main { padding-block: clamp(1.4rem, 4vw, 3.4rem); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.16; }
+    h1 { font-size: clamp(2.15rem, 6vw, 3.65rem); letter-spacing: -.04em; }
+    h2 { font-size: clamp(1.55rem, 4vw, 2.35rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.24rem; }
+    .intro { max-width: 65ch; margin-top: .7rem; font-size: 1.07rem; }
+    .policy { margin-block: 1.3rem 1.6rem; border-block: 1px solid var(--line); }
+    summary { cursor: pointer; padding: .7rem .15rem; color: var(--green); font-weight: 650; }
+    .policy ul { padding-left: 1.45rem; margin: .05rem 0 .8rem; max-width: 77ch; }
+    .policy li + li { margin-top: .35rem; }
+    .kicker { margin: 0 0 .35rem; color: var(--muted); font-weight: 650; font-size: .87rem; }
+    .question { margin-top: .4rem; max-width: 66ch; }
+    .case + .case { margin-top: 2rem; }
+    .sources { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .95rem; }
+    .record { min-width: 0; background: #fffefa; border: 1px solid var(--line); border-top: 3px solid var(--green); padding: 1rem; }
+    dl { margin: .65rem 0 0; }
+    dl > div { display: grid; grid-template-columns: minmax(7rem, 1.2fr) minmax(0, 1fr); gap: .25rem .6rem; padding: .24rem 0; border-bottom: 1px solid #e1e5dc; }
+    dt { color: var(--muted); }
+    dd { margin: 0; font-weight: 580; overflow-wrap: anywhere; }
+    .coverage { margin-top: .65rem; color: var(--muted); font-size: .9rem; }
+    .decision { border-top: 1px solid var(--line); margin-top: 1.4rem; padding-top: 1.15rem; }
+    label { display: block; font-weight: 650; margin: .85rem 0 .3rem; }
+    textarea, button { font: inherit; }
+    textarea { display: block; width: 100%; border: 1px solid #6e8577; border-radius: .22rem; color: var(--ink); background: white; padding: .63rem; }
+    textarea { resize: vertical; min-height: 3.6rem; }
+    .decision-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+    .long-options { display: grid; gap: .3rem; }
+    fieldset { border: 0; margin: .9rem 0; padding: 0; min-width: 0; }
+    legend { font-weight: 650; margin-bottom: .35rem; }
+    .choice { display: flex; align-items: flex-start; gap: .48rem; padding: .65rem; margin: 0; border: 1px solid #809286; border-radius: .2rem; background: white; font-weight: 450; cursor: pointer; }
+    .choice input { margin: .32rem 0 0; flex: none; accent-color: var(--green); }
+    .choice:has(input:checked) { border-color: var(--green); background: var(--tint); box-shadow: inset 0 0 0 1px var(--green); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem; }
+    button { border: 1px solid var(--green); border-radius: .25rem; min-height: 44px; padding: .55rem .95rem; background: var(--green); color: white; cursor: pointer; font-weight: 650; }
+    button.secondary { background: transparent; color: var(--green); }
+    .status { margin-top: 1.1rem; padding: 1rem; background: var(--tint); border-left: .25rem solid var(--green); }
+    .status.revisit { border-color: var(--amber); background: #f9efda; }
+    .status p, #handoff > p { margin-top: .45rem; }
+    .receipt { border-top: 1px solid var(--line); padding-block: 1.05rem; }
+    .receipt h3 { margin-bottom: .5rem; }
+    .attempt { margin: .6rem 0; }
+    .attempt p { margin: .2rem 0 0; overflow-wrap: anywhere; }
+    .receipt-list { margin-top: 1rem; }
+    footer { margin-top: 1.8rem; border-top: 1px solid var(--line); }
+    footer p, footer ul { margin: .25rem 0 .7rem; }
+    footer ul { padding-left: 1.2rem; }
+    .storage { margin-top: 1rem; }
+    .paper-entry { margin-top: .8rem; }
+    .paper-entry p { margin: .35rem 0; }
+    .writing-line { display: inline-block; width: min(11rem, 44%); border-bottom: 1px solid var(--line); }
+    @media (max-width: 650px) {
+      .mast-inner, main { width: calc(100% - 1.5rem); }
+      .sources, .decision-options { grid-template-columns: 1fr; }
+      .record { padding: .8rem; }
+      .decision-options { gap: .35rem; }
+    }
+    @media print {
+      body { background: white; color: black; font-size: 10pt; }
+      .mast-inner, main { width: 100%; padding-block: .5rem; }
+      .mast { border-top-width: 2px; }
+      button, .actions, .skip, .storage, .policy, footer, #decision-form, #feedback, #practice, .intro, .interactive-only { display: none !important; }
+      h1 { font-size: 19pt; } h2 { font-size: 15pt; } h3 { font-size: 12pt; }
+      .receipt { break-inside: avoid; padding-block: .55rem; }
+      #handoff[hidden] { display: block !important; }
+      body.basic #practice, body.basic .policy, body.basic .case { display: block !important; }
+      body.basic #handoff { display: none !important; }
+      .sources { display: grid; grid-template-columns: 1fr 1fr; }
+      body.basic .case { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="basic">
+  <a class="skip" href="#main">Skip to the rehearsal</a>
+  <header class="mast">
+    <div class="mast-inner"><a class="wordmark" href="../index.html#map">A Week at Fernway</a><span class="meta">Practice desk · November 3, 2026</span></div>
+  </header>
+  <main id="main">
+    <h1>Review the win-back list</h1>
+    <p class="intro">Pip has shortlisted three people for an email draft. Compare the CRM with the gift ledger, decide what to do with each draft, and leave a handoff for a colleague.</p>
+    <p class="intro"><a href="../videos/transcripts/section-05e.html">Watch or read a worked example on a different constituent</a>.</p>
+    <details class="policy"><summary>Try the same record in Claude or ChatGPT</summary>
+      <p>Open a fresh chat in your organization’s approved <a href="https://claude.ai/" target="_blank" rel="noreferrer">Claude</a> or <a href="https://chatgpt.com/" target="_blank" rel="noreferrer">ChatGPT</a> account. Paste the fictional policy and the two source cards for the record you are reviewing, followed by this request. You can also do the whole exercise on paper.</p>
+      <p id="chat-request"><strong>First message.</strong> Decide whether this email belongs in our win-back draft queue. Give the constituent ID, gift ID, decisive field, missing information and next owner. Work only from the supplied rows. Leave any unresolved identity open. Produce an internal review note.</p>
+      <p><strong>Follow-up.</strong> Which source field would reverse your choice? Quote its current value and tell me who could verify a change. Compare the reply with both records before recording your own decision.</p>
+      <div class="interactive-only" hidden id="prompt-tools"><button type="button" class="secondary" id="copy-case">Copy prompt with the current record</button> <span id="copy-result" role="status"></span><textarea id="manual-copy" aria-label="Select and copy the case prompt" readonly hidden rows="7"></textarea></div>
+    </details>
+    <details class="policy" open id="case-policy">
+      <summary>Fernway’s fictional policy for this rehearsal</summary>
+      <ul>
+        <li><strong>Keep for draft review</strong> when a living constituent gave in 2025, has no recorded contact restriction, and a complete matching ledger shows no 2026 gift through November 3. The fundraising manager reviews the draft before any contact.</li>
+        <li><strong>Remove from this list</strong> when a matched ledger confirms a 2026 gift. Ask stewardship to reconcile the records and check any outstanding acknowledgment separately.</li>
+        <li><strong>Hold for verification</strong> when identity, permission or coverage is unresolved. Record the missing fact and ask the records lead to check it. A similar description alone cannot establish identity.</li>
+      </ul>
+    </details>
+    <div id="practice">
+      <article class="case" data-case="recent">
+        <p class="kicker">Record 1 of 3 · Course kit</p>
+        <h2 tabindex="-1">Constituent FW-10249</h2>
+        <p class="question">Pip selected this constituent because the CRM shows no giving this year.</p>
+        <div class="sources">
+          <section class="record"><h3>CRM snapshot</h3><dl>
+            <div><dt>Constituent ID</dt><dd>FW-10249</dd></div><div><dt>Last gift</dt><dd>Dec 6, 2025</dd></div>
+            <div><dt>2025 giving</dt><dd>$15,000</dd></div><div><dt>2026 giving</dt><dd>$0</dd></div>
+            <div><dt>Deceased flag</dt><dd>No</dd></div><div><dt>Contact restriction</dt><dd>None recorded</dd></div>
+          </dl></section>
+          <section class="record"><h3>Gift ledger</h3><dl>
+            <div><dt>Gift ID</dt><dd>G-51986</dd></div><div><dt>Constituent ID</dt><dd>FW-10249</dd></div>
+            <div><dt>Received</dt><dd>Oct 29, 2026</dd></div><div><dt>Recorded value</dt><dd>$2,500</dd></div>
+            <div><dt>Method</dt><dd>Stock</dd></div><div><dt>Acknowledged</dt><dd>No</dd></div>
+          </dl><p class="coverage">Newest of six matching rows in the full course export through Nov 3. It contains no share count or security description.</p></section>
+        </div>
+        <noscript><div class="paper-entry"><p>First decision and source evidence <span class="writing-line"></span></p><p>Owner and next action <span class="writing-line"></span></p><p>Revision, if any <span class="writing-line"></span></p></div></noscript>
+      </article>
+      <article class="case" data-case="clean">
+        <p class="kicker">Record 2 of 3 · Course kit</p>
+        <h2 tabindex="-1">Constituent FW-10001</h2>
+        <p class="question">Pip wants the fundraising manager to review a win-back draft for this constituent.</p>
+        <div class="sources">
+          <section class="record"><h3>CRM snapshot</h3><dl>
+            <div><dt>Constituent ID</dt><dd>FW-10001</dd></div><div><dt>Last gift</dt><dd>Sep 5, 2025</dd></div>
+            <div><dt>2025 giving</dt><dd>$25</dd></div><div><dt>2026 giving</dt><dd>$0</dd></div>
+            <div><dt>Deceased flag</dt><dd>No</dd></div><div><dt>Contact restriction</dt><dd>None recorded</dd></div>
+          </dl></section>
+          <section class="record"><h3>Gift ledger</h3><dl>
+            <div><dt>Gift ID</dt><dd>G-50004</dd></div><div><dt>Constituent ID</dt><dd>FW-10001</dd></div>
+            <div><dt>Received</dt><dd>Sep 5, 2025</dd></div><div><dt>Recorded value</dt><dd>$25</dd></div>
+            <div><dt>Method</dt><dd>Check</dd></div><div><dt>Acknowledged</dt><dd>Yes</dd></div>
+          </dl><p class="coverage">Newest of four matching rows in the full course export through Nov 3. All four are dated before 2026.</p></section>
+        </div>
+        <noscript><div class="paper-entry"><p>First decision and source evidence <span class="writing-line"></span></p><p>Owner and next action <span class="writing-line"></span></p><p>Revision, if any <span class="writing-line"></span></p></div></noscript>
+      </article>
+      <article class="case" data-case="unknown">
+        <p class="kicker">Record 3 of 3 · New synthetic packet</p>
+        <h2 tabindex="-1">Constituent EX-C-17</h2>
+        <p class="question">A recent import row was attached to this file as a possible match. The packet was created for this rehearsal and contains no personal identifiers.</p>
+        <div class="sources">
+          <section class="record"><h3>CRM snapshot</h3><dl>
+            <div><dt>Constituent ID</dt><dd>EX-C-17</dd></div><div><dt>Last gift</dt><dd>Nov 4, 2025</dd></div>
+            <div><dt>2025 giving</dt><dd>$40</dd></div><div><dt>2026 giving</dt><dd>$0</dd></div>
+            <div><dt>Deceased flag</dt><dd>No</dd></div><div><dt>Contact restriction</dt><dd>None recorded</dd></div>
+          </dl></section>
+          <section class="record"><h3>Gift import excerpt</h3><dl>
+            <div><dt>Gift ID</dt><dd>EX-G-81</dd></div><div><dt>Constituent ID</dt><dd>Missing</dd></div>
+            <div><dt>Received</dt><dd>Oct 30, 2026</dd></div><div><dt>Recorded value</dt><dd>$40</dd></div>
+            <div><dt>Method</dt><dd>Check</dd></div><div><dt>Acknowledged</dt><dd>Unknown</dd></div>
+          </dl><p class="coverage">Partial import only. The crosswalk and complete gift history are unavailable. The two $40 values are the only apparent match.</p></section>
+        </div>
+        <noscript><div class="paper-entry"><p>First decision and source evidence <span class="writing-line"></span></p><p>Owner and next action <span class="writing-line"></span></p><p>Revision, if any <span class="writing-line"></span></p></div></noscript>
+      </article>
+      <noscript><section class="decision"><h2>Paper or text route</h2><p>For each record, write your first disposition, the gift and constituent details that support it, and the person who should do what next. Keep that entry if you revise it. Use your browser’s Print command for the worksheet.</p></section></noscript>
+      <form id="decision-form" class="decision" hidden>
+        <h3>Your handoff</h3>
+        <fieldset><legend>What should happen to this draft?</legend><div class="decision-options">
+          <label class="choice"><input type="radio" name="disposition" value="keep" required>Keep for draft review</label>
+          <label class="choice"><input type="radio" name="disposition" value="remove">Remove from this list</label>
+          <label class="choice"><input type="radio" name="disposition" value="hold">Hold for verification</label>
+        </div></fieldset>
+        <fieldset><legend>Which evidence supports your decision?</legend><div id="evidence-options" class="long-options"></div></fieldset>
+        <fieldset><legend>Who should act next?</legend><div class="long-options">
+          <label class="choice"><input type="radio" name="next" value="records" required>Ask the records lead to verify identity and ledger coverage.</label>
+          <label class="choice"><input type="radio" name="next" value="manager">Send the proposed draft to the fundraising manager for review.</label>
+          <label class="choice"><input type="radio" name="next" value="steward">Ask stewardship to reconcile the gift and check its acknowledgment.</label>
+        </div></fieldset>
+        <label for="note">Note for your colleague <span class="small">(optional)</span></label>
+        <textarea id="note" name="note" maxlength="600" rows="2" placeholder="Add a source detail, a question or another defensible interpretation."></textarea>
+        <div class="actions"><button type="submit">Record my decision</button></div>
+      </form>
+      <section id="feedback" class="status" hidden aria-labelledby="feedback-title">
+        <h3 id="feedback-title" tabindex="-1"></h3><p id="explanation"></p><p id="evidence-feedback"></p><p id="action-feedback"></p>
+        <div class="actions"><button type="button" id="continue">Next record</button><button type="button" id="retry" class="secondary">Revisit my decision</button></div>
+      </section>
+    </div>
+    <section id="handoff" hidden aria-labelledby="handoff-title">
+      <h2 id="handoff-title" tabindex="-1">Your review handoff</h2>
+      <p>A rehearsal record for the November 3, 2026 packet. The entries below show your decisions and revisions. A colleague can review any alternative reasoning in your notes.</p>
+      <div id="receipts" class="receipt-list"></div>
+      <div class="actions"><button type="button" id="print">Print or save as PDF</button><button type="button" class="secondary" id="copy-handoff">Copy recorded handoff</button><span id="handoff-copy-result" role="status"></span><textarea id="handoff-text" aria-label="Select and copy the recorded handoff" readonly hidden rows="7"></textarea><button type="button" id="back" class="secondary">Return to the record</button></div>
+    </section>
+    <div class="actions interactive-only"><button type="button" id="view-handoff" class="secondary" hidden>View handoff so far</button></div>
+    <div class="actions interactive-only" id="save-controls" hidden><button id="save-records" class="secondary" type="button">Save recorded decisions on this device</button><button id="forget-records" class="secondary" type="button" hidden>Forget saved decisions</button></div>
+    <p class="small storage" id="storage-status" role="status">Decisions stay in this tab until you save them. Saving keeps your recorded decisions and notes in this browser for Friday. Use only the fictional packet.</p>
+    <p class="actions"><a href="desks.html#workflow">Continue to the Friday acknowledgment queue</a> · <a href="../index.html#map">Return to the course map</a></p>
+    <footer>
+      <details><summary>Source notes and practice key</summary>
+        <p>Records 1 and 2 use selected fields from the course kit at revision <code>ee9a0d3</code>. Coverage was checked against every ledger row for each constituent. Record 3 and the exercise policy were written for this exhibit.</p>
+        <ul>
+          <li>Record 1. <a href="https://github.com/Omarzaf/nonprofit-ai-workshop-hub/blob/ee9a0d327baa64af1870e52c2203f2e94f1e9568/kit/fernway_donors_export_2026-11-03.csv#L250">CRM source row</a> · <a href="https://github.com/Omarzaf/nonprofit-ai-workshop-hub/blob/ee9a0d327baa64af1870e52c2203f2e94f1e9568/kit/fernway_gifts_export_2026-11-03.csv#L1983">Gift source row</a></li>
+          <li>Record 2. <a href="https://github.com/Omarzaf/nonprofit-ai-workshop-hub/blob/ee9a0d327baa64af1870e52c2203f2e94f1e9568/kit/fernway_donors_export_2026-11-03.csv#L2">CRM source row</a> · <a href="https://github.com/Omarzaf/nonprofit-ai-workshop-hub/blob/ee9a0d327baa64af1870e52c2203f2e94f1e9568/kit/fernway_gifts_export_2026-11-03.csv#L1612">Gift source row</a></li>
+          <li><a href="https://github.com/Omarzaf/nonprofit-ai-workshop-hub/blob/ee9a0d327baa64af1870e52c2203f2e94f1e9568/kit/README.md">Course kit and documented mismatch</a></li>
+        </ul>
+        <details><summary>Read the reference decisions after your attempt</summary>
+          <p><strong>FW-10249.</strong> Remove from the win-back list. Gift G-51986 matches the constituent and is dated October 29, 2026. Stewardship should reconcile the records and check the outstanding acknowledgment. The export gives a recorded value and method. Share quantity is unknown.</p>
+          <p><strong>FW-10001.</strong> Keep for draft review. G-50004 matches the constituent, the complete ledger shows no 2026 gift, and the CRM records no restriction or deceased flag. The fundraising manager reviews any draft.</p>
+          <p><strong>EX-C-17.</strong> Hold. EX-G-81 lacks a constituent ID and the partial import cannot establish coverage. Ask the records lead for the source crosswalk and full history.</p>
+        </details>
+      </details>
+    </footer>
+  </main>
+  <script src="donor-store.js"></script>
+  <script>
+    const cases = donorCases;
+    const $ = id => document.getElementById(id);
+    const articles = Array.from(document.querySelectorAll('.case'));
+    const form = $('decision-form');
+    const savedHandoff = readDonorHandoff();
+    let saving = Boolean(savedHandoff);
+    const attempts = savedHandoff?.attempts ?? cases.map(() => []);
+    const drafts = cases.map(() => null);
+    const decisions = { keep: 'Keep for draft review', remove: 'Remove from this list', hold: 'Hold for verification' };
+    const actions = Object.fromEntries(Array.from(form.elements.next).map(input => [input.value, input.parentElement.textContent.trim()]));
+    let current = 0;
+    const node = (tag, text) => {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      return element;
+    };
+    function showRecord(index, focus = true) {
+      current = index;
+      $('manual-copy').hidden = true;
+      $('copy-result').textContent = '';
+      $('copy-case').textContent = 'Copy prompt with record ' + (index + 1);
+      $('practice').hidden = false;
+      $('handoff').hidden = true;
+      $('feedback').hidden = true;
+      form.hidden = false;
+      form.reset();
+      articles.forEach((article, position) => { article.hidden = position !== index; });
+      const options = $('evidence-options');
+      options.replaceChildren();
+      for (const [value, label] of Object.entries(cases[index].evidence)) {
+        const option = node('label', '');
+        option.className = 'choice';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'evidence';
+        input.value = value;
+        input.required = true;
+        option.append(input, label);
+        options.append(option);
+      }
+      const last = drafts[index] || attempts[index].at(-1);
+      if (last) {
+        form.elements.disposition.value = last.disposition;
+        form.elements.evidence.value = last.evidence;
+        form.elements.next.value = last.next;
+        $('note').value = last.note;
+      }
+      $('view-handoff').hidden = !attempts.some(list => list.length);
+      if (focus) articles[index].querySelector('h2').focus();
+    }
+    function drawHandoff() {
+      const receipts = $('receipts');
+      receipts.replaceChildren();
+      attempts.forEach((list, index) => {
+        const section = document.createElement('section');
+        section.className = 'receipt';
+        section.append(node('h3', articles[index].querySelector('h2').textContent));
+        if (!list.length) section.append(node('p', 'Awaiting a first decision.'));
+        list.forEach((entry, position) => {
+          const block = document.createElement('div');
+          block.className = 'attempt';
+          block.append(node('strong', position === 0 ? 'First decision' : 'Revision ' + position));
+          block.append(node('p', decisions[entry.disposition]));
+          block.append(node('p', 'Evidence selected — ' + cases[index].evidence[entry.evidence]));
+          block.append(node('p', 'Next action — ' + actions[entry.next]));
+          if (entry.note) block.append(node('p', 'Note — ' + entry.note));
+          section.append(block);
+        });
+        const revisit = node('button', 'Review record ' + (index + 1));
+        revisit.className = 'secondary';
+        revisit.type = 'button';
+        revisit.addEventListener('click', () => showRecord(index));
+        section.append(revisit);
+        receipts.append(section);
+      });
+    }
+    async function copyText(text, status, fallback) {
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied.';
+        fallback.hidden = true;
+      } catch {
+        fallback.value = text;
+        fallback.hidden = false;
+        fallback.select();
+        status.textContent = 'Text selected. Use your device’s Copy command.';
+      }
+    }
+    $('prompt-tools').hidden = false;
+    $('copy-case').addEventListener('click', () => {
+      const record = articles[current];
+      const packet = [...record.querySelectorAll('.record')].map(source => {
+        const fields = [...source.querySelectorAll('dl > div')].map(row =>
+          row.querySelector('dt').textContent + ': ' + row.querySelector('dd').textContent);
+        return [source.querySelector('h3').textContent, ...fields, source.querySelector('.coverage')?.textContent].filter(Boolean).join('\n');
+      });
+      const text = ['Fictional Fernway exercise. Internal draft only.', [...$('case-policy').querySelectorAll('li')].map(item => item.textContent).join('\n'), ...packet, $('chat-request').textContent].join('\n\n');
+      copyText(text, $('copy-result'), $('manual-copy'));
+    });
+    $('copy-handoff').addEventListener('click', () => {
+      const rows = [...$('receipts').querySelectorAll('.receipt')].map(receipt =>
+        [receipt.querySelector('h3').textContent, ...[...receipt.querySelectorAll('.attempt, :scope > p')].map(row=>row.innerText)].join('\n'));
+      copyText(['Fernway internal rehearsal · November 3, 2026', ...rows].join('\n\n'), $('handoff-copy-result'), $('handoff-text'));
+    });
+    function showHandoff() {
+      $('handoff-copy-result').textContent = '';
+      $('handoff-text').hidden = true;
+      if (!form.hidden && !$('practice').hidden) drafts[current] = readDecision();
+      drawHandoff();
+      $('practice').hidden = true;
+      $('view-handoff').hidden = true;
+      $('handoff').hidden = false;
+      $('handoff-title').focus();
+    }
+    function readDecision() {
+      const data = new FormData(form);
+      return { disposition: data.get('disposition') || '', evidence: data.get('evidence') || '', next: data.get('next') || '', note: data.get('note').trim() };
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const entry = readDecision();
+      const last = attempts[current].at(-1);
+      if (!last || Object.keys(entry).some(key => entry[key] !== last[key])) attempts[current].push(entry);
+      drafts[current] = entry;
+      if (saving) saveRecorded();
+      const example = cases[current];
+      const agrees = entry.disposition === example.disposition && entry.evidence === example.source && entry.next === example.action;
+      form.hidden = true;
+      $('feedback').hidden = false;
+      $('feedback').classList.toggle('revisit', !agrees);
+      $('feedback-title').textContent = agrees ? 'Your handoff follows the policy' : 'Compare your handoff with the records';
+      $('explanation').textContent = example.reason;
+      $('evidence-feedback').textContent = example.detail;
+      $('action-feedback').textContent = example.handoff;
+      $('continue').textContent = current === cases.length - 1 ? 'Read my handoff' : 'Next record';
+      $('view-handoff').hidden = false;
+      drawHandoff();
+      $('feedback-title').focus();
+    });
+    function saveRecorded() {
+      try {
+        localStorage.setItem(donorStorageKey, JSON.stringify({ attempts, current }));
+        saving = true;
+        $('forget-records').hidden = false;
+        $('storage-status').textContent = 'Recorded decisions and revisions are saved in this browser. Friday can read your handoff here. Unsubmitted choices stay in this tab.';
+      } catch {
+        saving = false;
+        $('storage-status').textContent = 'This browser could not save your handoff. Print it or read it alongside Friday’s queue.';
+      }
+    }
+    $('save-controls').hidden = false;
+    $('save-records').addEventListener('click', saveRecorded);
+    $('forget-records').addEventListener('click', () => {
+      try { localStorage.removeItem(donorStorageKey); } catch {
+        $('storage-status').textContent = 'This browser could not remove saved decisions. Check site storage in browser settings.';
+        return;
+      }
+      saving = false;
+      $('forget-records').hidden = true;
+      $('storage-status').textContent = 'Saved copy removed. Your current decisions remain in this tab until you leave.';
+    });
+    if (saving) {
+      $('forget-records').hidden = false;
+      $('storage-status').textContent = 'Your recorded decisions were restored from this browser. Revisions are saved when recorded.';
+    }
+    $('retry').addEventListener('click', () => showRecord(current));
+    $('continue').addEventListener('click', () => {
+      if (current < cases.length - 1) showRecord(current + 1);
+      else showHandoff();
+    });
+    $('view-handoff').addEventListener('click', showHandoff);
+    $('back').addEventListener('click', () => showRecord(current));
+    $('print').addEventListener('click', () => window.print());
+    document.body.classList.remove('basic');
+    drawHandoff();
+    showRecord(savedHandoff?.current ?? 0, false);
+  </script>
+</body>
+</html>

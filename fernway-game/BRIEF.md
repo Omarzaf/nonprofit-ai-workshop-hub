@@ -1,5 +1,7 @@
 # A Week at Fernway: full game build brief (Leptos)
 
+This is the original design brief. The current practice rules, revised donor handoff and board exercise are documented in [the game README](README.md) and the [facilitator walkthrough](WALKTHROUGH.md).
+
 ## Structure
 - Title screen -> Monday..Friday -> Friday finale + Marisol's review -> Employee of the Week card.
 - Each day: morning email from Marisol (task + stakes), 3 to 4 work items, review card, "Do it for real" prompt panel, day badge.

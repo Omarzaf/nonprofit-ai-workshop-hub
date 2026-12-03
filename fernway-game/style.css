@@ -337,6 +337,13 @@ h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 }
 .bar-fill { display: block; background: var(--color-accent); border: var(--rule-ink) solid var(--color-ink); border-bottom: none; border-radius: var(--radius-card) var(--radius-card) 0 0; min-height: 4px; transition: background-color var(--dur-micro) var(--ease-out); }
 .bar-text { display: block; text-align: center; padding-bottom: var(--space-xs); overflow-wrap: anywhere; }
+.kind-chart .bar-fill { height: var(--amount); }
+@media (max-width: 560px) {
+  .kind-chart .chart { display: grid; height: auto; border: 0; }
+  .kind-chart .bar-btn { display: grid; width: 100%; height: auto; min-height: 44px; justify-content: stretch; align-content: center; }
+  .kind-chart .bar-text { text-align: left; grid-row: 1; }
+  .kind-chart .bar-fill { width: var(--amount); min-width: 1px; height: 6px; border: 0; border-radius: 2px; }
+}
 .bar-btn:hover .bar-fill { background: var(--color-accent-hover); }
 .bar-btn.marked { text-decoration: none; background: var(--tint-pen); }
 .bar-btn.marked .bar-fill, .bar-btn[aria-pressed="true"] .bar-fill { background: var(--color-pen); }

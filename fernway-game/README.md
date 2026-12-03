@@ -2,7 +2,7 @@
 
 A browser game about checking AI work. You are the new program coordinator at Fernway, a small nonprofit. Pip, the AI intern, drafts the week's work. You mark mistakes with a red pen, then approve the draft or send it back.
 
-Five days, 18 work items, 38 problems to catch, 5 signature scenes, a finale and an Employee of the Week card. It runs entirely in the browser: no server, no login, and progress saves in the browser's localStorage.
+Five days, 18 work items, 38 problems to catch, 5 signature scenes, a finale and a copyable or downloadable practice record. It runs entirely in the browser and saves progress locally on this device.
 
 Built with [Leptos](https://leptos.dev) 0.8 (client-side rendering) and [Trunk](https://trunkrs.dev).
 
@@ -82,11 +82,10 @@ FERNWAY_WRITE_WALKTHROUGH=1 cargo test walkthrough
 
 ## Scoring
 
-- 10 points for a problem caught before approving.
-- 5 points if Frond had given a hint on that item.
-- 0 points and a comic for approving with a problem still in the draft. Rewind returns to the draft.
-- A day's badge needs no problems approved that day.
-- Frond grows a leaf per catch and droops a little per miss. Catching two thirds of everything earns the gold pot.
+- Catching a problem earns 10 points, or 5 after Frond’s hint. Returning the draft requests the correction. Approving an uncorrected draft forfeits all its points, even if the learner marked the errors. Rewind lets them repair the decision.
+- A distinct unsupported mark costs 2 points. Returning a clean draft costs 5 once. A skipped draft earns no catch points and costs 5. A skipped scene or unsupported first scene choice costs 5. Each day’s total stops at zero.
+- A daily badge requires every problem caught, a supported first scene choice submitted, and zero unsupported marks, unsafe approvals, clean holds or skipped drafts. The gold pot requires two thirds of the possible points and no unsafe approval, unsupported first scene choice or skipped work. The card describes fictional practice.
+- Wednesday’s submitted handoff changes the Friday steward’s available actions. Earlier saves keep their place and previous marks. The review identifies earlier-edition progress and labels missing scene evidence.
 
 ## Accessibility
 

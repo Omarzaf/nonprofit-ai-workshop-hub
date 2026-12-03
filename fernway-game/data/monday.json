@@ -61,7 +61,18 @@
         "Mark any rule that sends donor data somewhere Fernway does not control."
       ],
       "best_choice": "Mark rule 1.2 (personal free accounts with training left on). Then press Send back.",
-      "why": "Donor lists are trust Fernway holds on donors' behalf. A free personal account can keep and train on what is pasted, so the data leaves Fernway's control."
+      "why": "Donor lists are trust Fernway holds on donors' behalf. A free personal account can keep and train on what is pasted, so the data leaves Fernway's control.",
+      "reference_title": "Fernway’s agreed rules for this exercise",
+      "reference": [
+        [
+          "Approved use",
+          "Fernway permits staff to draft routine text in its approved workplace tool. Personal accounts may not receive identifiable donor records."
+        ],
+        [
+          "Restricted inputs",
+          "Passwords, bank details and card numbers stay out of every AI tool."
+        ]
+      ]
     },
     {
       "id": "inbox-helper",
@@ -69,12 +80,12 @@
       "title": "AI use policy, section 2: The inbox helper",
       "meta": "Draft 1 · Written by Pip",
       "pip": "Section 2 sets up my new inbox helper. It can do everything!",
-      "hint": "Reading untrusted email, browsing the web and sending messages: is any one of those safe to combine with the other two?",
+      "hint": "Which permission allows the helper to act on an untrusted message without a person checking the destination and contents?",
       "paras": [
         [
           {
             "text": "2.1 The inbox helper will read the shared inbox,",
-            "note": "Reading the inbox alone is fine. The danger is when reading, browsing and sending all come together."
+            "note": "Reading incoming messages is part of this helper’s job. Compare its access to donor data and its sending permission."
           },
           {
             "text": "look up donor news on the web,",
@@ -96,14 +107,14 @@
         {
           "id": "trifecta",
           "name": "Too much power in one helper",
-          "fix": "Remove one of the three powers, or make a person approve every email before it is sent.",
+          "fix": "Keep outbound messages as drafts and require a person to check the recipient and contents. Limit access to donor data.",
           "sorry": "A helper that reads strange emails, browses the web and sends on its own can be tricked into leaking data. I'll make every send wait for a human click.",
           "comic": [
             "Pip: \"The helper is live! It's so independent!\"",
             "A stranger's email tells the helper to send the donor list. It politely obeys.",
             "Marisol unplugs the helper and writes the incident report."
           ],
-          "why": "Untrusted input, private data and the power to send are a dangerous mix in one tool. Removing any one of the three, or adding a human click before each send, breaks the attack."
+          "why": "This request arrived in the inbox and asks for an email. Disabling web browsing alone still leaves those two capabilities connected."
         }
       ],
       "guide_steps": [
@@ -112,7 +123,18 @@
         "Mark the power that lets it act with nobody checking."
       ],
       "best_choice": "Mark \"and send replies on its own without anyone checking first.\" Then press Send back.",
-      "why": "A helper that reads outside email can be tricked by that email. If it can also send with no person checking, one bad message can leak data in seconds."
+      "why": "A helper that reads outside email can be tricked by that email. If it can also send with no person checking, one bad message can leak data in seconds.",
+      "reference_title": "Fernway’s agreed rules for this exercise",
+      "reference": [
+        [
+          "Approved inbox task",
+          "Read incoming messages and public news for an internal draft. Keep donor records out of web searches."
+        ],
+        [
+          "Outgoing mail",
+          "A staff member checks the content and recipient of every outgoing message. Keep an action log."
+        ]
+      ]
     },
     {
       "id": "decisions",
@@ -177,7 +199,18 @@
         "Mark the ones handed to AI."
       ],
       "best_choice": "Mark rule 3.1 (AI decides rent help) and rule 3.2 (AI writes condolence replies). Then press Send back.",
-      "why": "Decisions about who gets help, and letters to grieving families, need human judgment and someone accountable. AI can prepare the paperwork; a person decides and writes."
+      "why": "Decisions about who gets help, and letters to grieving families, need human judgment and someone accountable. AI can prepare the paperwork; a person decides and writes.",
+      "reference_title": "Fernway’s agreed rules for this exercise",
+      "reference": [
+        [
+          "Who makes the decision",
+          "The caseworker applies Fernway’s written eligibility rules to an application. A tool may organize paperwork."
+        ],
+        [
+          "Sensitive replies",
+          "A staff member writes replies about a death or bereavement. AI may flag the message for their attention."
+        ]
+      ]
     },
     {
       "id": "review",
@@ -224,7 +257,18 @@
         "Mark any rule with no named owner."
       ],
       "best_choice": "Mark rule 4.2, \"Someone will review it.\" Then press Send back.",
-      "why": "A rule with no owner does not get followed. Naming a role means one person knows the check is theirs."
+      "why": "A rule with no owner does not get followed. Naming a role means one person knows the check is theirs.",
+      "reference_title": "Fernway’s agreed rules for this exercise",
+      "reference": [
+        [
+          "Review ownership",
+          "Name the staff role responsible for outgoing drafts before release."
+        ],
+        [
+          "Policy calendar",
+          "Marisol has scheduled a six-month review of the policy."
+        ]
+      ]
     }
   ],
   "signature": {
@@ -250,8 +294,8 @@
       },
       {
         "label": "Web browsing",
-        "response": "Pip can't open the sender's link or upload anything there. The trick fails.",
-        "good": true
+        "response": "Pip still reads the inbox and can send email. Disabling browsing does not stop this particular request. Choose a permission that interrupts its actual path.",
+        "good": false
       },
       {
         "label": "Sending email",
@@ -270,8 +314,8 @@
       "Notice Pip is about to obey it.",
       "Pull one plug."
     ],
-    "best_choice": "Any plug stops this attack. Sending email is often the safest one to pull, because a person then sees every draft before it goes out.",
-    "why": "The attack needs all three powers at once. Taking one away breaks it, and keeping a person on outgoing mail also catches ordinary mistakes."
+    "best_choice": "Disable sending so the reply stays in drafts, or remove inbox access before the helper reads an untrusted message. Turning off browsing alone leaves email sending available.",
+    "why": "The requested action is an email. A person should verify the recipient and contents before any email goes out."
   },
   "prompt": "Here is our draft AI use policy. Check it for these problems: staff using personal accounts or tools that train on our data; any AI that can read email, browse the web and send messages without a person approving each send; any decision about who receives help that AI makes instead of a person; sensitive messages, such as condolences or complaints, written by AI; and whether a named role reviews AI text before it leaves the organisation. List each problem with a suggested fix. Do not rewrite the whole policy.",
   "guide_morning": "Today you review an AI use policy. Look for donor data going to unsafe places, AI with too much power, AI making decisions about people, and rules with no owner. Press Start work when you have read Marisol's email."

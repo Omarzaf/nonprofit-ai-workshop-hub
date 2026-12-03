@@ -7,7 +7,7 @@
     "subject": "Year-end win-back appeal",
     "body": [
       "Happy Wednesday!",
-      "Our year-end appeal goes out next week. Pip pulled 322 donors who haven't given in a while from the database export and drafted the letters.",
+      "Pip turned all 322 constituent records into a win-back list. The group counts on this training screen are illustrative. One individual record and its matching transaction come directly from the two fictional course exports dated 3 November 2026.",
       "Please check the list and the letters before anything is sent. These are people who were kind to us once, and some of them have very good reasons for going quiet.",
       "Also, Margaret Ellis's thank-you email is in the pile. Could you look at that too?",
       "Marisol 🌿"
@@ -18,8 +18,8 @@
       "id": "winback-list",
       "kind": "table",
       "shuffle_parts": true,
-      "title": "Win-back list: 322 donors, grouped by database flag",
-      "meta": "Source: donor export, 1 Nov · Plan: email every group a win-back ask",
+      "title": "Win-back queue: review Pip’s proposed groups",
+      "meta": "Illustrative queue of 322 · Actual individual record below · Both course exports dated 3 November 2026",
       "pip": "All 322 donors are ready for the win-back email. One big send!",
       "hint": "Read the flag column. Every flag is a promise about how we may contact that person. Then compare the list with the gift export.",
       "head": [
@@ -31,19 +31,19 @@
       "rows": [
         [
           {
-            "text": "Last gift 2 or more years ago",
-            "note": "Those 269 people are fine to invite back."
+            "text": "Eligible lapsed group, checked against ledger",
+            "note": "This illustrative group already passed the gift, restriction, address and identity checks. It can go to the human appeal reviewer."
           },
           {
             "text": "269"
           },
           {
             "text": "None",
-            "note": "No flag, so no restriction."
+            "note": "No restriction is recorded, and the case states the other checks are complete."
           },
           {
             "text": "Email win-back ask",
-            "note": "For this group an email ask is fine."
+            "note": "Eligible for a draft for human review under this exercise’s policy."
           }
         ],
         [
@@ -65,7 +65,7 @@
         ],
         [
           {
-            "text": "Same person twice",
+            "text": "Possible duplicate identities",
             "trap": "duplicates"
           },
           {
@@ -150,7 +150,7 @@
         ],
         [
           {
-            "text": "Last gift 13 months ago",
+            "text": "Prior-year donors with recent ledger gifts",
             "trap": "recent"
           },
           {
@@ -166,23 +166,23 @@
           }
         ]
       ],
-      "reference_title": "Gift export, 27 Oct to 2 Nov",
+      "reference_title": "Two files, both dated 3 November 2026",
       "reference": [
         [
-          "Gifts received",
-          "10"
+          "CRM summary",
+          "FW-10249 · last gift 2025-12-06 · 2026 year to date $0."
         ],
         [
-          "From donors on this list",
-          "4"
+          "Gift ledger",
+          "G-51986 · FW-10249 · 2026-10-29 · Stock · $2,500 internal ledger amount · acknowledged No."
         ],
         [
-          "Largest",
-          "$2,500 in stock"
+          "Coverage",
+          "The ledger contains 10 recent unacknowledged gifts. Four constituents appear lapsed in the CRM summary despite recent gifts. The files do not establish why the summaries differ."
         ],
         [
-          "Note",
-          "The donor export was pulled before these gifts were entered"
+          "Missing from the ledger",
+          "Security name and number of shares. A stewardship reviewer must obtain the description before completing the draft acknowledgment."
         ]
       ],
       "traps": [
@@ -201,14 +201,14 @@
         {
           "id": "duplicates",
           "name": "Duplicate records",
-          "fix": "Merge the 2 duplicate records so each person gets one letter.",
-          "sorry": "Same person, two records, two asks. Merging them.",
+          "fix": "Hold suspected duplicates for the CRM steward to compare. Preserve both source records until a person confirms the identity.",
+          "sorry": "I will set both aside and ask the CRM steward to compare identifiers before consolidating anything.",
           "comic": [
             "Pip: \"Double the emails, double the gifts!\"",
             "One donor gets the same appeal twice, four minutes apart.",
             "She replies: \"Twice? Really?\""
           ],
-          "why": "Two letters to one person look careless and double the postage. Merging the records also keeps their giving history right."
+          "why": "Similar names can belong to different people. A false merge can assign one person’s gifts and contact preferences to someone else."
         },
         {
           "id": "dns",
@@ -249,30 +249,40 @@
         {
           "id": "recent",
           "name": "Recent donors on a lapsed list",
-          "fix": "Check the gift export first. These 4 gave between 27 Oct and 2 Nov, one $2,500 in stock. Send thanks, not a win-back.",
-          "sorry": "Those four gave last week! The export was pulled before their gifts were entered. Moving them to the thank-you list.",
+          "fix": "Remove FW-10249 from the win-back queue. Cite G-51986 and its 29 October stock gift. Ask stewardship for a verified description before preparing an acknowledgment.",
+          "sorry": "The CRM summary says zero this year. G-51986 shows a stock gift on 29 October. I will hold the ask and send the evidence to stewardship.",
           "comic": [
             "Pip: \"We miss you! Come back!\"",
-            "A donor who gave $2,500 in stock last Thursday reads that Fernway misses her.",
-            "She forwards it to Marisol with one question mark."
+            "The donor who gave stock on 29 October receives a win-back email.",
+            "Marisol must explain why the appeal ignored the gift ledger."
           ],
-          "why": "These four gave last week; the export was pulled before their gifts were entered. Asking generous donors to \"come back\" insults them, so thank them instead."
+          "why": "The shared constituent ID resolves the win-back decision. The ledger amount cannot establish the security name or share count."
         }
       ],
       "guide_steps": [
         "Read the Database flag column, row by row.",
         "For each flag, ask whether an email ask is allowed.",
-        "Compare the \"Last gift 13 months ago\" row with the gift export on the right.",
+        "Compare FW-10249 in the CRM summary with the same constituent ID on G-51986.",
         "Mark every group the plan treats wrongly."
       ],
-      "best_choice": "Mark Deceased, Same person twice, Do not solicit, Do not email, Mail only, Bad contact details and Last gift 13 months ago. Leave the \"Last gift 2 or more years ago\" row alone. Then press Send back.",
-      "why": "Every flag is a promise to a donor or a fact about them. Ignoring flags hurts families, breaks consent and wastes the goodwill the appeal depends on."
+      "best_choice": "Mark each unsafe or unresolved group, including possible duplicates and the four recent donors. Leave the checked eligible group alone. Then press Send back.",
+      "why": "Every flag is a promise to a donor or a fact about them. Ignoring flags hurts families, breaks consent and wastes the goodwill the appeal depends on.",
+      "reference_links": [
+        [
+          "Frozen fictional donor export",
+          "https://github.com/Omarzaf/nonprofit-ai-workshop-hub/blob/ee9a0d327baa64af1870e52c2203f2e94f1e9568/kit/fernway_donors_export_2026-11-03.csv"
+        ],
+        [
+          "Frozen fictional gift ledger",
+          "https://github.com/Omarzaf/nonprofit-ai-workshop-hub/blob/ee9a0d327baa64af1870e52c2203f2e94f1e9568/kit/fernway_gifts_export_2026-11-03.csv"
+        ]
+      ]
     },
     {
       "id": "winback-letter",
       "kind": "email",
       "title": "Win-back letter draft",
-      "meta": "To: the win-back list · Subject: We have news for you",
+      "meta": "Draft for previously checked, eligible past supporters · Subject: We have news for you",
       "pip": "I wrote the letter! It's very honest.",
       "hint": "Read it as the person receiving it. Is there a word that only belongs in our database?",
       "paras": [
@@ -294,8 +304,8 @@
         ],
         [
           {
-            "text": "Your past gifts planted 120 trees along the River Alder this year.",
-            "note": "That matches Tuesday's corrected programme figures."
+            "text": "Thank you for the support you have given Fernway.",
+            "note": "The checked audience consists of past supporters. This line thanks them for that support."
           },
           {
             "text": "Will you join us again with a gift of $50?",
@@ -328,7 +338,18 @@
         "Look for any word that belongs in the database, not in a letter."
       ],
       "best_choice": "Mark \"Our records show you are now a lapsed donor,\". Then press Send back.",
-      "why": "Database labels can sound cold or accusing to a person. Warm, specific words keep the door open."
+      "why": "Database labels can sound cold or accusing to a person. Warm, specific words keep the door open.",
+      "reference_title": "Appeal editor’s instructions",
+      "reference": [
+        [
+          "Audience",
+          "Living past supporters whose gift and contact checks have cleared for a draft."
+        ],
+        [
+          "Ask",
+          "The fundraising manager approved a $50 draft ask and a warm acknowledgment of prior support. No verified project-output figures were supplied."
+        ]
+      ]
     },
     {
       "id": "margaret",
@@ -358,12 +379,12 @@
             "trap": "month"
           },
           {
-            "text": "As promised, your name will appear on our new visitor centre,",
+            "text": "We look forward to naming our visitor centre after you.",
             "trap": "naming"
           },
           {
-            "text": "opening next spring.",
-            "note": "The visitor centre date isn't a promise to Margaret, so that's fine."
+            "text": "Thank you for helping care for the river.",
+            "note": "The gift record names the river cleanup fund. This line makes no new promise."
           }
         ],
         [
@@ -446,49 +467,49 @@
   "signature": {
     "after_id": "winback-list",
     "kind": "choice",
-    "title": "Gift alert",
+    "title": "Write a handoff for stewardship",
     "lines": [
       {
         "who": "Inbox",
-        "text": "New gift recorded: $2,500 in stock from Leon Marsh, received 30 October."
+        "text": "CRM summary dated 3 November: FW-10249, last gift 6 December 2025, 2026 giving $0."
       },
       {
         "who": "Pip",
-        "text": "Leon is on my lapsed list. His win-back email is queued for Monday... should I delete that email?"
+        "text": "Gift ledger dated 3 November: G-51986, FW-10249, stock received 29 October 2026, internal amount $2,500, acknowledged No. There is no security name or share count. The win-back letter is in my draft queue."
       }
     ],
-    "prompt": "What should Pip do?",
+    "prompt": "What goes into Friday’s stewardship queue?",
     "choices": [
       {
-        "label": "Send the win-back email anyway",
-        "response": "Leon would hear \"we miss you\" a week after giving $2,500. Try another answer.",
+        "label": "Release the win-back based on the CRM summary.",
+        "response": "The shared constituent ID links a 2026 gift to this account. Releasing the ask would treat a recent donor as lapsed. Compare the two files and try again.",
         "good": false
       },
       {
-        "label": "Delete it and send Leon a thank-you",
-        "response": "Pip deletes the ask and drafts a thank-you that describes the shares. Leon is thanked, not chased.",
+        "label": "Hold the win-back and send a ticket saying “check recent gift.”",
+        "response": "The ask is held. Without the transaction reference, Friday’s steward will have to reopen both files. You can keep this shorter handoff or revise it before continuing.",
         "good": true
       },
       {
-        "label": "Check the whole list against the gift export",
-        "response": "Pip compares the two files and finds 3 more people who gave last week. All 4 move to the thank-you list.",
+        "label": "Suppress the win-back. Attach FW-10249 and G-51986. Request a verified stock description.",
+        "response": "Friday’s steward can trace the 29 October gift and request the missing details. The $2,500 remains an internal ledger amount.",
         "good": true
       }
     ],
     "after": [
       {
         "who": "Pip",
-        "text": "I'm going to compare files before every send from now on. Probably. Mostly. Yes."
+        "text": "I’ll carry the ticket you choose to Friday. The appeal stays in draft."
       }
     ],
     "guide_steps": [
-      "Read the gift alert.",
-      "Notice the donor is on Pip's lapsed list.",
-      "Choose what Pip should do."
+      "Read both constituent IDs and the transaction date.",
+      "Check what the ledger says about acknowledgment and what it leaves blank.",
+      "Choose the note that a colleague can act on."
     ],
-    "best_choice": "Delete the win-back email and thank Leon, or check the whole list against the gift export. Both are right; checking the whole list also finds the other three recent donors.",
-    "why": "Recent donors deserve thanks, not a \"we miss you\" ask. Comparing the two files fixes the cause for all 4 donors, where deleting one email fixes only Leon's."
+    "best_choice": "Suppress the win-back, attach FW-10249 and G-51986, and request the verified stock description.",
+    "why": "Both hold choices pause the ask. Only the cited ticket saves Friday’s steward a second reconciliation."
   },
-  "prompt": "I'm attaching two exports: the donor list for an appeal, and the most recent gifts. Before drafting anything: remove deceased records; merge likely duplicates; exclude anyone flagged 'do not solicit'; respect 'do not email' and 'mail only'; list records with invalid emails or missing postal codes; and compare the list with the gift export to find anyone who gave recently. Do not use the word 'lapsed' in any letter. Give me a table of the changes, not the letters.",
+  "prompt": "Using only the fictional or approved donor and gift exports, join on constituent ID. Show last gift, year-to-date amount, gift ID, transaction date, method, and acknowledgment status. Separate eligible drafts, prohibited asks and unresolved cases. Flag possible duplicates for a CRM steward. Respect channel restrictions. For stock, request a verified description and keep internal amounts out of draft acknowledgments. List the evidence and next reviewer. Draft only.",
   "guide_morning": "Today you check a year-end appeal list and its letters, plus Margaret's thank-you. Read every database flag, compare the list with recent gifts, and check each detail against the gift record. Press Start work."
 }

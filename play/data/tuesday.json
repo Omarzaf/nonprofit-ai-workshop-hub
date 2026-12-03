@@ -7,7 +7,7 @@
     "subject": "The Riverside Learning Fund proposal",
     "body": [
       "Morning!",
-      "Our $350,000 proposal to the Riverside Learning Fund is due Thursday. Dr. Ana Reyes-Whitfield owns it, and she asked Pip to tidy it up. Pip says it is \"ready to submit\".",
+      "Our $350,000 proposal to the Riverside Learning Fund is due Thursday. Dr. Ana Reyes-Whitfield owns it, and she asked Pip to tidy it up. Pip says it is \"ready to submit\". Riverside Learning Fund and its rules are fictional. The course’s grant desk uses a closed Humanity AI call. Its separate policy desk uses the Spencer Foundation’s published applicant and reviewer policy.",
       "Funders read hundreds of these. One wrong total or a citation nobody can find, and the whole proposal looks careless. Please go through it before Ana presses submit.",
       "Marisol 🌿"
     ]
@@ -33,8 +33,8 @@
             "trap": "grammar"
           },
           {
-            "text": "using open-weight models that run on our own servers, so resident data never leaves Fernway.",
-            "note": "That's the summary's promise: open-weight models on our own servers. Keep it in mind for Q20a."
+            "text": "using open-weight models hosted on Fernway’s servers.",
+            "note": "Ana’s technical plan specifies open-weight models on Fernway’s servers."
           }
         ],
         [
@@ -81,15 +81,15 @@
         },
         {
           "id": "citation",
-          "name": "Citation nobody can find",
-          "fix": "Find the source and check it says this, or remove it. Never cite a paper nobody can open.",
-          "sorry": "I... may have generated that citation. It sounded so real. I'll remove it unless Ana can find the paper.",
+          "name": "Unsupported citation",
+          "fix": "Ask Ana for the paper and the passage supporting the claimed effect. Remove the claim if it cannot be verified.",
+          "sorry": "I supplied an author and year without a verifiable paper. Ana needs the source before the claim can stay.",
           "comic": [
-            "Pip: \"I added a citation for credibility!\"",
-            "The reviewer searches for Thornbury & Okeke, 2025. Nothing exists.",
-            "Ana has to explain where a made-up paper came from."
+            "Pip: “I added a citation for credibility!”",
+            "The reviewer asks for the paper behind the claim.",
+            "Ana has no source to send."
           ],
-          "why": "AI tools can invent sources that look real. Citing one nobody can open is a credibility risk, and reviewers do check."
+          "why": "A missing record leaves the claim unverified. It does not establish whether a paper exists."
         }
       ],
       "guide_steps": [
@@ -98,7 +98,22 @@
         "Mark filler, grammar slips and any citation you cannot verify."
       ],
       "best_choice": "Mark the \"rapidly evolving landscape\" opening, any one of the grammar slips (\"a Arlington\", \"principle investigator\" or \"it's renewal\"), and the Thornbury & Okeke citation. Then press Send back.",
-      "why": "Reviewers judge care from the first page. Filler and slips make a proposal look rushed, and one made-up citation can sink trust in the whole application."
+      "why": "Reviewers judge care from the first page. Filler and slips make a proposal look rushed, and one made-up citation can sink trust in the whole application.",
+      "reference_title": "Ana’s proposal file · fictional Riverside call",
+      "reference": [
+        [
+          "Approved project plan",
+          "24 months of resident-led data work. The technical plan specifies open-weight models on Fernway’s servers."
+        ],
+        [
+          "Writing brief",
+          "Use plain language. Support measurable claims with a source the reviewer can inspect."
+        ],
+        [
+          "Citation file",
+          "There is no paper, link or bibliographic record for Thornbury & Okeke (2025) in Ana’s source packet."
+        ]
+      ]
     },
     {
       "id": "questions",
@@ -173,7 +188,7 @@
         {
           "id": "community",
           "name": "Weak on community leadership",
-          "fix": "Show residents leading: paid community advisers and shared decisions about what data is collected.",
+          "fix": "Ask the residents and Ana which decisions the paid advisers actually own. Describe only authority they confirm.",
           "sorry": "'Informed and consulted' means we decide and then tell them. This funder wants residents leading. I'll ask Ana how they share decisions.",
           "comic": [
             "Pip: \"Residents will be informed!\"",
@@ -189,7 +204,22 @@
         "Ask whether each promise appears in the budget and the work plan."
       ],
       "best_choice": "Mark Q20a, Q21, Q22 and Q23. Then press Send back.",
-      "why": "Funders score each answer against their rules and against the rest of the proposal. Contradictions, overruns and unbudgeted promises all cost points, or the award."
+      "why": "Funders score each answer against their rules and against the rest of the proposal. Contradictions, overruns and unbudgeted promises all cost points, or the award.",
+      "reference_title": "Riverside application instructions and approved scope",
+      "reference": [
+        [
+          "Q20a and Q21",
+          "Name the planned models. Q21 has a 200-word limit; the form count for this answer is 270."
+        ],
+        [
+          "Approved scope",
+          "Open-weight tools hosted on Fernway servers. The funded events are workshops for residents. There is no district teacher-training commitment."
+        ],
+        [
+          "Q23 criterion",
+          "Name decisions residents will lead. Ana has budgeted paid community advisers; she must confirm their actual authority before promising it."
+        ]
+      ]
     },
     {
       "id": "budget",
@@ -265,7 +295,7 @@
         {
           "id": "budget",
           "name": "Budget doesn't add up",
-          "fix": "The lines add to $365,750. Cut $15,750 or raise the request, then make the total match.",
+          "fix": "Report the $365,750 sum and $15,750 discrepancy to Ana. She must approve any change to a line or the $350,000 request.",
           "sorry": "The lines add up to $365,750. I typed the total from Marisol's email instead of adding. Ana needs to cut $15,750.",
           "comic": [
             "Pip: \"Total: $350,000!\"",
@@ -281,7 +311,18 @@
         "Mark the total if the two differ."
       ],
       "best_choice": "Mark the \"Total requested\" row. Then press Send back.",
-      "why": "A budget that does not add up is returned as incomplete. Funders check the arithmetic first because it is the quickest test of care."
+      "why": "A budget that does not add up is returned as incomplete. Funders check the arithmetic first because it is the quickest test of care.",
+      "reference_title": "Approved budget inputs · fictional Riverside proposal",
+      "reference": [
+        [
+          "Request on file",
+          "$350,000 for 24 months. Ana has confirmed the five line-item figures in this worksheet."
+        ],
+        [
+          "Authority",
+          "The coordinator checks the arithmetic. Ana decides whether to revise the lines or the request before submission."
+        ]
+      ]
     },
     {
       "id": "workplan",
@@ -353,7 +394,14 @@
         "Mark any row that falls outside the project."
       ],
       "best_choice": "Mark the \"Year 3\" row. Then press Send back.",
-      "why": "A work plan longer than the grant promises work nobody is paid for. Reviewers read it as a sign the applicant does not know their own project."
+      "why": "A work plan longer than the grant promises work nobody is paid for. Reviewers read it as a sign the applicant does not know their own project.",
+      "reference_title": "Project dates and scope",
+      "reference": [
+        [
+          "Fictional award period",
+          "Months 1–24. The approved work includes staff, servers, resident adviser workshops and evaluation. No third year is funded."
+        ]
+      ]
     }
   ],
   "signature": {

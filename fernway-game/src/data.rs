@@ -65,6 +65,8 @@ pub struct Item {
     pub reference_title: String,
     #[serde(default)]
     pub reference: Vec<(String, String)>,
+    #[serde(default)]
+    pub reference_links: Vec<(String, String)>,
     /// Table only: button label that adds column 2 of every row but the last.
     #[serde(default)]
     pub sum_check: Option<String>,
@@ -128,6 +130,9 @@ pub struct Signature {
     pub lines: Vec<Line>,
     pub prompt: String,
     pub choices: Vec<Choice>,
+    /// The Friday steward needs a different next action when Wednesday supplied no gift ID.
+    #[serde(default)]
+    pub incomplete_handoff: Option<Handoff>,
     /// Counter only: the number Pip claims before counting.
     #[serde(default)]
     pub from: Option<f64>,
@@ -138,6 +143,13 @@ pub struct Signature {
     #[serde(default)]
     pub best_choice: String,
     #[serde(default)]
+    pub why: String,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct Handoff {
+    pub choices: Vec<Choice>,
+    pub best_choice: String,
     pub why: String,
 }
 
@@ -282,6 +294,9 @@ fn push_scene(out: &mut String, sig: &Signature) {
         out.push_str(&format!("{}. {}\n", k + 1, step));
     }
     out.push_str(&format!("\n**Best choice:** {}\n\n**Why:** {}\n", sig.best_choice, sig.why));
+    if let Some(handoff) = &sig.incomplete_handoff {
+        out.push_str(&format!("\nIf Wednesday supplied no gift ID: {} {}\n", handoff.best_choice, handoff.why));
+    }
 }
 
 #[cfg(test)]
@@ -394,6 +409,20 @@ mod tests {
         let list = DAYS[2].items.iter().find(|i| i.id == "winback-list").unwrap();
         let sum: u32 = list.rows.iter().map(|r| r[1].text.parse::<u32>().unwrap()).sum();
         assert_eq!(sum, 322);
+    }
+
+    #[test]
+    fn clean_receipt_matches_the_visible_gift_record_and_fund() {
+        let item = DAYS[4].items.iter().find(|i| i.id == "sample-letter").unwrap();
+        let draft = item.paras.iter().flatten().map(|p| p.text.as_str()).collect::<Vec<_>>().join(" ");
+        let source = item.reference.iter().map(|(_, v)| v.as_str()).collect::<Vec<_>>().join(" ");
+        assert!(item.traps.is_empty());
+        for field in ["G-51978", "FW-10127", "2026-11-02", "$50", "Online - card", "General Operating", "FMV $0"] {
+            assert!(source.contains(field), "source missing {field}");
+        }
+        for field in ["$50", "card", "November 2", "general operating", "No goods or services"] {
+            assert!(draft.contains(field), "draft missing {field}");
+        }
     }
 
     const BANNED: [&str; 8] =
