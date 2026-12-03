@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The letter on hold · Descriptive transcript</title>
+<link rel="stylesheet" href="../player.css">
+<style>
+body{margin:0;background:#f8f1e4;color:#26352f;font:1.08rem/1.55 system-ui,sans-serif}
+main{max-width:43rem;margin:auto;padding:1.4rem clamp(1rem,4vw,3rem) 3rem}h1,h2{font-family:Georgia,serif;line-height:1.15}
+section{border-top:1px solid #bfb49f;margin:1.4rem 0;padding:.4rem 0}a{color:#235744;text-underline-offset:3px}
+video{display:block;width:100%;background:#172823;margin:.7rem 0}blockquote{margin:.8rem 0;font-weight:600}
+summary{cursor:pointer}a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #19716b;outline-offset:3px}
+</style>
+<main>
+<a class="back" href="../index.html#work">Return to the practice record</a>
+<h1>The letter on hold</h1>
+<p>Descriptive transcript of the 36-second donor lesson. The associate’s voice is a synthetic scratch reading. All records are fictional.</p>
+<details id="film"><summary>Watch the film with captions</summary><video id="player" controls playsinline preload="none" poster="recut.jpg"><source src="recut.mp4" type="video/mp4"><track default kind="captions" srclang="en" label="English" src="recut.vtt"></video></details>
+<section><h2><a href="recut.mp4#t=0">0:00</a> · The appeal draft</h2>
+<p>A development associate lifts a draft letter at her desk. It asks a past supporter to give again. The donor summary identifies FW-10129 and shows $0 given in 2026.</p>
+<blockquote>“It says no gift this year. Let me check the ledger.”</blockquote></section>
+<section><h2><a href="recut.mp4#t=8.1">0:08</a> · The matching gift</h2>
+<p>A page turns. The associate follows the ledger with her finger. The same constituent ID appears on the facing page. Gift G-51979 is a $300 check received on November 2, 2026. The amount is visible before she reads it aloud.</p>
+<blockquote>“November second. Three hundred dollars. That’s the same constituent.”</blockquote></section>
+<section><h2><a href="recut.mp4#t=22.6">0:22</a> · A letter comes out of the queue</h2>
+<p>The associate sets the appeal aside. The recent gift makes this a stewardship question.</p>
+<blockquote>“I’ll take the letter out of the queue.”</blockquote></section>
+<section><h2><a href="recut.mp4#t=26">0:26</a> · The handoff</h2>
+<p>She moves the orange folder toward her colleague. His hand meets its edge. She waits for him to take its weight before drawing her hand back. He looks down at the records. A pencil taps. The gift is marked unacknowledged. The closing instruction reads “Verify contact permission first.” Stewardship still has to decide the follow-up.</p>
+<blockquote>“Can you check whether we owe an acknowledgment?”</blockquote></section>
+<footer><a class="back" href="../index.html#work">Review the next donor letter</a></footer></main>
+<script>
+const selected = new URLSearchParams(location.search).get('case');
+if (['FW-10249','FW-10001','EX-C-17'].includes(selected)) {
+  for (const back of document.querySelectorAll('a.back')) back.href = '../index.html?case=' + selected + '#work';
+}
+const player = document.getElementById('player');
+let target = null;
+function seek() {
+  if (target !== null && player.readyState >= 1) { player.currentTime = target; target = null; }
+}
+player.addEventListener('loadedmetadata', seek);
+for (const link of document.querySelectorAll('h2 a')) link.addEventListener('click', event => {
+  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  target = Number(new URL(link.href).hash.slice(3));
+  document.getElementById('film').open = true;
+  seek();
+  player.focus();
+  player.play().catch(() => {});
+});
+</script></html>

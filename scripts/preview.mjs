@@ -11,7 +11,7 @@ const directories = new Set(['practice', 'kit', 'videos', 'trailer', 'demo', 'fo
 const types = {
   '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript',
   '.json':'application/json', '.wasm':'application/wasm', '.vtt':'text/vtt',
-  '.mp4':'video/mp4', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml',
+  '.mp4':'video/mp4', '.wav':'audio/wav', '.ora':'application/octet-stream', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml',
   '.woff2':'font/woff2', '.webp':'image/webp', '.csv':'text/csv', '.md':'text/plain; charset=utf-8',
   '.txt':'text/plain; charset=utf-8', '.zip':'application/zip'
 };
@@ -30,9 +30,11 @@ const planPages = new Set([
 const donorPages = new Set([
   'preview/donor', 'preview/donor/index.html', 'preview/donor/preview.css',
   'preview/donor/preview.js', 'preview/donor/compare.html', 'preview/donor/compare.js',
-  'preview/donor/compare.css', 'preview/donor/film/donor.mp4',
+  'preview/donor/compare.css', 'preview/donor/player.css', 'preview/donor/film/donor.mp4',
   'preview/donor/film/donor.vtt', 'preview/donor/film/poster.jpg',
-  'preview/donor/film/transcript.html'
+  'preview/donor/film/transcript.html', 'preview/donor/review.html',
+  ...['recut.mp4', 'recut.jpg', 'recut.vtt', 'recut-transcript.html', 'handoff-loop.mp4',
+    'handoff-contact.jpg', 'handoff-layers.ora', 'reading-a.wav', 'reading-b.wav'].map(name => 'preview/donor/film/' + name)
 ]);
 
 function byteRange(header, size) {

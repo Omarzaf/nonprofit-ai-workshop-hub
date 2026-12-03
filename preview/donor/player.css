@@ -1,0 +1,9 @@
+/* Reserve space for native pause and seek controls below the evidence on phones. */
+@media screen and (max-width: 30rem) {
+  video[playsinline]:not(:fullscreen) {
+    aspect-ratio: 6 / 5;
+    object-fit: contain;
+    object-position: center top;
+    background: #182329;
+  }
+}

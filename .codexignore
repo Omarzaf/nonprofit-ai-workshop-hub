@@ -9,6 +9,9 @@ videos/section-*.jpg
 trailer/*.mp4
 kit/*.zip
 preview/donor/film/*.mp4
+preview/donor/film/*.wav
+preview/donor/film/*.ora
+preview/donor/film/art/handoff-clean.webp
 preview/donor/film/*.jpg
 preview/donor/film/art/*.png
 .course-tools/

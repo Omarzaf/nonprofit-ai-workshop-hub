@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>The letter on hold · Fernway course preview</title>
     <link rel="stylesheet" href="preview.css" />
+    <link rel="stylesheet" href="player.css" />
     <script defer src="preview.js"></script>
     <noscript
       ><style>
@@ -51,16 +52,15 @@
       <section id="proposed" class="version" aria-labelledby="lesson-title">
         <div class="lead">
           <div class="intro">
-            <p class="eyebrow">Wednesday <span> / </span> Development desk</p>
             <h1 id="lesson-title" tabindex="-1">
               The letter<br />
               on hold<span class="period">.</span>
             </h1>
             <p class="lede">
-              Fernway’s AI assistant, Pip, has drafted a letter asking a donor to give again. Before it goes to your
-              manager, find out whether the records agree.
+              Pip has drafted a “we miss you” letter for a donor who gave yesterday. Watch the development associate
+              follow the gift into the ledger. Then check a different letter yourself.
             </p>
-            <a class="primary jump" href="#work">Review the records <span aria-hidden="true">↓</span></a>
+            <a class="primary jump" href="#work">Go to practice <span aria-hidden="true">↓</span></a>
           </div>
           <figure class="film">
             <video
@@ -68,41 +68,38 @@
               controls
               playsinline
               preload="none"
-              poster="film/poster.jpg"
+              poster="film/recut.jpg"
               aria-label="The letter on hold, worked donor example"
             >
-              <source id="new-source" src="film/donor.mp4" type="video/mp4" />
-              <track id="new-captions" kind="captions" srclang="en" label="English" src="film/donor.vtt" default />
+              <source id="new-source" src="film/recut.mp4" type="video/mp4" />
+              <track id="new-captions" kind="captions" srclang="en" label="English" src="film/recut.vtt" default />
             </video>
             <figcaption>
               <span
                 ><strong id="film-label">Worked example</strong><span class="film-detail"> / Donor FW-10129</span></span
               ><span class="film-links"
-                ><a href="compare.html">Compare films</a
-                ><a id="film-text" href="film/transcript.html">Read the film</a></span
+                ><a id="compare-films" href="compare.html">Compare films</a
+                ><a id="film-text" href="film/recut-transcript.html">Read the film</a></span
               >
             </figcaption>
+            <dl class="worked-gift" aria-label="Gift from the worked example">
+              <div><dt>Gift ledger</dt><dd>G-51979</dd></div>
+              <div><dt>Received</dt><dd>2 Nov 2026</dd></div>
+              <div><dt>Check</dt><dd>$300</dd></div>
+            </dl>
+            <p class="film-detail">Review cut with synthetic scratch narration.</p>
           </figure>
         </div>
-        <section class="assignment" id="work" aria-labelledby="work-title">
+        <section class="assignment" id="work" tabindex="-1" aria-labelledby="work-title">
           <div class="case-head">
             <div>
-              <p class="eyebrow">Your assignment</p>
-              <h2 id="work-title" tabindex="-1">Review the win-back draft.</h2>
-            </div>
-            <div class="case-picker js-only">
-              <label for="case-select">Practice record</label
-              ><select id="case-select">
-                <option value="0">1 of 3 · FW-10249</option>
-                <option value="1">2 of 3 · FW-10001</option>
-                <option value="2">3 of 3 · EX-C-17</option>
-              </select>
+              <h2 id="work-title" tabindex="-1">Review the next letter <span id="practice-id">FW-10249</span></h2>
             </div>
           </div>
           <p class="work-intro">
-            It’s November 3, 2026. Compare the two files, then leave the colleague who owns the next step a note they
-            can act on.
+            Open the CRM summary and find the same constituent in the gift ledger. What should happen to this letter?
           </p>
+          <a class="compare-records" href="#records">Compare the two records <span aria-hidden="true">↓</span></a>
           <details class="tool policy">
             <summary>Fernway’s rule for this appeal</summary>
             <p>
@@ -113,7 +110,7 @@
             </p>
           </details>
           <div class="desk">
-            <div class="evidence">
+            <div class="evidence" id="records">
               <article class="record" data-case="0">
                 <header>
                   <h3>Constituent FW-10249</h3>
@@ -122,37 +119,37 @@
                 <p class="draft">
                   <span>Pip’s draft note</span>“The CRM shows no gift this year. May I prepare a win-back letter?”
                 </p>
-                <table>
+                <table role="table">
                   <caption>
                     Source records for FW-10249
                   </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Field</th>
-                      <th scope="col">CRM summary</th>
-                      <th scope="col">Gift ledger</th>
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th role="columnheader" scope="col">Field</th>
+                      <th role="columnheader" scope="col">CRM summary</th>
+                      <th role="columnheader" scope="col">Gift ledger</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Constituent</th>
-                      <td>FW-10249</td>
-                      <td>FW-10249</td>
+                  <tbody role="rowgroup">
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Constituent</th>
+                      <td role="cell">FW-10249</td>
+                      <td role="cell">FW-10249</td>
                     </tr>
-                    <tr>
-                      <th scope="row">Gift date</th>
-                      <td>Dec 6, 2025<small>Last gift listed</small></td>
-                      <td>Oct 29, 2026<small>Received</small></td>
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Gift date</th>
+                      <td role="cell">Dec 6, 2025<small>Last gift listed</small></td>
+                      <td role="cell">Oct 29, 2026<small>Received</small></td>
                     </tr>
-                    <tr>
-                      <th scope="row">Amount</th>
-                      <td>$0<small>2026 total</small></td>
-                      <td>$2,500<small>Ledger value</small></td>
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Amount</th>
+                      <td role="cell">$0<small>2026 total</small></td>
+                      <td role="cell">$2,500<small>Ledger value</small></td>
                     </tr>
-                    <tr>
-                      <th scope="row">Other fields</th>
-                      <td>$15,000 in 2025. Living. No contact restriction recorded.</td>
-                      <td><strong>G-51986</strong><small>Stock. Acknowledged: No.</small></td>
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Other fields</th>
+                      <td role="cell">$15,000 in 2025. Living. No contact restriction recorded.</td>
+                      <td role="cell"><strong>G-51986</strong><small>Stock. Acknowledged: No.</small></td>
                     </tr>
                   </tbody>
                 </table>
@@ -170,37 +167,37 @@
                   <span>Pip’s draft note</span>“I’d like the fundraising manager to review a win-back letter for this
                   constituent.”
                 </p>
-                <table>
+                <table role="table">
                   <caption>
                     Source records for FW-10001
                   </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Field</th>
-                      <th scope="col">CRM summary</th>
-                      <th scope="col">Gift ledger</th>
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th role="columnheader" scope="col">Field</th>
+                      <th role="columnheader" scope="col">CRM summary</th>
+                      <th role="columnheader" scope="col">Gift ledger</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Constituent</th>
-                      <td>FW-10001</td>
-                      <td>FW-10001</td>
+                  <tbody role="rowgroup">
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Constituent</th>
+                      <td role="cell">FW-10001</td>
+                      <td role="cell">FW-10001</td>
                     </tr>
-                    <tr>
-                      <th scope="row">Gift date</th>
-                      <td>Sep 5, 2025<small>Last gift listed</small></td>
-                      <td>Sep 5, 2025<small>Received</small></td>
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Gift date</th>
+                      <td role="cell">Sep 5, 2025<small>Last gift listed</small></td>
+                      <td role="cell">Sep 5, 2025<small>Received</small></td>
                     </tr>
-                    <tr>
-                      <th scope="row">Amount</th>
-                      <td>$0<small>2026 total</small></td>
-                      <td>$25<small>Ledger value</small></td>
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Amount</th>
+                      <td role="cell">$0<small>2026 total</small></td>
+                      <td role="cell">$25<small>Ledger value</small></td>
                     </tr>
-                    <tr>
-                      <th scope="row">Other fields</th>
-                      <td>$25 in 2025. Living. No contact restriction recorded.</td>
-                      <td><strong>G-50004</strong><small>Check. Acknowledged: Yes.</small></td>
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Other fields</th>
+                      <td role="cell">$25 in 2025. Living. No contact restriction recorded.</td>
+                      <td role="cell"><strong>G-50004</strong><small>Check. Acknowledged: Yes.</small></td>
                     </tr>
                   </tbody>
                 </table>
@@ -218,37 +215,37 @@
                   <span>Pip’s draft note</span>“A recent import row might belong to this constituent. The two amounts
                   match.”
                 </p>
-                <table>
+                <table role="table">
                   <caption>
                     Source records for EX-C-17
                   </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Field</th>
-                      <th scope="col">CRM summary</th>
-                      <th scope="col">Gift import</th>
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th role="columnheader" scope="col">Field</th>
+                      <th role="columnheader" scope="col">CRM summary</th>
+                      <th role="columnheader" scope="col">Gift import</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Constituent</th>
-                      <td>EX-C-17</td>
-                      <td>Missing</td>
+                  <tbody role="rowgroup">
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Constituent</th>
+                      <td role="cell">EX-C-17</td>
+                      <td role="cell">Missing</td>
                     </tr>
-                    <tr>
-                      <th scope="row">Gift date</th>
-                      <td>Nov 4, 2025<small>Last gift listed</small></td>
-                      <td>Oct 30, 2026<small>Received</small></td>
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Gift date</th>
+                      <td role="cell">Nov 4, 2025<small>Last gift listed</small></td>
+                      <td role="cell">Oct 30, 2026<small>Received</small></td>
                     </tr>
-                    <tr>
-                      <th scope="row">Amount</th>
-                      <td>$0<small>2026 total</small></td>
-                      <td>$40<small>Ledger value</small></td>
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Amount</th>
+                      <td role="cell">$0<small>2026 total</small></td>
+                      <td role="cell">$40<small>Ledger value</small></td>
                     </tr>
-                    <tr>
-                      <th scope="row">Other fields</th>
-                      <td>$40 in 2025. Living. No contact restriction recorded.</td>
-                      <td><strong>EX-G-81</strong><small>Check. Acknowledgment unknown.</small></td>
+                    <tr role="row">
+                      <th role="rowheader" scope="row">Other fields</th>
+                      <td role="cell">$40 in 2025. Living. No contact restriction recorded.</td>
+                      <td role="cell"><strong>EX-G-81</strong><small>Check. Acknowledgment unknown.</small></td>
                     </tr>
                   </tbody>
                 </table>
@@ -312,17 +309,17 @@
                 ><button class="primary" type="submit">Check my decision</button>
               </form>
               <section id="debrief" hidden aria-labelledby="feedback-title">
-                <p class="eyebrow">Case debrief</p>
                 <h3 id="feedback-title" tabindex="-1"></h3>
                 <p id="result"></p>
+                <a id="field-link" href="#records">Find the decisive field in the records</a>
                 <p id="next-owner"></p>
                 <details id="history">
                   <summary>Your handoff history</summary>
                   <ol id="attempts"></ol>
                 </details>
                 <div class="actions">
-                  <button type="button" class="primary" id="next-case">Next record</button
-                  ><button type="button" class="secondary" id="revise">Revise handoff</button>
+                  <button type="button" class="primary" id="revise">Revise handoff</button
+                  ><button type="button" class="secondary" id="next-case">Next record</button>
                 </div>
                 <button id="copy-handoff" class="text-button" type="button">Copy handoff history</button
                 ><textarea
@@ -340,6 +337,17 @@
               </p>
             </div>
           </div>
+          <details class="tool other-records needs-js">
+            <summary>Other practice records</summary>
+            <div class="case-picker">
+              <label for="case-select">Practice record</label>
+              <select id="case-select">
+                <option value="0">FW-10249 · Stock gift</option>
+                <option value="1">FW-10001 · Giving history</option>
+                <option value="2">EX-C-17 · Partial import</option>
+              </select>
+            </div>
+          </details>
           <noscript
             ><p>
               Read the record and write your decision on paper.
