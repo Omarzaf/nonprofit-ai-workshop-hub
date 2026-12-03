@@ -12,11 +12,21 @@ const types = {
   '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript',
   '.json':'application/json', '.wasm':'application/wasm', '.vtt':'text/vtt',
   '.mp4':'video/mp4', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml',
-  '.woff2':'font/woff2', '.csv':'text/csv', '.md':'text/plain; charset=utf-8',
+  '.woff2':'font/woff2', '.webp':'image/webp', '.csv':'text/csv', '.md':'text/plain; charset=utf-8',
   '.txt':'text/plain; charset=utf-8', '.zip':'application/zip'
 };
 const port = Number(process.argv[2] || 8746);
-const donorPreview = process.argv.slice(3).includes('--donor-preview');
+const flags = process.argv.slice(3);
+const productionPlan = flags.includes('--production-plan');
+const donorPreview = flags.includes('--donor-preview') || productionPlan;
+const planPages = new Set([
+  'preview/production-plan', 'preview/production-plan/index.html',
+  'preview/production-plan/plan.css', 'preview/production-plan/handoff.js',
+  'preview/production-plan/toolkit.json',
+  'preview/production-plan/assets/current-ledger.jpg',
+  ...[1, 2, 3].map(number => 'preview/production-plan/assets/scene-' + number + '.webp'),
+  'preview/donor/course-review.md', 'preview/donor/course-audit.json'
+]);
 const donorPages = new Set([
   'preview/donor', 'preview/donor/index.html', 'preview/donor/preview.css',
   'preview/donor/preview.js', 'preview/donor/compare.html', 'preview/donor/compare.js',
@@ -40,7 +50,8 @@ createServer(async (request, response) => {
     const parts = decodeURIComponent(url.pathname).split('/').filter(Boolean);
     if (parts.some(part => part.startsWith('.') || part.includes('\\'))) { response.writeHead(404).end(); return; }
     const route = parts.join('/');
-    if (parts.length && !directories.has(parts[0]) && !['index.html','ljai-logo-white.svg'].includes(route) && !(donorPreview && donorPages.has(route))) {
+    const reviewPage = (donorPreview && donorPages.has(route)) || (productionPlan && planPages.has(route));
+    if (parts.length && !directories.has(parts[0]) && !['index.html','ljai-logo-white.svg'].includes(route) && !reviewPage) {
       response.writeHead(404).end(); return;
     }
     let path = resolve(root, ...parts);

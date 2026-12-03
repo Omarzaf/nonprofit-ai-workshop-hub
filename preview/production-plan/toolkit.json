@@ -1,0 +1,245 @@
+{
+  "title": "Fernway donor production toolkit",
+  "reviewDate": "2026-12-02",
+  "scope": "Local authoring and review. No third-party dependencies in the learner page.",
+  "defaultBrief": ["echris6/motion-video-kit", "pbakaus/impeccable", "hardikpandya/stop-slop"],
+  "use": "Start with the three default entries. Select additional entries only for the production question listed in where. Omitted components remain available in their pinned upstream source checkout. Local paths are relative to the repository root.",
+  "sources": [
+    {
+      "repo": "echris6/motion-video-kit",
+      "commit": "e4b1c0004080fe6a0deb883631bad5eba1e5f339",
+      "license": "MIT",
+      "url": "https://github.com/echris6/motion-video-kit",
+      "sourceUrl": "https://github.com/echris6/motion-video-kit/blob/e4b1c0004080fe6a0deb883631bad5eba1e5f339/business-motion-film/templates/projected-overlays.js",
+      "localCheckout": ".course-tools/sources/motion-video-kit",
+      "entry": ".agents/skills/business-motion-film/SKILL.md",
+      "receipt": ".course-tools/runtime/motion-video-kit/tests/donor-loudness.txt",
+      "domain": "Picture and sound",
+      "group": "Keep in the donor edit",
+      "where": "Track ink and inspect the export",
+      "how": "Attach a record label to the moving paper’s four corners in the existing 2D compositor. From the motion grammar, use one main action per beat. Make a contact sheet of the handoff, examine still intervals and measure the final voice mix.",
+      "selected": [
+        "business-motion-film/references/motion-grammar.md",
+        "business-motion-film/scripts/contact-sheet.sh",
+        "business-motion-film/scripts/frozen-time.sh",
+        "business-motion-film/scripts/loudness.sh"
+      ],
+      "omit": "Omit the launch-film camera flourishes, 3D product hero and music-driven offer structure.",
+      "verification": "Project skill installed and matched to its reviewed copy. Three scripts ran on the donor MP4 and produced a contact sheet, a 56.1-second near-still estimate and the audio measurements quoted above."
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "commit": "33b3a1724d2b6af8bb89c3a26058d36129cb0583",
+      "license": "Apache-2.0",
+      "url": "https://github.com/pbakaus/impeccable",
+      "sourceUrl": "https://github.com/pbakaus/impeccable/blob/33b3a1724d2b6af8bb89c3a26058d36129cb0583/.agents/skills/impeccable/SKILL.md",
+      "localCheckout": ".course-tools/sources/impeccable",
+      "entry": ".agents/skills/impeccable/scripts/impeccable",
+      "receipt": ".course-tools/runtime/design-evidence/impeccable.out",
+      "domain": "Interface",
+      "group": "Keep in the donor edit",
+      "where": "Read the field labels at phone size",
+      "how": "Use the critique and type hierarchy pass on the player-to-exercise transition. Raise the existing 10.56px functional labels, then compare the result at 320 and 390 pixels while the learner is choosing a record.",
+      "selected": ["project Codex export", "critique", "clarify", "checked macOS arm64 engine 0.1.35"],
+      "omit": "Omit the extension, background hooks and broad visual restyling. The course’s paper palette serves the illustrated setting.",
+      "verification": "The checksum-verified local engine returned ten advisory findings across five rules when scanning the donor HTML, CSS and JavaScript. Some were aesthetic judgments, including the warm palette."
+    },
+    {
+      "repo": "hardikpandya/stop-slop",
+      "commit": "8da1f030185bdfe8471220585162991eaeb970e9",
+      "license": "MIT",
+      "url": "https://github.com/hardikpandya/stop-slop",
+      "sourceUrl": "https://github.com/hardikpandya/stop-slop/blob/8da1f030185bdfe8471220585162991eaeb970e9/references/structures.md",
+      "localCheckout": ".course-tools/sources/stop-slop",
+      "entry": ".agents/skills/stop-slop/SKILL.md",
+      "receipt": ".course-tools/skill-review.md",
+      "domain": "Spoken copy",
+      "group": "Keep in the donor edit",
+      "where": "Direct one spoken line at a time",
+      "how": "Read the narration aloud. Replace the abstract explanation that a row changes the decision with the associate noticing the November check. Preserve the uncertainty about whether an acknowledgment is due.",
+      "selected": ["SKILL.md", "references/examples.md", "references/phrases.md", "references/structures.md"],
+      "omit": "Omit generic rewrites of source fields and instructions that carry a contact restriction.",
+      "verification": "Installed the editorial skill and three references. The manual pass on the donor introduction checked who acts, what they verify and where the letter goes next."
+    },
+    {
+      "repo": "JCarterJohnson/vibecoded-design-tells",
+      "commit": "f7c4aefc2c797a66e55b49354a93917ab60d33ac",
+      "license": "MIT",
+      "url": "https://github.com/JCarterJohnson/vibecoded-design-tells",
+      "sourceUrl": "https://github.com/JCarterJohnson/vibecoded-design-tells/blob/f7c4aefc2c797a66e55b49354a93917ab60d33ac/skill/SKILL.md",
+      "localCheckout": ".course-tools/sources/vibecoded-design-tells",
+      "entry": ".agents/skills/unslop-ui/scripts/devibe_scan.py",
+      "receipt": ".course-tools/runtime/design-evidence/ui.out",
+      "domain": "Interface and copy",
+      "group": "Use for a specific check",
+      "where": "Find repeated containers in the lesson",
+      "how": "During layout review, inspect repeated card wrappers and headings that restate the control below. Group the records by the decision being made. Compare with a learner reading across the same field in both sources.",
+      "selected": [
+        "skill/scripts/devibe_scan.py",
+        "unslop-ai-text/skill/scripts/unslop_text_scan.py",
+        "unslop-ai-code/skill/scripts/unslop_code_scan.py"
+      ],
+      "omit": "Leave crawling, raw social-post corpora, platform imports and charts out of the active skills.",
+      "verification": "Three scanners installed. The UI pass scanned seven donor files and returned zero matches. The text and code passes also returned zero. The clipboard error below still reproduced."
+    },
+    {
+      "repo": "ItsssssJack/SlopMonster",
+      "commit": "3fc9787d9337b57c599a80afbefbbb3be5a8eb0b",
+      "license": "MIT",
+      "url": "https://github.com/ItsssssJack/SlopMonster",
+      "sourceUrl": "https://github.com/ItsssssJack/SlopMonster/blob/3fc9787d9337b57c599a80afbefbbb3be5a8eb0b/tools/deslop.py",
+      "localCheckout": ".course-tools/sources/SlopMonster",
+      "entry": ".agents/skills/slopmonster/tools/deslop.py",
+      "receipt": ".course-tools/runtime/design-evidence/slopmonster-visible.out",
+      "domain": "Spoken copy",
+      "group": "Use for a specific check",
+      "where": "One lint pass before a table read",
+      "how": "Run the local English linter on exported spoken lines and active exercise copy. Ask the performer to flag a phrase a colleague would never say. Let the editor keep accurate field names even when their rhythm is awkward.",
+      "selected": ["SKILL.md", "references", "tools/deslop.py", "tools/test_deslop.py"],
+      "omit": "Omit the external model-rewrite runner and automatic scoring as a release gate.",
+      "verification": "The local checker’s own tests passed. It gave the 256 words visible on the first donor record 5/5. Scoring that screen does not assess the recorded performance."
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "9ef93c0d87e466c23a5352ca0bc59f10c5fcca9f",
+      "license": "MIT",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/9ef93c0d87e466c23a5352ca0bc59f10c5fcca9f/src/ui-ux-pro-max/templates/platforms/codex.json",
+      "localCheckout": ".course-tools/sources/ui-ux-pro-max-skill",
+      "entry": ".agents/skills/ui-ux-pro-max/scripts/search.py",
+      "receipt": ".course-tools/runtime/design-evidence/search.out",
+      "domain": "Practice accessibility",
+      "group": "Use for a specific check",
+      "where": "Follow focus after a decision",
+      "how": "Use the offline UX lookup before testing the lesson on a keyboard. Watch where focus goes after Check my decision, Revise handoff and the return from the transcript. Check the target stays in view above mobile controls.",
+      "selected": ["offline UX guidelines", "scripts/search.py", "Codex skill registration"],
+      "omit": "Omit generated design systems, unrelated web stacks, template galleries and theme recommendations.",
+      "verification": "Installed the project skill. A local search returned three checks covering keyboard navigation, visible focus and unobscured focus. Browser testing is a separate step."
+    },
+    {
+      "repo": "DietrichGebert/ponytail",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "license": "MIT",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "sourceUrl": "https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail-review/SKILL.md",
+      "localCheckout": ".course-tools/sources/ponytail",
+      "entry": ".agents/skills/ponytail-review/SKILL.md",
+      "receipt": ".course-tools/runtime/design-evidence/clipboard-change.json",
+      "domain": "Interaction reliability",
+      "group": "Use for a specific check",
+      "where": "Keep each handoff tied to its donor",
+      "how": "Use the failure-path review on case switching. A delayed clipboard rejection can restore G-51986 text after the learner selects the G-50004 case. Tie continuations to the initiating record and test switching while permission is pending.",
+      "selected": ["skills/ponytail", "skills/ponytail-review", "skills/ponytail-audit"],
+      "omit": "Omit lifecycle hooks, benchmark promotion, always-on behavior and other platform plugins.",
+      "verification": "Installed three manual review skills. A Chrome check reproduced the stale prompt using a simulated delayed permission rejection at 390px."
+    },
+    {
+      "repo": "OpenMontageInc/OpenMontage",
+      "commit": "ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745",
+      "license": "AGPL-3.0",
+      "url": "https://github.com/OpenMontageInc/OpenMontage",
+      "sourceUrl": "https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/character-animation.yaml",
+      "localCheckout": ".course-tools/sources/OpenMontage",
+      "entry": ".course-tools/runtime/openmontage/project",
+      "receipt": ".course-tools/runtime/openmontage/tests/offline-audio.json",
+      "domain": "Production experiments",
+      "group": "Use for a specific check",
+      "where": "Separate the voice track for a listening edit",
+      "how": "For the donor proof, use the local audio probe and extraction tool to give the editor a dry reference. The character-animation pipeline is a reference for logging poses and checking contact. Its default drawing style would require a separate art test.",
+      "selected": [
+        "local AudioMixer and AudioProbe",
+        "character-animation shot specifications",
+        "optional isolated renderer"
+      ],
+      "omit": "Omit hosted TTS, media-generation providers, publishing and wholesale replacement of the Fernway renderer.",
+      "verification": "OpenMontage 0.1.0 extracted and probed 79.953 seconds of 48 kHz mono donor audio. Remotion 4.0.484 also rendered a four-second, 120-frame board-reporting sample after linking its already-installed media-utils package in the private runtime. The upstream composer omits that direct dependency.",
+      "extraReceipt": ".course-tools/runtime/openmontage/tests/board-evidence.mp4",
+      "rendererLicenseUrl": "https://www.remotion.dev/docs/license"
+    },
+    {
+      "repo": "yihui-dev/awesome-opus5-5-videos",
+      "commit": "92aee2f586ac0715cb3cbcb6384834f98a33383d",
+      "license": "MIT",
+      "url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+      "sourceUrl": "https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/ror-fly-880547.md",
+      "localCheckout": ".course-tools/sources/awesome-opus5-5-videos",
+      "entry": ".course-tools/sources/awesome-opus5-5-videos/data/videos.json",
+      "receipt": ".course-tools/sources/awesome-opus5-5-videos/prompts/ror-fly-880547.md",
+      "domain": "Film references",
+      "group": "Keep on the reference shelf",
+      "where": "Study the order of information in a shot",
+      "how": "The recipe explainer prompt pairs each newly added ingredient with its measurement. Borrow that timing for the gift amount appearing when the associate reaches the matching row. Use Fernway’s own drawings.",
+      "selected": [
+        "one attributed recipe timing prompt",
+        "two creator briefs for cutout staging and speech timing",
+        "data/videos.json for discovery"
+      ],
+      "omit": "Exclude the rest of the gallery from the editor’s default brief. Source code licensing and third-party clip rights are separate.",
+      "verification": "Indexed the reference checkout locally. Its catalog contains 703 entries. The selected briefs include a recipe explainer, x4b47x’s paper-cut shadow theatre and Gdgtify’s speech-led sequence. They supply staging references. The repository is a catalog.",
+      "creatorBriefs": [
+        {
+          "label": "Paper-cut staging",
+          "url": "https://x.com/x4b47x/status/2103019799614034026"
+        },
+        {
+          "label": "Speech-led timing",
+          "url": "https://x.com/Gdgtify/status/2103458245213929495"
+        }
+      ]
+    },
+    {
+      "repo": "bradtraversy/design-resources-for-developers",
+      "commit": "035bac33121d13f51983c2997ba7369abdce082c",
+      "license": "MIT",
+      "url": "https://github.com/bradtraversy/design-resources-for-developers",
+      "sourceUrl": "https://github.com/bradtraversy/design-resources-for-developers/blob/035bac33121d13f51983c2997ba7369abdce082c/readme.md",
+      "localCheckout": ".course-tools/sources/design-resources-for-developers",
+      "entry": ".course-tools/sources/design-resources-for-developers/readme.md",
+      "receipt": ".course-tools/skill-review.md",
+      "domain": "Design references",
+      "group": "Keep on the reference shelf",
+      "where": "Resolve a single contrast question",
+      "how": "Use the Colorable entry if the dark ink on the pale ledger raises a contrast question. Then verify the actual painted frame and the HTML row on a phone. Keep Fernway’s existing local typefaces.",
+      "selected": ["Colorable listing in the directory", "search individual resources by name"],
+      "omit": "Omit font packs, stock people, full themes and bulk sound downloads. Each linked asset has its own terms.",
+      "verification": "Downloaded the curated directory and verified its Colorable and Fontjoy entries. Its deliverable is the local list of links."
+    },
+    {
+      "repo": "crewAIInc/crewAI",
+      "commit": "ae7e4dc6f9607f254cc75d6aa2900e6121be4755",
+      "license": "MIT",
+      "url": "https://github.com/crewAIInc/crewAI",
+      "sourceUrl": "https://github.com/crewAIInc/crewAI/blob/ae7e4dc6f9607f254cc75d6aa2900e6121be4755/lib/crewai/src/crewai/flow/flow.py",
+      "localCheckout": ".course-tools/sources/crewAI",
+      "entry": ".course-tools/runtime/crewai/.venv",
+      "receipt": ".course-tools/runtime/crewai/tests/offline-flow.json",
+      "domain": "Production workflow",
+      "group": "Keep on the reference shelf",
+      "where": "Reserve automation for repeated caption QA",
+      "how": "For later batches, a deterministic flow can count cues and flag missing case IDs before the editor reads the captions. The single donor proof needs a person to judge exactly when the viewer can read the evidence.",
+      "selected": ["two-step Flow fixture over the existing donor VTT", "no model use"],
+      "omit": "Omit agents, provider routing, account integrations and tracing from the donor edit and the learner site.",
+      "verification": "Installed CrewAI 1.15.48 in a private environment. A two-step flow read 20 donor cues and both case references. Its import used an explicit empty-account fixture. The test recorded zero attempted network events."
+    }
+  ],
+  "additionalResearch": [
+    {
+      "repo": "opentoonz/opentoonz",
+      "use": "Linked painted layers and contact key poses",
+      "status": "Researched desktop option",
+      "docs": "https://opentoonz.readthedocs.io/en/latest/creating_cutout_animation.html"
+    },
+    {
+      "repo": "audacity/audacity",
+      "use": "Manual gain envelopes for the voice mix",
+      "status": "Researched desktop option",
+      "docs": "https://manual.audacityteam.org/man/envelope_tool.html"
+    },
+    {
+      "repo": "DanielSWolf/rhubarb-lip-sync",
+      "use": "Timed mouth shapes for a future speaking shot",
+      "status": "Deferred for the silent handoff",
+      "docs": "https://github.com/DanielSWolf/rhubarb-lip-sync"
+    }
+  ]
+}
