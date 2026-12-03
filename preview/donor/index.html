@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The letter on hold · Fernway course preview</title>
+    <link rel="stylesheet" href="preview.css" />
+    <script defer src="preview.js"></script>
+    <noscript
+      ><style>
+        .needs-js,
+        .case-picker {
+          display: none !important;
+        }
+        #current:target {
+          display: block !important;
+        }
+        .switch a[href="#proposed"] {
+          background: var(--navy);
+          color: white;
+        }
+        body:has(#current:target) .switch a[href="#proposed"] {
+          background: transparent;
+          color: var(--navy);
+        }
+        body:has(#current:target) .switch a[href="#current"] {
+          background: var(--navy);
+          color: white;
+        }
+        body:has(#current:target) #proposed {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to the lesson</a>
+    <header class="mast">
+      <div class="wrap mast-in">
+        <a class="wordmark" href="../../index.html">A Week at Fernway</a>
+        <nav aria-label="Compare lesson versions">
+          <span class="compare-label">Compare lessons</span>
+          <div class="switch">
+            <a href="#proposed" data-version="proposed">Proposed</a
+            ><a href="#current" data-version="current">Current</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <section id="proposed" class="version" aria-labelledby="lesson-title">
+        <div class="lead">
+          <div class="intro">
+            <p class="eyebrow">Wednesday <span> / </span> Development desk</p>
+            <h1 id="lesson-title" tabindex="-1">
+              The letter<br />
+              on hold<span class="period">.</span>
+            </h1>
+            <p class="lede">
+              Fernway’s AI assistant, Pip, has drafted a letter asking a donor to give again. Before it goes to your
+              manager, find out whether the records agree.
+            </p>
+            <a class="primary jump" href="#work">Review the records <span aria-hidden="true">↓</span></a>
+          </div>
+          <figure class="film">
+            <video
+              id="new-film"
+              controls
+              playsinline
+              preload="none"
+              poster="film/poster.jpg"
+              aria-label="The letter on hold, worked donor example"
+            >
+              <source id="new-source" src="film/donor.mp4" type="video/mp4" />
+              <track id="new-captions" kind="captions" srclang="en" label="English" src="film/donor.vtt" default />
+            </video>
+            <figcaption>
+              <span
+                ><strong id="film-label">Worked example</strong><span class="film-detail"> / Donor FW-10129</span></span
+              ><span class="film-links"
+                ><a href="compare.html">Compare films</a
+                ><a id="film-text" href="film/transcript.html">Read the film</a></span
+              >
+            </figcaption>
+          </figure>
+        </div>
+        <section class="assignment" id="work" aria-labelledby="work-title">
+          <div class="case-head">
+            <div>
+              <p class="eyebrow">Your assignment</p>
+              <h2 id="work-title" tabindex="-1">Review the win-back draft.</h2>
+            </div>
+            <div class="case-picker js-only">
+              <label for="case-select">Practice record</label
+              ><select id="case-select">
+                <option value="0">1 of 3 · FW-10249</option>
+                <option value="1">2 of 3 · FW-10001</option>
+                <option value="2">3 of 3 · EX-C-17</option>
+              </select>
+            </div>
+          </div>
+          <p class="work-intro">
+            It’s November 3, 2026. Compare the two files, then leave the colleague who owns the next step a note they
+            can act on.
+          </p>
+          <details class="tool policy">
+            <summary>Fernway’s rule for this appeal</summary>
+            <p>
+              Keep a draft for the fundraising manager if a living constituent gave in 2025, has no contact restriction
+              and a complete matching ledger shows no 2026 gift. A confirmed 2026 gift removes the person from this
+              appeal and goes to stewardship. If identity, permission or coverage is unclear, hold the draft for the
+              records lead. Only a person can authorize contact.
+            </p>
+          </details>
+          <div class="desk">
+            <div class="evidence">
+              <article class="record" data-case="0">
+                <header>
+                  <h3>Constituent FW-10249</h3>
+                  <span>Fictional course kit</span>
+                </header>
+                <p class="draft">
+                  <span>Pip’s draft note</span>“The CRM shows no gift this year. May I prepare a win-back letter?”
+                </p>
+                <table>
+                  <caption>
+                    Source records for FW-10249
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Field</th>
+                      <th scope="col">CRM summary</th>
+                      <th scope="col">Gift ledger</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Constituent</th>
+                      <td>FW-10249</td>
+                      <td>FW-10249</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Gift date</th>
+                      <td>Dec 6, 2025<small>Last gift listed</small></td>
+                      <td>Oct 29, 2026<small>Received</small></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Amount</th>
+                      <td>$0<small>2026 total</small></td>
+                      <td>$2,500<small>Ledger value</small></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Other fields</th>
+                      <td>$15,000 in 2025. Living. No contact restriction recorded.</td>
+                      <td><strong>G-51986</strong><small>Stock. Acknowledged: No.</small></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="coverage">
+                  <strong>Ledger coverage.</strong> Newest of six matching transactions through November 3. The export
+                  gives no share count or security description.
+                </p>
+              </article>
+              <article class="record" data-case="1" hidden>
+                <header>
+                  <h3>Constituent FW-10001</h3>
+                  <span>Fictional course kit</span>
+                </header>
+                <p class="draft">
+                  <span>Pip’s draft note</span>“I’d like the fundraising manager to review a win-back letter for this
+                  constituent.”
+                </p>
+                <table>
+                  <caption>
+                    Source records for FW-10001
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Field</th>
+                      <th scope="col">CRM summary</th>
+                      <th scope="col">Gift ledger</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Constituent</th>
+                      <td>FW-10001</td>
+                      <td>FW-10001</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Gift date</th>
+                      <td>Sep 5, 2025<small>Last gift listed</small></td>
+                      <td>Sep 5, 2025<small>Received</small></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Amount</th>
+                      <td>$0<small>2026 total</small></td>
+                      <td>$25<small>Ledger value</small></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Other fields</th>
+                      <td>$25 in 2025. Living. No contact restriction recorded.</td>
+                      <td><strong>G-50004</strong><small>Check. Acknowledged: Yes.</small></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="coverage">
+                  <strong>Ledger coverage.</strong> Newest of four matching transactions in the complete history through
+                  November 3. All four predate 2026.
+                </p>
+              </article>
+              <article class="record" data-case="2" hidden>
+                <header>
+                  <h3>Constituent EX-C-17</h3>
+                  <span>Synthetic practice packet</span>
+                </header>
+                <p class="draft">
+                  <span>Pip’s draft note</span>“A recent import row might belong to this constituent. The two amounts
+                  match.”
+                </p>
+                <table>
+                  <caption>
+                    Source records for EX-C-17
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Field</th>
+                      <th scope="col">CRM summary</th>
+                      <th scope="col">Gift import</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Constituent</th>
+                      <td>EX-C-17</td>
+                      <td>Missing</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Gift date</th>
+                      <td>Nov 4, 2025<small>Last gift listed</small></td>
+                      <td>Oct 30, 2026<small>Received</small></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Amount</th>
+                      <td>$0<small>2026 total</small></td>
+                      <td>$40<small>Ledger value</small></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Other fields</th>
+                      <td>$40 in 2025. Living. No contact restriction recorded.</td>
+                      <td><strong>EX-G-81</strong><small>Check. Acknowledgment unknown.</small></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="coverage">
+                  <strong>Ledger coverage.</strong> Partial import only. No identity crosswalk or complete gift history
+                  is available. The two $40 amounts are the only apparent match.
+                </p>
+              </article>
+              <details class="tool chat needs-js">
+                <summary>Work this case in Claude or ChatGPT</summary>
+                <p>
+                  Start a fresh chat in your organization’s approved account. The prompt includes only this fictional
+                  packet. Ask for an internal note, then check the assistant’s decisive field against the records above.
+                </p>
+                <label for="prompt-text">Prompt for the selected record</label
+                ><textarea id="prompt-text" rows="5" readonly></textarea>
+                <div class="actions">
+                  <button id="copy-prompt" type="button" class="secondary">Copy case prompt</button
+                  ><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer"
+                    >Open Claude<span class="visually-hidden"> in a new tab</span></a
+                  ><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
+                    >Open ChatGPT<span class="visually-hidden"> in a new tab</span></a
+                  >
+                </div>
+                <p class="status" id="prompt-status" role="status"></p>
+              </details>
+              <details class="tool provenance">
+                <summary>Inspect the course source files</summary>
+                <p>
+                  FW-10249 and FW-10001 come from the fictional CRM and gift exports of November 3, 2026. EX-C-17 is a
+                  separate synthetic packet. The worked film uses a different constituent.
+                </p>
+                <p>
+                  <a href="../../kit/fernway_donors_export_2026-11-03.csv">Donor export (CSV)</a> ·
+                  <a href="../../kit/fernway_gifts_export_2026-11-03.csv">Gift ledger (CSV)</a>
+                </p>
+              </details>
+            </div>
+            <div class="decision needs-js" id="decision">
+              <form id="review-form">
+                <fieldset>
+                  <legend>What happens to the draft?</legend>
+                  <label class="option"
+                    ><input type="radio" name="action" value="keep" required /><span>Keep for draft review</span></label
+                  ><label class="option"
+                    ><input type="radio" name="action" value="remove" /><span>Remove from this appeal</span></label
+                  ><label class="option"
+                    ><input type="radio" name="action" value="hold" /><span>Hold for verification</span></label
+                  >
+                </fieldset>
+                <label class="note-label" for="handoff-note">What should your colleague check?</label>
+                <p class="hint" id="note-hint">Name the record or missing field, who owns it and their next action.</p>
+                <textarea
+                  id="handoff-note"
+                  name="note"
+                  rows="3"
+                  maxlength="600"
+                  required
+                  aria-describedby="note-hint"
+                ></textarea
+                ><button class="primary" type="submit">Check my decision</button>
+              </form>
+              <section id="debrief" hidden aria-labelledby="feedback-title">
+                <p class="eyebrow">Case debrief</p>
+                <h3 id="feedback-title" tabindex="-1"></h3>
+                <p id="result"></p>
+                <p id="next-owner"></p>
+                <details id="history">
+                  <summary>Your handoff history</summary>
+                  <ol id="attempts"></ol>
+                </details>
+                <div class="actions">
+                  <button type="button" class="primary" id="next-case">Next record</button
+                  ><button type="button" class="secondary" id="revise">Revise handoff</button>
+                </div>
+                <button id="copy-handoff" class="text-button" type="button">Copy handoff history</button
+                ><textarea
+                  id="handoff-fallback"
+                  readonly
+                  hidden
+                  rows="5"
+                  aria-label="Select and copy your handoff history"
+                ></textarea>
+                <p class="status" id="handoff-status" role="status"></p>
+              </section>
+              <p class="privacy">
+                Practice only. Your note stays in this tab for your colleague to review. This check compares the
+                selected action with the appeal rule.
+              </p>
+            </div>
+          </div>
+          <noscript
+            ><p>
+              Read the record and write your decision on paper.
+              <a href="../../practice/donors.html"
+                >Open all three records, the paper worksheet and the worked answers.</a
+              >
+            </p></noscript
+          >
+        </section>
+      </section>
+      <section id="current" class="version" hidden aria-labelledby="current-title">
+        <div class="lead">
+          <div class="intro">
+            <p class="eyebrow">Current course <span> / </span> Development desk</p>
+            <h1 id="current-title" tabindex="-1">Would you sign this letter<span class="period">?</span></h1>
+            <p class="lede">
+              Watch the current worked example, then use the original donor desk to compare the CRM and gift ledger.
+            </p>
+            <a class="primary" href="../../practice/donors.html">Open current donor desk</a>
+          </div>
+          <figure class="film">
+            <video
+              id="current-film"
+              controls
+              playsinline
+              preload="none"
+              poster="../../videos/section-05e.jpg"
+              aria-label="Current course film, Would you sign this letter?"
+            >
+              <source src="../../videos/section-05e.mp4" type="video/mp4" />
+              <track kind="captions" srclang="en" label="English" src="../../videos/section-05e.vtt" default />
+            </video>
+            <figcaption>
+              <span><strong>Current worked example</strong></span
+              ><a href="../../videos/transcripts/section-05e.html">Read current film</a>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="current-note">
+          The current donor desk opens on its own page. Your browser’s Back button returns here.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>Fernway <span class="foot-dot">/</span> Donor practice</span
+        ><a href="../../index.html#map">Back to the course</a>
+      </div>
+    </footer>
+  </body>
+</html>

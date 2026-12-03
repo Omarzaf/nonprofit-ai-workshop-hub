@@ -16,6 +16,14 @@ const types = {
   '.txt':'text/plain; charset=utf-8', '.zip':'application/zip'
 };
 const port = Number(process.argv[2] || 8746);
+const donorPreview = process.argv.slice(3).includes('--donor-preview');
+const donorPages = new Set([
+  'preview/donor', 'preview/donor/index.html', 'preview/donor/preview.css',
+  'preview/donor/preview.js', 'preview/donor/compare.html', 'preview/donor/compare.js',
+  'preview/donor/compare.css', 'preview/donor/film/donor.mp4',
+  'preview/donor/film/donor.vtt', 'preview/donor/film/poster.jpg',
+  'preview/donor/film/transcript.html'
+]);
 
 function byteRange(header, size) {
   const match = /^bytes=(\d*)-(\d*)$/.exec(header);
@@ -31,7 +39,8 @@ createServer(async (request, response) => {
     const url = new URL(request.url, 'http://localhost');
     const parts = decodeURIComponent(url.pathname).split('/').filter(Boolean);
     if (parts.some(part => part.startsWith('.') || part.includes('\\'))) { response.writeHead(404).end(); return; }
-    if (parts.length && !directories.has(parts[0]) && !['index.html','ljai-logo-white.svg'].includes(parts.join('/'))) {
+    const route = parts.join('/');
+    if (parts.length && !directories.has(parts[0]) && !['index.html','ljai-logo-white.svg'].includes(route) && !(donorPreview && donorPages.has(route))) {
       response.writeHead(404).end(); return;
     }
     let path = resolve(root, ...parts);
