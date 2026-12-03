@@ -75,8 +75,13 @@ export async function act(page: Page, s: Screen, log?: (m: string) => void) {
       const parts = flat(item);
       for (const [i, p] of parts.entries()) {
         if (!p.trap) continue;
-        const same = parts.slice(0, i).filter((q) => q.text === p.text).length; // equal cells: take the nth match
-        const btn = main.locator('.work [role="button"]', { hasText: new RegExp(`^${p.text.replace(/[.*+?^${}()|[\]\\$]/g, '\\$&')}$`) }).nth(same);
+        const sheetRow = item.rows?.find((row: { text: string }[]) => row.includes(p));
+        const same = parts.slice(0, i).filter((q) => q.text === p.text).length;
+        const btn = sheetRow
+          ? main.getByRole('row').filter({
+              has: page.getByRole('rowheader', { name: sheetRow[0].text, exact: true }),
+            }).getByRole('button').nth(sheetRow.indexOf(p))
+          : main.locator('.work [role="button"]', { hasText: new RegExp(`^${p.text.replace(/[.*+?^${}()|[\]\\$]/g, '\\$&')}$`) }).nth(same);
         await press(page, btn, i % 2 ? 'Space' : 'Enter');
         await expect(btn).toHaveAttribute('aria-pressed', 'true');
       }

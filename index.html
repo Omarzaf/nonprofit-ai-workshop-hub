@@ -386,6 +386,14 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   tocWrap.addEventListener('keydown', ev=>{ if (ev.key === 'Escape' && tocWrap.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
 
   /* ---------- section videos: show the player only when the file exists ---------- */
+  let playingLesson;
+  document.addEventListener('play', event => {
+    const lesson = event.target;
+    if (!(lesson instanceof HTMLVideoElement) || lesson.paused) return;
+    if (playingLesson && playingLesson !== lesson) playingLesson.pause();
+    playingLesson = lesson;
+  }, true);
+
   // videos/manifest.json lists the section numbers that have a video, so missing files never 404.
   const soon = slot=>{ slot.classList.add('empty'); slot.innerHTML = '<div class="soon" role="note"><strong>Video coming soon</strong><span>The written steps below cover the same ground.</span></div>'; };
   fetch('videos/manifest.json').then(r=>r.ok ? r.json() : []).catch(()=>[]).then(list=>{
@@ -435,10 +443,25 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   const sorter = $('#sorter');
   TASKS.forEach(([q,ans,why],i)=>{
     const choices = el('div',{class:'choices',role:'group','aria-label':'Your answer'});
-    ['Agent','Fixed automation','Person'].forEach(c=>{ const b=el('button',{type:'button','aria-pressed':'false',text:c}); b.addEventListener('click',()=>{ choices.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); }); choices.append(b); });
-    const rev = el('p',{class:'reveal'}); rev.hidden = true;
+    const rev = el('p',{class:'reveal', 'aria-live':'polite'});
+    rev.hidden = true;
+    function revealAnswer() {
+      const mine = choices.querySelector('[aria-pressed="true"]')?.textContent;
+      let comparison = '';
+      if (mine) comparison = mine === ans ? ' You picked the same.' : ' You picked ' + mine + '. Make the case for it.';
+      rev.textContent = 'Suggested: ' + ans + '. ' + why + comparison;
+      rev.hidden = false;
+    }
+    ['Agent','Fixed automation','Person'].forEach(choice => {
+      const button = el('button',{type:'button','aria-pressed':'false',text:choice});
+      button.addEventListener('click', () => {
+        for (const other of choices.querySelectorAll('button')) other.setAttribute('aria-pressed', String(other === button));
+        if (!rev.hidden) revealAnswer();
+      });
+      choices.append(button);
+    });
     const show = el('button',{class:'btn',type:'button',text:'Reveal'});
-    show.addEventListener('click',()=>{ const picked = choices.querySelector('[aria-pressed="true"]'); const mine = picked ? picked.textContent : null; rev.textContent = 'Suggested: ' + ans + '. ' + why + (mine ? (mine===ans ? ' You picked the same.' : ' You picked ' + mine + '; make the case for it.') : ''); rev.hidden = false; });
+    show.addEventListener('click', revealAnswer);
     sorter.append(el('div',{class:'card'}, el('p',{class:'q',text:(i+1)+'. '+q}), choices, el('div',{}, show), rev));
   });
 
@@ -468,8 +491,17 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   const SRC = {A:'demo/large-model.html', B:'demo/small-model.html'};
   document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click', async ()=>{
     const k = b.getAttribute('data-play'); const stage = $('#stage'+k); b.disabled = true; b.textContent = 'Loading…';
-    try { const html = await (await fetch(SRC[k])).text(); const f = el('iframe',{title:'Version '+k+' animation',sandbox:'allow-scripts'}); f.srcdoc = html; stage.textContent=''; stage.append(f); }
-    catch(e){ b.disabled=false; b.textContent='Couldn’t load. Try again'; }
+    try {
+      const response = await fetch(SRC[k]);
+      if (!response.ok) throw new Error('Animation unavailable');
+      const frame = el('iframe',{title:'Version '+k+' animation',sandbox:'allow-scripts'});
+      frame.srcdoc = await response.text();
+      stage.replaceChildren(frame);
+    } catch {
+      b.disabled = false;
+      b.textContent = 'Couldn’t load. Try again';
+      if (document.activeElement === document.body) b.focus({preventScroll:true});
+    }
   }));
   $('#revealModels').addEventListener('click',()=>{
     $('#labA').textContent = 'Version A · a large model at high effort'; $('#labB').textContent = 'Version B · a small, fast model at low effort';

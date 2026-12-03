@@ -303,9 +303,10 @@ h2:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 /* Spreadsheet */
 .table-wrap { overflow-x: auto; margin-bottom: var(--space-md); }
 .sheet { border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
-.sheet th { text-align: left; font-weight: 600; color: var(--color-ink); padding: var(--space-sm); border-bottom: var(--rule-ink) solid var(--color-ink); background: var(--color-paper-2); }
-.sheet td { border-bottom: var(--rule-hair) solid var(--color-rule); padding: 0; vertical-align: top; }
-.sheet td + td { border-left: var(--rule-hair) solid var(--color-rule); }
+.sheet thead th { text-align: left; font-weight: 600; color: var(--color-ink); padding: var(--space-sm); border-bottom: var(--rule-ink) solid var(--color-ink); background: var(--color-paper-2); }
+.sheet tbody :is(th, td) { border-bottom: var(--rule-hair) solid var(--color-rule); padding: 0; vertical-align: top; }
+.sheet tbody th { text-align: left; font-weight: inherit; }
+.sheet tbody td { border-left: var(--rule-hair) solid var(--color-rule); }
 .sheet .cell { display: block; padding: var(--space-sm); min-height: 2.6em; }
 
 /* Chart */

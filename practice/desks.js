@@ -2,6 +2,7 @@
 
 const desks = [...document.querySelectorAll('.desk')];
 const tabs = [...document.querySelectorAll('.desks a[href^="#"]')];
+const skip = document.querySelector('.skip');
 function openDesk(focus) {
   const selected = desks.find(desk => '#' + desk.id === location.hash) || desks[0];
   for (const desk of desks) desk.hidden = desk !== selected;
@@ -9,10 +10,17 @@ function openDesk(focus) {
     if (tab.hash === '#' + selected.id) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   }
+  skip.href = '#' + selected.id;
   if (focus) selected.querySelector('h2').focus();
 }
 window.addEventListener('hashchange', () => openDesk(true));
 openDesk(false);
+skip.textContent = 'Skip to the case';
+skip.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  document.querySelector('.desk:not([hidden]) h2').focus();
+});
 
 function element(tag, text) {
   const result = document.createElement(tag);
@@ -43,33 +51,47 @@ for (const prompt of document.querySelectorAll('.prompt')) {
   pre.after(button, status);
 }
 
-for (const desk of desks) {
+const policyDesk = document.getElementById('policy');
+const policyKey = 'fernway.practice.note.v1.policy';
+const roleLabels = {applicant: 'Applicant', reviewer: 'Foundation reviewer'};
+
+function readEntries(key) {
+  try {
+    const rows = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(rows) && rows.every(row => row && typeof row.answer === 'string' &&
+        row.answer.length <= 1400 && typeof row.owner === 'string' && row.owner.length <= 700)) return rows;
+  } catch { /* A blocked or invalid store leaves the worksheet usable in this tab. */ }
+  return [];
+}
+
+function drawReceipts(container, entries, roleLabel = '') {
+  container.replaceChildren();
+  entries.forEach((entry, index) => {
+    const section = document.createElement('section');
+    const version = index === 0 ? 'First handoff' : 'Revision ' + index;
+    section.append(element('h4', roleLabel ? roleLabel + ' · ' + version : version),
+      element('p', entry.answer), element('p', 'Next action · ' + entry.owner));
+    container.append(section);
+  });
+}
+
+function mountHandoff(desk, role = '') {
   const form = document.querySelector('#note-template').content.cloneNode(true).querySelector('form');
-  const key = desk.querySelector('.key');
-  key.before(form);
+  desk.querySelector('.key').before(form);
+  const roleLabel = roleLabels[role];
+  const storeKey = 'fernway.practice.note.v1.' + desk.id + (role ? '.' + role : '');
+  if (role) {
+    form.dataset.role = role;
+    form.querySelector('h3').textContent = roleLabel + ' handoff';
+  }
   const status = form.querySelector('.notice');
   const receipts = form.querySelector('.receipts');
-  const storeKey = 'fernway.practice.note.v1.' + desk.id;
-  let entries = [];
-  let saved = false;
-  try {
-    const previous = JSON.parse(localStorage.getItem(storeKey));
-    if (Array.isArray(previous) && previous.length && previous.every(e =>
-      e && typeof e.answer === 'string' && e.answer.length <= 1400 && typeof e.owner === 'string' && e.owner.length <= 700)) {
-      entries = previous;
-      saved = true;
-      const last = entries.at(-1);
-      form.elements.answer.value = last.answer;
-      form.elements.owner.value = last.owner;
-    }
-  } catch { /* Keep the worksheet available when storage is disabled. */ }
-  function draw() {
-    receipts.replaceChildren();
-    entries.forEach((entry,i) => {
-      const section = document.createElement('section');
-      section.append(element('h4', i === 0 ? 'First handoff' : 'Revision ' + i), element('p', entry.answer), element('p', 'Next action · ' + entry.owner));
-      receipts.append(section);
-    });
+  const entries = readEntries(storeKey);
+  let saved = entries.length > 0;
+  if (saved) {
+    const last = entries.at(-1);
+    form.elements.answer.value = last.answer;
+    form.elements.owner.value = last.owner;
   }
   const tools = document.createElement('div');
   tools.className = 'storage-options';
@@ -85,37 +107,90 @@ for (const desk of desks) {
       saved = true;
       forget.hidden = false;
       status.textContent = 'Saved on this device. Recorded revisions will update the saved copy.';
-    } catch { status.textContent = 'This browser could not save the handoff. Use Print this desk to keep a copy.'; }
+    } catch { status.textContent = 'This browser could not save the handoff. Use Print this desk to keep a copy.'; return; }
+    if (role) {
+      try { localStorage.setItem(policyKey + '.lastRole', role); } catch { /* The handoff itself is saved. */ }
+    }
   }
   save.addEventListener('click', persist);
   forget.addEventListener('click', () => {
     try { localStorage.removeItem(storeKey); } catch { status.textContent = 'Unable to remove the saved copy. Check browser site storage.'; return; }
+    if (role) {
+      try {
+        if (localStorage.getItem(policyKey + '.lastRole') === role) localStorage.removeItem(policyKey + '.lastRole');
+      } catch { /* An unavailable preference cannot restore a missing handoff. */ }
+    }
     saved = false;
     forget.hidden = true;
     status.textContent = 'Saved copy removed. This tab still holds your work.';
+    save.focus();
   });
   print.addEventListener('click', () => window.print());
   tools.append(save, forget, print);
   form.append(tools);
   status.textContent = saved ? 'Restored from this device.' : 'Use fictional or public details. Your notes stay in this tab until you choose to save.';
-  draw();
+  drawReceipts(receipts, entries, roleLabel);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const entry = {answer: form.elements.answer.value.trim(), owner: form.elements.owner.value.trim()};
     if (!entry.answer || !entry.owner) { status.textContent = 'Enter a decision and a next action before recording it.'; return; }
     if (entries.at(-1)?.answer === entry.answer && entries.at(-1)?.owner === entry.owner) { status.textContent = 'This handoff is already recorded.'; return; }
     entries.push(entry);
-    draw();
+    drawReceipts(receipts, entries, roleLabel);
     status.textContent = 'Handoff recorded. Compare the worked review below, then record a revision if needed.';
     save.hidden = false;
     if (saved) persist();
   });
+  return {form, restored: saved};
 }
-document.querySelectorAll('input[name="role"]').forEach(input => input.addEventListener('change', () => {
-  document.querySelector('#role-instruction').textContent = input.value === 'reviewer'
-    ? 'Replay the same paragraph as a Spencer reviewer. Decide whether you may ask an assistant to assess it or write feedback. Keep reviewer material out of the chat.'
-    : 'Decide what the applicant can request, what to disclose, and who verifies the final wording.';
-}));
+
+for (const desk of desks) {
+  if (desk !== policyDesk) mountHandoff(desk);
+}
+
+const roleForms = new Map(Object.keys(roleLabels).map(role => [role, mountHandoff(policyDesk, role)]));
+function selectRole(role) {
+  for (const item of policyDesk.querySelectorAll('.applicant-only')) item.hidden = role !== 'applicant';
+  for (const item of policyDesk.querySelectorAll('.reviewer-only')) item.hidden = role !== 'reviewer';
+  for (const [name, {form}] of roleForms) form.hidden = name !== role;
+  policyDesk.querySelector('[name="role"][value="' + role + '"]').checked = true;
+}
+const restoredRoles = [...roleForms].filter(([, sheet]) => sheet.restored).map(([role]) => role);
+let initialRole = restoredRoles[0] || 'applicant';
+try {
+  const lastRole = localStorage.getItem(policyKey + '.lastRole');
+  if (restoredRoles.includes(lastRole)) initialRole = lastRole;
+} catch { /* Use the available role when preferences are inaccessible. */ }
+selectRole(initialRole);
+for (const radio of policyDesk.querySelectorAll('[name="role"]')) {
+  radio.addEventListener('change', () => selectRole(radio.value));
+}
+
+// Previous versions saved a single array without recording the role of each decision.
+const earlier = readEntries(policyKey);
+if (earlier.length) {
+  const history = element('section', '');
+  const heading = element('h3', 'Earlier policy handoffs · role not recorded');
+  const explanation = element('p', 'An earlier version saved these decisions without recording who was acting as applicant or reviewer.');
+  const receipts = element('div', '');
+  receipts.className = 'receipts';
+  drawReceipts(receipts, earlier);
+  const forget = element('button', 'Forget earlier saved handoffs');
+  forget.type = 'button';
+  forget.className = 'secondary';
+  const status = element('p', '');
+  status.setAttribute('role', 'status');
+  heading.tabIndex = -1;
+  forget.addEventListener('click', () => {
+    try { localStorage.removeItem(policyKey); }
+    catch { status.textContent = 'Unable to remove the saved copy. Check browser site storage.'; return; }
+    forget.hidden = true;
+    status.textContent = 'Earlier saved handoffs removed from this device. This tab still holds your work.';
+    heading.focus();
+  });
+  history.append(heading, explanation, receipts, forget, status);
+  policyDesk.querySelector('.key').before(history);
+}
 
 function showWednesday() {
   const wrap = document.querySelector('#carried-handoff');
@@ -180,5 +255,6 @@ review.addEventListener('click', () => {
   queue.set('G-51984', 'Reviewed internally · Finance checked the $500 payment and $170 benefit. Stewardship still owns any permitted manual delivery.');
   renderQueue();
   review.hidden = true;
+  document.querySelector('#run').focus();
   runStatus.textContent = 'Internal review recorded in this rehearsal. The gift ID remains in the queue on a repeat run. Zero messages sent.';
 });

@@ -31,6 +31,8 @@ article,aside,.decision,#queue-sim,.role-panel { min-width: 0; border: 1px solid
 article p:last-child { margin-bottom: 0; }
 aside,.role-panel,#queue-sim { margin-block: 1rem; }
 .role-panel p { margin-bottom: 0; }
+#policy:has([value="reviewer"]:checked) .applicant-only,
+#policy:has([value="applicant"]:checked) .reviewer-only { display: none; }
 dl { margin: 0 0 .75rem; }
 dt { color: var(--muted); font-size: .95rem; }
 dd { margin: 0 0 .4rem; font-weight: 650; font-variant-numeric: tabular-nums; }

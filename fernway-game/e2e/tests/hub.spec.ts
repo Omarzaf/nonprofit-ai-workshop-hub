@@ -44,6 +44,45 @@ test('models section is tool-neutral and the reveal works', async ({ page, reque
 
 const SECTIONS = ['kit', 'sort', 'trifecta', 'models', 'prompts', 'sources'];
 
+test('a revealed sorter answer follows the learner’s current selection', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4174/index.html#sort');
+  const task = page.locator('#sorter .card').first();
+  await task.getByRole('button', { name: 'Fixed automation' }).click();
+  await expect(task.locator('.reveal')).toBeHidden();
+  await task.getByRole('button', { name: 'Reveal' }).click();
+  await expect(task.locator('.reveal')).toContainText('You picked the same.');
+  await task.getByRole('button', { name: 'Person' }).press('Enter');
+  await expect(task.locator('.reveal')).toContainText('You picked Person.');
+  await expect(task.locator('.reveal')).not.toContainText('You picked the same.');
+  await expect(page.locator('#sorter .card').nth(1).locator('.reveal')).toBeHidden();
+});
+
+test('playing another course film pauses the previous one at its current position', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4174/index.html');
+  await page.locator('[data-video="01"] video').waitFor();
+  await page.locator('h1').click();
+  const trailer = page.locator('#trailer video');
+  const lesson = page.locator('[data-video="01"] video');
+  await trailer.evaluate((video: HTMLVideoElement) => video.play());
+  await expect.poll(() => trailer.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0.1);
+  await lesson.evaluate((video: HTMLVideoElement) => video.play());
+  await expect.poll(() => trailer.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+  expect(await trailer.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0.1);
+  expect(await lesson.evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
+});
+
+test('the animation can be retried after the server returns an error', async ({ page }) => {
+  await page.route('**/demo/large-model.html', route => route.fulfill({ status: 404, body: 'File not found' }));
+  await page.goto('http://127.0.0.1:4174/index.html#models');
+  await page.getByRole('button', { name: 'Play version A' }).press('Enter');
+  const retry = page.getByRole('button', { name: 'Couldn’t load. Try again' });
+  await expect(retry).toBeEnabled();
+  await expect(page.locator('#stageA iframe')).toHaveCount(0);
+  await page.unroute('**/demo/large-model.html');
+  await retry.press('Enter');
+  await expect(page.frameLocator('#stageA iframe').getByRole('button', { name: 'Replay animation' })).toBeAttached();
+});
+
 test('course map links to the six sections in order', async ({ page }) => {
   await page.goto('http://127.0.0.1:4174/index.html');
   const links = page.locator('#map ol > li > a');

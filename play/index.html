@@ -7,12 +7,12 @@
   <meta name="description" content="A browser game about checking an AI intern's work at a small nonprofit, one red pen mark at a time." />
   
   
-  <link rel="stylesheet" href="./style-3db58ba53dda2bac.css" integrity="sha384-Q7q9Br9l5kkwqz7j+w5QNewEUDYsAGTc8cEaHmLZyj0VBoUgQj+HrL5AyhT0wQtQ"/>
+  <link rel="stylesheet" href="./style-9d103b13e5d4b987.css" integrity="sha384-L6QjVqgQJSZDEMR7eAne1MBORdVJjBHjiFjxYUCFnm0WTNnA+4WokNsWyhwcjero"/>
   
 <script type="module">
-import init, * as bindings from './fernway-game-7b179aa55e630cf3.js';
+import init, * as bindings from './fernway-game-ceaf3e626dcd797e.js';
 
-const wasm = await init({ module_or_path: './fernway-game-abfc31768804fdb1_bg.wasm' });
+const wasm = await init({ module_or_path: './fernway-game-409c02651cbcb060_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -21,7 +21,7 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
-<link rel="modulepreload" href="./fernway-game-7b179aa55e630cf3.js" crossorigin="anonymous" integrity="sha384-WsALTQEh3OLYKmbC7c/3QUwtHdAEden9/3hhSaU7zSCO12SLhi0u3coqgE7nwzjL"><link rel="preload" href="./fernway-game-abfc31768804fdb1_bg.wasm" crossorigin="anonymous" integrity="sha384-Y2cNZOVUOVsIDnmN9oxd6CqHhJPST7jN7UX0uC6/fs7lJLDv4ydn5imzaJcWd9co" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./fernway-game-ceaf3e626dcd797e.js" crossorigin="anonymous" integrity="sha384-DQ87IkJGQ0qGFImXMpx9Xitx6vkC+wSBQNdz/Zf/4La6N3aUuApR5L0bVWHRJsdr"><link rel="preload" href="./fernway-game-409c02651cbcb060_bg.wasm" crossorigin="anonymous" integrity="sha384-guvFAr7yNAIfISrB+jiETus36MmrnpsJZd3lO/ivjwUTbYKgU3BkYJ3NcY0AAZUz" as="fetch" type="application/wasm"></head>
 <body>
   <p id="loading" class="loading" role="status">Loading the Fernway office…</p>
   <noscript><p class="loading">A Week at Fernway needs JavaScript. Turn it on, or open this page in another browser.</p></noscript>

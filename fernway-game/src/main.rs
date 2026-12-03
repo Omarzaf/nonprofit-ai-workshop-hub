@@ -11,6 +11,13 @@ use wasm_bindgen::JsCast;
 
 const SAVE_KEY: &str = "fernway-save-v1";
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum SettingsDrawer {
+    Closed,
+    Open,
+    ConfirmReset,
+}
+
 fn main() {
     // Fetch the story files, then start the game. index.html shows a loading line meanwhile.
     wasm_bindgen_futures::spawn_local(async {
@@ -153,7 +160,7 @@ fn App() -> impl IntoView {
     let announce = RwSignal::new(String::new());
     let ctx = Ctx { game, announce };
     let jar_open = RwSignal::new(false);
-    let settings_open = RwSignal::new(false);
+    let settings_drawer = RwSignal::new(SettingsDrawer::Closed);
 
     Effect::new(move |_| game.with(save));
 
@@ -175,6 +182,12 @@ fn App() -> impl IntoView {
 
     // A and S stamp shortcuts.
     let _ = window_event_listener(ev::keydown, move |e| {
+        if e.key() == "Escape" && settings_drawer.get_untracked() != SettingsDrawer::Closed {
+            e.prevent_default();
+            settings_drawer.set(SettingsDrawer::Closed);
+            focus_by_id("settings-toggle");
+            return;
+        }
         if e.ctrl_key() || e.meta_key() || e.alt_key() || e.repeat() || !game.with_untracked(|g| g.settings.shortcuts) {
             return;
         }
@@ -218,7 +231,9 @@ fn App() -> impl IntoView {
             class=("easy-read", move || game.with(|g| g.settings.easy_read))
         >
             <a class="skip-link" href="#main">"Skip to the game"</a>
-            {move || (guided.get() && key.get().0 != Stage::Title).then(|| view! { <a class="skip-link" href="#guide">"Skip to the guide (G)"</a> })}
+            {move || (guided.get() && key.get().0 != Stage::Title).then(|| view! {
+                <a class="skip-link" href="#guide">{move || if game.with(|g| g.settings.shortcuts) { "Skip to the guide (G)" } else { "Skip to the guide" }}</a>
+            })}
             <header class="top">
                 <Logo />
                 <div class="brand">
@@ -241,16 +256,19 @@ fn App() -> impl IntoView {
                     <button
                         type="button"
                         class="tool-btn"
-                        aria-expanded=move || settings_open.get().to_string()
+                        id="settings-toggle"
+                        aria-expanded=move || (settings_drawer.get() != SettingsDrawer::Closed).to_string()
                         aria-controls="settings"
-                        on:click=move |_| settings_open.update(|o| *o = !*o)
+                        on:click=move |_| settings_drawer.update(|state| {
+                            *state = if *state == SettingsDrawer::Closed { SettingsDrawer::Open } else { SettingsDrawer::Closed };
+                        })
                     >
                         "Settings"
                     </button>
                 </nav>
             </header>
             <JargonJar open=jar_open />
-            <SettingsPanel ctx open=settings_open />
+            <SettingsPanel ctx drawer=settings_drawer />
             {move || week_strip(ctx)}
             <main id="main" class="screen">
                 {move || {
@@ -309,9 +327,8 @@ fn JargonJar(open: RwSignal<bool>) -> impl IntoView {
 }
 
 #[component]
-fn SettingsPanel(ctx: Ctx, open: RwSignal<bool>) -> impl IntoView {
+fn SettingsPanel(ctx: Ctx, drawer: RwSignal<SettingsDrawer>) -> impl IntoView {
     let game = ctx.game;
-    let confirm_reset = RwSignal::new(false);
     let toggle = move |name: &'static str, set: fn(&mut Settings, bool), get: fn(&Settings) -> bool, help: &'static str| {
         let id = format!("set-{}", name.replace(' ', "-").to_lowercase());
         view! {
@@ -331,7 +348,7 @@ fn SettingsPanel(ctx: Ctx, open: RwSignal<bool>) -> impl IntoView {
         }
     };
     view! {
-        <section id="settings" class="drawer" hidden=move || !open.get() aria-labelledby="settings-title">
+        <section id="settings" class="drawer" hidden=move || drawer.get() == SettingsDrawer::Closed aria-labelledby="settings-title">
             <h2 id="settings-title">"Settings"</h2>
             {toggle(
                 "Reduced motion",
@@ -349,13 +366,13 @@ fn SettingsPanel(ctx: Ctx, open: RwSignal<bool>) -> impl IntoView {
                 "Guided mode",
                 |s, v| s.guided = v,
                 |s| s.guided,
-                "A guide explains each step, the best choice and why. Press G to jump to it.",
+                "A guide explains each step, the best choice and why.",
             )}
             {toggle(
                 "Keyboard shortcuts",
                 |s, v| s.shortcuts = v,
                 |s| s.shortcuts,
-                "Single keys: A approve, S send back, G jump to the guide. Turn off if keys trigger by accident.",
+                "When enabled, A approves, S sends back and G jumps to the guide. Turn off if keys trigger by accident.",
             )}
             {toggle(
                 "Confident Pip",
@@ -368,20 +385,22 @@ fn SettingsPanel(ctx: Ctx, open: RwSignal<bool>) -> impl IntoView {
                 type="button"
                 class="link-btn danger"
                 on:click=move |_| {
-                    if confirm_reset.get_untracked() {
+                    if drawer.get_untracked() == SettingsDrawer::ConfirmReset {
                         game.update(|g| restart(g, 0, g.settings.clone(), Stage::Title));
-                        confirm_reset.set(false);
-                        open.set(false);
+                        drawer.set(SettingsDrawer::Closed);
                         ctx.say("Progress reset. Back to the title screen.");
                     } else {
-                        confirm_reset.set(true);
+                        drawer.set(SettingsDrawer::ConfirmReset);
                         ctx.say("Press Reset again to confirm. This erases your week.");
                     }
                 }
             >
-                {move || if confirm_reset.get() { "Press again to erase your week" } else { "Reset progress" }}
+                {move || if drawer.get() == SettingsDrawer::ConfirmReset { "Press again to erase your week" } else { "Reset progress" }}
             </button>
-            <button type="button" class="link-btn" on:click=move |_| open.set(false)>"Close settings"</button>
+            <button type="button" class="link-btn" on:click=move |_| {
+                drawer.set(SettingsDrawer::Closed);
+                focus_by_id("settings-toggle");
+            }>"Close settings"</button>
         </section>
     }
 }
@@ -537,7 +556,11 @@ fn title_screen(ctx: Ctx) -> impl IntoView {
             <ul class="howto">
                 <li>"Read Pip's work and compare it with the record beside it."</li>
                 <li>"Mark anything wrong with the red pen: click it, or press Enter or Space."</li>
-                <li>"Then stamp it: Approve (key A) or Send back (key S). These single-key shortcuts can be turned off in Settings."</li>
+                <li>{move || if game.with(|g| g.settings.shortcuts) {
+                    "Then stamp it: Approve (key A) or Send back (key S). These single-key shortcuts can be turned off in Settings."
+                } else {
+                    "Then choose Approve or Send back."
+                }}</li>
                 <li>"Return drafts that need corrections. Approving one costs all points on that draft, even after marking a problem. Approve drafts that match the source."</li>
                 <li>"There are no timers. Take as long as you like."</li>
                 <li>"New to this? Play with a guide: it explains every step, the best choice and why. You can turn it off in Settings."</li>
@@ -749,7 +772,7 @@ fn kind_label(kind: &str) -> &'static str {
 }
 
 /// A markable part of an item: a button that toggles its flag with a click, Enter or Space.
-fn mark_btn(ctx: Ctx, i: usize, class: &'static str, body: impl IntoView + 'static) -> impl IntoView {
+fn mark_btn(ctx: Ctx, i: usize, class: &'static str, name: Option<String>, body: impl IntoView + 'static) -> impl IntoView {
     let game = ctx.game;
     let flagged = move || game.with(|g| g.cur().flags.get(i).copied().unwrap_or(false));
     view! {
@@ -758,6 +781,7 @@ fn mark_btn(ctx: Ctx, i: usize, class: &'static str, body: impl IntoView + 'stat
             tabindex="0"
             class=class
             class=("marked", flagged)
+            aria-label=name
             aria-pressed=move || flagged().to_string()
             on:click=move |_| ctx.act(move |g| g.flag(i))
             on:keydown=move |e| {
@@ -782,7 +806,7 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
     let n_paras: usize = item.paras.iter().map(|p| p.len()).sum();
     let n_rows: usize = item.rows.iter().map(|r| r.len()).sum();
 
-    let seg = move |i: usize, p: &'static Part, class: &'static str| mark_btn(ctx, i, class, p.text.as_str());
+    let seg = move |i: usize, p: &'static Part, class: &'static str| mark_btn(ctx, i, class, None, p.text.as_str());
 
     let paras = {
         let mut off = 0;
@@ -823,7 +847,18 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
                                         {item.rows[r]
                                             .iter()
                                             .enumerate()
-                                            .map(|(k, p)| view! { <td>{seg(start + k, p, "seg cell")}</td> })
+                                            .map(|(k, p)| {
+                                                let name = (k != 0).then(|| {
+                                                    let column = item.head.get(k).map(String::as_str).unwrap_or("Value");
+                                                    format!("{}, {column} for {}", p.text, item.rows[r][0].text)
+                                                });
+                                                let button = mark_btn(ctx, start + k, "seg cell", name, p.text.as_str());
+                                                if k == 0 {
+                                                    view! { <th scope="row">{button}</th> }.into_any()
+                                                } else {
+                                                    view! { <td>{button}</td> }.into_any()
+                                                }
+                                            })
                                             .collect_view()}
                                     </tr>
                                 }
@@ -850,6 +885,7 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
                             ctx,
                             i,
                             "bar-btn",
+                            None,
                             view! {
                                 <span class="bar-fill" style=format!("--amount: {h}%")></span>
                                 <span class="bar-text">{b.text.as_str()}</span>
@@ -959,11 +995,11 @@ fn item_screen(ctx: Ctx, guided: bool) -> impl IntoView {
                 </div>
                 {reference_inline}
                 <div class="stamps" role="group" aria-label="Stamp the draft">
-                    <button type="button" class="stamp approve" aria-keyshortcuts="A" on:click=move |_| ctx.act(|g| g.approve())>
-                        "Approve " <kbd>"A"</kbd>
+                    <button type="button" class="stamp approve" aria-keyshortcuts=move || game.with(|g| g.settings.shortcuts.then_some("A")) on:click=move |_| ctx.act(|g| g.approve())>
+                        "Approve" {move || game.with(|g| g.settings.shortcuts).then(|| view! { " " <kbd>"A"</kbd> })}
                     </button>
-                    <button type="button" class="stamp send-back" aria-keyshortcuts="S" on:click=move |_| ctx.act(|g| g.send_back())>
-                        "Send back " <kbd>"S"</kbd>
+                    <button type="button" class="stamp send-back" aria-keyshortcuts=move || game.with(|g| g.settings.shortcuts.then_some("S")) on:click=move |_| ctx.act(|g| g.send_back())>
+                        "Send back" {move || game.with(|g| g.settings.shortcuts).then(|| view! { " " <kbd>"S"</kbd> })}
                     </button>
                 </div>
                 <p class="small">{marks}</p>
@@ -1445,7 +1481,9 @@ fn guide_intro(g: &Game) -> Option<String> {
     match g.stage {
         Stage::Morning => Some(day.guide_morning.clone()),
         Stage::Signature => day.signature.as_ref().and_then(|s| s.guide_steps.first().cloned()),
-        Stage::Item => g.item().guide_steps.first().map(|s| format!("{s} Press G for every step.")),
+        Stage::Item => g.item().guide_steps.first().map(|step| {
+            if g.settings.shortcuts { format!("{step} Press G for every step.") } else { step.clone() }
+        }),
         Stage::Comic => Some("Press Rewind, then mark the problem and send the draft back.".into()),
         Stage::Review => Some("Read what you caught and missed, then copy the prompt to try it for real.".into()),
         _ => None,
@@ -1568,7 +1606,7 @@ fn guide_panel(ctx: Ctx) -> impl IntoView {
     view! {
         <section id="guide" class="guide" aria-labelledby="guide-title" tabindex="-1">
             <h3 id="guide-title">"Guide"</h3>
-            <p class="small">"Read these steps or open the worked answer. With single-key shortcuts enabled, G jumps here."</p>
+            <p class="small">"Read these steps or open the worked answer." {move || ctx.game.with(|g| g.settings.shortcuts).then_some(" Press G to jump here.")}</p>
             <h4>"What to do now"</h4>
             <ol class="guide-steps">{steps}</ol>
             {has_answer
