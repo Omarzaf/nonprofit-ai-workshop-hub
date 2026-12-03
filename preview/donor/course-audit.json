@@ -1,0 +1,575 @@
+{
+  "scope": "11 non-donor sections in the course manifest and the currently linked short course trailer. Excludes Wednesday 05e and the archival extended trailer.",
+  "git_revision": "ce1a0594d1436029ef36dcebd3c9cd7840756131",
+  "method": "FFmpeg decoded every 24fps frame to 160x90 area-scaled 8-bit luma. MAE is mean absolute pixel difference on a scale of 0\u2013255. Post pairs use adjacent frames strictly after the worked sequence begins. Max inner MAE excludes the first 0.15s and last 0.1s of each shot. First_vs_last compares 0.25s inside shot boundaries. Off-speech windows use gaps >=0.70s between native VTT speech cues after the original opening. Remove 0.12s from each edge, decode mono float32 at 16kHz, and test RMS below -60 dBFS. Thumbnail pairs are 4.0s and 2s into the named worked scene.",
+  "films": [
+    {
+      "id": "01",
+      "file": "videos/section-01.mp4",
+      "video_seconds": 43.833333,
+      "opening_seconds": 10.5,
+      "post_seconds": 33.333,
+      "frames": 1052,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 799,
+      "post_pairs_below_0.5": 798,
+      "post_pairs_below_0.1": 798,
+      "all_pairs_below_0.5": 1036,
+      "cues": 9,
+      "gap_windows": 2,
+      "gap_windows_below_-60dBFS": 2,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        12.5
+      ],
+      "scenes": [
+        {
+          "title": "Two files, one constituent",
+          "start": 10.5,
+          "end": 24.333,
+          "seconds": 13.83,
+          "max_inner_adjacent_MAE": 0.053,
+          "first_vs_last_MAE": 0.046
+        },
+        {
+          "title": "Did a transaction happen?",
+          "start": 24.333,
+          "end": 43.833,
+          "seconds": 19.5,
+          "max_inner_adjacent_MAE": 0.04,
+          "first_vs_last_MAE": 0.034
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "file": "videos/section-02.mp4",
+      "video_seconds": 59.708333,
+      "opening_seconds": 30.5,
+      "post_seconds": 29.208,
+      "frames": 1433,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 700,
+      "post_pairs_below_0.5": 699,
+      "post_pairs_below_0.1": 699,
+      "all_pairs_below_0.5": 1392,
+      "cues": 13,
+      "gap_windows": 2,
+      "gap_windows_below_-60dBFS": 2,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        32.5
+      ],
+      "scenes": [
+        {
+          "title": "A pickup is flagged.",
+          "start": 30.5,
+          "end": 46.042,
+          "seconds": 15.54,
+          "max_inner_adjacent_MAE": 0.051,
+          "first_vs_last_MAE": 0.044
+        },
+        {
+          "title": "Where does the judgment sit?",
+          "start": 46.042,
+          "end": 59.708,
+          "seconds": 13.67,
+          "max_inner_adjacent_MAE": 0.054,
+          "first_vs_last_MAE": 0.046
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "file": "videos/section-03.mp4",
+      "video_seconds": 77.958333,
+      "opening_seconds": 30.0,
+      "post_seconds": 47.958,
+      "frames": 1871,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 1150,
+      "post_pairs_below_0.5": 1148,
+      "post_pairs_below_0.1": 1148,
+      "all_pairs_below_0.5": 1831,
+      "cues": 16,
+      "gap_windows": 3,
+      "gap_windows_below_-60dBFS": 3,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        48.46
+      ],
+      "scenes": [
+        {
+          "title": "Inspect the draft.",
+          "start": 30.0,
+          "end": 46.458,
+          "seconds": 16.46,
+          "max_inner_adjacent_MAE": 0.06,
+          "first_vs_last_MAE": 0.057
+        },
+        {
+          "title": "Summarize a public page.",
+          "start": 46.458,
+          "end": 63.958,
+          "seconds": 17.5,
+          "max_inner_adjacent_MAE": 0.044,
+          "first_vs_last_MAE": 0.038
+        },
+        {
+          "title": "Make the permission decision.",
+          "start": 63.958,
+          "end": 77.958,
+          "seconds": 14.0,
+          "max_inner_adjacent_MAE": 0.044,
+          "first_vs_last_MAE": 0.04
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "file": "videos/section-04.mp4",
+      "video_seconds": 73.125,
+      "opening_seconds": 29.0,
+      "post_seconds": 44.125,
+      "frames": 1755,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 1058,
+      "post_pairs_below_0.5": 1056,
+      "post_pairs_below_0.1": 1056,
+      "all_pairs_below_0.5": 1711,
+      "cues": 16,
+      "gap_windows": 3,
+      "gap_windows_below_-60dBFS": 3,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        43.83
+      ],
+      "scenes": [
+        {
+          "title": "The attendance sheet",
+          "start": 29.0,
+          "end": 41.833,
+          "seconds": 12.83,
+          "max_inner_adjacent_MAE": 0.035,
+          "first_vs_last_MAE": 0.032
+        },
+        {
+          "title": "Which draft would you edit?",
+          "start": 41.833,
+          "end": 57.583,
+          "seconds": 15.75,
+          "max_inner_adjacent_MAE": 0.049,
+          "first_vs_last_MAE": 0.045
+        },
+        {
+          "title": "Compare the configurations.",
+          "start": 57.583,
+          "end": 73.125,
+          "seconds": 15.54,
+          "max_inner_adjacent_MAE": 0.048,
+          "first_vs_last_MAE": 0.04
+        }
+      ]
+    },
+    {
+      "id": "05a",
+      "file": "videos/section-05a.mp4",
+      "video_seconds": 61.125,
+      "opening_seconds": 31.0,
+      "post_seconds": 30.125,
+      "frames": 1467,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 722,
+      "post_pairs_below_0.5": 721,
+      "post_pairs_below_0.1": 721,
+      "all_pairs_below_0.5": 1436,
+      "cues": 13,
+      "gap_windows": 2,
+      "gap_windows_below_-60dBFS": 2,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        33.0
+      ],
+      "scenes": [
+        {
+          "title": "The work had been delivered.",
+          "start": 31.0,
+          "end": 44.833,
+          "seconds": 13.83,
+          "max_inner_adjacent_MAE": 0.055,
+          "first_vs_last_MAE": 0.052
+        },
+        {
+          "title": "Write one usable rule.",
+          "start": 44.833,
+          "end": 61.125,
+          "seconds": 16.29,
+          "max_inner_adjacent_MAE": 0.05,
+          "first_vs_last_MAE": 0.045
+        }
+      ]
+    },
+    {
+      "id": "05b",
+      "file": "videos/section-05b.mp4",
+      "video_seconds": 57.25,
+      "opening_seconds": 17.5,
+      "post_seconds": 39.75,
+      "frames": 1374,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 953,
+      "post_pairs_below_0.5": 951,
+      "post_pairs_below_0.1": 951,
+      "all_pairs_below_0.5": 1336,
+      "cues": 13,
+      "gap_windows": 3,
+      "gap_windows_below_-60dBFS": 3,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        31.92
+      ],
+      "scenes": [
+        {
+          "title": "Past support and today\u2019s call",
+          "start": 17.5,
+          "end": 29.917,
+          "seconds": 12.42,
+          "max_inner_adjacent_MAE": 0.056,
+          "first_vs_last_MAE": 0.05
+        },
+        {
+          "title": "Application window closed",
+          "start": 29.917,
+          "end": 43.25,
+          "seconds": 13.33,
+          "max_inner_adjacent_MAE": 0.049,
+          "first_vs_last_MAE": 0.04
+        },
+        {
+          "title": "Verify a different lead.",
+          "start": 43.25,
+          "end": 57.25,
+          "seconds": 14.0,
+          "max_inner_adjacent_MAE": 0.045,
+          "first_vs_last_MAE": 0.039
+        }
+      ]
+    },
+    {
+      "id": "05c",
+      "file": "videos/section-05c.mp4",
+      "video_seconds": 93.666667,
+      "opening_seconds": 11.208,
+      "post_seconds": 82.459,
+      "frames": 2248,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 1979,
+      "post_pairs_below_0.5": 1974,
+      "post_pairs_below_0.1": 1974,
+      "all_pairs_below_0.5": 2227,
+      "cues": 23,
+      "gap_windows": 5,
+      "gap_windows_below_-60dBFS": 5,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        31.83
+      ],
+      "scenes": [
+        {
+          "title": "Start with the funder.",
+          "start": 11.208,
+          "end": 29.833,
+          "seconds": 18.62,
+          "max_inner_adjacent_MAE": 0.058,
+          "first_vs_last_MAE": 0.053
+        },
+        {
+          "title": "Who designs the protocols?",
+          "start": 29.833,
+          "end": 44.583,
+          "seconds": 14.75,
+          "max_inner_adjacent_MAE": 0.008,
+          "first_vs_last_MAE": 0.0
+        },
+        {
+          "title": "Vision for Community Leadership",
+          "start": 44.583,
+          "end": 60.25,
+          "seconds": 15.67,
+          "max_inner_adjacent_MAE": 0.05,
+          "first_vs_last_MAE": 0.044
+        },
+        {
+          "title": "Count the answer only.",
+          "start": 60.25,
+          "end": 78.0,
+          "seconds": 17.75,
+          "max_inner_adjacent_MAE": 0.006,
+          "first_vs_last_MAE": 0.0
+        },
+        {
+          "title": "Bring a claim and its source.",
+          "start": 78.0,
+          "end": 93.667,
+          "seconds": 15.67,
+          "max_inner_adjacent_MAE": 0.049,
+          "first_vs_last_MAE": 0.044
+        }
+      ]
+    },
+    {
+      "id": "05d",
+      "file": "videos/section-05d.mp4",
+      "video_seconds": 68.5,
+      "opening_seconds": 24.0,
+      "post_seconds": 44.5,
+      "frames": 1644,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 1067,
+      "post_pairs_below_0.5": 1065,
+      "post_pairs_below_0.1": 1065,
+      "all_pairs_below_0.5": 1606,
+      "cues": 15,
+      "gap_windows": 3,
+      "gap_windows_below_-60dBFS": 3,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        40.12
+      ],
+      "scenes": [
+        {
+          "title": "A known answer",
+          "start": 24.0,
+          "end": 38.125,
+          "seconds": 14.12,
+          "max_inner_adjacent_MAE": 0.057,
+          "first_vs_last_MAE": 0.05
+        },
+        {
+          "title": "The headings disappeared.",
+          "start": 38.125,
+          "end": 51.75,
+          "seconds": 13.62,
+          "max_inner_adjacent_MAE": 0.058,
+          "first_vs_last_MAE": 0.052
+        },
+        {
+          "title": "Write down the contract.",
+          "start": 51.75,
+          "end": 68.5,
+          "seconds": 16.75,
+          "max_inner_adjacent_MAE": 0.053,
+          "first_vs_last_MAE": 0.05
+        }
+      ]
+    },
+    {
+      "id": "05f",
+      "file": "videos/section-05f.mp4",
+      "video_seconds": 76.416667,
+      "opening_seconds": 24.0,
+      "post_seconds": 52.417,
+      "frames": 1834,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 1257,
+      "post_pairs_below_0.5": 1255,
+      "post_pairs_below_0.1": 1255,
+      "all_pairs_below_0.5": 1784,
+      "cues": 17,
+      "gap_windows": 3,
+      "gap_windows_below_-60dBFS": 3,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        26.0
+      ],
+      "scenes": [
+        {
+          "title": "Two amounts, one award",
+          "start": 24.0,
+          "end": 43.875,
+          "seconds": 19.88,
+          "max_inner_adjacent_MAE": 0.061,
+          "first_vs_last_MAE": 0.054
+        },
+        {
+          "title": "Read the instrument.",
+          "start": 43.875,
+          "end": 61.417,
+          "seconds": 17.54,
+          "max_inner_adjacent_MAE": 0.011,
+          "first_vs_last_MAE": 0.0
+        },
+        {
+          "title": "Name the evidence gap.",
+          "start": 61.417,
+          "end": 76.417,
+          "seconds": 15.0,
+          "max_inner_adjacent_MAE": 0.041,
+          "first_vs_last_MAE": 0.033
+        }
+      ]
+    },
+    {
+      "id": "05g",
+      "file": "videos/section-05g.mp4",
+      "video_seconds": 83.708333,
+      "opening_seconds": 18.208,
+      "post_seconds": 65.5,
+      "frames": 2009,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 1572,
+      "post_pairs_below_0.5": 1568,
+      "post_pairs_below_0.1": 1568,
+      "all_pairs_below_0.5": 1957,
+      "cues": 17,
+      "gap_windows": 4,
+      "gap_windows_below_-60dBFS": 4,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        20.21
+      ],
+      "scenes": [
+        {
+          "title": "One payment, two amounts",
+          "start": 18.208,
+          "end": 34.333,
+          "seconds": 16.12,
+          "max_inner_adjacent_MAE": 0.056,
+          "first_vs_last_MAE": 0.05
+        },
+        {
+          "title": "Two disclosure questions",
+          "start": 34.333,
+          "end": 54.708,
+          "seconds": 20.38,
+          "max_inner_adjacent_MAE": 0.057,
+          "first_vs_last_MAE": 0.052
+        },
+        {
+          "title": "Describe the noncash gift.",
+          "start": 54.708,
+          "end": 69.583,
+          "seconds": 14.88,
+          "max_inner_adjacent_MAE": 0.047,
+          "first_vs_last_MAE": 0.041
+        },
+        {
+          "title": "Check the gift ID.",
+          "start": 69.583,
+          "end": 83.708,
+          "seconds": 14.13,
+          "max_inner_adjacent_MAE": 0.005,
+          "first_vs_last_MAE": 0.0
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "file": "videos/section-06.mp4",
+      "video_seconds": 42.0,
+      "opening_seconds": 12.0,
+      "post_seconds": 30.0,
+      "frames": 1008,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 719,
+      "post_pairs_below_0.5": 718,
+      "post_pairs_below_0.1": 718,
+      "all_pairs_below_0.5": 992,
+      "cues": 11,
+      "gap_windows": 2,
+      "gap_windows_below_-60dBFS": 2,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        14.0
+      ],
+      "scenes": [
+        {
+          "title": "What does a flag do?",
+          "start": 12.0,
+          "end": 27.833,
+          "seconds": 15.83,
+          "max_inner_adjacent_MAE": 0.058,
+          "first_vs_last_MAE": 0.054
+        },
+        {
+          "title": "Write a source note.",
+          "start": 27.833,
+          "end": 42.0,
+          "seconds": 14.17,
+          "max_inner_adjacent_MAE": 0.034,
+          "first_vs_last_MAE": 0.032
+        }
+      ]
+    },
+    {
+      "id": "trailer",
+      "file": "trailer/fernway-practice-trailer.mp4",
+      "video_seconds": 26.125,
+      "opening_seconds": 0.0,
+      "post_seconds": 26.125,
+      "frames": 627,
+      "mono_channels": 1,
+      "audio_kHz": 48.0,
+      "post_pairs": 626,
+      "post_pairs_below_0.5": 624,
+      "post_pairs_below_0.1": 624,
+      "all_pairs_below_0.5": 624,
+      "cues": 6,
+      "gap_windows": 3,
+      "gap_windows_below_-60dBFS": 3,
+      "loudest_gap_dBFS": -140.0,
+      "contact_sheet_seconds": [
+        4.0,
+        10.17
+      ],
+      "scenes": [
+        {
+          "title": "Meet your new AI intern.",
+          "start": 0.0,
+          "end": 8.167,
+          "seconds": 8.17,
+          "max_inner_adjacent_MAE": 0.003,
+          "first_vs_last_MAE": 0.002
+        },
+        {
+          "title": "What would you check?",
+          "start": 8.167,
+          "end": 19.0,
+          "seconds": 10.83,
+          "max_inner_adjacent_MAE": 0.038,
+          "first_vs_last_MAE": 0.033
+        },
+        {
+          "title": "Start at the desk.",
+          "start": 19.0,
+          "end": 26.125,
+          "seconds": 7.12,
+          "max_inner_adjacent_MAE": 0.003,
+          "first_vs_last_MAE": 0.001
+        }
+      ]
+    }
+  ]
+}
