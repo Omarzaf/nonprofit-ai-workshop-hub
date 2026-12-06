@@ -248,6 +248,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <a href="practice/desks.html#board"><strong>Correct a board slide</strong><span>Defend a headline with two public award records.</span></a>
     <a href="practice/desks.html#workflow"><strong>Run a draft-only agent</strong><span>Check what happens when the same gift file arrives twice.</span></a>
   </nav>
+  <p>New to donor review? <a href="practice/donor-lesson.html">Work through one donor letter in three visual steps</a> before trying the practice desk on your own.</p>
   <h3>Course materials</h3>
   <ol class="map">
     <li><a href="#kit"><span class="n num">1</span><span class="t">Sample kit</span><span class="s">Download the made-up nonprofit files used in the labs.</span></a></li>
@@ -351,7 +352,9 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
       <li>Delete the chat and any uploaded files when you are done, if your tool allows it.</li>
     </ol>
   </div>
-  <noscript><p>The <a href="#map">seven practice desks</a> work as written cases without JavaScript. <a href="kit/Fernway_Sample_Nonprofit_Kit.zip" download>Download the sample kit</a>. Read the <a href="videos/transcripts/section-05e.html">worked donor example</a> or <a href="videos/transcripts/section-05g.html">agent workflow transcript</a>.</p></noscript>
+  <noscript><p>The <a href="#map">seven practice desks</a> work as written cases without JavaScript. <a href="kit/Fernway_Sample_Nonprofit_Kit.zip" download>Download the sample kit</a> or read the <a href="videos/transcripts/section-05g.html">agent workflow transcript</a>.</p>
+    <div id="lab-donors"><h3>Lab 4 · Re-engage lapsed donors</h3><p><a href="practice/donor-lesson.html">Work through one donor letter in three visual steps</a>, <a href="videos/transcripts/section-05e.html">read the film transcript</a>, or <a href="practice/donors.html">review three fresh records</a>.</p></div>
+  </noscript>
   <div id="labs"></div>
 </section>
 
@@ -511,7 +514,18 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     const [slug, deskName] = deskLinks[i];
     box.id = 'lab-' + slug;
     const deskURL = slug === 'donors' ? 'practice/donors.html' : 'practice/desks.html#' + slug;
-    box.querySelector('h3').after(el('a',{href:deskURL, text:deskName + ' · open the practice desk'}));
+    const deskLabel = slug === 'donors' ? 'Try three fresh records at the donor desk' : deskName + ' · open the practice desk';
+    box.querySelector('h3').after(el('a',{href:deskURL, text:deskLabel}));
+    if (slug === 'donors') {
+      const guide = el('nav', {'aria-label':'Worked donor example'});
+      guide.append(el('strong', {text:'Work through one donor letter'}));
+      const lessons = el('ol', {class:'steps'});
+      for (const [step, title] of [['snapshot','Read the CRM snapshot'], ['match','Match the gift'], ['route','Route the draft']]) {
+        lessons.append(el('li', {}, el('a', {href:'practice/donor-lesson.html#' + step, text:title})));
+      }
+      guide.append(lessons);
+      box.querySelector('h3').after(guide);
+    }
     const ol = el('ol',{class:'steps'}); L.steps.forEach(s=>ol.append(el('li',{text:s}))); box.append(ol);
     L.prompts.forEach(([name,text])=>{
       const pre = el('pre',{text:text});

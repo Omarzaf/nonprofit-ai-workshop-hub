@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Review a donor letter · A Week at Fernway</title>
+  <link rel="stylesheet" href="donor-lesson.css">
+  <script src="donor-lesson.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#snapshot">Skip to lesson</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="../index.html">A Week at Fernway</a>
+  <a href="../index.html#lab-donors">Back to Lab 4</a>
+</div></header>
+
+<main id="chapter" class="wrap">
+  <p class="sr-only" id="activity-update" role="status" aria-atomic="true"></p>
+  <header class="intro">
+    <div>
+      <p class="eyebrow">Lab 4 · Development desk</p>
+      <h1>Review a donor letter</h1>
+      <p class="lede">Pip drafted a letter asking Adam Morales to give again. Before you clear it for review, check what Fernway’s records say about his last gift.</p>
+    </div>
+    <figure class="draft" aria-label="Excerpt from Pip’s fictional draft">
+      <figcaption>Pip’s draft <span>November 3, 2026</span></figcaption>
+      <blockquote>Dear Adam,<br> We’ve missed your support this year.</blockquote>
+    </figure>
+  </header>
+
+  <nav class="steps" aria-label="Donor letter sublessons">
+    <a href="#snapshot"><span aria-hidden="true">1</span> Read the CRM snapshot</a>
+    <a href="#match"><span aria-hidden="true">2</span> Match the gift</a>
+    <a href="#route"><span aria-hidden="true">3</span> Route the draft</a>
+  </nav>
+
+  <section class="lesson" id="snapshot" aria-labelledby="snapshot-title">
+    <div class="brief">
+      <p class="step-count">Step 1 of 3</p>
+      <h2 id="snapshot-title">Read the CRM snapshot</h2>
+      <p>The donor database has three fields for Adam. Which one might have led Pip to write “we’ve missed your support this year”?</p>
+    </div>
+    <div class="work">
+      <div class="paper crm">
+        <div class="paper-head"><span>Donor CRM</span><time datetime="2026-11-03">Nov 3, 2026</time></div>
+        <div class="identity"><h3>Adam Morales</h3><span class="id">FW-10129</span></div>
+        <fieldset class="field-picks" aria-describedby="giving-scale">
+          <legend>Inspect a field</legend>
+          <label class="field-pick"><input type="radio" name="snapshot" value="last"><span>Last recorded gift<strong class="date">Sep 23, 2025</strong></span></label>
+          <label class="field-pick"><input type="radio" name="snapshot" value="past"><span>2025 giving<strong>$50</strong><span class="gift-scale" aria-hidden="true"><i class="amount-full"></i></span></span></label>
+          <label class="field-pick"><input type="radio" name="snapshot" value="current"><span>2026 giving<strong>$0</strong><span class="gift-scale" aria-hidden="true"><i class="amount-zero"></i></span></span></label>
+        </fieldset>
+        <p class="scale-note" id="giving-scale">Both giving bars use the same $0–$50 scale.</p>
+      </div>
+      <div class="annotation" id="snapshot-result"></div>
+      <details class="key"><summary>Read the CRM evidence</summary><p>The $0 total for 2026 explains Pip’s wording. Last year’s $50 explains why Adam appeared on the list. Only the transactions can show whether the CRM missed a newer gift.</p></details>
+      <a class="next" href="#match">Next: Match the gift <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="lesson" id="match" aria-labelledby="match-title">
+    <div class="brief">
+      <p class="step-count">Step 2 of 3</p>
+      <h2 id="match-title">Match the gift</h2>
+      <p>The CRM lists Adam’s last gift in September 2025. Which transaction gives you the latest evidence for <strong>FW-10129</strong>?</p>
+    </div>
+    <div class="work">
+      <div class="paper ledger">
+        <div class="paper-head"><span>Gift ledger</span><span>3 selected rows</span></div>
+        <fieldset class="ledger-picks">
+          <legend>Inspect a transaction</legend>
+          <div class="col-head" aria-hidden="true"><span>Gift ID</span><span>Constituent</span><span>Received</span><span>Amount</span></div>
+          <label class="transaction"><input type="radio" name="match" value="old"><span class="id"><small>Gift ID</small>G-50786</span><span class="id"><small>Constituent</small>FW-10129</span><span><small>Received</small>Sep 23, 2025</span><strong><small>Amount</small>$50</strong></label>
+          <label class="transaction"><input type="radio" name="match" value="other"><span class="id"><small>Gift ID</small>G-51978</span><span class="id"><small>Constituent</small>FW-10127</span><span><small>Received</small>Nov 2, 2026</span><strong><small>Amount</small>$50</strong></label>
+          <label class="transaction"><input type="radio" name="match" value="new"><span class="id"><small>Gift ID</small>G-51979</span><span class="id"><small>Constituent</small>FW-10129</span><span><small>Received</small>Nov 2, 2026</span><strong><small>Amount</small>$300</strong></label>
+        </fieldset>
+      </div>
+      <div class="join-result" id="match-result">
+        <div id="join-evidence" hidden>
+          <div class="join-strip"><div><small>CRM constituent</small><b class="id">FW-10129</b></div><span class="join-sign" id="join-sign" aria-hidden="true"></span><div><small>Ledger constituent</small><b class="id" id="join-id"></b></div></div>
+          <p id="join-note"></p>
+        </div>
+      </div>
+      <details class="key"><summary>Check the match</summary><p>G-50786 belongs to Adam but is from 2025. G-51978 is newer but belongs to FW-10127. G-51979 has Adam’s ID, FW-10129, and records a $300 check on November 2, 2026. Its acknowledgment field reads “No.”</p></details>
+      <a class="next" href="#route">Next: Route the draft <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="lesson" id="route" aria-labelledby="route-title">
+    <div class="brief">
+      <p class="step-count">Step 3 of 3</p>
+      <h2 id="route-title">Route the draft</h2>
+      <p>Adam gave a $300 check yesterday. The gift ledger says “Acknowledged: No.” What should happen to the win-back letter and the gift record?</p>
+    </div>
+    <div class="work">
+      <fieldset class="route-picks">
+        <legend>Choose a disposition</legend>
+        <label><input type="radio" name="route" value="appeal"> Keep in appeal review</label>
+        <label><input type="radio" name="route" value="close"> Remove and close</label>
+        <label><input type="radio" name="route" value="stewardship"> Refer to stewardship</label>
+      </fieldset>
+      <div class="paper slip" id="route-result">
+        <div class="paper-head"><span>Internal routing slip</span><span>Development</span></div>
+        <dl>
+          <div><dt>Evidence</dt><dd class="evidence-ids"><span class="id">FW-10129</span> · <span class="id">G-51979</span></dd></div>
+          <div><dt>Appeal draft</dt><dd id="slip-draft">Awaiting your decision</dd></div>
+          <div><dt>Next owner</dt><dd id="slip-owner">Unassigned</dd></div>
+        </dl>
+        <p class="slip-note" id="slip-note" hidden></p>
+      </div>
+      <details class="key"><summary>Read the completed handoff</summary><p>Remove the draft from the appeal. Give stewardship FW-10129 and G-51979 to reconcile the summary and check whether an acknowledgment is due. Stewardship checks contact preferences before choosing a channel.</p></details>
+      <a class="next" href="donors.html">Practice on three new records <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <details class="sources"><summary>Check the case sources</summary>
+      <ul>
+        <li><a href="../videos/transcripts/section-05e.html">Read the worked example transcript</a></li>
+        <li><a href="../kit/fernway_donors_export_2026-11-03.csv" download>Donor CRM export (CSV)</a></li>
+        <li><a href="../kit/fernway_gifts_export_2026-11-03.csv" download>Gift ledger export (CSV)</a></li>
+      </ul>
+      <p>Fernway, its donors, and its gifts are fictional.</p>
+    </details>
+  </footer>
+</main>
+</body>
+</html>
