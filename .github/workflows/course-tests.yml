@@ -1,0 +1,31 @@
+name: Course tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  course:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: e2e/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Check Google Chrome for captioned MP4 playback
+        run: command -v google-chrome && google-chrome --version || pnpm exec playwright install --with-deps chrome
+      - name: Run course, media and accessibility checks
+        run: pnpm test --grep-invert @visual

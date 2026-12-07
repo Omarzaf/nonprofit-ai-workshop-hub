@@ -2,7 +2,7 @@
 <title>A Week at Fernway</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Garden theme, copied from the game's style.css so the hub and the game read as one product. */
+/* Course typography and colors. */
 @font-face { font-family: "Vollkorn"; font-weight: 600; font-display: swap; src: url("fonts/vollkorn-600.woff2") format("woff2"); }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; font-display: swap; src: url("fonts/hanken-grotesk.woff2") format("woff2"); }
 :root {
@@ -34,7 +34,7 @@
   --dur-micro: 0.12s; --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
   color-scheme: light;
 }
-/* The game has no dark mode. These dark values are the hub's own, same token names. */
+/* Dark theme uses the same color tokens. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-paper: oklch(19% 0.030 152); --color-paper-2: oklch(23% 0.032 152); --color-paper-3: oklch(27% 0.034 152);
@@ -71,18 +71,12 @@ p { margin: 0; }
 .num { font-variant-numeric: lining-nums tabular-nums; }
 .muted { color: var(--color-muted); }
 
-/* hero: text beside the trailer on wide screens, stacked on phones */
 .hero { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.hero-grid { display: grid; gap: var(--space-lg); padding-block: var(--space-xl); align-items: center; }
-@media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-xl); } }
-.hero-text { display: grid; gap: var(--space-md); justify-items: start; min-width: 0; }
+.hero-text { display: grid; gap: var(--space-md); justify-items: start; padding-block: var(--space-xl); }
 /* The logo is white, so it always sits on dark ink-green, in both themes. */
 .logo { width: 120px; height: auto; background: var(--logo-bg); padding: 8px 12px; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule-2); }
 .lede { max-width: var(--measure); font-size: var(--text-md); color: var(--color-ink-2); }
-.hero-video { display: grid; gap: var(--space-sm); min-width: 0; }
-.hero-video video { width: 100%; aspect-ratio: 16 / 9; display: block; background: var(--logo-bg); border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); }
 .cta { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); }
-.note { color: var(--color-muted); font-size: var(--text-sm); }
 .realfiles { border: 1px solid currentColor; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; }
 .realfiles h3 { margin-top: 0; }
 .realfiles ol { margin: .5rem 0 0; padding-left: 1.25rem; }
@@ -197,25 +191,13 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
 </style>
 
 <header class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <img class="logo" src="ljai-logo-white.svg" alt="Learning Journey AI" width="120">
-      <h1>A Week at Fernway</h1>
-      <p class="lede">A free, self-paced course on using AI well at a small nonprofit. It works with any AI assistant.</p>
-      <div class="cta">
-        <a class="btn primary" href="./play/">Play the game</a>
-        <a class="btn" href="./play/?guide=1" aria-describedby="guideNote">Play with a guide</a>
-        <a class="btn" href="#trailer">Watch the trailer</a>
-      </div>
-      <p class="note" id="guideNote">The guide explains every step. If you already started a week, choose Play with a guide on the game’s title screen.</p>
-    </div>
-    <div class="hero-video" id="trailer">
-      <video controls preload="metadata" poster="./trailer/poster.jpg" aria-label="A Week at Fernway trailer">
-        <source src="./trailer/fernway-trailer-1080p-rebuilt.mp4" type="video/mp4">
-        <track kind="captions" src="./trailer/fernway-trailer-captions.vtt" srclang="en" label="English" default>
-        <p>This browser can’t play the video. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a>.</p>
-      </video>
-      <p class="note">Captions are on by default. <a href="./trailer/fernway-trailer-1080p-rebuilt.mp4" download>Download the trailer (MP4)</a>.</p>
+  <div class="wrap hero-text">
+    <img class="logo" src="ljai-logo-white.svg" alt="Learning Journey AI" width="120">
+    <h1>A Week at Fernway</h1>
+    <p class="lede">A free, self-paced course on using AI well at a small nonprofit. It works with any AI assistant.</p>
+    <div class="cta">
+      <a class="btn primary" href="#kit">Start with the sample kit</a>
+      <a class="btn" href="#map">View the course map</a>
     </div>
   </div>
 </header>
@@ -248,7 +230,6 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="vslot" data-video="01"></div>
     <p class="muted">Use these if you’d rather not bring your own files. Fernway, its donors and partners are made up; emails use the reserved example.org domain. The NSF award data is real public data.</p></div>
   <div class="files panel" id="files"></div>
-  <p class="muted">Practise on the same kit: <a href="./play/">play A Week at Fernway</a>, a short browser game where you check an AI intern’s work with a red pen.</p>
 </section>
 
 <section id="sort">
