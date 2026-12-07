@@ -10,12 +10,12 @@ import { createEditorialStage } from "../../../../../../.claude/skills/visualize
 
 const W = 1120;
 const H = 640;
-const TASK_KEYS = ["Receipt", "Funders", "Rent aid", "Digest", "Attendance", "Sympathy"];
-const TASK_LANES = ["automation", "agent", "person", "agent", "automation", "person"];
+const TASK_KEYS = ["Receipt", "Attendance", "Funders", "Digest", "Rent aid", "Sympathy"];
+const TASK_LANES = ["automation", "automation", "agent", "agent", "person", "person"];
 const LANES = [
-  { id: "lane_automation", lane: "automation", cx: 210, value: "Fixed automation", sub: "same rule, every time" },
-  { id: "lane_agent", lane: "agent", cx: 520, value: "Agent", sub: "plans, uses tools, loops" },
-  { id: "lane_person", lane: "person", cx: 880, value: "Person", sub: "judgment and care" },
+  { id: "lane_automation", lane: "automation", cx: 323, value: "Fixed automation", sub: "same rule, every time" },
+  { id: "lane_agent", lane: "agent", cx: 555, value: "Agent", sub: "plans, uses tools, loops" },
+  { id: "lane_person", lane: "person", cx: 787, value: "Person", sub: "judgment and care" },
 ];
 const LANE_ACCENT = { automation: "teal", agent: "cobalt", person: "gold" };
 const TOOLS = [
@@ -25,10 +25,10 @@ const TOOLS = [
 ];
 
 const CAMERA_PRESETS = {
-  hero: { x: 560, y: 300, zoom: 1.0 },
-  overview: { x: 560, y: 300, zoom: 1.0 },
-  lanes: { x: 560, y: 250, zoom: 1.06 },
-  lower: { x: 600, y: 330, zoom: 1.08 },
+  hero: { x: 600, y: 290, zoom: 1.0 },
+  overview: { x: 600, y: 290, zoom: 1.0 },
+  // Last step: shifted and smaller so the "Now you try" card (top left) clears the task bar.
+  final: { x: 470, y: 290, zoom: 0.9 },
 };
 
 export function mount(canvas, ctx = {}) {
@@ -68,9 +68,9 @@ export function mount(canvas, ctx = {}) {
     for (const L of LANES) {
       ids.add(L.id);
       stage.stageNode(L.id, {
-        x: L.cx - 92,
-        y: 262,
-        w: 184,
+        x: L.cx - 104,
+        y: 250,
+        w: 208,
         h: 64,
         value: L.value,
         sublabel: L.sub,
@@ -93,12 +93,12 @@ export function mount(canvas, ctx = {}) {
       });
     });
 
-    const toolW = 112;
-    const toolGap = 10;
+    const toolW = 108;
+    const toolGap = 8;
     const toolsW = TOOLS.length * toolW + (TOOLS.length - 1) * toolGap;
     stage.strip("tools", {
-      x: Math.round(520 - toolsW / 2),
-      y: 404,
+      x: Math.round(540 - toolsW / 2),
+      y: 390,
       eyebrow: "AGENT TOOLS · TRIFECTA LEGS",
       itemW: toolW,
       itemH: 42,
@@ -116,29 +116,29 @@ export function mount(canvas, ctx = {}) {
     const queue = Array.isArray(sim.reviewQueue) ? sim.reviewQueue : [];
     const sent = Array.isArray(sim.sentUnreviewed) ? sim.sentUnreviewed : [];
     stage.track("review", {
-      x: 760,
-      y: 400,
-      eyebrow: "WAITING FOR A PERSON",
+      x: 800,
+      y: 384,
+      eyebrow: "REVIEW",
       slots: 2,
-      slotW: 104,
-      slotH: 60,
-      gap: 14,
+      slotW: 96,
+      slotH: 74,
+      gap: 12,
       tiles: queue.map((key) => ({ id: `draft_${key}`, key, sublabel: "draft", state: "idle" })),
       evictedTiles: sent.map((key) => ({ id: `sent_${key}`, key, sublabel: "sent", state: "evicting", accent: "ember" })),
       evictEdge: true,
-      leftTick: "|← newest",
+      leftTick: "",
       rightTick: "",
-      evictLabel: "sent unreviewed ↘",
+      evictLabel: "sent ↘",
       showLinks: false,
     });
 
     ids.add("drafts_pipe");
     stage.flowPipe("drafts_pipe", {
-      from: [612, 300],
-      to: [760, 418],
+      // Leaves the bottom of the Agent panel so it never passes behind Person.
+      from: [555, 316],
+      to: [800, 400],
       active: activeLane === "agent",
       accent: sim.risky ? "ember" : "cobalt",
-      label: sim.risky ? "sends" : "drafts",
       rate: 0.7,
     });
 

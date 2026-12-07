@@ -1,0 +1,44 @@
+{
+  "reviewer": "independent",
+  "round": 3,
+  "htmlSha256": "abef975a22f98e0d39d5d2daffe951863ed6cb667161df86daefd5340f952e11",
+  "modelSha256": "23e1bf12acd53207d4db0e4f279adbacdcf733ead964c68d650830cd5d1421cd",
+  "shotSha256s": {
+    "step0-light.png": "c1e2e5fa582a5663efc8b02be805ce7ded95261054e93851b7e521490b4afa2f",
+    "step0-dark.png": "d8c027e630179568c7dcd556c45a7d6decb9829fb84a1e98511997241d1380ca",
+    "mid-focus.png": "558e9a5a1de95bf646148e7d544f6a659c1817be2cc44ba29c2cda1e6107acc2",
+    "final-step.png": "f78f6bb4521d191296478a42cf2eb9a2ac7e75b7e32625a84bc9078679b5f7eb"
+  },
+  "sceneId": "nonprofit-agents",
+  "conceptual": {
+    "status": "pass",
+    "summary": "No blockers. Survey figures match the TechSoup and Tapp Network text, the 6 tasks match lesson 2, the trifecta rule matches lesson 3, and simModel agrees with narration, telemetry and the tryOut check in every step and variant.",
+    "verifiedFacts": [
+      "Lethal trifecta (Willison, 2025-06-16): private data, untrusted content and outbound communication together let prompt injection exfiltrate data; removing one leg breaks the path.",
+      "Approving every outbound send mitigates the risk without removing it; 'Guarded' and 'Lower risk' labels are correct.",
+      "Fixed-rule tasks such as receipts and attendance totals suit deterministic automation.",
+      "Rent-aid eligibility and condolence messages belong with people.",
+      "TechSoup and Tapp Network 2025 report: 1,321 respondents, Q2 to Q3 2024; 85.6% generative AI, 24.6% grant writing, 80% no acceptable use policy."
+    ],
+    "blockers": [],
+    "nits": [
+      "Step 2 pairs the 24.6% grant-writing figure with funder research, a related but different activity.",
+      "Step 3 shows the Digest draft in review before Digest is narrated in step 4.",
+      "Agent legs telemetry shows 2/3 while the active lane is automation.",
+      "Attendance and Funders titles shorten the lesson 2 wording."
+    ]
+  },
+  "visual": {
+    "status": "pass",
+    "summary": "4 PNGs, 0 blockers. One callout per step at most, nothing hidden behind the caption, dock or challenge card, and the Agent-to-review line crosses no label or panel.",
+    "blockers": [],
+    "nits": [
+      "Agent-to-review line passes within a few px of the tools tray corner.",
+      "'6 tasks from lesson 2' leader ends between Funders and Digest.",
+      "Blue dots under active tool switches connect to nothing.",
+      "'Funders' fills most of its review slot.",
+      "Focused Digest tile label is grey in the final step.",
+      "Dark mode review placeholders and 'sent' are low contrast."
+    ]
+  }
+}

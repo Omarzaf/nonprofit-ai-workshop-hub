@@ -22,7 +22,7 @@ describe("nonprofit-agents model", () => {
   it("drafts-only agent holds two trifecta legs and queues drafts for a person", () => {
     const s = simModel({ taskIndex: 5 }, "drafts");
     assert.equal(s.legs, 2);
-    assert.equal(s.status, "Safe");
+    assert.equal(s.status, "Lower risk");
     assert.deepEqual(s.reviewQueue, ["Funders", "Digest"]);
     assert.deepEqual(s.sentUnreviewed, []);
   });
@@ -46,8 +46,16 @@ describe("nonprofit-agents model", () => {
 
   it("only agent tasks reached so far enter the queue", () => {
     assert.deepEqual(simModel({ taskIndex: 0 }, "drafts").reviewQueue, []);
-    assert.deepEqual(simModel({ taskIndex: 1 }, "drafts").reviewQueue, ["Funders"]);
-    assert.equal(simModel({ taskIndex: 2 }, "drafts").activeLane, "person");
+    assert.deepEqual(simModel({ taskIndex: 1 }, "drafts").reviewQueue, []);
+    assert.deepEqual(simModel({ taskIndex: 2 }, "drafts").reviewQueue, ["Funders"]);
+    assert.equal(simModel({ taskIndex: 4 }, "drafts").activeLane, "person");
+  });
+
+  it("never calls unreviewed sends safe", () => {
+    const s = simModel({ taskIndex: 5, privateData: 0, sendsOut: 1, personApproves: 0 }, "drafts");
+    assert.equal(s.legs, 2);
+    assert.equal(s.status, "Lower risk");
+    assert.deepEqual(s.sentUnreviewed, ["Funders", "Digest"]);
   });
 
   it("variants differ only in sendsOut and personApproves", () => {

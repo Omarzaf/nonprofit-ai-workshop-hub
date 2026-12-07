@@ -10,11 +10,12 @@
  */
 
 export const TASKS = [
+  // Grouped by lane (lesson 2 mixes the order) so each task's line runs straight down to its lane.
   { key: "Receipt", lane: "automation", title: "Send a receipt within a minute of every online gift" },
-  { key: "Funders", lane: "agent", title: "Find ten foundations that fund work like ours" },
-  { key: "Rent aid", lane: "person", title: "Decide whether a family qualifies for emergency rent help" },
-  { key: "Digest", lane: "agent", title: "Summarize this week's newsletters for mentions of our work" },
   { key: "Attendance", lane: "automation", title: "Add up monthly attendance across five sites" },
+  { key: "Funders", lane: "agent", title: "Find ten foundations that fund work like ours" },
+  { key: "Digest", lane: "agent", title: "Summarize this week's newsletters for mentions of our work" },
+  { key: "Rent aid", lane: "person", title: "Decide whether a family qualifies for emergency rent help" },
   { key: "Sympathy", lane: "person", title: "Reply to a donor whose spouse just passed away" },
 ];
 
@@ -23,7 +24,7 @@ export const VARIANTS = {
   autopilot: { taskIndex: 0, privateData: 1, outsideText: 1, sendsOut: 1, personApproves: 0 },
 };
 
-export function simModel(params = {}, variant = "drafts", t = 0) {
+export function simModel(params = {}, variant = "drafts") {
   const base = VARIANTS[variant] || VARIANTS.drafts;
   const pick = (k) => {
     const v = Number(params[k] ?? base[k]);
@@ -45,8 +46,9 @@ export function simModel(params = {}, variant = "drafts", t = 0) {
   const legs = privateData + outsideText + sendsOut;
   // A person approving every send breaks the exfiltration path even with all three legs present.
   const unreviewedSends = sendsOut === 1 && personApproves === 0;
-  const risky = legs === 3 && !unreviewedSends ? false : legs === 3;
-  const status = risky ? "Risky" : legs === 3 ? "Guarded" : "Safe";
+  const risky = legs === 3 && unreviewedSends;
+  // Lesson 3 wording: fewer than 3 legs is "lower risk", never "safe".
+  const status = risky ? "Risky" : legs === 3 ? "Guarded" : "Lower risk";
 
   const reached = TASKS.slice(0, taskIndex + 1).filter((task) => task.lane === "agent").map((task) => task.key);
   const reviewQueue = unreviewedSends ? [] : reached;
@@ -69,6 +71,5 @@ export function simModel(params = {}, variant = "drafts", t = 0) {
     reviewQueue,
     sentUnreviewed,
     waiting: reviewQueue.length,
-    t: Number.isFinite(t) ? t : 0,
   };
 }
