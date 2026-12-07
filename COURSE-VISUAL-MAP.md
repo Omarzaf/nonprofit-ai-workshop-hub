@@ -2,9 +2,7 @@
 
 A learner starts with a colleague’s question, inspects a source and makes a decision. The picture should change when their decision changes. Each of the 12 existing lessons has a captioned film. Keep the film and its descriptive transcript together, and place each activity beside the evidence it asks the learner to use. A learner working alone can compare their answer with a worked example before opening a chat or involving a colleague.
 
-**Local implementation.** [Open the interactive course map](practice/course-map.html) for all 33 core sublessons, both donor extensions and the staff pilot. Each chapter links its captioned film and descriptive transcript. The labels below record the original design brief.
-
-**Original review checkpoint.** Lab 4 is the first complete chapter in the local preview. Its three linked sublessons use one fictional donor. The rest of this map is a course-wide design for review. **Use** identifies an interaction already in the course. **Adapt** identifies an existing case, film or worksheet to turn into the described interaction. **New** identifies a visual to build. **Preview** identifies a sublesson implemented for this review. The map covers 33 core sublessons, two optional donor extensions and one staff assignment. The numbers match the [existing course materials](index.html#map) and [twelve lesson films](index.html#transcripts).
+**Review checkpoint.** Lab 4 is the first complete chapter in the local preview. Its three linked sublessons use one fictional donor. The rest of this map is a course-wide design for review. **Use** identifies an interaction already in the course. **Adapt** identifies an existing case, film or worksheet to turn into the described interaction. **New** identifies a visual to build. **Preview** identifies a sublesson implemented for this review. The map covers 33 core sublessons, two optional donor extensions and one staff assignment. The numbers match the [existing course materials](index.html#map) and [twelve lesson films](index.html#transcripts).
 
 ## Opening · Would you sign the letter?
 
