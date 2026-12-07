@@ -239,6 +239,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
 <section id="map" aria-labelledby="mapTitle">
   <h2 id="mapTitle">Course map</h2>
   <p>Choose a job to practice. Each desk gives you the source records, a decision to make, and something you can hand to a colleague. You can work in an approved chat or use the written case.</p>
+  <p><a class="btn primary" href="practice/course-map.html">Open the visual lesson map</a> Follow the records through 12 chapters, or go straight to the <a href="practice/course-map.html#pilot">staff pilot</a>.</p>
   <nav class="jobs" aria-label="Choose a staff practice desk">
     <a href="practice/desks.html#policy"><strong>Set an AI-use rule</strong><span>Decide when a grant writer or reviewer may use an assistant.</span></a>
     <a href="practice/desks.html#funders"><strong>Check a funder lead</strong><span>Separate a past grant from a current opening.</span></a>
@@ -281,6 +282,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="titlerow"><span class="n num" aria-hidden="true">1</span><h2>Fernway Institute, a fictional research nonprofit</h2></div>
     <p class="learn"><strong>What you will learn:</strong> what is in the sample kit and how to use it for practice.</p>
     <div class="vslot" data-video="01"></div>
+    <p><a href="practice/course-map.html#01.1">Choose a file and join two records →</a></p>
     <p class="muted">Use these if you’d rather not bring your own files. Fernway, its donors and partners are made up; emails use the reserved example.org domain. The NSF award data is real public data.</p></div>
   <div class="files panel" id="files"></div>
   <p class="muted">Practise on the same kit: <a href="./play/">play A Week at Fernway</a>, a short browser game where you check an AI intern’s work with a red pen.</p>
@@ -291,6 +293,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="titlerow"><span class="n num" aria-hidden="true">2</span><h2>Agent, fixed automation, or a person?</h2></div>
     <p class="learn"><strong>What you will learn:</strong> how to tell when a task needs an agent, a fixed automation or a person.</p>
     <div class="vslot" data-video="02"></div>
+    <p><a href="practice/course-map.html#02.1">Trace a pickup decision →</a></p>
     <p class="muted">Pick an answer for each task, then reveal a suggested answer. Reasonable people disagree on some of these.</p></div>
   <div class="sorter panel" id="sorter"></div>
 </section>
@@ -300,6 +303,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="titlerow"><span class="n num" aria-hidden="true">3</span><h2>Would this agent have the lethal trifecta?</h2></div>
     <p class="learn"><strong>What you will learn:</strong> how to spot the three conditions that make an agent unsafe.</p>
     <div class="vslot" data-video="03"></div>
+    <p><a href="practice/course-map.html#03.1">Test the permissions on a source →</a></p>
     <p class="muted">Private data, untrusted content, and a way to send data out. All three at once, with no human approving, means hidden instructions could leak your data. Turn tools on and off.</p></div>
   <div class="tri panel">
     <div class="tools" id="tools"></div>
@@ -323,6 +327,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="titlerow"><span class="n num" aria-hidden="true">4</span><h2>“Make a 30-second animation explaining why the sky is blue”</h2></div>
     <p class="learn"><strong>What you will learn:</strong> how model size and effort change the quality of a result.</p>
     <div class="vslot" data-video="04"></div>
+    <p><a href="practice/course-map.html#04.1">Compare evidence and review effort →</a></p>
     <p class="muted">Two AI assistants got the identical prompt. One was a small, fast model at low effort. The other was a large model at high effort. Play both, guess which is which, then reveal.</p></div>
   <div class="compare">
     <div class="panel"><h3 id="labA">Version A</h3><div class="stage" id="stageA"><button type="button" data-play="A">Play version A</button></div></div>
@@ -363,6 +368,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     <div class="titlerow"><span class="n num" aria-hidden="true">6</span><h2>Free resources and sources</h2></div>
     <p class="learn"><strong>What you will learn:</strong> where to read more, and which sources the course relies on.</p>
     <div class="vslot" data-video="06"></div>
+    <p><a href="practice/course-map.html#06.1">Build a checkable source note →</a></p>
     <p class="muted">Checked November 30, 2026.</p></div>
   <ul class="sources" id="sourceList"></ul>
   <h3>Privacy and safety pages for common assistants</h3>
@@ -516,6 +522,8 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     const deskURL = slug === 'donors' ? 'practice/donors.html' : 'practice/desks.html#' + slug;
     const deskLabel = slug === 'donors' ? 'Try three fresh records at the donor desk' : deskName + ' · open the practice desk';
     box.querySelector('h3').after(el('a',{href:deskURL, text:deskLabel}));
+    const visualEntry = el('p', {}, el('a', {href:'practice/course-map.html#05' + 'abcdefg'[i] + '.1', text:'Work through the visual activities →'}));
+    box.querySelector('.vslot').after(visualEntry);
     if (slug === 'donors') {
       const guide = el('nav', {'aria-label':'Worked donor example'});
       guide.append(el('strong', {text:'Work through one donor letter'}));
