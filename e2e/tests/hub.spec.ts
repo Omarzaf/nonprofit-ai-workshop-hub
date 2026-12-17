@@ -133,12 +133,15 @@ test('every video in the shipped manifest plays with its English captions, no co
         next();
       });
       v.pause();
-      const t = v.textTracks[0];
-      return { time: v.currentTime, w: v.videoWidth, h: v.videoHeight, label: t?.label, mode: t?.mode, cues: t?.cues?.length ?? 0 };
+      const t = v.textTracks[0], el = v.querySelector('track') as HTMLTrackElement;
+      // every spoken line is drawn in the picture; captions stay one CC click away, so turn them on and check they load
+      t.mode = 'hidden';
+      await new Promise<void>(resolve => el.readyState === 2 ? resolve() : el.addEventListener('load', () => resolve(), { once: true }));
+      return { time: v.currentTime, w: v.videoWidth, h: v.videoHeight, label: t?.label, cues: t?.cues?.length ?? 0 };
     });
     expect(r.time, id).toBeGreaterThan(0.5);
     expect([r.w, r.h], id).toEqual([1280, 720]);
-    expect([r.label, r.mode], id).toEqual(['English', 'showing']);
+    expect(r.label, id).toBe('English');
     expect(r.cues, id).toBeGreaterThan(0);
   }
   expect(errors.filter(u => !u.endsWith('/favicon.ico'))).toEqual([]);

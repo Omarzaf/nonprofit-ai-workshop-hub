@@ -110,9 +110,9 @@
 .theme-sw button[aria-pressed="true"] { color: #fff; }
 .theme-sw button:hover { color: #fff; }
 .theme-sw button:focus-visible { outline: 2px solid #9cc2ff; outline-offset: 1px; }
-.theme-sw .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.theme-sw .dot.light { background: #fff; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 25%); }
-.theme-sw .dot.green { background: #2f8a5f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 25%); }
+.theme-sw .tdot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.theme-sw .tdot.light { background: #fff; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 25%); }
+.theme-sw .tdot.green { background: #2f8a5f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 25%); }
 @media (max-width: 640px) {
   .theme-sw button { padding: 0 .625rem; }
   .theme-sw .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -121,3 +121,16 @@
 html.theming, html.theming *, html.theming *::before, html.theming *::after {
   transition: background-color 360ms ease, color 360ms ease, border-color 360ms ease, fill 360ms ease, stroke 360ms ease !important; }
 @media (prefers-reduced-motion: reduce) { html.theming, html.theming * { transition: none !important; } .theme-sw::before { transition: none; } }
+
+/* ---------- lesson captions in their own bar under the video ---------- */
+.capbar { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms var(--ease-drawer), margin-top 320ms var(--ease-drawer); margin-top: 0; }
+.capbar.on { grid-template-rows: 1fr; margin-top: 10px; }
+.capbar > div { min-height: 0; overflow: hidden; }
+.capbar p { display: flex; align-items: center; justify-content: center; min-height: calc(2 * 1.45em + 1.25rem); margin: 0; padding: .625rem 1.125rem; border-radius: 12px;
+  background: #101513; color: #f4f7f5; font: 500 1rem/1.45 var(--sans); text-align: center; text-wrap: balance; }
+.capbar p span { transition: opacity 140ms ease-out; }
+.capbar p span.fade { opacity: 0; }
+.capbar .who { color: #8fe0b6; font-weight: 600; }
+.capbar .idle { color: rgb(244 247 245 / 45%); font-weight: 400; font-size: .9375rem; }
+@media (max-width: 560px) { .capbar p { font-size: .9375rem; } }
+@media (prefers-reduced-motion: reduce) { .capbar, .capbar p span { transition: none; } }

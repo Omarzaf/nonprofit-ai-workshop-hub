@@ -43,7 +43,7 @@ def load_cues(vtt):
     txt = open(vtt, encoding='utf-8').read()
     out = []
     for a, b, body in re.findall(r'(\d\d:\d\d:\d\d\.\d+) --> (\d\d:\d\d:\d\d\.\d+)[^\n]*\n(.*?)(?:\n\s*\n|\Z)', txt, re.S):
-        out.append((tsec(a), tsec(b), ' '.join(body.split())))
+        out.append((tsec(a), tsec(b), ' '.join(re.sub(r'<[^>]+>', '', body).split())))
     return out
 
 class Script:
@@ -200,6 +200,56 @@ def speaker(ctx, who, line, t, t0, t1):
         for i, ln in enumerate(lines):
             text(ctx, ln, x + 96, y + 44 + i * 29, SANS, 22, C['ink2'])
     appear(ctx, p, draw, dy=10)
+
+
+def fern_avatar(ctx, cx, cy, r):
+    ctx.new_sub_path(); ctx.arc(cx, cy, r, 0, 2 * math.pi); rgba(ctx, C['forest']); ctx.fill()
+    rgba(ctx, C['white']); ctx.set_line_width(max(1.6, r * .08)); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(cx, cy + r * .58); ctx.line_to(cx, cy - r * .62); ctx.stroke()
+    for k, yy in enumerate((-.38, -.08, .22)):
+        w = r * (.26 + .1 * k)
+        for sg in (-1, 1):
+            ctx.move_to(cx, cy + yy * r); ctx.curve_to(cx + sg * w * .45, cy + yy * r - r * .14, cx + sg * w * .9, cy + yy * r - r * .12, cx + sg * w * 1.12, cy + yy * r - r * .02); ctx.stroke()
+    ctx.new_path()
+
+NARR_FS, NARR_LH, NARR_PAD, NARR_AV, NARR_BOTTOM, NARR_MAXW = 25, 34, 20, 24, 694, 760
+def narr_blocks(ncues):
+    """Narrator lines that follow each other closely share one card, whose text changes line by line."""
+    blocks = []
+    for a, b, lines in ncues:
+        if blocks and a - blocks[-1][1] < .9: blocks[-1][1] = b; blocks[-1][2].append([a, b, lines])
+        else: blocks.append([a, b, [[a, b, lines]]])
+    return blocks
+
+def narrator(ctx, t, blocks):
+    """The narrator's speech card, along the bottom, below the content band."""
+    for bs, be, cs in blocks:
+        if not (bs - .2 <= t <= be + .55): continue
+        p = min(prog(t, bs - .2, .35), 1 - prog(t, be + .2, .3))
+        if p <= 0: return
+        i = max([k for k, c in enumerate(cs) if c[0] - .08 <= t] or [0])
+        def lines_of(c):
+            if len(c) < 4: font(ctx, SANS, NARR_FS); c.append(wrap(ctx, c[2], NARR_MAXW))
+            return c[3]
+        def size(c):
+            ls = lines_of(c); font(ctx, SANS, NARR_FS); tw = max(ctx.text_extents(l)[4] for l in ls)
+            return tw + NARR_PAD * 2 + NARR_AV * 2 + 18, NARR_PAD * 2 + len(ls) * NARR_LH
+        w1, h1 = size(cs[i])
+        if i > 0:
+            w0, h0 = size(cs[i - 1]); k = ease(prog(t, cs[i][0] - .08, .28))
+            w, h = w0 + (w1 - w0) * k, h0 + (h1 - h0) * k
+        else: w, h = w1, h1
+        tp = ease(prog(t, cs[i][0] - .08, .22)) if i > 0 else 1.0
+        def draw():
+            x, y = (W - w) / 2, NARR_BOTTOM - h
+            card(ctx, x, y, w, h, 16)
+            fern_avatar(ctx, x + NARR_PAD + NARR_AV, y + h / 2, NARR_AV)
+            ctx.push_group()
+            for j, ln in enumerate(lines_of(cs[i])):
+                text(ctx, ln, x + NARR_PAD + NARR_AV * 2 + 18, y + NARR_PAD + j * NARR_LH + (1 - tp) * 6, SANS, NARR_FS, C['ink2'])
+            ctx.pop_group_to_source(); ctx.paint_with_alpha(tp)
+        appear(ctx, p, draw, dy=10)
+        return
 
 
 # ---------- scene layouts ----------
@@ -530,6 +580,7 @@ def render(meta, scenes, cues, dur, out_raw_cb, fps=FPS, only=None):
         x, y, w, h = rec.ink_extents()
         mid = (Y0 + Y1) / 2 + 6
         sc['dy'] = max(0.0, min(mid - (y + h / 2), Y1 - (y + h))) if h > 0 else 0.0
+    nblocks = narr_blocks(meta.get('narr') or [])
     talks = []
     for a, b, txt in cues:
         m = re.match(r'^(Marisol|Walt|Pip): (.*)$', txt)
@@ -549,6 +600,7 @@ def render(meta, scenes, cues, dur, out_raw_cb, fps=FPS, only=None):
         for who, line, a, b in talks:
             if a - .1 <= t <= b + .8:
                 speaker(ctx, who, line, t, a - .1, b + .45)
+        if nblocks: narrator(ctx, t, nblocks)
         surf.flush()
         out_raw_cb(f, surf)
 

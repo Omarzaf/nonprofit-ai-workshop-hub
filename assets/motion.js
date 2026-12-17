@@ -252,5 +252,46 @@
   }
   const inView = r => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && r.width > 0;
 
-  window.FW = { reduce, odo, checkbox, checkIcon, toast, toastOffset, swipe, collapse, morph, inView, vibe, clamp };
+  /* ---------- captions in a bar under the video ----------
+     The browser draws captions on top of the picture, where they cover the lesson's own text (and get pushed up
+     by the controls when paused). Here the track stays loaded but hidden, and each line shows in a bar below.
+     In full screen the browser's own captions come back. The video's CC menu still turns them on and off. */
+  function captions(video) {
+    const tr = video.textTracks && video.textTracks[0]; if (!tr) return;
+    const bar = document.createElement('div'); bar.className = 'capbar'; bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<div><p><span class="idle">Captions appear here</span></p></div>';
+    (video.closest('.vslot') || video).after(bar);
+    const p = bar.querySelector('p');
+    let want = true, mine = false, last = '';
+    const fs = () => (document.fullscreenElement || document.webkitFullscreenElement) === video || video.webkitDisplayingFullscreen;
+    const setMode = m => { if (tr.mode !== m) { mine = true; tr.mode = m; setTimeout(() => { mine = false; }, 0); } };
+    const apply = () => { setMode(want ? (fs() ? 'showing' : 'hidden') : 'disabled'); bar.classList.toggle('on', want && !fs() && started); };
+    const html = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/&lt;v [^&]*?&gt;/g, '').replace(/&lt;\/v&gt;/g, '')
+      .replace(/&lt;c\.who&gt;(.*?)&lt;\/c&gt;/g, '<span class="who">$1</span>').replace(/\n/g, '<br>');
+    let started = false;
+    const show = () => {
+      const cue = tr.activeCues && tr.activeCues[tr.activeCues.length - 1];
+      const next = cue ? html(cue.text) : '';
+      if (next === last) return; last = next;
+      const sp = p.firstElementChild;
+      if (!next) { sp.classList.add('fade'); return; }
+      if (reduce || !sp || sp.classList.contains('idle')) { p.innerHTML = '<span>' + next + '</span>'; return; }
+      sp.classList.add('fade');
+      setTimeout(() => { p.innerHTML = '<span class="fade">' + next + '</span>'; requestAnimationFrame(() => p.firstElementChild.classList.remove('fade')); }, 120);
+    };
+    tr.addEventListener('cuechange', show);
+    video.addEventListener('play', () => { started = true; apply(); });
+    video.addEventListener('ended', () => { last = ''; p.innerHTML = '<span class="idle">Captions appear here</span>'; });
+    video.textTracks.addEventListener('change', () => {
+      if (mine) return;                      // the CC menu was used: follow it
+      want = tr.mode !== 'disabled'; apply();
+    });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(e => document.addEventListener(e, apply));
+    video.addEventListener('webkitbeginfullscreen', () => setTimeout(apply, 0));
+    video.addEventListener('webkitendfullscreen', () => setTimeout(apply, 0));
+    setMode('hidden');
+  }
+
+  window.FW = { captions, reduce, odo, checkbox, checkIcon, toast, toastOffset, swipe, collapse, morph, inView, vibe, clamp };
 })();
