@@ -1,137 +1,187 @@
 WEBVTT
 
 1
-00:00:01.900 --> 00:00:07.057
-Finding the right funders takes hours of reading. In Lab 1, your AI assistant does
+00:00:01.870 --> 00:00:04.545
+Finding the right funders
+takes hours of reading.
 
 2
-00:00:07.057 --> 00:00:09.510
-the first pass, and you check its work.
+00:00:04.565 --> 00:00:09.640
+In Lab 1, your AI assistant does the
+first pass, and you check its work.
 
 3
-00:00:11.510 --> 00:00:16.329
-An assistant working from memory can sound confident and still invent a grant that
+00:00:11.470 --> 00:00:14.720
+An assistant working from
+memory can sound confident and
 
 4
-00:00:16.329 --> 00:00:17.210
-never happened.
+00:00:14.740 --> 00:00:17.400
+still invent a grant that never happened.
 
 5
-00:00:17.810 --> 00:00:23.043
-So in this lab, you connect it to a real funder database. Then every claim can point
+00:00:17.780 --> 00:00:21.410
+So in this lab, you connect
+it to a real funder database.
 
 6
-00:00:23.043 --> 00:00:23.790
-to a source.
+00:00:21.430 --> 00:00:24.010
+Then every claim can point to a source.
 
 7
-00:00:25.790 --> 00:00:30.502
-If your assistant supports connected tools, add Candid if you have an account.
+00:00:25.750 --> 00:00:30.430
+If your assistant supports connected tools,
+add Candid if you have an account.
 
 8
-00:00:30.502 --> 00:00:33.100
-Kindora and Granted work without a sign-in.
+00:00:30.462 --> 00:00:33.472
+Kindora and Granted
+work without a sign-in.
 
 9
-00:00:33.700 --> 00:00:39.119
-NorthStar can pull a foundation's tax filings. And if your assistant can't connect to
+00:00:33.660 --> 00:00:36.640
+NorthStar can pull a
+foundation's tax filings.
 
 10
-00:00:39.119 --> 00:00:42.370
-anything, paste in funder pages you found yourself.
+00:00:36.660 --> 00:00:39.245
+And if your assistant
+can't connect to anything,
 
 11
-00:00:42.970 --> 00:00:46.010
-Before you connect any third-party tool, check who runs it.
+00:00:39.265 --> 00:00:42.270
+paste in funder pages you found yourself.
 
 12
-00:00:48.010 --> 00:00:52.906
-Attach your proposal first, so the assistant knows what you do. Then ask for ten
+00:00:42.930 --> 00:00:46.400
+Before you connect any third-party
+tool, check who runs it.
 
 13
-00:00:52.906 --> 00:00:56.640
-foundations that funded similar work in the last three years.
+00:00:47.970 --> 00:00:51.565
+Attach your proposal first,
+so the assistant knows what you do.
 
 14
-00:00:57.240 --> 00:01:02.712
-Ask for a table: location, typical grant size, one recent grant, and why each one
+00:00:51.585 --> 00:00:56.460
+Then ask for ten foundations that funded
+similar work in the last three years.
 
 15
-00:01:02.712 --> 00:01:08.117
-fits. Ask it to cite where each fact came from, and to mark anything it couldn't
+00:00:57.200 --> 00:01:00.760
+Ask for a table: location,
+typical grant size,
 
 16
-00:01:08.117 --> 00:01:08.590
-verify.
+00:01:00.780 --> 00:01:01.960
+one recent grant, and why each one fits.
 
 17
-00:01:10.590 --> 00:01:15.717
-A good answer shows its sources. A row marked not verified isn't a failure. It's the
+00:01:01.980 --> 00:01:08.420
+Ask it to cite where each fact came from,
+and to mark anything it couldn't verify.
 
 18
-00:01:15.717 --> 00:01:18.830
-assistant being honest about what it couldn't find.
+00:01:10.550 --> 00:01:12.545
+A good answer shows its sources.
 
 19
-00:01:20.830 --> 00:01:27.310
-For a funder you like, go one step deeper. A foundation's 990-PF tax filing lists the
+00:01:12.565 --> 00:01:15.430
+A row marked not verified isn't a failure.
 
 20
-00:01:27.310 --> 00:01:29.140
-grants it actually made.
+00:01:15.450 --> 00:01:18.790
+It's the assistant being honest
+about what it couldn't find.
 
 21
-00:01:31.140 --> 00:01:36.075
-Then do the part only you can do. Pick two results and check them on the funder's own
+00:01:20.790 --> 00:01:23.405
+For a funder you like, go one step deeper.
 
 22
-00:01:36.075 --> 00:01:36.540
-website.
+00:01:23.425 --> 00:01:29.330
+A foundation's 990-PF tax filing
+lists the grants it actually made.
 
 23
-00:01:37.140 --> 00:01:41.657
-If both hold up, you can trust the shortlist more. If one doesn't, you've learned how
+00:01:31.100 --> 00:01:33.055
+Then do the part only you can do.
 
 24
-00:01:41.657 --> 00:01:42.560
-to read the rest.
+00:01:33.075 --> 00:01:36.610
+Pick two results and check them
+on the funder's own website.
 
 25
-00:01:44.560 --> 00:01:49.997
-Then make the prompt yours. Swap in your own mission area and region. Ask for grant
+00:01:37.100 --> 00:01:39.885
+If both hold up, you can
+trust the shortlist more.
 
 26
-00:01:49.997 --> 00:01:55.369
-sizes that fit your budget, and for each funder's deadlines and whether it accepts
+00:01:39.905 --> 00:01:42.760
+If one doesn't, you've
+learned how to read the rest.
 
 27
-00:01:55.369 --> 00:01:56.810
-unsolicited proposals.
+00:01:44.520 --> 00:01:46.145
+Then make the prompt yours.
 
 28
-00:01:57.410 --> 00:02:01.940
-Keep the source and the date next to every row, so you know how fresh each fact is.
+00:01:46.165 --> 00:01:48.925
+Swap in your own mission area and region.
 
 29
-00:02:03.940 --> 00:02:09.245
-Why connect a tool at all? On its own, an assistant answers from memory, and memory
+00:01:48.945 --> 00:01:51.660
+Ask for grant sizes that fit your budget,
 
 30
-00:02:09.245 --> 00:02:12.760
-can invent a foundation or a grant that never happened.
+00:01:51.680 --> 00:01:56.720
+and for each funder's deadlines and
+whether it accepts unsolicited proposals.
 
 31
-00:02:13.360 --> 00:02:18.000
-With a real database, every claim comes with a source you can open in seconds.
+00:01:57.370 --> 00:02:02.240
+Keep the source and the date next to every
+row, so you know how fresh each fact is.
 
 32
-00:02:18.000 --> 00:02:21.390
-Checking two results tells you how far to trust the rest.
+00:02:03.900 --> 00:02:05.565
+Why connect a tool at all?
 
 33
-00:02:23.390 --> 00:02:28.630
-Connect a real source. Ask for citations. Check two results yourself. That's how a
+00:02:05.585 --> 00:02:08.650
+On its own, an assistant
+answers from memory,
 
 34
-00:02:28.630 --> 00:02:30.930
-research assistant earns your trust.
+00:02:08.670 --> 00:02:12.730
+and memory can invent a foundation
+or a grant that never happened.
+
+35
+00:02:13.320 --> 00:02:17.940
+With a real database, every claim comes
+with a source you can open in seconds.
+
+36
+00:02:17.960 --> 00:02:21.270
+Checking two results tells you
+how far to trust the rest.
+
+37
+00:02:23.360 --> 00:02:24.880
+Connect a real source.
+
+38
+00:02:24.900 --> 00:02:26.490
+Ask for citations.
+
+39
+00:02:26.510 --> 00:02:28.310
+Check two results yourself.
+
+40
+00:02:28.330 --> 00:02:31.020
+That's how a research
+assistant earns your trust.
+

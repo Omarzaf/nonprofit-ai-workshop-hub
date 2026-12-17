@@ -1,113 +1,174 @@
 WEBVTT
 
 1
-00:00:01.900 --> 00:00:07.862
-Lab 4 starts with a familiar file: a CRM export of three hundred twenty-two fictional
+00:00:01.860 --> 00:00:04.280
+Lab 4 starts with a familiar file:
 
 2
-00:00:07.862 --> 00:00:11.510
-donors, with a few realistic problems hidden inside.
+00:00:04.300 --> 00:00:08.175
+a CRM export of three hundred
+twenty-two fictional donors,
 
 3
-00:00:13.510 --> 00:00:19.170
-Attach the donor export. If you connect email, require approval for every send, or
+00:00:08.195 --> 00:00:11.360
+with a few realistic
+problems hidden inside.
 
 4
-00:00:19.170 --> 00:00:20.550
-ask only for drafts.
+00:00:13.470 --> 00:00:15.110
+Attach the donor export.
 
 5
-00:00:22.550 --> 00:00:27.957
-Two fundraising terms come up. LYBUNT means a donor gave last year, but not yet this
+00:00:15.130 --> 00:00:20.760
+If you connect email, require approval
+for every send, or ask only for drafts.
 
 6
-00:00:27.957 --> 00:00:32.270
-year. SYBUNT means they gave some year before that, but not lately.
+00:00:22.510 --> 00:00:24.505
+Two fundraising terms come up.
 
 7
-00:00:34.270 --> 00:00:40.129
-First, clean and find. Ask the assistant to state its definitions, leave out anyone
+00:00:24.525 --> 00:00:28.380
+LYBUNT means a donor gave last
+year, but not yet this year.
 
 8
-00:00:40.129 --> 00:00:45.987
-deceased or marked do not solicit, merge duplicates, and list every data problem it
+00:00:28.400 --> 00:00:32.280
+SYBUNT means they gave some year
+before that, but not lately.
 
 9
-00:00:45.987 --> 00:00:46.340
-sees.
+00:00:34.230 --> 00:00:36.065
+First, clean and find.
 
 10
-00:00:46.940 --> 00:00:51.580
-Read that problem list carefully. It's often the most useful part of the answer.
+00:00:36.085 --> 00:00:40.449
+Ask the assistant to state its definitions,
+leave out anyone deceased or
 
 11
-00:00:53.580 --> 00:00:58.605
-Then compare against the gift export. In the sample, four donors look lapsed but gave
+00:00:40.469 --> 00:00:45.980
+marked do not solicit, merge duplicates,
+and list every data problem it sees.
 
 12
-00:00:58.605 --> 00:01:02.920
-in the last week, one of them two thousand five hundred dollars in stock.
+00:00:46.900 --> 00:00:48.860
+Read that problem list carefully.
 
 13
-00:01:03.520 --> 00:01:05.140
-Pip: Should I, um, delete that email?
+00:00:48.880 --> 00:00:51.770
+It's often the most useful
+part of the answer.
 
 14
-00:01:07.140 --> 00:01:12.697
-Contact rules come next. Fourteen donors are marked do not solicit, so they get no
+00:00:53.540 --> 00:00:55.715
+Then compare against the gift export.
 
 15
-00:01:12.697 --> 00:01:18.321
-ask at all. Eighteen are do not email. Ten are mail only, so a letter is fine where
+00:00:55.735 --> 00:00:59.735
+In the sample, four donors look
+lapsed but gave in the last week,
 
 16
-00:01:18.321 --> 00:01:19.270
-they allow it.
+00:00:59.755 --> 00:01:02.860
+one of them two thousand five
+hundred dollars in stock.
 
 17
-00:01:19.870 --> 00:01:24.617
-These flags are promises your organization made. The assistant should never quietly
+00:01:03.480 --> 00:01:05.330
+<v Pip><c.who>Pip:</c> Should I, um, delete that email?
 
 18
-00:01:24.617 --> 00:01:27.420
-ignore them, and you should check that it didn't.
+00:01:07.100 --> 00:01:08.790
+Contact rules come next.
 
 19
-00:01:29.420 --> 00:01:34.510
-Second, see it. Ask for a small interactive page your team can search and filter,
+00:01:08.810 --> 00:01:13.005
+Fourteen donors are marked do not
+solicit, so they get no ask at all.
 
 20
-00:01:34.510 --> 00:01:37.840
-with each donor's contact restrictions shown clearly.
+00:01:13.025 --> 00:01:14.975
+Eighteen are do not email.
 
 21
-00:01:39.840 --> 00:01:44.885
-Third, reach out. Ten drafts, warm and short. Each one thanks the donor for what
+00:01:14.995 --> 00:01:18.920
+Ten are mail only, so a letter
+is fine where they allow it.
 
 22
-00:01:44.885 --> 00:01:48.290
-their past gifts made possible, and nothing gets sent.
+00:01:19.830 --> 00:01:22.830
+These flags are promises
+your organization made.
 
 23
-00:01:50.290 --> 00:01:55.550
-Why clean before you reach out? A lapsed list with duplicates, deceased donors, or a
+00:01:22.850 --> 00:01:27.450
+The assistant should never quietly ignore
+them, and you should check that it didn't.
 
 24
-00:01:55.550 --> 00:01:59.620
-gift from last week turns a kind letter into an embarrassing one.
+00:01:29.380 --> 00:01:34.600
+Second, see it. Ask for a small
+interactive page your team can search and
 
 25
-00:02:00.220 --> 00:02:05.664
-Do not contact flags are promises your organization made. And drafts only means a
+00:01:34.620 --> 00:01:37.960
+filter, with each donor's contact
+restrictions shown clearly.
 
 26
-00:02:05.664 --> 00:02:10.100
-person reads every letter, so one wrong row never reaches a donor.
+00:01:39.800 --> 00:01:43.245
+Third, reach out. Ten drafts,
+warm and short.
 
 27
-00:02:12.100 --> 00:02:17.283
-Ask for definitions and a problem list. Compare one file against another before you
+00:01:43.265 --> 00:01:46.655
+Each one thanks the donor for what
+their past gifts made possible,
 
 28
-00:02:17.283 --> 00:02:20.530
-act. And review every draft before it goes anywhere.
+00:01:46.675 --> 00:01:48.280
+and nothing gets sent.
+
+29
+00:01:50.250 --> 00:01:51.800
+Why clean before you reach out?
+
+30
+00:01:51.820 --> 00:01:54.975
+A lapsed list with duplicates,
+deceased donors,
+
+31
+00:01:54.995 --> 00:01:59.570
+or a gift from last week turns a kind
+letter into an embarrassing one.
+
+32
+00:02:00.180 --> 00:02:04.010
+Do not contact flags are
+promises your organization made.
+
+33
+00:02:04.030 --> 00:02:07.135
+And drafts only means a
+person reads every letter,
+
+34
+00:02:07.155 --> 00:02:10.030
+so one wrong row never reaches a donor.
+
+35
+00:02:12.060 --> 00:02:14.620
+Ask for definitions and a problem list.
+
+36
+00:02:14.640 --> 00:02:17.610
+Compare one file against
+another before you act.
+
+37
+00:02:17.630 --> 00:02:20.510
+And review every draft
+before it goes anywhere.
+

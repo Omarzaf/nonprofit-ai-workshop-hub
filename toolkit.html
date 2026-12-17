@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free toolkit · A Week at Fernway</title>
+<meta name="description" content="Download free AI skills, a responsible AI pilot kit and an open-source fundraising platform for nonprofits. No GitHub account needed.">
+<style>
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; font-display: swap; src: url("fonts/hanken-grotesk.woff2") format("woff2"); }
+@font-face { font-family: "Vollkorn"; font-weight: 600; font-display: swap; src: url("fonts/vollkorn-600.woff2") format("woff2"); }
+:root {
+  --bg: #f3f6f2; --surface: #ffffff; --sunk: #e7ece5; --ink: #142019; --ink-2: #364740; --muted: #5a6a61;
+  --line: rgb(20 32 25 / 11%); --line-2: rgb(20 32 25 / 20%);
+  --forest: #1d6a46; --forest-hover: #165638; --on-forest: #ffffff; --forest-ink: #1a6141; --moss: #e0ede4; --trail: #a8cfba;
+  --blaze: #e8a53b; --blaze-ink: #3a2604; --blaze-soft: #f8ecd6; --blaze-text: #82540a;
+  --red-soft: #f9e5e2; --red-text: #9f2c22; --blue: #3866b8; --blue-soft: #e3ebf7; --blue-text: #2c559c;
+  --shadow-sm: 0 1px 2px rgb(20 32 25 / 8%);
+  --shadow: 0 1px 2px rgb(20 32 25 / 6%), 0 8px 24px rgb(20 32 25 / 8%);
+  --shadow-lift: 0 2px 4px rgb(20 32 25 / 10%), 0 16px 40px rgb(20 32 25 / 16%);
+  --sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Vollkorn", "Iowan Old Style", Georgia, serif;
+  --r-ctl: 8px; --r-card: 12px; --r-panel: 16px;
+  --ease: cubic-bezier(.22,.7,.2,1); --fast: 160ms; --mid: 320ms; --slow: 560ms;
+  --container: 1180px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1713; --surface: #16211b; --sunk: #1c2922; --ink: #edf3ef; --ink-2: #cbd8d0; --muted: #9eb0a5;
+    --line: rgb(237 243 239 / 9%); --line-2: rgb(237 243 239 / 18%);
+    --forest: #5fc394; --forest-hover: #7dd3aa; --on-forest: #0b1a12; --forest-ink: #7dd3aa; --moss: #1c382a; --trail: #3d7558;
+    --blaze: #eab055; --blaze-ink: #2c1c02; --blaze-soft: #3a2c13; --blaze-text: #f1c47a;
+    --red-soft: #3b1e1b; --red-text: #ffa398; --blue: #74a0e8; --blue-soft: #1b2944; --blue-text: #a3c0f1;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%); --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 28%);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 16px 40px rgb(0 0 0 / 45%);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink-2); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+h1, h2, h3, h4 { margin: 0; color: var(--ink); text-wrap: balance; }
+h1, h2 { font-family: var(--serif); font-weight: 600; }
+h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.04; letter-spacing: -0.015em; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; }
+h3 { font: 600 1.125rem/1.3 var(--sans); }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--ink); text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: var(--line-2); }
+a:hover { text-decoration-color: var(--forest); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { width: min(var(--container), 100% - 3rem); margin-inline: auto; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.skip { position: absolute; left: 1rem; top: -100px; z-index: 80; background: var(--surface); padding: .5rem 1rem; border-radius: var(--r-ctl); box-shadow: var(--shadow); }
+.skip:focus { top: 1rem; }
+kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; font: 500 .75rem var(--sans); color: var(--muted); background: var(--surface); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .5rem 1.125rem; border-radius: var(--r-ctl); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-weight: 500; font-size: .9688rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color var(--fast), border-color var(--fast), color var(--fast), transform var(--fast) var(--ease); }
+.btn:hover { border-color: var(--ink-2); }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
+.btn.primary:hover { background: var(--forest-hover); border-color: var(--forest-hover); }
+.btn.small { min-height: 36px; padding: .25rem .75rem; font-size: .875rem; }
+.btn.ghost { border-color: transparent; background: none; }
+.btn.ghost:hover { background: var(--sunk); }
+.btn .size { font-weight: 400; opacity: .8; font-variant-numeric: tabular-nums; }
+.linkbtn { display: inline-flex; align-items: center; gap: .375rem; min-height: 40px; background: none; border: 0; padding: .25rem; color: var(--muted); font-weight: 500; font-size: .9375rem; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .25em; }
+.linkbtn:hover { color: var(--ink); }
+
+/* ---------- top bar ---------- */
+.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: saturate(1.3) blur(12px); -webkit-backdrop-filter: saturate(1.3) blur(12px); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: .75rem; white-space: nowrap; font: 600 1.125rem/1 var(--serif); color: var(--ink); text-decoration: none; }
+.mark { width: 22px; height: 28px; color: var(--forest); }
+.topnav { display: flex; align-items: center; gap: .25rem; }
+.topnav a { padding: .5rem .75rem; border-radius: var(--r-ctl); font-size: .9375rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color var(--fast), background-color var(--fast); }
+.topnav a:hover { color: var(--ink); background: var(--sunk); }
+.topnav a[aria-current="page"] { color: var(--ink); background: var(--moss); }
+.bagbtn { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; margin-left: .5rem; padding: .25rem .75rem; border-radius: var(--r-ctl); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-weight: 500; font-size: .9375rem; }
+.bagbtn .n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--sunk); font-size: .8125rem; font-variant-numeric: tabular-nums; transition: background-color var(--mid), color var(--mid); }
+.bagbtn.has .n { background: var(--forest); color: var(--on-forest); }
+.bagbtn.bump .n { animation: bump 420ms var(--ease); }
+@keyframes bump { 40% { transform: scale(1.35); } }
+@media (max-width: 640px) { .topnav a[aria-current] { display: none; } .bagbtn .lbl { display: none; } .brand { font-size: 1rem; } }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(3rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem); }
+.hero-text { display: grid; gap: 1.25rem; justify-items: start; }
+.lede { font-size: 1.1875rem; line-height: 1.55; max-width: 36ch; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .9375rem; color: var(--muted); }
+.facts span { display: inline-flex; align-items: center; gap: .5rem; }
+.facts .ic { width: 16px; height: 16px; color: var(--forest); }
+@media (max-width: 880px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+.picker { display: grid; gap: 1rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-lift); }
+.picker h2 { font-size: 1.375rem; }
+.picker p { font-size: .9375rem; color: var(--muted); }
+.needs { display: flex; flex-wrap: wrap; gap: 8px; }
+.need { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .375rem .875rem .375rem .625rem; border: 1px solid var(--line-2); border-radius: var(--r-ctl); background: var(--bg); color: var(--ink); font-size: .9375rem; font-weight: 500; transition: border-color var(--fast), background-color var(--fast), transform var(--fast) var(--ease); }
+.need:hover { border-color: var(--forest); background: var(--moss); }
+.need:active { transform: scale(.97); }
+.need .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--trail); flex: none; }
+.need[data-tab="pilot-kit"] .dot { background: var(--blue); }
+.need[data-tab="platform"] .dot { background: var(--blaze); }
+.js.motion .hero-text > *, .js.motion .picker { opacity: 0; transform: translateY(12px); }
+.js.motion .loaded .hero-text > *, .js.motion .loaded .picker { opacity: 1; transform: none; transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); transition-delay: calc(var(--n, 0) * 80ms); }
+.js.motion .loaded .need { animation: rise var(--slow) var(--ease) both; animation-delay: calc(300ms + var(--i) * 45ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- collection tabs ---------- */
+.tabs-bar { position: sticky; top: 64px; z-index: 30; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.tablist { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-block: 12px; }
+.tab { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 .75rem; align-items: center; min-height: 64px; padding: .5rem .875rem; text-align: left; background: none; border: 1px solid transparent; border-radius: var(--r-card); transition: background-color var(--fast), border-color var(--fast); z-index: 1; }
+.tab:hover { background: var(--sunk); }
+.tab[aria-selected="true"] { background: transparent; }
+.tab .tic { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--sunk); color: var(--muted); transition: background-color var(--mid), color var(--mid); }
+.tab .tic .ic { width: 20px; height: 20px; }
+.tab[aria-selected="true"] .tic { background: var(--forest); color: var(--on-forest); }
+.tab b { font-weight: 600; color: var(--ink); font-size: 1rem; line-height: 1.25; }
+.tab small { color: var(--muted); font-size: .8438rem; line-height: 1.3; }
+.tab-ink { position: absolute; top: 12px; height: 64px; left: 0; width: 0; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform var(--slow) var(--ease), width var(--slow) var(--ease); z-index: 0; }
+@media (max-width: 760px) {
+  .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding-block: 8px; }
+  .tab { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; min-height: 56px; padding: .375rem; }
+  .tab .tic { display: none; }
+  .tab small { display: none; }
+  .tab b { font-size: .875rem; }
+  .tab-ink { top: 8px; height: 56px; }
+}
+.panel { padding-block: 2.5rem 6rem; display: grid; gap: 2.5rem; }
+.js.motion .panel.enter { animation: panelIn var(--slow) var(--ease); }
+@keyframes panelIn { from { opacity: 0; transform: translateY(10px); } }
+.panel-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: end; }
+.panel-head > div { display: grid; gap: .5rem; }
+.panel-head p { max-width: 62ch; color: var(--muted); }
+@media (max-width: 760px) { .panel-head { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- how skills work ---------- */
+.how { display: grid; gap: 1.25rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); }
+.how-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+.how-top h3 { font-size: 1.125rem; }
+.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--sunk); }
+.seg button { min-height: 36px; padding: .25rem .875rem; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: .875rem; font-weight: 500; transition: background-color var(--fast), color var(--fast), box-shadow var(--fast); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+.steps3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+.steps3 li { counter-increment: s; position: relative; display: grid; gap: .25rem; padding: 1rem 1rem 1rem 3.25rem; border-radius: var(--r-card); background: var(--bg); }
+.steps3 li::before { content: counter(s); position: absolute; left: 1rem; top: 1rem; display: grid; place-items: center; width: 24px; height: 30px; border-radius: 3px; background: var(--blaze); color: var(--blaze-ink); font-weight: 600; font-size: .875rem; box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%); }
+.steps3 b { color: var(--ink); font-weight: 600; }
+.steps3 p { font-size: .9063rem; color: var(--muted); line-height: 1.5; }
+.steps3 .swap { transition: opacity var(--mid); }
+.steps3 .swap.fade { opacity: 0; }
+@media (max-width: 860px) { .steps3 { grid-template-columns: minmax(0, 1fr); } }
+.how-note { font-size: .875rem; color: var(--muted); }
+
+/* ---------- search and filters ---------- */
+.finder { display: grid; gap: 1rem; }
+.search { position: relative; display: flex; align-items: center; }
+.search .ic { position: absolute; left: 16px; color: var(--muted); pointer-events: none; }
+.search input { width: 100%; min-height: 56px; padding: .75rem 7rem .75rem 3rem; border: 1px solid var(--line-2); border-radius: var(--r-card); background: var(--surface); color: var(--ink); font-size: 1.0625rem; box-shadow: var(--shadow-sm); transition: border-color var(--fast), box-shadow var(--fast); }
+.search input::placeholder { color: var(--muted); }
+.search input:hover { border-color: var(--ink-2); }
+.search input:focus-visible { outline: none; border-color: var(--forest); box-shadow: 0 0 0 4px var(--moss); }
+.search .hint { position: absolute; right: 14px; display: inline-flex; align-items: center; gap: .375rem; font-size: .8125rem; color: var(--muted); }
+.search .clear { position: absolute; right: 8px; }
+.chips-wrap { display: grid; gap: .5rem; }
+.chip-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chip-group .lab { font-size: .8125rem; color: var(--muted); margin-right: .25rem; min-width: 112px; }
+.chip { display: inline-flex; align-items: center; gap: .5rem; min-height: 36px; padding: .25rem .75rem; border: 1px solid var(--line-2); border-radius: 18px; background: var(--surface); color: var(--ink-2); font-size: .875rem; font-weight: 500; transition: background-color var(--fast), border-color var(--fast), color var(--fast); }
+.chip:hover { border-color: var(--ink-2); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chip .c { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] .c { color: inherit; opacity: .8; }
+@media (max-width: 760px) {
+  .chip-group { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; margin-inline: -1.5rem; padding-inline: 1.5rem; }
+  .chip-group::-webkit-scrollbar { display: none; }
+  .chip-group .lab { min-width: 0; white-space: nowrap; }
+  .chip { flex: none; }
+  .search .hint { display: none; }
+}
+.result-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; font-size: .9375rem; color: var(--muted); min-height: 40px; }
+.result-line b { color: var(--ink); font-weight: 600; }
+
+/* ---------- skill cards ---------- */
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+.card { display: grid; grid-template-rows: auto auto 1fr auto; gap: .5rem; padding: 1.25rem 1.25rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); transition: border-color var(--fast), box-shadow var(--mid), background-color var(--mid); }
+.card:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.card.in-bag { border-color: var(--forest); box-shadow: 0 0 0 1px var(--forest); }
+.card .cat { font-size: .8125rem; color: var(--muted); }
+.card h3 { font-size: 1.0625rem; }
+.card h3 button { all: unset; cursor: pointer; }
+.card h3 button:hover { text-decoration: underline; text-decoration-color: var(--trail); text-underline-offset: .2em; }
+.card h3 button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.card .sum { font-size: .9375rem; line-height: 1.5; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card mark { background: var(--blaze-soft); color: inherit; border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--blaze); }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-top: .75rem; margin-top: .25rem; border-top: 1px solid var(--line); }
+.card-foot .acts { display: flex; align-items: center; gap: 4px; }
+.badge { display: inline-flex; align-items: center; gap: .375rem; font-size: .8125rem; color: var(--muted); }
+.badge .ic { width: 15px; height: 15px; }
+.badge.expert { color: var(--blaze-text); }
+.iconbtn { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid transparent; border-radius: var(--r-ctl); background: none; color: var(--ink-2); text-decoration: none; transition: background-color var(--fast), color var(--fast), border-color var(--fast); }
+.iconbtn:hover { background: var(--sunk); color: var(--ink); }
+.iconbtn.add[aria-pressed="true"] { background: var(--forest); color: var(--on-forest); }
+.iconbtn.add[aria-pressed="true"]:hover { background: var(--forest-hover); }
+.js.motion .iconbtn.add.pop { animation: bump 380ms var(--ease); }
+.empty { display: grid; justify-items: center; gap: .75rem; padding: 3rem 1rem; text-align: center; border: 1px dashed var(--line-2); border-radius: var(--r-panel); }
+.empty b { color: var(--ink); font-size: 1.125rem; font-weight: 600; }
+.featured { display: grid; gap: .75rem; }
+.featured h3 { font-size: 1rem; color: var(--muted); font-weight: 500; }
+.lib-dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.5rem; align-items: center; padding: 1.5rem; border-radius: var(--r-panel); background: var(--moss); }
+.lib-dl h3 { font-size: 1.1875rem; }
+.lib-dl p { font-size: .9375rem; color: var(--ink-2); }
+.lib-dl .row { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 760px) { .lib-dl { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- preview drawer ---------- */
+dialog.sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(680px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--ink-2); box-shadow: -24px 0 60px rgb(0 0 0 / 18%); overflow: hidden; }
+dialog.sheet[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+dialog.sheet::backdrop { background: rgb(8 18 13 / 45%); }
+.js.motion dialog.sheet[open] { animation: sheetIn var(--slow) var(--ease); }
+.js.motion dialog.sheet[open]::backdrop { animation: fade var(--mid) var(--ease); }
+.js.motion dialog.sheet.closing { animation: sheetOut 260ms var(--ease) forwards; }
+.js.motion dialog.sheet.closing::backdrop { animation: fade 260ms var(--ease) reverse forwards; }
+.js.motion dialog.sheet.morphed[open], .js.motion dialog.sheet.morphed.closing { animation: none; }
+dialog.sheet > * { transition: opacity 260ms var(--ease-out), transform 360ms var(--ease-out); }
+dialog.sheet.kids-out > * { opacity: 0; transform: translateY(10px); transition-duration: 120ms; }
+@keyframes sheetIn { from { transform: translateX(48px); opacity: 0; } }
+@keyframes sheetOut { to { transform: translateX(48px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+.sheet-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; padding: 1.25rem 1.5rem 1rem; border-bottom: 1px solid var(--line); }
+.sheet-head .cat { font-size: .875rem; color: var(--muted); }
+.sheet-head h2 { font-size: 1.75rem; grid-column: 1; }
+.sheet-head .x { grid-row: 1 / span 2; grid-column: 2; align-self: start; }
+.sheet-body > * { min-width: 0; }
+.sheet-body:focus-visible { outline-offset: -3px; }
+.sheet-body { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; overflow-y: auto; padding: 1.25rem 1.5rem 2rem; display: grid; gap: 1.25rem; align-content: start; overscroll-behavior: contain; }
+.sheet-foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 1rem 1.5rem; border-top: 1px solid var(--line); background: var(--surface); }
+.sheet-foot .grow { flex: 1; }
+.sheet-foot .added { border-color: var(--forest); color: var(--forest-ink); background: var(--moss); }
+.meta-row { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .875rem; color: var(--muted); }
+.asks { display: grid; gap: .5rem; }
+.asks h4, .sheet-body h4 { font: 600 .9375rem var(--sans); color: var(--ink); }
+.ask-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask { padding: .375rem .75rem; border-radius: 12px 12px 12px 4px; background: var(--moss); color: var(--forest-ink); font-size: .875rem; }
+.notfor { font-size: .9063rem; padding: .75rem 1rem; border-radius: var(--r-ctl); background: var(--bg); }
+.review { display: flex; gap: .75rem; padding: .75rem 1rem; border-radius: var(--r-ctl); background: var(--blaze-soft); color: var(--blaze-text); font-size: .9063rem; }
+.review.low { background: var(--moss); color: var(--forest-ink); }
+.review .ic { margin-top: 3px; }
+.md { font-size: .9688rem; line-height: 1.65; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.md > :first-child { margin-top: 0; }
+.md h1 { font-size: 1.5rem; margin: 1.5rem 0 .75rem; }
+.md h2 { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
+.md h3, .md h4 { font-size: 1rem; margin: 1.25rem 0 .5rem; }
+.md p, .md ul, .md ol, .md pre, .md table, .md blockquote { margin: 0 0 .875rem; }
+.md ul, .md ol { padding-left: 1.25rem; }
+.md li { margin-bottom: .25rem; }
+.md code { font: .875em ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: .05em .3em; border-radius: 4px; background: var(--sunk); }
+.md pre { padding: .875rem 1rem; border-radius: var(--r-ctl); background: var(--sunk); overflow-x: auto; }
+.md pre code { padding: 0; background: none; }
+.md table { width: 100%; border-collapse: collapse; font-size: .875rem; display: block; overflow-x: auto; }
+.md th, .md td { border-bottom: 1px solid var(--line); padding: .5rem .625rem .5rem 0; text-align: left; vertical-align: top; }
+.md th { color: var(--ink); font-weight: 600; }
+.md blockquote { padding-left: 1rem; border-left: 3px solid var(--trail); color: var(--muted); }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 1.25rem 0; }
+.md .fm { font-size: .8125rem; color: var(--muted); }
+.loading { display: grid; gap: 10px; }
+.loading i { display: block; height: 12px; border-radius: 6px; background: var(--sunk); }
+.js.motion .loading i { animation: shimmer 1.2s ease-in-out infinite; }
+@keyframes shimmer { 50% { opacity: .5; } }
+
+/* ---------- bundle bar ---------- */
+.bag { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: flex; flex-direction: column; width: min(720px, calc(100vw - 2rem)); padding: .625rem; border-radius: var(--r-panel); background: var(--ink); color: var(--bg); box-shadow: var(--shadow-lift); transform: translate(-50%, 0); transition: transform var(--slow) var(--ease), opacity var(--mid); }
+.bag[data-off], .bag.away { transform: translate(-50%, calc(100% + 32px)); opacity: 0; pointer-events: none; }
+.bag-row { display: flex; align-items: center; gap: 1rem; }
+.bag-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--ease-drawer); }
+.bag.open .bag-panel { grid-template-rows: 1fr; }
+.bag-panel > div { min-height: 0; overflow: hidden; }
+.bag-scroll { max-height: min(46vh, 380px); overflow-y: auto; overscroll-behavior: contain; padding: .25rem .125rem .75rem; }
+.bag-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.bag-list li { --sw-l: var(--danger); border-radius: 10px; opacity: 0; transform: translateY(8px); transition: opacity 260ms var(--ease-out), transform 360ms var(--ease-out); transition-delay: calc(var(--i, 0) * 35ms); }
+.bag.open .bag-list li { opacity: 1; transform: none; }
+.bag-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 52px; padding: .375rem .375rem .375rem .875rem; border-radius: 10px; background: color-mix(in srgb, var(--bg) 9%, var(--ink)); }
+.bag-item b { display: block; font-weight: 500; font-size: .9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bag-item small { display: block; font-size: .8125rem; color: color-mix(in srgb, var(--bg) 62%, transparent); }
+.bag-item .rm { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: color-mix(in srgb, var(--bg) 70%, transparent); transition: background-color 160ms, color 160ms; }
+.bag-item .rm:hover { background: color-mix(in srgb, var(--bg) 14%, transparent); color: var(--bg); }
+.bag-hint { font-size: .8125rem; color: color-mix(in srgb, var(--bg) 58%, transparent); padding: 0 .25rem .5rem; }
+.bag-toggle { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; padding: .25rem .5rem; min-height: 44px; border: 0; border-radius: 10px; background: none; color: inherit; text-align: left; transition: background-color 160ms; }
+.bag-toggle:hover { background: color-mix(in srgb, var(--bg) 8%, transparent); }
+.bag-toggle .chev { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--bg) 12%, transparent); transition: transform 420ms var(--ease-drawer); }
+.bag.open .bag-toggle .chev { transform: rotate(180deg); }
+.bag-toggle:focus-visible { outline-color: #9cc2ff; }
+.bag .what { min-width: 0; display: grid; line-height: 1.3; }
+.bag .what b { font-weight: 600; }
+.bag .what small { color: color-mix(in srgb, var(--bg) 70%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8125rem; }
+.bag .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+.bag .btn.primary { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
+.bag .linkbtn { color: color-mix(in srgb, var(--bg) 75%, transparent); text-decoration-color: currentColor; }
+.bag .linkbtn:hover { color: var(--bg); }
+.bag .what b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bag-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .25rem .5rem; }
+.bag-top .bag-hint { padding: 0; }
+.bag-clear2 { display: none; }
+@media (max-width: 560px) {
+  .bag .what small { display: none; } .bag-row { gap: .25rem; }
+  .bag-row #bagClear { display: none; } .bag-clear2 { display: inline-flex; flex: none; }
+  #bagDl .lg { display: none; }
+}
+
+/* ---------- pilot kit ---------- */
+.draft { display: flex; gap: .75rem; align-items: flex-start; padding: 1rem 1.25rem; border-radius: var(--r-card); background: var(--blue-soft); color: var(--blue-text); font-size: .9375rem; }
+.draft .ic { margin-top: 3px; }
+.draft details { margin-top: .25rem; }
+.draft summary { cursor: pointer; font-weight: 500; }
+.draft details p { margin-top: .5rem; color: var(--ink-2); }
+.plan { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 900px) { .plan { grid-template-columns: minmax(0, 1fr); } }
+.phases { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 4px; }
+.phases::before { content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; border-left: 3px dotted var(--trail); }
+.phase { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 .875rem; align-items: center; width: 100%; padding: .75rem .75rem .75rem .5rem; text-align: left; background: none; border: 1px solid transparent; border-radius: var(--r-card); transition: background-color var(--fast), border-color var(--fast); }
+.phase:hover { background: var(--sunk); }
+.phase[aria-selected="true"] { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow); }
+.phase .pn { grid-row: span 2; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 2px solid var(--trail); color: var(--muted); font-weight: 600; font-size: .875rem; transition: background-color var(--mid), border-color var(--mid), color var(--mid); }
+.phase[aria-selected="true"] .pn { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
+.phase.done .pn { background: var(--moss); border-color: var(--forest); color: var(--forest-ink); }
+.phase b { color: var(--ink); font-weight: 600; }
+.phase small { color: var(--muted); font-size: .8438rem; font-variant-numeric: tabular-nums; }
+.phase-panel { display: grid; gap: 1rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.js.motion .phase-panel.enter { animation: panelIn var(--mid) var(--ease); }
+.phase-panel .goal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; align-items: baseline; }
+.phase-panel .goal p { color: var(--muted); font-size: .9375rem; }
+.deliv { display: inline-flex; align-items: center; gap: .5rem; font-size: .875rem; font-weight: 500; color: var(--forest-ink); }
+.tpl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tpl { border-radius: var(--r-card); --sw-r: #2f8a5f; }
+.tpl-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: center; padding: .75rem .75rem .75rem 1rem; border-radius: var(--r-card); background: var(--bg); transition: background-color var(--mid), transform 380ms var(--ease-drawer); }
+.tpl.done .tpl-in { background: var(--moss); }
+.tpl .tt { display: grid; line-height: 1.35; }
+.tpl .tt b { color: var(--ink); font-weight: 600; }
+.tpl .tt b { background: linear-gradient(var(--trail), var(--trail)) 0 55% / 0% 1.5px no-repeat; transition: background-size 420ms var(--ease-out), color var(--mid); }
+.tpl.done .tt b { background-size: 100% 1.5px; color: var(--muted); }
+.tpl .tt small { color: var(--muted); font-size: .875rem; }
+.tpl .acts { display: flex; gap: 4px; }
+@media (max-width: 560px) { .tpl-in { grid-template-columns: auto minmax(0, 1fr); } .tpl .acts { grid-column: 2; } }
+.plan-progress { display: flex; align-items: center; gap: .75rem; font-size: .875rem; color: var(--muted); }
+.meter { flex: 1; height: 6px; border-radius: 3px; background: var(--sunk); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--forest); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform var(--slow) var(--ease); }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.tile { display: grid; gap: .5rem; align-content: start; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); transition: border-color var(--fast), box-shadow var(--mid); }
+.tile:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.tile .kind { display: inline-flex; align-items: center; gap: .5rem; font-size: .8125rem; color: var(--muted); }
+.tile .kind i { width: 18px; height: 22px; border-radius: 3px; background: var(--c, #c94a3f); }
+.tile p { font-size: .9375rem; color: var(--ink-2); }
+.tile .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .25rem; }
+.section-h { display: grid; gap: .25rem; }
+.section-h h3 { font: 600 1.25rem var(--sans); }
+.section-h p { color: var(--muted); font-size: .9375rem; }
+
+/* ---------- platform ---------- */
+.plat { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px; align-items: start; }
+@media (max-width: 900px) { .plat { grid-template-columns: minmax(0, 1fr); } }
+.feat { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+@media (max-width: 560px) { .feat { grid-template-columns: minmax(0, 1fr); } }
+.feat li { display: flex; gap: .625rem; align-items: flex-start; font-size: .9688rem; color: var(--ink); }
+.feat .ic { color: var(--forest); margin-top: 3px; }
+.box { display: grid; gap: 1rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.fit { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.fit li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--line); font-size: .9375rem; color: var(--ink); }
+.fit li:last-child { border-bottom: 0; }
+.yn { display: inline-flex; padding: 3px; border-radius: 9px; background: var(--sunk); flex: none; }
+.yn button { min-height: 32px; min-width: 52px; padding: 0 .75rem; border: 0; border-radius: 7px; background: none; color: var(--muted); font-size: .8438rem; font-weight: 500; transition: background-color var(--fast), color var(--fast); }
+.yn button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+.verdict { display: grid; gap: .25rem; padding: 1rem 1.125rem; border-radius: var(--r-card); background: var(--sunk); color: var(--ink); font-size: .9375rem; transition: background-color var(--mid), color var(--mid); }
+.verdict b { font-weight: 600; }
+.verdict.good { background: var(--moss); color: var(--forest-ink); }
+.verdict.help { background: var(--blaze-soft); color: var(--blaze-text); }
+.js.motion .verdict.swap { animation: panelIn var(--mid) var(--ease); }
+.reqs { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.reqs th, .reqs td { padding: .5rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.reqs th { color: var(--muted); font-weight: 400; width: 48%; }
+.reqs td { color: var(--ink); font-weight: 500; }
+.note { display: flex; gap: .625rem; font-size: .9063rem; color: var(--muted); }
+.note .ic { margin-top: 3px; color: var(--blaze-text); }
+
+footer { padding-block: 2.5rem 7rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; display: grid; gap: .75rem; }
+footer h2 { font: 600 1rem var(--sans); color: var(--ink); }
+footer ul { margin: 0; padding-left: 1.125rem; display: grid; gap: .25rem; }
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- notebook page and black navigation ---------- */
+:root { --page: #ffffff; --dot: rgb(20 32 25 / 17%); --nav: #0a0c0b; --nav-ink: #ffffff; --nav-muted: rgb(255 255 255 / 70%); --nav-line: rgb(255 255 255 / 22%); --nav-hover: rgb(255 255 255 / 10%); --nav-green: #6fd3a2; }
+:root[data-theme="dark"] {
+    --bg: #0f1713; --surface: #16211b; --sunk: #1c2922; --ink: #edf3ef; --ink-2: #cbd8d0; --muted: #9eb0a5;
+    --line: rgb(237 243 239 / 9%); --line-2: rgb(237 243 239 / 18%);
+    --forest: #5fc394; --forest-hover: #7dd3aa; --on-forest: #0b1a12; --forest-ink: #7dd3aa; --moss: #1c382a; --trail: #3d7558;
+    --blaze: #eab055; --blaze-ink: #2c1c02; --blaze-soft: #3a2c13; --blaze-text: #f1c47a;
+    --red-soft: #3b1e1b; --red-text: #ffa398; --blue: #74a0e8; --blue-soft: #1b2944; --blue-text: #a3c0f1;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%); --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 28%);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 16px 40px rgb(0 0 0 / 45%);
+    color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0f1713; --dot: rgb(237 243 239 / 9%); } }
+:root[data-theme="dark"] { --page: #0f1713; --dot: rgb(237 243 239 / 9%); }
+body { background-color: var(--page); background-image: radial-gradient(circle at 1px 1px, var(--dot) 1.1px, transparent 1.6px); background-size: 22px 22px; background-position: -1px -1px; }
+.top { background: var(--nav); border-bottom-color: var(--nav); backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--nav-ink); }
+.top :focus-visible { outline-color: #9cc2ff; }
+.top .brand { color: var(--nav-ink); }
+.top .mark { color: var(--nav-green); }
+.top .topnav a { color: var(--nav-muted); }
+.top .topnav a:hover { color: var(--nav-ink); background: var(--nav-hover); }
+.top .topnav a[aria-current="page"] { color: var(--nav-ink); background: rgb(255 255 255 / 14%); }
+.top .bagbtn { background: transparent; color: var(--nav-ink); border-color: var(--nav-line); }
+.top .bagbtn:hover { background: var(--nav-hover); }
+.top .bagbtn .n { background: rgb(255 255 255 / 16%); color: var(--nav-ink); }
+.top .bagbtn.has .n { background: var(--nav-green); color: #08170f; }
+.tabs-bar { background: color-mix(in srgb, var(--page) 90%, transparent); }
+</style>
+<link rel="stylesheet" href="assets/motion.css">
+<script src="assets/motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#collections">Skip to the downloads</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 27V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path fill="currentColor" d="M11 6c-3-1-6-.5-8 1.5 2.5 1 5.5 1 8-1.5Zm0 0c3-1 6-.5 8 1.5-2.5 1-5.5 1-8-1.5Zm0 6c-3.5-1-7-.3-9.5 2 3 1.2 6.6 1 9.5-2Zm0 0c3.5-1 7-.3 9.5 2-3 1.2-6.6 1-9.5-2Zm0 6c-3.5-.8-7 0-9 2.4 3 1 6.4.6 9-2.4Zm0 0c3.5-.8 7 0 9 2.4-3 1-6.4.6-9-2.4Z"/></svg>A Week at Fernway</a>
+    <div class="top-right">
+      <div class="theme-sw" role="group" aria-label="Page colour"><button type="button" data-theme-set="light" aria-pressed="true"><span class="dot light" aria-hidden="true"></span><span class="tl">Light</span></button><button type="button" data-theme-set="dark" aria-pressed="false"><span class="dot green" aria-hidden="true"></span><span class="tl">Green</span></button></div>
+    <nav class="topnav" aria-label="Site">
+      <a class="course" href="index.html">Course</a>
+      <a href="toolkit.html" aria-current="page">Free toolkit</a>
+      <button class="bagbtn" type="button" id="bagBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Bundle</span><span class="n num" id="bagCount">0</span><span class="sr-only" id="bagUnit"> skills</span></button>
+    </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="hero">
+    <div class="hero-text">
+      <h1 style="--n:0">Free tools for your nonprofit, ready to download</h1>
+      <p class="lede" style="--n:1">AI skills for nonprofit work, a kit for running an AI pilot safely and an open-source fundraising platform. Download them here. No GitHub account needed.</p>
+      <div class="facts" style="--n:2">
+        <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free and openly licensed</span>
+        <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Preview before you download</span>
+        <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Works with any AI assistant</span>
+      </div>
+    </div>
+    <section class="picker" aria-labelledby="pickTitle">
+      <h2 id="pickTitle">What do you need help with?</h2>
+      <p>Pick one and we’ll take you straight to the right tools.</p>
+      <div class="needs" id="needs">
+        <button class="need" type="button" style="--i:0" data-q="grant"><span class="dot" aria-hidden="true"></span>Write a grant</button>
+        <button class="need" type="button" style="--i:1" data-q="donor"><span class="dot" aria-hidden="true"></span>Keep donors giving</button>
+        <button class="need" type="button" style="--i:2" data-cat="governance-compliance"><span class="dot" aria-hidden="true"></span>Work with our board</button>
+        <button class="need" type="button" style="--i:3" data-cat="finance-operations"><span class="dot" aria-hidden="true"></span>Budgets and finance</button>
+        <button class="need" type="button" style="--i:4" data-cat="communications-marketing"><span class="dot" aria-hidden="true"></span>Tell our story</button>
+        <button class="need" type="button" style="--i:5" data-cat="volunteer-people"><span class="dot" aria-hidden="true"></span>Volunteers and staff</button>
+        <button class="need" type="button" style="--i:6" data-tab="pilot-kit"><span class="dot" aria-hidden="true"></span>Try AI at work, safely</button>
+        <button class="need" type="button" style="--i:7" data-tab="platform"><span class="dot" aria-hidden="true"></span>Take donations online</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="tabs-bar" id="collections">
+    <div class="wrap tablist" role="tablist" aria-label="Collections">
+      <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
+      <button class="tab" role="tab" id="tab-skills" aria-controls="skills" aria-selected="true" type="button">
+        <span class="tic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8L12 3Z"/></svg></span>
+        <b>AI skills</b><small><span class="num" id="skillCountTab">102</span> ready-made skills</small></button>
+      <button class="tab" role="tab" id="tab-pilot-kit" aria-controls="pilot-kit" aria-selected="false" tabindex="-1" type="button">
+        <span class="tic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <b>AI pilot kit</b><small>10 templates, 30 days</small></button>
+      <button class="tab" role="tab" id="tab-platform" aria-controls="platform" aria-selected="false" tabindex="-1" type="button">
+        <span class="tic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></span>
+        <b>Fundraising platform</b><small>Open-source software</small></button>
+    </div>
+  </div>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section class="wrap panel" id="skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="-1">
+    <div class="panel-head">
+      <div>
+        <h2>AI skills for nonprofit work</h2>
+        <p>A skill is a set of written instructions that teaches your AI assistant one job, like drafting a grant proposal the way funders expect. Add one, and the assistant uses it whenever your request matches.</p>
+      </div>
+    </div>
+
+    <section class="how" aria-labelledby="howTitle" id="how">
+      <div class="how-top">
+        <h3 id="howTitle">New to skills? Three steps</h3>
+        <div class="seg" role="group" aria-label="Which assistant do you use?">
+          <button type="button" aria-pressed="true" data-ai="claude">Claude</button>
+          <button type="button" aria-pressed="false" data-ai="chatgpt">ChatGPT</button>
+          <button type="button" aria-pressed="false" data-ai="other">Another assistant</button>
+        </div>
+      </div>
+      <ol class="steps3">
+        <li><b>Pick a skill</b><p>Search or browse below. Open one to read exactly what it tells your assistant.</p></li>
+        <li><b>Download it</b><p class="swap" data-step="2"></p></li>
+        <li><b>Add it to your assistant</b><p class="swap" data-step="3"></p></li>
+      </ol>
+      <p class="how-note">Each skill is plain text you can read before using. Skills marked “Review the output” or “Needs an expert” draft work that a person should check before it goes out.</p>
+    </section>
+
+    <div class="finder">
+      <label class="search" for="q">
+        <span class="sr-only">Search skills</span>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input id="q" type="search" placeholder="Search, for example “annual appeal” or “board”" autocomplete="off" spellcheck="false" aria-describedby="resultLine">
+        <span class="hint" id="qHint" aria-hidden="true">Press <kbd>/</kbd></span>
+      </label>
+      <div class="chips-wrap" id="chips"></div>
+    </div>
+
+    <div class="result-line"><span id="resultLine" aria-live="polite"></span><button class="linkbtn" type="button" id="resetFilters" hidden>Show all skills</button></div>
+    <ul class="grid" id="grid" aria-label="Skills"></ul>
+    <div class="empty" id="empty" hidden>
+      <b>No skills match that search</b>
+      <p class="muted">Try a broader word like “donor”, “board” or “budget”.</p>
+      <button class="btn" type="button" id="emptyReset">Show all 102 skills</button>
+    </div>
+
+    <div class="lib-dl">
+      <div><h3>Want them all?</h3><p>Download the whole library, or just the category you’re browsing. Each skill inside is in its own folder, ready to add to your assistant.</p></div>
+      <div class="row">
+        <a class="btn" id="catZip" href="#" download hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>This category</span> <span class="size num"></span></a>
+        <a class="btn primary" href="toolkit/nonprofit-skills-library.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>All 102 skills <span class="size num" id="libSize"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PILOT KIT ===================== -->
+  <section class="wrap panel" id="pilot-kit" role="tabpanel" aria-labelledby="tab-pilot-kit" tabindex="-1" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Run an AI pilot safely, in 30 days</h2>
+        <p>Ten fill-in templates from the Responsible AI at Work Lab. They help you test AI on one task, measure whether it helps, protect the people affected, and decide what happens next.</p>
+      </div>
+      <a class="btn primary" href="toolkit/responsible-ai-pilot-kit.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Whole kit <span class="size num" id="kitSize"></span></a>
+    </div>
+    <div class="draft" role="note">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>
+      <div><b>Draft version 0.2.</b> Planning support, not legal, employment or compliance advice.
+        <details><summary>Read the full disclaimer</summary>
+          <p>This toolkit is for practical planning, governance, and risk-management support. It is not legal advice, employment advice, financial advice, compliance certification, or a guarantee that an AI system is safe, lawful, fair, or effective.</p>
+          <p>High-impact AI uses — including employment, hiring, firing, discipline, pay, scheduling, lending, housing, health, education, legal, safety, insurance, or access to essential services — require qualified review beyond this toolkit.</p>
+          <p>Organizations remain responsible for their own AI systems, decisions, data practices, worker engagement, customer communications, and compliance obligations.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="section-h"><h3>Your 30-day plan</h3><p>Pick a stage to see its templates. Tick each one off as you finish it; your progress stays in this browser.</p></div>
+    <div class="plan">
+      <ol class="phases" role="tablist" aria-label="Pilot stages" id="phases"></ol>
+      <div class="phase-panel" id="phasePanel" role="tabpanel" tabindex="-1"></div>
+    </div>
+    <div class="plan-progress"><span id="kitProgressText" class="num">0 of 10 templates done</span><span class="meter" aria-hidden="true"><i id="kitMeter"></i></span></div>
+
+    <div class="section-h"><h3>Short reads to start with</h3><p>Ready-made PDFs you can print or share with your team.</p></div>
+    <ul class="tiles" id="pdfTiles"></ul>
+
+    <div class="section-h"><h3>Worked examples</h3><p>Four pilots filled in from start to finish, so you can see what good answers look like.</p></div>
+    <ul class="tiles" id="exTiles"></ul>
+  </section>
+
+  <!-- ===================== PLATFORM ===================== -->
+  <section class="wrap panel" id="platform" role="tabpanel" aria-labelledby="tab-platform" tabindex="-1" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Houdini: free, open-source fundraising software</h2>
+        <p>Run your own online giving: donation pages, campaigns, events and a supporter database, on a server you control, with no platform fees from the software itself.</p>
+      </div>
+      <a class="btn primary" href="toolkit/platform/houdini-main.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Source code <span class="size num" id="houSize"></span></a>
+    </div>
+    <div class="plat">
+      <div class="box">
+        <h3>What it does</h3>
+        <ul class="feat" id="feat"></ul>
+        <p class="note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>This is the latest version, which its project describes as in heavy development before 2.0. Plan for a developer to install, test and update it.</p>
+      </div>
+      <div class="box" aria-labelledby="fitTitle">
+        <h3 id="fitTitle">Is it right for you?</h3>
+        <p class="muted" style="font-size:.9375rem">Answer four questions.</p>
+        <ul class="fit" id="fit"></ul>
+        <div class="verdict" id="fitVerdict" role="status"></div>
+      </div>
+    </div>
+    <div class="plat">
+      <div class="box">
+        <h3>What a developer will need</h3>
+        <table class="reqs"><tbody>
+          <tr><th scope="row">Operating system</th><td>Ubuntu 18.04, 20.04 or 22.04</td></tr>
+          <tr><th scope="row">Languages</th><td>Ruby 2.7 and Node.js 16</td></tr>
+          <tr><th scope="row">Database</th><td>PostgreSQL 12</td></tr>
+          <tr><th scope="row">Package manager</th><td>Yarn</td></tr>
+          <tr><th scope="row">License</th><td>AGPL 3.0 or later</td></tr>
+        </tbody></table>
+      </div>
+      <div class="box">
+        <h3>Guides</h3>
+        <ul class="tiles" id="houDocs" style="grid-template-columns:minmax(0,1fr)"></ul>
+        <p class="note" style="color:var(--muted)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--forest)"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>The AGPL lets you use, change and share it freely. If you change it and run it for the public, you must offer your changed source code too.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <h2>Where these come from</h2>
+  <ul>
+    <li><b>AI skills:</b> the Nonprofit Skills library, MIT license, copyright 2026 Nonprofit Skills. Each download includes the license.</li>
+    <li><b>AI pilot kit:</b> Responsible AI Adoption Toolkit for SMEs, draft v0.2, by the Responsible AI at Work Lab. Templates intended under CC BY 4.0.</li>
+    <li><b>Fundraising platform:</b> the Houdini Project, AGPL 3.0 or later, with its additional permission for web template output.</li>
+  </ul>
+  <p>Shared by Learning Journey AI with the course A Week at Fernway. <a href="index.html">Back to the course</a></p>
+</footer>
+
+<div class="bag" id="bag" data-off>
+  <div class="bag-panel" id="bagPanel"><div><div class="bag-scroll">
+    <div class="bag-top"><p class="bag-hint">Swipe a skill to the left, or press its remove button, to take it out.</p><button class="linkbtn bag-clear2" type="button" id="bagClear2">Clear all</button></div>
+    <ul class="bag-list" id="bagList" aria-label="Skills in your bundle"></ul>
+  </div></div></div>
+  <div class="bag-row">
+    <button class="bag-toggle" type="button" id="bagToggle" aria-expanded="false" aria-controls="bagPanel">
+      <span class="chev" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 15l6-6 6 6"/></svg></span>
+      <span class="what"><b id="bagTitle" aria-live="polite">0 skills in your bundle</b><small id="bagNames"></small></span>
+    </button>
+    <button class="linkbtn" type="button" id="bagClear">Clear</button>
+    <button class="btn primary" type="button" id="bagDl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download<span class="lg"> bundle</span></span></button>
+  </div>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-head">
+    <span class="cat" id="sheetCat"></span>
+    <h2 id="sheetTitle"></h2>
+    <button class="btn small x" type="button" id="sheetClose">Close</button>
+  </div>
+  <div class="sheet-body" id="sheetBody" tabindex="0" role="region" aria-label="Preview"></div>
+  <div class="sheet-foot" id="sheetFoot"></div>
+</dialog>
+
+<script id="data" type="application/json">{"cats":[{"id":"fundraising-development","name":"Fundraising and development","special":false,"count":11,"k":56},{"id":"governance-compliance","name":"Governance and compliance","special":false,"count":6,"k":35},{"id":"finance-operations","name":"Finance and operations","special":false,"count":7,"k":39},{"id":"programs-impact","name":"Programs and impact","special":false,"count":4,"k":21},{"id":"communications-marketing","name":"Communications","special":false,"count":7,"k":34},{"id":"advocacy-policy","name":"Advocacy and policy","special":false,"count":5,"k":28},{"id":"volunteer-people","name":"Volunteers and people","special":false,"count":4,"k":19},{"id":"strategy-growth","name":"Strategy and growth","special":false,"count":5,"k":27},{"id":"technology-data","name":"Technology and data","special":false,"count":3,"k":16},{"id":"executive-leadership","name":"Executive leadership","special":false,"count":5,"k":36},{"id":"faith-based","name":"Faith-based organizations","special":true,"count":10,"k":136},{"id":"affordable-housing","name":"Affordable housing","special":true,"count":13,"k":130},{"id":"community-development-finance","name":"Community development finance","special":true,"count":5,"k":53},{"id":"retail-operations","name":"Retail and resale","special":true,"count":6,"k":29},{"id":"arts-culture","name":"Arts and culture","special":true,"count":11,"k":135}],"skills":[{"n":"nonprofit-annual-appeals","t":"Annual Fund Appeals","s":"Plans and writes annual fund direct-mail and email appeals: donor segmentation for a drop, ask-string ladders, appeal letter and reply-device copy, year-end and giving-season calendars, and response-rate and average-gift analysis.","a":["plan our year-end appeal","write the appeal letter and reply card","build an ask string for this segment","why did this appeal underperform?"],"x":"Not for CRM or segmentation tooling setup (use nonprofit-donor-crm), lapsed-donor win-back campaigns (use nonprofit-donor-retention), team or walk campaigns (use nonprofit-peer-to-peer-fundraising), or non-ask newsletters (use nonprofit-email-newsletter).","c":"fundraising-development","v":"review","vn":"Solicitation copy goes to your whole donor file at once.","r":"2026-11-25","k":9},{"n":"nonprofit-capital-campaigns","t":"Capital Campaigns","s":"Plans and runs capital campaigns: feasibility studies, gift range tables, campaign phases (planning, quiet, public, close), campaign chair and cabinet structure, and public launch.","a":["can we realistically raise $5M?","build a gift range table for our campaign goal","plan our quiet phase before public launch","structure a campaign cabinet"],"x":"Not for routine annual fundraising (use nonprofit-annual-appeals), the mechanics of an individual ask within the campaign (use nonprofit-major-gifts), or prospect stage tracking (use nonprofit-donor-pipeline).","c":"fundraising-development","v":"review","vn":"Gift tables and feasibility findings set a public goal you must hit.","r":"2026-12-09","k":11},{"n":"nonprofit-corporate-sponsorships","t":"Corporate Sponsorships & Cause Marketing","s":"Builds corporate sponsorship and cause-marketing programs: benefit-tier design and pricing, sponsor pitch decks and one-pagers, sponsorship agreements, fulfillment tracking, and renewal strategy.","a":["design sponsorship tiers for our gala","price our sponsorship packages","write a sponsor pitch deck","a sponsor wants this benefit, is that reasonable for their tier?"],"x":"Not for foundation or government grants, even from a corporate foundation (use nonprofit-grant-research), or the event budget and logistics the sponsorship funds (use nonprofit-fundraising-events).","c":"fundraising-development","v":"review","vn":"Benefit tiers touch the sponsorship-vs-advertising line and UBIT.","r":"2026-12-09","k":11},{"n":"nonprofit-donor-pipeline","t":"Donor Pipeline & Moves Management","s":"Builds and manages donor pipeline and moves-management systems: prospect identification and qualification, cultivation move plans, stage tracking, portfolio assignment, and stage-to-stage conversion analysis.","a":["build a moves-management pipeline","write next-move plans for my portfolio","who in this prospect list is stalled?","how many prospects do we need to hit our goal?"],"x":"Not for setting ask amounts or writing major-gift proposals (use nonprofit-major-gifts), acknowledgments and lapsed-donor win-back (use nonprofit-donor-retention), or CRM selection and setup (use nonprofit-donor-crm).","c":"fundraising-development","v":"review","vn":"Moves management runs on donor records and personal information.","r":"2026-12-09","k":9},{"n":"nonprofit-donor-retention","t":"Donor Retention & Stewardship","s":"Designs gift acknowledgment and thank-you processes, maps the donor journey after the first gift, plans lapsed-donor (LYBUNT/SYBUNT) win-back campaigns, and diagnoses retention and attrition problems.","a":["our donor retention rate is dropping","design our thank-you process","map our donor journey","plan a lapsed-donor win-back"],"x":"Not for moving prospects through identification, cultivation and solicitation (use nonprofit-donor-pipeline) or ask strings and segmentation for a regular mass appeal (use nonprofit-annual-appeals).","c":"fundraising-development","v":"review","vn":"Acknowledgment processes carry tax-receipt language donors rely on.","r":"2026-12-09","k":11},{"n":"nonprofit-fundraising-events","t":"Fundraising Events: Galas, Auctions & Benefits","s":"Plans and budgets fundraising events such as galas, auctions and benefit dinners: expense budgets and net-revenue projections, ticket pricing and revenue mix, live and silent auction procurement, fund-a-need, and event-day run of show and staffing.","a":["build a budget for our gala","what should our ticket price be?","plan our live and silent auction","build a run of show for event day"],"x":"Not for designing sponsorship tiers or pitch decks (use nonprofit-corporate-sponsorships) or walks, runs and team fundraising (use nonprofit-peer-to-peer-fundraising).","c":"fundraising-development","v":"review","vn":"Auctions and raffles are state-regulated and budgets commit real money.","r":"2026-12-09","k":11},{"n":"nonprofit-grant-research","t":"Grant Prospect Research & Pipeline Tracking","s":"Finds and vets foundation, government and corporate grant funders: prospect research and fit scoring, 990-PF giving checks, funder database searches (Candid/Foundation Directory, grants.gov, state portals), RFP/NOFO tracking, and a grant calendar of deadlines and renewals.","a":["find foundations that fund our program","is this funder a good fit?","build us a grants calendar","which funders are due for renewal?"],"x":"Not for writing the LOI or proposal (use nonprofit-grant-writing) or corporate sponsorship and cause marketing (use nonprofit-corporate-sponsorships).","c":"fundraising-development","v":"unsupervised","vn":"Prospect research and calendars; a wrong entry costs a look.","r":"","k":8},{"n":"nonprofit-grant-writing","t":"Grant Writing: LOIs, Proposals & Reports","s":"Drafts letters of inquiry (LOIs), full grant proposals and grant reports for foundation, government and corporate funders: needs statements, program narratives, outcomes and evaluation sections, and budget narratives written to a specific funder's guidelines.","a":["s guidelines. Use when a user says ","draft the program narrative for this RFP","write a budget narrative","write our year-end grant report"],"x":"Not for finding, vetting or scoring funders or tracking deadlines (use nonprofit-grant-research), building a logic model from scratch (use nonprofit-program-design), or calculating indirect cost rates (use nonprofit-cost-allocation).","c":"fundraising-development","v":"review","vn":"Proposals are binding representations to a funder about what you will deliver.","r":"2026-12-09","k":11},{"n":"nonprofit-major-gifts","t":"Major & Principal Gift Strategy","s":"Sets major and principal gift strategy for one prospect: capacity, affinity and readiness rating, a specific ask amount and structure, proposals and one-page cases, solicitation briefings, and gift agreements including multi-year pledges and naming terms.","a":["how much should we ask this donor for?","help me structure a $500K proposal","draft a gift agreement for a named fund","prep me for a solicitation meeting"],"x":"Not for moving prospects through pipeline stages (use nonprofit-donor-pipeline), bequests and legacy gifts (use nonprofit-planned-giving), or campaign-wide gift tables (use nonprofit-capital-campaigns).","c":"fundraising-development","v":"expert-required","vn":"Gift agreements, multi-year pledges and naming rights are enforceable commitments.","r":"2026-11-18","k":10},{"n":"nonprofit-peer-to-peer-fundraising","t":"Peer-to-Peer & Team Fundraising","s":"Plans and runs peer-to-peer and team fundraising such as walks, runs, rides and DIY or birthday campaigns: team captain recruitment and toolkits, participant fundraising-page copy, coaching email sequences, and leaderboard and incentive design.","a":["plan our annual walk fundraiser","write emails participants can send to their networks","design a team captain toolkit","raise our per-participant average"],"x":"Not for sponsorship sales for the event (use nonprofit-corporate-sponsorships), venue and day-of logistics (use nonprofit-fundraising-events), or org-to-donor mass appeals (use nonprofit-annual-appeals).","c":"fundraising-development","v":"unsupervised","vn":"Participant toolkits and prompts; low stakes and easily corrected.","r":"","k":8},{"n":"nonprofit-planned-giving","t":"Planned & Legacy Giving","s":"Builds bequest and legacy society programs: planned-gift vehicles (bequests, beneficiary designations, charitable gift annuities, charitable remainder trusts), legacy conversation scripts, sample bequest language, legacy society marketing, and stewardship of documented estate commitments.","a":["help us launch a legacy society","script a bequest conversation","explain a charitable remainder trust to our board","how do we steward donors who put us in their will?"],"x":"Not for outright major gifts made today (use nonprofit-major-gifts) or pipeline stage tracking (use nonprofit-donor-pipeline).","c":"fundraising-development","v":"expert-required","vn":"Gift annuities, remainder trusts and bequests are legal instruments with state registration rules.","r":"2026-11-18","k":11},{"n":"nonprofit-board-governance","t":"Nonprofit Board Governance","s":"Designs how a seated nonprofit board works: meeting structure and consent agendas, committee charters, board self-assessment, board-vs-staff decision lines, board job descriptions and the board side of ED evaluation.","a":["our board meetings run long and nothing gets decided,","what committees should our board have,","run a board self-assessment,","the board keeps micromanaging staff."],"x":"Not for recruiting or onboarding new members (use nonprofit-board-recruitment), bylaws or COI/whistleblower/retention policy text (use nonprofit-bylaws-policy), Form 990 governance disclosures (use nonprofit-form-990), or the CEO's own board reports, self-eval and chair 1:1s (use nonprofit-ceo-board-partnership).","c":"governance-compliance","v":"review","vn":"Internal process design; consequential but not externally filed.","r":"2026-12-09","k":13},{"n":"nonprofit-bylaws-policy","t":"Nonprofit Bylaws & Core Policy Drafting","s":"Drafts and reviews nonprofit bylaws (membership, board size and terms, quorum, voting, amendment) and core governance policies: conflict-of-interest, whistleblower/non-retaliation, and document retention and destruction.","a":["draft bylaws for a new 501(c)(3),","our bylaws say 15 seats but we have 7,","write a conflict-of-interest policy and disclosure form,","create a document retention schedule."],"x":"Not for running meetings or committees under existing bylaws (use nonprofit-board-governance), Form 990 filing (use nonprofit-form-990), or state charitable solicitation registration (use nonprofit-charitable-registration).","c":"governance-compliance","v":"expert-required","vn":"Bylaws are legally binding on the organization and controlled by state law.","r":"2026-11-09","k":13},{"n":"nonprofit-c3-c4-structure","t":"Nonprofit 501(c)(3)/501(c)(4) Dual-Entity Structure","s":"Structures and operates paired 501(c)(3)/501(c)(4) entities: whether to form a companion c4, the 501(h) expenditure test versus the substantial-part test, shared-staff and overhead cost allocation, cost-sharing agreements and inter-entity grants.","a":["should we set up a 501(c)(4) alongside our 501(c)(3),","should we make the 501(h) election,","how do we allocate shared staff time between our c3 and c4,","draft a cost-sharing agreement."],"x":"Not for legislator meetings, testimony or lobby days (use nonprofit-legislative-advocacy) or coalition MOUs (use nonprofit-coalition-building).","c":"governance-compliance","v":"expert-required","vn":"Entity structure and 501(h) election decisions carry tax-exemption risk.","r":"2026-11-09","k":12},{"n":"nonprofit-charitable-registration","t":"Nonprofit Charitable Solicitation Registration","s":"Manages state charitable solicitation registration: which states require registration given the fundraising footprint, initial filings, the Unified Registration Statement (URS), registered agents, exemptions, renewal tracking, and paid-solicitor and fundraising-counsel triggers.","a":["re doing a national online campaign, which states do we register in,","file our charitable registration in New York,","build a renewal calendar across our states,","are we exempt because we"],"x":"Not for the federal Form 990 (use nonprofit-form-990) or corporate foreign qualification to do business in a state.","c":"governance-compliance","v":"expert-required","vn":"State filings with statutory deadlines and fees; requirements vary by state.","r":"2026-11-09","k":10},{"n":"nonprofit-form-990","t":"Nonprofit Form 990 Preparation & Compliance","s":"Supports Form 990/990-EZ/990-N/990-PF preparation: choosing the correct variant, assembling schedules (A, B, C, G, J, L, O, R, etc.), functional expense allocation for Part IX, Part VI governance-question responses, public disclosure/inspection requirements, and a compliance calendar for the annual filing deadline and extensions.","a":[],"x":"","c":"governance-compliance","v":"expert-required","vn":"Filed with the IRS; errors carry penalties and public-disclosure consequences.","r":"2026-11-11","k":12},{"n":"nonprofit-risk-management","t":"Nonprofit Risk Management","s":"Runs nonprofit risk assessment and mitigation: risk register, insurance coverage review (GL, D&O, EPL, E&O, abuse/molestation, cyber, crime, property), safeguarding and incident policy for programs serving minors or vulnerable adults, crisis response and business continuity.","a":["do a risk assessment for our organization,","are we covered for this under our insurance,","we run programs for kids, what safeguarding policy do we need,","build a business continuity plan."],"x":"Not for financial controls or fraud prevention (use nonprofit-financial-controls), donor data privacy (use nonprofit-data-privacy), or volunteer recruitment and onboarding (use nonprofit-volunteer-management).","c":"governance-compliance","v":"review","vn":"Insurance and risk decisions need an informed owner, not a filing authority.","r":"2026-12-09","k":12},{"n":"nonprofit-budgeting","t":"Nonprofit Budgeting","s":"Builds a nonprofit's annual operating budget: probability-weighted revenue, expenses tagged by program, functional roll-up, choice of budgeting method, board approval calendar and budget-to-actual setup.","a":["build our operating budget,","we need a zero-based budget this year,","draft a budget narrative for the finance committee,","set up a budget calendar."],"x":"Not for audited financial statements (use nonprofit-financial-statements), reserve targets or cash timing (use nonprofit-reserves-cash-flow), indirect cost rates or shared-cost allocation methods (use nonprofit-cost-allocation), or approval thresholds and internal controls (use nonprofit-financial-controls).","c":"finance-operations","v":"review","vn":"The board adopts this; errors propagate through the whole year.","r":"2026-11-25","k":11},{"n":"nonprofit-cost-allocation","t":"Nonprofit Cost Allocation","s":"Calculates nonprofit indirect costs, evaluates federal de minimis elections and NICRA negotiation, and documents shared-cost allocation and true program costs. Use for rate selection, overhead allocation, or full-cost analysis. Does not build annual budgets, audited functional expense statements, or cash-flow plans; use nonprofit-budgeting, nonprofit-financial-statements, or nonprofit-reserves-cash-flow respectively.","a":[],"x":"","c":"finance-operations","v":"expert-required","vn":"Indirect cost rates and NICRAs under 2 CFR 200 are negotiated with the federal government.","r":"2026-11-11","k":14},{"n":"nonprofit-financial-controls","t":"Nonprofit Financial Controls","s":"Designs internal financial controls (segregation of duties, approval/signing thresholds, check/wire authorization, credit card and expense reimbursement policy, bank reconciliation review), and manages annual audit preparation, PBC (provided-by-client) list fulfillment, and auditor liaison, including responding to management letter findings.","a":[],"x":"","c":"finance-operations","v":"expert-required","vn":"Audit preparation and control design are reviewed by a licensed auditor.","r":"2026-11-11","k":10},{"n":"nonprofit-financial-statements","t":"Nonprofit Financial Statements","s":"Reads and produces nonprofit financial statements under FASB ASC 958: statement of financial position (balance sheet), statement of activities (income statement with net asset classes), statement of functional expenses, and statement of cash flows; explains net asset classification (with/without donor restrictions), and translates these statements into plain-language board and committee presentations for non-finance board members.","a":[],"x":"","c":"finance-operations","v":"expert-required","vn":"FASB ASC 958 statements are audited and published.","r":"2026-11-11","k":11},{"n":"nonprofit-hr","t":"Nonprofit HR","s":"Designs nonprofit hiring processes and job postings, compensation benchmarking on limited budgets, personnel policy/employee handbook design, classification and wage-and-hour compliance (exempt vs. non-exempt, FLSA), benefits packages, and performance review systems.","a":[],"x":"","c":"finance-operations","v":"expert-required","vn":"FLSA exempt/non-exempt classification and wage-hour compliance carry DOL liability.","r":"2026-11-11","k":11},{"n":"nonprofit-reserves-cash-flow","t":"Nonprofit Reserves & Cash Flow","s":"Designs operating reserve policy (target months, funding, drawdown and replenishment rules), builds 13-week and annual cash flow forecasts, and plans bridge financing for seasonal or grant-reimbursement gaps.","a":["how many months of reserves should we hold,","build a 13-week cash flow forecast,","we have a cash crunch even though the budget balances,","should we open a line of credit."],"x":"Not for the annual operating budget (use nonprofit-budgeting), GAAP financial statements (use nonprofit-financial-statements), or indirect cost rates and true-cost analysis (use nonprofit-cost-allocation).","c":"finance-operations","v":"review","vn":"Reserve policy and cash forecasts drive real solvency decisions.","r":"2026-11-25","k":11},{"n":"nonprofit-vendor-facilities","t":"Nonprofit Vendor & Facilities Management","s":"Covers two linked operations jobs: procurement and vendor contracts (tiered purchasing policy, 2 CFR 200 procurement for federal grant funds, competitive bids, contract clause review) and facilities (lease negotiation and renewal, total occupancy cost, shared space, build-out and maintenance planning).","a":["review this vendor contract before we sign,","write a procurement policy for our federal grants,","negotiate our office lease renewal,","plan a build-out budget."],"x":"Not for event venue logistics (use nonprofit-fundraising-events), approval thresholds and signing authority (use nonprofit-financial-controls), or sponsorship deals (use nonprofit-corporate-sponsorships).","c":"finance-operations","v":"expert-required","vn":"Leases and contracts legally bind the organization; federal procurement rules apply to grant funds.","r":"2026-11-18","k":12},{"n":"nonprofit-needs-assessment","t":"Nonprofit Needs Assessment","s":"Plans and conducts community needs assessments and landscape/gap scans to justify launching, continuing, or sunsetting a nonprofit program: secondary data, surveys, focus groups and key informant interviews, asset mapping, and gap analysis against existing providers.","a":[],"x":"Not for designing the program once need is established (use nonprofit-program-design) or measuring a running program's outcomes (use nonprofit-outcomes-measurement).","c":"programs-impact","v":"review","vn":"Primary data collection involves human participants and consent.","r":"","k":10},{"n":"nonprofit-outcomes-measurement","t":"Nonprofit Outcomes Measurement","s":"Designs KPIs, indicators, and evaluation plans for nonprofit programs: indicator selection, baselines and targets, evaluation design, data collection methods and calendar, rate calculations, and outcomes reporting to funders and the board.","a":[],"x":"Not for building the logic model the outcomes come from (use nonprofit-program-design) or pre-program community research (use nonprofit-needs-assessment).","c":"programs-impact","v":"review","vn":"Reported outcomes go to funders and the board as fact.","r":"","k":10},{"n":"nonprofit-program-design","t":"Nonprofit Program Design","s":"Builds logic models and theories of change that connect a nonprofit program's inputs, activities, and outputs to short-, mid-, and long-term outcomes, with assumptions and external factors named.","a":[],"x":"Not for writing the model into a funder narrative (use nonprofit-grant-writing), measuring whether outcomes occurred (use nonprofit-outcomes-measurement), establishing need (use nonprofit-needs-assessment), or adapting to new sites (use nonprofit-program-scaling).","c":"programs-impact","v":"review","vn":"Logic models set what the program promises to achieve.","r":"","k":10},{"n":"nonprofit-program-scaling","t":"Nonprofit Program Scaling","s":"Plans scaling, replication, or expansion of a proven nonprofit program to new sites or populations: readiness-to-scale assessment, fidelity vs. adaptation, choice of replication model, program-in-a-box, and the staffing, systems, and growth capital scale requires.","a":[],"x":"Not for initial program design (use nonprofit-program-design), evaluation methodology (use nonprofit-outcomes-measurement), revenue-model diversification (use nonprofit-revenue-diversification), or mergers (use nonprofit-mergers-fiscal-sponsorship).","c":"programs-impact","v":"review","vn":"Replication decisions commit multi-site budgets and staff.","r":"","k":12},{"n":"nonprofit-annual-report","t":"Nonprofit Annual Report","s":"Plans and structures a nonprofit annual report: section architecture, impact highlights, a lay-reader financial summary, donor recognition, and print vs. digital format.","a":[],"x":"Not for writing beneficiary narratives (use nonprofit-storytelling), brand voice or the messaging house (use nonprofit-brand-messaging), preparing audited financial statements (use nonprofit-financial-statements), or filing Form 990 (use nonprofit-form-990).","c":"communications-marketing","v":"review","vn":"Summarises financials for lay readers; the numbers must match the statements.","r":"2026-11-25","k":9},{"n":"nonprofit-brand-messaging","t":"Nonprofit Brand Messaging","s":"Defines a nonprofit's brand voice, positioning statement, and messaging house (pillar messages, proof points, boilerplate, lexicon) as the source of truth for every channel.","a":[],"x":"Not for channel copy: beneficiary stories (use nonprofit-storytelling), annual reports (use nonprofit-annual-report), social calendars (use nonprofit-social-media), press releases (use nonprofit-media-relations), or donation pages (use nonprofit-donation-page-copy).","c":"communications-marketing","v":"unsupervised","vn":"Internal voice and positioning work; a wrong draft costs an edit.","r":"","k":8},{"n":"nonprofit-donation-page-copy","t":"Nonprofit Donation Page Copy","s":"Writes and structures nonprofit donation pages and checkout flows to lift completed gifts: impact headlines, ask strings, impact-per-amount statements, recurring-gift framing, trust signals, form friction, and confirmation-page copy.","a":[],"x":"Not for paid ads or general site copy, appeal emails and letters (use nonprofit-annual-appeals), peer-to-peer participant pages (use nonprofit-peer-to-peer-fundraising), or payment platform selection (use nonprofit-digital-fundraising-tools).","c":"communications-marketing","v":"review","vn":"Impact claims per gift amount are representations made to donors.","r":"2026-11-25","k":10},{"n":"nonprofit-email-newsletter","t":"Nonprofit Email Newsletter","s":"Plans a nonprofit's recurring e-newsletter (non-ask supporter updates): cadence, segment content strategy, template sections, content calendar, subject lines, and deliverability.","a":[],"x":"Not for fundraising appeal emails (use nonprofit-annual-appeals), CRM or list tooling setup (use nonprofit-donor-crm), social content (use nonprofit-social-media), or donation page copy (use nonprofit-donation-page-copy).","c":"communications-marketing","v":"unsupervised","vn":"Recurring supporter updates, no ask and no filing.","r":"","k":8},{"n":"nonprofit-media-relations","t":"Nonprofit Media Relations","s":"Handles nonprofit earned media: press releases and media advisories, beat-based journalist lists and pitches, spokesperson interview prep, and crisis holding statements for the press.","a":[],"x":"Not for social content (use nonprofit-social-media), the messaging house (use nonprofit-brand-messaging), first-person ED statements to staff or funders (use nonprofit-executive-communications), legislative testimony (use nonprofit-legislative-advocacy), or action alerts (use nonprofit-grassroots-mobilization).","c":"communications-marketing","v":"review","vn":"Press statements and crisis response are on the record permanently.","r":"2026-11-25","k":11},{"n":"nonprofit-social-media","t":"Nonprofit Social Media","s":"Builds nonprofit social media strategy and execution: platform selection, content calendars, pillar mix (impact, spotlights, behind-the-scenes, asks), cadence, post copy, and engagement diagnosis.","a":[],"x":"Not for brand voice or the messaging house (use nonprofit-brand-messaging), newsletters (use nonprofit-email-newsletter), press pitching (use nonprofit-media-relations), peer-to-peer participant tools (use nonprofit-peer-to-peer-fundraising), or paid ad strategy.","c":"communications-marketing","v":"unsupervised","vn":"Ordinary channel content; mistakes are cheap and reversible.","r":"","k":7},{"n":"nonprofit-storytelling","t":"Nonprofit Storytelling","s":"Builds ethical beneficiary and impact stories for a nonprofit's case for support: dignity-centered story structure, informed consent and interview protocols, and rewriting savior-framed or \"poverty porn\" drafts into strengths-based narratives.","a":[],"x":"Not for annual report structure (use nonprofit-annual-report), the messaging house (use nonprofit-brand-messaging), social posts (use nonprofit-social-media), press pitching (use nonprofit-media-relations), or donation page copy (use nonprofit-donation-page-copy).","c":"communications-marketing","v":"review","vn":"Beneficiary stories involve consent, dignity and identifiable people.","r":"2026-11-25","k":10},{"n":"nonprofit-coalition-building","t":"Nonprofit Coalition Building","s":"Builds and runs multi-organization advocacy coalitions: partner recruitment, governance models, coalition MOUs and decision rules, message alignment across partners, joint sign-on letters, and conflict resolution and wind-down.","a":["help six orgs set up how we","draft a coalition MOU,","a partner broke from our agreed position,","coordinate a joint sign-on letter."],"x":"Not for single-org issue research (use nonprofit-policy-analysis), one org's legislator meetings (use nonprofit-legislative-advocacy), public supporter mobilization (use nonprofit-grassroots-mobilization), or one org's c3/c4 lobbying limits (use nonprofit-c3-c4-structure).","c":"advocacy-policy","v":"review","vn":"Coalition MOUs and shared decision rights commit the organization to partners.","r":"2026-11-18","k":10},{"n":"nonprofit-grassroots-mobilization","t":"Nonprofit Grassroots Mobilization","s":"Builds action alerts, petitions, click-to-call and email-your-legislator campaigns, rapid-response mobilizations, and supporter activation ladders that create public pressure on a policy issue.","a":["write a take-action email on SB 214,","set up a click-to-call campaign,","the committee vote moved to Thursday, mobilize supporters fast,","draft petition copy."],"x":"Not for the org's own legislator meetings or testimony (use nonprofit-legislative-advocacy), the underlying policy research (use nonprofit-policy-analysis), election-related activity (use nonprofit-voter-engagement), or general social content (use nonprofit-social-media).","c":"advocacy-policy","v":"review","vn":"Public action alerts speak for the organization and count toward lobbying.","r":"2026-11-18","k":10},{"n":"nonprofit-legislative-advocacy","t":"Nonprofit Legislative Advocacy","s":"Prepares nonprofit staff and board members for direct legislative engagement: legislator office meetings, lobby days, committee testimony, and tracking 501(h) lobbying expenditure limits.","a":[],"x":"","c":"advocacy-policy","v":"expert-required","vn":"Tracks 501(h) lobbying expenditure limits; exceeding them is a tax matter.","r":"2026-11-11","k":13},{"n":"nonprofit-policy-analysis","t":"Nonprofit Policy Analysis","s":"Researches and writes issue briefs, position papers, one-pagers, regulatory comment letters and bill or regulation analyses for a nonprofit's advocacy agenda.","a":["s advocacy agenda. Use when asked ","analyze this proposed rule for our clients,","write talking points on this issue,","compare these two bills so the board can take a position."],"x":"Not for legislator meetings or testimony (use nonprofit-legislative-advocacy), coalition sign-on or shared messaging (use nonprofit-coalition-building), action alerts or petitions (use nonprofit-grassroots-mobilization), or 501(h) and c3/c4 questions (use nonprofit-c3-c4-structure).","c":"advocacy-policy","v":"review","vn":"Published position papers are quoted back to you; errors are public.","r":"2026-11-25","k":10},{"n":"nonprofit-voter-engagement","t":"Nonprofit Voter Engagement","s":"Designs nonpartisan voter registration, voter education, candidate forums and get-out-the-vote (GOTV) activities that stay within the 501(c)(3) ban on candidate and party intervention.","a":["plan a voter registration drive at our center,","can we host a mayoral candidate forum,","build a nonpartisan voter guide,","what can staff say about the election."],"x":"Not for bill or regulation advocacy (use nonprofit-legislative-advocacy or nonprofit-policy-analysis), non-election action alerts (use nonprofit-grassroots-mobilization), or a c4 entity for candidate work (use nonprofit-c3-c4-structure).","c":"advocacy-policy","v":"expert-required","vn":"501(c)(3) electioneering rules; a partisan slip can cost exempt status.","r":"2026-11-18","k":12},{"n":"nonprofit-board-recruitment","t":"Nonprofit Board Recruitment","s":"Builds governing-board recruitment pipelines: skills and composition matrix, gap analysis against strategy, candidate sourcing and cultivation, letters of expectation, term and rotation design, and onboarding through the first meeting.","a":["build a board skills matrix,","find and cultivate new board candidates,","design our board onboarding packet,","our board recruitment keeps stalling."],"x":"Not for running seated boards, committees, or self-assessment (use nonprofit-board-governance), program or event volunteers (use nonprofit-volunteer-management), ED succession (use nonprofit-succession-planning), or hiring an ED (use nonprofit-executive-search).","c":"volunteer-people","v":"review","vn":"Board composition is a governance decision with fiduciary consequences.","r":"","k":8},{"n":"nonprofit-staff-retention","t":"Nonprofit Staff Retention","s":"Diagnoses and improves paid-staff morale and retention under nonprofit resource limits: turnover and exit-interview analysis, stay interviews, burnout diagnosis, non-cash total rewards, career paths in flat organizations, and manager practices.","a":["why is our staff turnover so high,","design a retention plan on a flat budget,","address burnout on my team,","improve morale without a raise budget."],"x":"Not for pay bands, job descriptions, hiring, or personnel policy (use nonprofit-hr), morale during an active restructure or merger (use nonprofit-change-management), leadership pipelines (use nonprofit-succession-planning), or volunteers (use nonprofit-volunteer-management).","c":"volunteer-people","v":"review","vn":"Compensation and culture changes affect employment terms.","r":"","k":8},{"n":"nonprofit-succession-planning","t":"Nonprofit Succession Planning","s":"Builds the board's ED/CEO succession plans and leadership pipeline: a standing emergency succession plan, a long-range plan for a known departure, readiness and founder risk, and internal successor development.","a":["we need an emergency succession plan for our ED,","our founder retires in two years,","build a pipeline so we"],"x":"Not for running the search (use nonprofit-executive-search), interim-ED workplans or the new executive's plan (use nonprofit-executive-transitions), transition communications (use nonprofit-change-management), staff retention (use nonprofit-staff-retention), or board recruiting (use nonprofit-board-recruitment).","c":"volunteer-people","v":"review","vn":"Emergency and long-term ED succession is a board responsibility.","r":"","k":10},{"n":"nonprofit-volunteer-management","t":"Nonprofit Volunteer Management","s":"Designs and runs programs for unpaid service volunteers: role descriptions, recruitment funnels, risk-tiered screening, onboarding, scheduling, layered recognition, and attrition diagnosis.","a":["write a volunteer job description,","figure out why volunteers stop showing up,","set up volunteer scheduling."],"x":"Not for board recruiting (use nonprofit-board-recruitment), paid staff (use nonprofit-hr or nonprofit-staff-retention), congregational lay leaders (use nonprofit-faith-volunteer-lay-leadership), build-site volunteers (use nonprofit-housing-construction-volunteers), or peer-to-peer fundraisers (use nonprofit-peer-to-peer-fundraising).","c":"volunteer-people","v":"review","vn":"Screening and onboarding volunteers touches background checks and duty of care.","r":"","k":10},{"n":"nonprofit-change-management","t":"Nonprofit Change Management","s":"Leads people through nonprofit organizational change (mergers, leadership transitions, restructurings, layoffs, program pivots): readiness and stakeholder impact mapping, the core change narrative, a sequenced communication calendar, and reinforcement.","a":["re merging and staff are anxious,","how do we roll out this restructuring,","morale is cratering during this change."],"x":"Not for merger deal terms (use nonprofit-mergers-fiscal-sponsorship), drafting the CEO's announcements (use nonprofit-executive-communications), the new executive's own plan (use nonprofit-executive-transitions), succession plans (use nonprofit-succession-planning), or steady-state retention (use nonprofit-staff-retention).","c":"strategy-growth","v":"review","vn":"Restructures and layoffs affect real people and morale.","r":"","k":10},{"n":"nonprofit-eos-traction","t":"Nonprofit EOS/Traction Operating System","s":"Adapts the EOS/Traction operating system for nonprofits: Vision/Traction Organizer, quarterly Rocks, weekly Level 10 meetings with IDS, leading-indicator Scorecards, and an Accountability Chart mapped onto ED, board, and staff roles.","a":["we want to run EOS,","help me set our quarterly Rocks,","how do I run an L10,","our meetings are unproductive and nothing gets done between them."],"x":"Not for setting 3-5 year strategic priorities (use nonprofit-strategic-planning, which feeds the V/TO), board meetings or committees (use nonprofit-board-governance), or the board-facing KPI dashboard (use nonprofit-executive-dashboard).","c":"strategy-growth","v":"review","vn":"An operating system the whole staff is asked to follow.","r":"","k":8},{"n":"nonprofit-mergers-fiscal-sponsorship","t":"Nonprofit Mergers & Fiscal Sponsorship","s":"Assesses and structures formal nonprofit combinations on two tracks: merger, consolidation, and joint venture feasibility (due diligence, culture fit, structure, integration planning), and fiscal sponsorship (Model A vs. Model C, agreement terms on fees, liability, and IP/donor-list ownership on exit).","a":["re considering merging with another nonprofit,","should we become a fiscally sponsored project,","draft our fiscal sponsorship agreement terms."],"x":"Not for c3/c4 dual-entity structures (use nonprofit-c3-c4-structure), advocacy coalitions (use nonprofit-coalition-building), or leading staff through the transition (use nonprofit-change-management).","c":"strategy-growth","v":"expert-required","vn":"Mergers, joint ventures and fiscal sponsorship are legal structures requiring counsel.","r":"2026-11-18","k":12},{"n":"nonprofit-revenue-diversification","t":"Nonprofit Revenue Diversification","s":"Evaluates and builds earned income and revenue-mix diversification: concentration and dependency analysis, fee-for-service and social enterprise model selection, UBIT screening, break-even and pricing analysis, and a staged pilot and launch plan.","a":["re too dependent on one funder,","should we start charging fees for this program,","we want to launch a social enterprise,","is this earned-income idea viable."],"x":"Not for contributed-revenue tactics (use nonprofit-annual-appeals, nonprofit-major-gifts, or nonprofit-grant-research), the operating budget (use nonprofit-budgeting), or mergers and fiscal sponsorship (use nonprofit-mergers-fiscal-sponsorship).","c":"strategy-growth","v":"expert-required","vn":"Earned-income and social-enterprise models raise unrelated business income tax questions.","r":"2026-11-18","k":11},{"n":"nonprofit-strategic-planning","t":"Nonprofit Strategic Planning","s":"Runs an end-to-end nonprofit strategic planning process: scoping, environmental scan and stakeholder input, a priority-setting retreat, a 3-5 year plan with priorities, goals, objectives, and owners, a plan on a page, and board adoption.","a":["we need a strategic plan,","our strategic plan expires this year,","help me facilitate a board retreat to set priorities,","how do we structure a 3-year plan."],"x":"Not for program logic models (use nonprofit-program-design), weekly execution systems like EOS (use nonprofit-eos-traction), KPI dashboards (use nonprofit-executive-dashboard), or vetting specific revenue streams (use nonprofit-revenue-diversification).","c":"strategy-growth","v":"review","vn":"A board-adopted 3-5 year plan that allocates everything.","r":"","k":11},{"n":"nonprofit-data-privacy","t":"Nonprofit Data Privacy","s":"Designs donor and constituent data privacy practices: privacy policy and donor Bill of Rights language, PCI-DSS scope reduction for online donation pages, data-sharing/co-op and list-rental agreements, consent and opt-in management, breach response, and CCPA/GDPR/state-privacy-law applicability for nonprofits. Use for privacy policy drafting or review, PCI compliance questions about card data handling, donor list rental/exchange agreements, and data subject access/opt-out requests. Does not cover choosing or configuring the CRM itself (nonprofit-donor-crm) or selecting a payment processor/giving platform (nonprofit-digital-fundraising-tools).","a":[],"x":"","c":"technology-data","v":"expert-required","vn":"Privacy policy, PCI-DSS scope and breach response carry statutory obligations.","r":"2026-11-11","k":10},{"n":"nonprofit-digital-fundraising-tools","t":"Nonprofit Digital Fundraising Tools","s":"Evaluates and sets up the tools that process online gifts: giving platforms, peer-to-peer and crowdfunding platforms, payment processors and gateways, recurring-gift billing with card updater and dunning, donation form technical setup, and fee and total-cost modeling. Use for 'which online giving platform should we use,' 'compare payment processor fees,' 'set up monthly giving with failed-card retries,' or 'should we cover fees or pass them to donors.' Not for CRM selection or data hygiene (use nonprofit-donor-crm), PCI scope or privacy (use nonprofit-data-privacy), donation page copy (use nonprofit-donation-page-copy), or peer-to-peer campaign strategy (use nonprofit-peer-to-peer-fundraising).","a":["which online giving platform should we use,","compare payment processor fees,","set up monthly giving with failed-card retries,","should we cover fees or pass them to donors."],"x":"Not for CRM selection or data hygiene (use nonprofit-donor-crm), PCI scope or privacy (use nonprofit-data-privacy), donation page copy (use nonprofit-donation-page-copy), or peer-to-peer campaign strategy (use nonprofit-peer-to-peer-fundraising).","c":"technology-data","v":"review","vn":"Payment and gateway choices move donor money.","r":"","k":10},{"n":"nonprofit-donor-crm","t":"Nonprofit Donor CRM","s":"Selects and configures a donor CRM: tier fit, weighted vendor comparison and 3-year cost, data model and migration field map, households and soft credits, dedup and data entry policy, and saved segments and dashboards. Use for 'help us pick a donor database,' 'our CRM has duplicate records,' 'plan our migration from spreadsheets,' or 'set up households and soft credits.' Not for appeal copy or ask strings (use nonprofit-annual-appeals), online giving or payment setup (use nonprofit-digital-fundraising-tools), privacy or PCI policy (use nonprofit-data-privacy), or moves-management strategy (use nonprofit-donor-pipeline).","a":["help us pick a donor database,","our CRM has duplicate records,","plan our migration from spreadsheets,","set up households and soft credits."],"x":"Not for appeal copy or ask strings (use nonprofit-annual-appeals), online giving or payment setup (use nonprofit-digital-fundraising-tools), privacy or PCI policy (use nonprofit-data-privacy), or moves-management strategy (use nonprofit-donor-pipeline).","c":"technology-data","v":"review","vn":"CRM selection and data hygiene decide where constituent data lives for years.","r":"","k":9},{"n":"nonprofit-ceo-board-partnership","t":"Nonprofit CEO ↔ Board Partnership (Executive Side)","s":"Drafts the CEO/executive director's side of the nonprofit CEO-board partnership: board report narrative, exec-session prep, board-chair 1:1 agendas, the CEO self-evaluation and response to the board's review, and CEO-initiated generative board conversations.","a":["write my board report,","prep me for exec session,","agenda for my chair 1:1,","draft my CEO self-eval."],"x":"Not for board-side work (use nonprofit-board-governance, nonprofit-bylaws-policy, nonprofit-board-recruitment), CEO transitions (use nonprofit-executive-transitions), or all-staff and funder messages (use nonprofit-executive-communications).","c":"executive-leadership","v":"review","vn":"Board reports and CEO evaluations become part of the governance record.","r":"2026-09-07","k":16},{"n":"nonprofit-executive-communications","t":"Nonprofit Executive Communications","s":"Drafts first-person CEO/ED messages: all-staff notes, layoff/RIF and restructure announcements with manager talking points and FAQ, funder letters, town-hall scripts, 'from the ED' columns, and public statements with a 'should we speak?' memo.","a":["from the ED","should we speak?","write my all-staff email about the layoff,","draft a letter to our funders about the cut,"],"x":"Not for the change plan or stakeholder map (use nonprofit-change-management), brand voice (use nonprofit-brand-messaging), press work (use nonprofit-media-relations), donor appeals (use nonprofit-annual-appeals), or board reports (use nonprofit-ceo-board-partnership).","c":"executive-leadership","v":"review","vn":"All-staff and funder notes carry the CEO's name. Layoff/RIF content should also go to employment counsel.","r":"2026-09-07","k":12},{"n":"nonprofit-executive-dashboard","t":"Nonprofit Executive Dashboard","s":"Designs a one-page ED/COO KPI dashboard and a matching quarterly board scorecard: picks 8-15 cross-functional KPIs, balances leading and lagging indicators, sets targets and yellow/red thresholds, names owners and data sources, and sets review rhythms.","a":["design our ED dashboard,","our board scorecard has 40 metrics, cut it down,","what leading indicators should we track."],"x":"Not for the financial statements (use nonprofit-financial-statements), program outcome design (use nonprofit-outcomes-measurement), full EOS rollout (use nonprofit-eos-traction), the strategic plan (use nonprofit-strategic-planning), or the CEO's board narrative (use nonprofit-ceo-board-partnership).","c":"executive-leadership","v":"review","vn":"Board-facing KPIs drive decisions; a wrong indicator misdirects the org.","r":"2026-09-07","k":11},{"n":"nonprofit-executive-search","t":"Nonprofit Executive Search","s":"Runs a board-led nonprofit ED/CEO or C-suite search: committee charter and decision rights, opportunity-framed position profile, pay benchmarking from Form 990 Schedule J and sector surveys, structured interviews, references, offer, and announcement.","a":["our ED is leaving, where do we start,","write the position profile,","what should we pay a new ED,","run references on our finalist."],"x":"Not for non-executive hiring (use nonprofit-hr or nonprofit-staff-retention), board recruitment (use nonprofit-board-recruitment), succession plans (use nonprofit-succession-planning), or the new executive's first 90 days (use nonprofit-executive-transitions).","c":"executive-leadership","v":"expert-required","vn":"Executive pay benchmarking is reported on the Form 990 and carries intermediate-sanctions risk.","r":"2026-09-07","k":19},{"n":"nonprofit-executive-transitions","t":"Nonprofit Executive Transitions","s":"Plans the transitioning nonprofit executive's own work: the incoming ED/CEO/COO 30/60/90-day plan, listening tour, first board meeting brief, interim-ED mandate and workplan, outgoing-ED handoff memo, and founder successions.","a":["build my first 90 days as the new ED,","design my listening tour,","m the interim ED, what goes in my workplan,","m succeeding our founder."],"x":"Not for internal pipelines or emergency succession plans (use nonprofit-succession-planning), the board-run search (use nonprofit-executive-search), org-wide change plans (use nonprofit-change-management), or ongoing board partnership work (use nonprofit-ceo-board-partnership).","c":"executive-leadership","v":"review","vn":"Transition and interim plans commit board and staff time.","r":"2026-09-07","k":18},{"n":"nonprofit-faith-990-exemption","t":"Church, Integrated-Auxiliary, and Convention/Association Federal Tax Status (IRC §§508, 6033, 7611)","s":"Works out the special US federal tax status of churches and other houses of worship, their integrated auxiliaries and conventions of churches: automatic exemption without Form 1023, the Form 990 filing exemption, the 14-point church test, group rulings, church UBIT and §7611 audit protections.","a":["do we need to file a 1023 for our new congregation","do churches file a 990","do we owe UBIT on the cell tower lease","the IRS sent our church a letter"],"x":"Not for generic 990 filing (use nonprofit-form-990), clergy pay (use nonprofit-faith-finance-clergy-comp), federal-grant compliance (use nonprofit-faith-religious-liberty-compliance) or property-tax exemption (use nonprofit-faith-facilities-sanctuary).","c":"faith-based","v":"review","vn":"Determinations about church status, integrated-auxiliary classification, UBIT liability, and audit-procedure invocation have direct federal tax consequences and should be reviewed by qualified tax counsel before filing or response.","r":"2026-09-10","k":32},{"n":"nonprofit-faith-church-governance","t":"Church, Synagogue, Mosque, and Temple Governance (Worship-Community Polity)","s":"Guides governance and polity for US worship communities: diagnosing congregational, presbyterian, episcopal or elder-led polity, bylaws, member vs. non-member form, congregational meetings and quorum, clergy call and separation from the congregation's side, member discipline, disaffiliation and ecclesiastical abstention.","a":["redo our church bylaws","call a pastor","re voting to leave the denomination","quorum failed"],"x":"Not for secular boards (use nonprofit-board-governance or nonprofit-bylaws-policy), clergy employment (use nonprofit-faith-employment-ministerial-exception), church tax status (use nonprofit-faith-990-exemption) or clergy's own board reports (use nonprofit-ceo-board-partnership).","c":"faith-based","v":"review","vn":"Church governance decisions become part of the corporate and ecclesiastical record and can trigger property, employment, and denominational litigation.","r":"2026-09-10","k":34},{"n":"nonprofit-faith-communications-pastoral","t":"Faith-Based Nonprofit Pastoral Communications","s":"Drafts pastoral-voice messages for US faith communities and faith-based orgs: pastoral letters, death and memorial notices, crisis and tragedy responses, clergy misconduct letters to the congregation, denominational letters, farewell and arrival letters, and Christian, Jewish and Muslim holy-day messages.","a":["draft a pastoral letter","should we say anything","note about a death","Ramadan greeting to staff"],"x":"Not for secular ED messages (use nonprofit-executive-communications), brand copy (use nonprofit-brand-messaging), press releases (use nonprofit-media-relations), giving letters (use nonprofit-faith-stewardship-giving) or adopting a statement (use nonprofit-faith-church-governance).","c":"faith-based","v":"review","vn":"Pastoral communications do not carry direct legal or tax consequence when the clergy adopts the draft in their own voice; the clergy remains the author of record.","r":"2026-09-10","k":29},{"n":"nonprofit-faith-employment-ministerial-exception","t":"Faith-Based Nonprofit Employment & Ministerial Exception (US)","s":"Handles US employment and safeguarding questions with a religious dimension: ministerial-exception scope, Title VII §702 religious hiring, Groff accommodation, Bostock, clergy misconduct and safe-sanctuary policies, background checks, allegation response, and pastor leave or termination.","a":["we need to let our pastor go","can we require staff to share our faith","someone made an allegation against a staff member","write our child-protection policy"],"x":"Not for clergy pay (use nonprofit-faith-finance-clergy-comp), lay-staff HR (use nonprofit-hr), congregational votes (use nonprofit-faith-church-governance) or RFRA and federal funds (use nonprofit-faith-religious-liberty-compliance).","c":"faith-based","v":"review","vn":"Ministerial-exception scope calls, misconduct responses, and termination workflows require counsel review and appropriate insurer coordination. Emergency protection and legally required reporting must not wait for counsel, insurer, board, or internal approval; retain professional review for subsequent employment decisions and discretionary disclosures.","r":"2026-09-10","k":34},{"n":"nonprofit-faith-facilities-sanctuary","t":"Faith Facilities and Sanctuary Space (Worship-Building Operations)","s":"Runs US worship-building operations: parcel-by-parcel property-tax exemption, zoning, facility-use policies and rental agreements, weddings and funerals, house-of-worship insurance, deferred maintenance, historic preservation, building closure or sale under trust clauses, and sanctuary hosting.","a":["draft a facility use policy","our property-tax exemption was challenged","a non-member wants a wedding here","re selling the building"],"x":"Not for rental UBIT (use nonprofit-faith-990-exemption), trust-clause governance fights (use nonprofit-faith-church-governance), RLUIPA law (use nonprofit-faith-religious-liberty-compliance) or child-protection policy (use nonprofit-faith-employment-ministerial-exception).","c":"faith-based","v":"review","vn":"Facility-use policies, insurance decisions, property-tax filings, and building-sale documents are legal instruments with tax, liability, and denominational-property consequences that require counsel and licensed-broker review.","r":"2026-09-10","k":33},{"n":"nonprofit-faith-finance-clergy-comp","t":"Faith-Based Finance and Clergy Compensation (US Tax Mechanics)","s":"Structures US clergy pay and the church finance mechanics that touch it: IRC §107 housing allowance, SECA dual tax status, W-2 vs. 1099 for clergy, love offerings and §102 gifts, accountable plans, benevolence funds, the §4958 reasonable-comp process, 403(b)(9) plans and QSEHRA/ICHRA.","a":["designate the housing allowance","should our imam be on a 1099","can benevolence pay a member","set the pastor"],"x":"Not for giving statements or offering counts (use nonprofit-faith-stewardship-giving), church Form 990 exemption (use nonprofit-faith-990-exemption) or firing a minister (use nonprofit-faith-employment-ministerial-exception).","c":"faith-based","v":"review","vn":"Housing-allowance designations, W-2/1099 classification, and benevolence-fund payments have direct tax consequences for the clergyperson and the congregation.","r":"2026-09-10","k":32},{"n":"nonprofit-faith-programs-social-services","t":"Faith-Based Programs and Social Services (Direct-Service Delivery)","s":"Designs and runs faith-based direct-service programs (food pantry, addiction recovery, refugee resettlement, shelter, prison and re-entry, immigration legal services, disaster response) that keep religious character while meeting voluntary/separate/not-a-condition rules for federal funds.","a":["start a food pantry","can our recovery program take SAMHSA money","must we offer a secular alternative","FEMA activated our team"],"x":"Not for the statutory framework (use nonprofit-faith-religious-liberty-compliance), generic program design (use nonprofit-program-design) or lay-leader development (use nonprofit-faith-volunteer-lay-leadership).","c":"faith-based","v":"review","vn":"Federal grant compliance and beneficiary-rights language have legal and funder consequences; discipleship-integrated program designs need to be tested against funding source before deployment.","r":"2026-09-10","k":33},{"n":"nonprofit-faith-religious-liberty-compliance","t":"Faith-Based Nonprofit Religious Liberty & Federal-Funding Compliance","s":"Applies the US religious-liberty framework for faith-based nonprofits: Free Exercise after Smith and Fulton, federal and state RFRA, RLUIPA land-use and institutionalized-persons claims, Charitable Choice / Equal Treatment rules and the beneficiary notice, ACA mandate exemptions, Section 1557 and Fair Housing Act §3607(a).","a":["should we accept this federal grant","the city denied our permit","draft the beneficiary notice","does RFRA cover us"],"x":"Not for running funded programs (use nonprofit-faith-programs-social-services), ministerial-exception firings (use nonprofit-faith-employment-ministerial-exception) or day-to-day facility use (use nonprofit-faith-facilities-sanctuary).","c":"faith-based","v":"review","vn":"Religious-liberty determinations bind federal-funding compliance, land-use posture, and litigation strategy; every artifact this skill produces is reviewed by counsel before it is sent, signed, or filed.","r":"2026-09-10","k":35},{"n":"nonprofit-faith-stewardship-giving","t":"Faith-Community Stewardship and Giving","s":"Plans stewardship and giving in US worship communities: pledge campaigns, tithe, tzedakah, zakat and dana messaging, worship-building capital campaigns, named and memorial gifts, faith-framed planned giving, offering counting, digital giving, and IRS rules for religious contributions.","a":["plan our pledge campaign","run a building campaign","write our giving statements","do we owe a quid pro quo disclosure"],"x":"Not for secular appeals or campaigns (use nonprofit-annual-appeals or nonprofit-capital-campaigns), clergy love offerings (use nonprofit-faith-finance-clergy-comp) or the pastoral voice of letters (use nonprofit-faith-communications-pastoral).","c":"faith-based","v":"review","vn":"Giving acknowledgments, quid-pro-quo disclosures, and designated-gift control language become part of the tax record and directly affect donor deductibility.","r":"2026-09-10","k":35},{"n":"nonprofit-faith-volunteer-lay-leadership","t":"Faith-Community Lay Leadership and Clergy Sustainability","s":"Recruits, discerns, forms and sustains lay leaders in a worship community (deacons, elders, wardens, trustees, gabbaim, shura members, small-group leaders, teachers) and plans clergy Sabbath practice and sabbaticals.","a":["nominate elders","the same twelve people run everything","our pastor is burning out","plan a clergy sabbatical"],"x":"Not for episodic volunteers (use nonprofit-volunteer-management), polity and bylaws (use nonprofit-faith-church-governance), safe-sanctuary policy or misconduct (use nonprofit-faith-employment-ministerial-exception) or paying a lay leader who becomes staff (use nonprofit-faith-finance-clergy-comp).","c":"faith-based","v":"review","vn":"Formation, discernment, and sustainability content — no legal/tax artifact of record. Escalate to review-mode siblings when a volunteer crosses into paid status, when safe-sanctuary or misconduct facts appear, or when removal from office requires denominational due process.","r":"2026-09-10","k":31},{"n":"nonprofit-housing-advocacy-land-use","t":"Nonprofit Housing Advocacy and Land Use","s":"Plans local affordable-housing and zoning-reform advocacy: upzoning, ADU, parking and inclusionary-zoning arguments, hearing testimony, answering NIMBY opposition, housing element comments, housing ballot measures, and 501(c)(3) lobbying classification for housing work.","a":["help us prepare testimony for the planning commission","the neighbors are organizing against our project","draft a one-pager on the missing-middle bill","can our 501(c)(3) support the housing bond"],"x":"Not for general lobbying rules (use nonprofit-legislative-advocacy), coalition structure (use nonprofit-coalition-building), voter engagement (use nonprofit-voter-engagement), or financing the project (use nonprofit-housing-development-finance).","c":"affordable-housing","v":"review","vn":"Hearing testimony and campaign plans commit the org to public positions; lobbying compliance calls route to nonprofit-legislative-advocacy and counsel.","r":"2026-09-12","k":23},{"n":"nonprofit-housing-affordable-rental-operations","t":"Nonprofit Housing: Affordable Rental Operations","s":"Runs the operating side of nonprofit-owned affordable rental housing: tenant selection plans, income certification, rent setting across AMI bands, waitlists, asset management and reserves, property-manager selection, NSPIRE readiness, and board reporting.","a":["draft our tenant selection plan","how should we set rents across AMI bands","should we self-manage or hire a property manager","build a portfolio dashboard for the board"],"x":"Not for Section 42/HUD file compliance (use nonprofit-housing-lihtc-hud-compliance), fair-housing legal review (use nonprofit-housing-fair-housing), or new development (use nonprofit-housing-development-finance).","c":"affordable-housing","v":"review","vn":"Tenant selection plans are adopted, consequential policy documents that shape who gets housed.","r":"2026-09-12","k":23},{"n":"nonprofit-housing-community-ownership","t":"Nonprofit Housing: Community Ownership and Shared-Equity Models","s":"Designs shared-equity community ownership: community land trusts (tri-partite governance, ground leases), limited-equity housing cooperatives, deed-restricted ownership, resale formulas for all three, perpetual stewardship, and model selection.","a":["should we start a community land trust","explain our resale formula to a homebuyer","draft the key terms for our ground lease","our deed restriction expires soon, how do we renew it"],"x":"Not for homebuyer selection, education, or post-purchase support (use nonprofit-housing-homeownership-programs), developing the housing or its capital stack (use nonprofit-housing-development-finance), or general board governance (use nonprofit-board-governance).","c":"affordable-housing","v":"expert-required","vn":"Ground leases and deed restrictions bind real property in perpetuity; all drafts require attorney review and county recording review before adoption.","r":"2026-09-12","k":23},{"n":"nonprofit-housing-construction-volunteers","t":"Volunteer Home Construction Program (the Habitat Build Model)","s":"Runs volunteer home-building on the Habitat build model: multi-site build-season calendars, task design for unskilled volunteers, crew-leader development, skilled-trade recruitment, jobsite safety and incident response, AmeriCorps deployment, partner-family build days, and inspection coordination.","a":["plan a build season across three sites","draft a build-day run-of-show","how do I grow crew leaders","write the Saturday safety talk"],"x":"Not for general volunteer management (use nonprofit-volunteer-management), paid contractor repair programs (use nonprofit-housing-repair-preservation), or sweat-equity policy (use nonprofit-housing-homeownership-programs).","c":"affordable-housing","v":"review","vn":"Jobsite safety and volunteer-injury decisions carry real physical risk; a knowledgeable construction staff member must review all safety plans before use.","r":"2026-09-12","k":21},{"n":"nonprofit-housing-continuum-planning","t":"Nonprofit Housing Continuum Planning","s":"Maps a community's housing continuum from homelessness services to affordable homeownership, measures the need-vs-supply gap by AMI band and tenure with HUD CHAS, PIT, and local data, and helps a board decide where to play: enter, expand, exit, or partner.","a":["map our community","s our county","should we get into permanent supportive housing","should we exit our shelter program and partner instead"],"x":"Not for org-wide strategic planning (use nonprofit-strategic-planning), general needs assessment (use nonprofit-needs-assessment), deal feasibility (use nonprofit-housing-development-finance), or designing one stage's programs (use the stage-specific housing skills).","c":"affordable-housing","v":"review","vn":"Gap math and board-level play decisions must be checked by a housing staffer before they inform strategy or funding requests.","r":"2026-09-12","k":15},{"n":"nonprofit-housing-development-finance","t":"Nonprofit Housing Development Finance","s":"Structures nonprofit affordable-housing development deals: site control, entitlements, market studies, pro formas (sources and uses, operating, 15-year cash flow, sensitivities), the capital stack (9% and 4% LIHTC, bonds, HOME, CDBG, trust funds, soft debt), GP and developer-fee structures, and construction draws and closeout.","a":["we want to build affordable housing on this site","run a pro forma","should we do a 9% or 4% deal","review this construction draw"],"x":"Not for capital campaigns (use nonprofit-capital-campaigns), Section 42 post-close compliance (use nonprofit-housing-lihtc-hud-compliance), zoning advocacy (use nonprofit-housing-advocacy-land-use), or CLTs and ground leases (use nonprofit-housing-community-ownership).","c":"affordable-housing","v":"review","vn":"Deal documents, tax credit applications, and lender negotiations require counsel and CPA review before execution.","r":"2026-09-12","k":24},{"n":"nonprofit-housing-fair-housing","t":"Fair Housing Compliance for Nonprofit Housing Providers","s":"Builds fair-housing compliance for nonprofit housing providers: advertising review, applicant and criminal-history screening, reasonable accommodations and assistance animals, Section 504/ADA, disparate-impact risk, limited English proficiency, steering and testing, complaint response, AFFH, and staff training.","a":["review our ad for fair housing language","write a reasonable accommodation procedure","can we deny an applicant with a criminal record","HUD sent us a fair housing complaint"],"x":"Not for drafting the tenant selection plan (use nonprofit-housing-affordable-rental-operations), LIHTC file audits (use nonprofit-housing-lihtc-hud-compliance), or org-wide risk registers (use nonprofit-risk-management).","c":"affordable-housing","v":"expert-required","vn":"Fair-housing legal positions and complaint responses need fair-housing attorney review before adoption or filing.","r":"2026-09-12","k":27},{"n":"nonprofit-housing-homelessness-services","t":"Operating Homelessness Services","s":"Operates US homelessness services: street outreach, emergency shelter operations, low-barrier and trauma-informed practice, diversion and homelessness prevention, coordinated entry access, HMIS data quality, and Point-in-Time counts.","a":["draft our shelter operations manual","what should our street outreach protocol include","train staff on diversion conversations","plan our PIT count"],"x":"Not for rapid rehousing or transitional housing design (use nonprofit-housing-rapid-rehousing-transitional), permanent supportive housing (use nonprofit-housing-permanent-supportive-housing), or eviction-defense legal filings (route to legal aid partners).","c":"affordable-housing","v":"review","vn":"Shelter rules, safety protocols, and field outreach decisions carry liability and directly affect vulnerable people; a knowledgeable staffer must review before adoption.","r":"2026-09-12","k":23},{"n":"nonprofit-housing-homeownership-programs","t":"Nonprofit Affordable Homeownership Programs","s":"Designs and operates nonprofit affordable homeownership programs on the Habitat-style cycle: homebuyer selection, sweat equity, below-market financing (0% firsts, silent seconds, forgivable loans), underwriting, lending compliance touchpoints, closing, and post-purchase support.","a":["draft our homebuyer selection policy","how many sweat equity hours should we require","can this family afford our house at 60% AMI","our homebuyer is 60 days delinquent"],"x":"Not for community land trusts, co-ops, deed restrictions, or resale-formula design (use nonprofit-housing-community-ownership), build-day volunteer operations (use nonprofit-housing-construction-volunteers), or the development capital stack (use nonprofit-housing-development-finance).","c":"affordable-housing","v":"review","vn":"Selection policies, loan structures, and resale formulas carry fair-housing and lending-law exposure and become legal loan documents; a knowledgeable staffer must review before adoption.","r":"2026-09-12","k":22},{"n":"nonprofit-housing-lihtc-hud-compliance","t":"LIHTC and HUD Program Compliance","s":"Runs compliance for LIHTC (Section 42) and HUD-assisted affordable housing: income and rent limits, gross rent and utility allowances, tenant certifications, student and 140% rules, recapture triggers, HOME/ESG/CoC/HCV monitoring, MOR and state HFA visit prep, file audits, findings remedies, and the annual compliance calendar.","a":["our state HFA monitoring visit is next month","what counts as gross rent under Section 42","we missed an annual recertification","the agency filed a Form 8823 on us"],"x":"Not for day-to-day property management or rent setting (use nonprofit-housing-affordable-rental-operations), fair-housing disputes (use nonprofit-housing-fair-housing), or pre-close deal structuring (use nonprofit-housing-development-finance).","c":"affordable-housing","v":"expert-required","vn":"Certifications are filed with state HFAs and the IRS and errors trigger credit recapture; every compliance filing needs attorney or CPA review before submission.","r":"2026-09-12","k":27},{"n":"nonprofit-housing-permanent-supportive-housing","t":"Permanent Supportive Housing (PSH): Design and Operations","s":"Designs and operates permanent supportive housing (PSH) with Housing First fidelity: fidelity screens, scattered- vs. single-site models, services staffing and caseloads, lease-up, retention and eviction prevention, and braided funding (CoC, PBV, Medicaid, HUD-VASH).","a":["design a PSH program","are we really Housing First","our caseloads are too high","can Medicaid pay for our services"],"x":"Not for rapid rehousing or transitional housing (use nonprofit-housing-rapid-rehousing-transitional); shelter, outreach, or coordinated entry/HMIS (use nonprofit-housing-homelessness-services); tenant selection or property management (use nonprofit-housing-affordable-rental-operations); or HUD file compliance (use nonprofit-housing-lihtc-hud-compliance).","c":"affordable-housing","v":"review","vn":"PSH design choices and eviction decisions directly affect the housing stability of people with disabilities and carry fair-housing exposure; a knowledgeable staffer must read before adoption.","r":"2026-09-12","k":21},{"n":"nonprofit-housing-rapid-rehousing-transitional","t":"Rapid Re-Housing and Transitional Housing Programs","s":"Designs and runs rapid re-housing (RRH) and transitional housing (TH) programs under HUD CoC and ESG rules: RRH core components, progressive engagement and tapering, TH models and TH-vs-RRH choices, landlord recruitment and risk-mitigation funds, budgets and per-household costs, and exits to permanent housing.","a":["design our rapid rehousing program","draft a progressive engagement assistance policy","should we use transitional housing or rapid rehousing","our exits to permanent housing are too low"],"x":"Not for outreach, shelter, diversion, or coordinated entry (use nonprofit-housing-homelessness-services); permanent supportive housing (use nonprofit-housing-permanent-supportive-housing); or ESG/CoC audits (use nonprofit-housing-lihtc-hud-compliance).","c":"affordable-housing","v":"review","vn":"Program design choices set binding assistance caps, lease terms, and compliance postures under HUD CoC/ESG rules, and errors can strand households or trigger monitoring findings - a knowledgeable housing staffer must check every design document against the current CoC written standards and HUD notices before adoption.","r":"2026-09-12","k":21},{"n":"nonprofit-housing-repair-preservation","t":"Nonprofit Home Repair & Housing Preservation","s":"Designs and operates nonprofit home repair and preservation programs: critical home repair intake-to-completion workflow, work scopes and bid comparison, eligibility policy and affordability covenants, DOE WAP weatherization, CAPABLE-style aging-in-place modifications, EPA RRP lead-safe work, contractor vs. volunteer labor, and expiring-use/NOAH monitoring.","a":["set up a critical home repair program","our repair waitlist is a year long","do we need lead certification for pre-1978 homes","should volunteers or contractors do ramp builds"],"x":"Not for new construction or development finance (use nonprofit-housing-development-finance), volunteer build-day operations (use nonprofit-housing-construction-volunteers), or vendor management policy (use nonprofit-vendor-facilities).","c":"affordable-housing","v":"review","vn":"Construction scoping and lead-safety decisions carry occupant and worker safety consequences.","r":"2026-09-12","k":25},{"n":"nonprofit-cdfi-finance","t":"Nonprofit CDFI Finance","s":"Guides nonprofits through the CDFI ecosystem: CDFI types and loan, participation, and subordinate products; finding and working with a CDFI as borrower or deal partner; preparing the loan request package; Treasury CDFI Fund award programs; and CDFI certification strategy and readiness.","a":["find a CDFI to lend on our project","a CDFI offered to subordinate to the bank","should our nonprofit become a certified CDFI","help us apply for an FA grant"],"x":"Not for NMTC structuring (use nonprofit-nmtc-deals), Opportunity Zone funds (use nonprofit-opportunity-zones), community facilities financing (use nonprofit-community-facilities-finance), or housing capital stacks (use nonprofit-housing-development-finance).","c":"community-development-finance","v":"review","vn":"CDFI certification and Financial Assistance/Technical Assistance award applications are filed with Treasury and need experienced-practitioner review before submission.","r":"2026-09-12","k":28},{"n":"nonprofit-community-facilities-finance","t":"Nonprofit Community Facilities Finance","s":"Designs capital stacks for nonprofit community facilities (health centers, child care centers, charter schools, grocery and healthy-food retail, community centers, workforce space) by layering USDA Community Facilities loans and grants, tax-exempt 501(c)(3) conduit bonds, NMTC equity, CDFI debt, government grants, and philanthropic gap capital.","a":["how do we finance our new health center","are we eligible for USDA Community Facilities","should we do a bank-qualified bond","help us put together the capital stack"],"x":"Not for NMTC deal structuring (use nonprofit-nmtc-deals), CDFI lending and awards (use nonprofit-cdfi-finance), housing projects (use nonprofit-housing-development-finance), or donor-side campaigns (use nonprofit-capital-campaigns).","c":"community-development-finance","v":"expert-required","vn":"Bond eligibility and structure, USDA applications, and intercreditor agreements require qualified counsel and the appropriate financial advisor to review before reliance, execution, or filing; bond matters require bond counsel.","r":"2026-09-12","k":21},{"n":"nonprofit-disaster-recovery-finance","t":"Nonprofit Disaster Recovery Finance","s":"Finances US disaster recovery and mitigation for nonprofits: the federal rebuild funding map (FEMA Public Assistance for private nonprofits, SBA disaster loans, HUD CDBG-DR/CDBG-MIT), PNP eligibility and registration, the FEMA PA appeal path, CDBG-DR subrecipient readiness, duplication of benefits, and rebuild capital stacks.","a":["our nonprofit building flooded — how do we pay to rebuild","are we eligible for FEMA Public Assistance","should we take the SBA disaster loan","FEMA denied our project — can we appeal"],"x":"Not for CDFI lending outside a disaster (use nonprofit-cdfi-finance), community facilities financing with no declared disaster (use nonprofit-community-facilities-finance), or risk registers and continuity planning (use nonprofit-risk-management).","c":"community-development-finance","v":"review","vn":"FEMA, SBA, and CDBG-DR filings carry strict deadlines, duplication-of-benefits rules, and audit exposure; appeals need counsel.","r":"2026-09-12","k":26},{"n":"nonprofit-nmtc-deals","t":"Nonprofit NMTC Deals (New Markets Tax Credit)","s":"Guides nonprofit New Markets Tax Credit deals: how NMTC works (investors, CDEs, Qualified Equity Investments, the 39% credit over 7 years), the allocation process and what CDEs look for, structuring (leverage loans, sub-CDEs, exits), eligible uses, 7-year compliance and recapture, and layering with LIHTC and CDFI debt.","a":["can we use New Markets Tax Credits for our building","pitch our project to a CDE","what can NMTC proceeds pay for","explain the 7-year compliance period"],"x":"Not for housing capital stacks (use nonprofit-housing-development-finance), CDFI certification and awards (use nonprofit-cdfi-finance), the facilities funding landscape (use nonprofit-community-facilities-finance), or Opportunity Zone funds (use nonprofit-opportunity-zones).","c":"community-development-finance","v":"expert-required","vn":"NMTC structures, allocation agreements, QEI/QLICI documents, and compliance filings carry recapture and tax exposure; qualified tax counsel and a CPA must review before the output is relied on, executed, or filed.","r":"2026-09-12","k":23},{"n":"nonprofit-opportunity-zones","t":"Nonprofit Opportunity Zones","s":"Guides nonprofits and mission-driven sponsors through Opportunity Zone deals: QOF/QOZB mechanics (deferral, basis step-ups, 10-year exclusion, 90% asset tests, sin-business exclusions), tract designations, rural QROF rules, nonprofit roles (QOZB sponsor, JV partner, fund investor), deal selection for community benefit, community-benefit covenants, and 6039K/6039L reporting.","a":["an investor wants to put opportunity zone money into our project","should our nonprofit be the QOZB or a limited partner","can our foundation invest in a qualified opportunity fund","draft a community benefits covenant for this OZ deal"],"x":"Not for NMTC structuring (use nonprofit-nmtc-deals), CDFI lending (use nonprofit-cdfi-finance), or housing capital stacks (use nonprofit-housing-development-finance).","c":"community-development-finance","v":"expert-required","vn":"QOF structuring, 90% asset-test cure positions, and 6039K/6039L filings produce binding federal tax positions requiring tax attorney and CPA review before filing or adoption.","r":"2026-09-12","k":22},{"n":"nonprofit-donation-intake-grading","t":"Nonprofit Donation Intake & Grading","s":"Runs donated-goods intake for a thrift or resale operation: accepted-items list, drop-off and pickup logistics, sorting and quality grading, sell/online/salvage/discard triage, and the at-donation receipt. Use for 'set up a donation drop-off process,' 'we have a backlog of unsorted donations,' 'grade incoming donations,' or 'reduce our discard rate.' Not for tax valuation, Form 8283 or high-value gifts (use nonprofit-in-kind-gift-acceptance), shelf pricing (use nonprofit-retail-pricing-merchandising), or online listings (use nonprofit-online-resale).","a":["set up a donation drop-off process,","we have a backlog of unsorted donations,","grade incoming donations,","reduce our discard rate."],"x":"Not for tax valuation, Form 8283 or high-value gifts (use nonprofit-in-kind-gift-acceptance), shelf pricing (use nonprofit-retail-pricing-merchandising), or online listings (use nonprofit-online-resale).","c":"retail-operations","v":"review","vn":"At-donation receipts are tax documents for the donor.","r":"","k":10},{"n":"nonprofit-in-kind-gift-acceptance","t":"Nonprofit In-Kind Gift Acceptance","s":"Handles donor-side tax receipting/valuation for non-cash gifts: IRS Form 8283, qualified appraisals over $5,000, gift acceptance policy for accepting/declining in-kind donations. Use for 'donor wants a receipt for a car/stock/art,' 'do we need an appraisal,' 'write our gift acceptance policy.' Physical intake/grading of resale goods is nonprofit-donation-intake-grading.","a":["donor wants a receipt for a car/stock/art,","do we need an appraisal,","write our gift acceptance policy."],"x":"","c":"retail-operations","v":"expert-required","vn":"IRS Form 8283 and qualified appraisals over $5,000; the donor's deduction depends on it.","r":"2026-11-11","k":12},{"n":"nonprofit-online-resale","t":"Nonprofit Online Resale","s":"Runs online resale of high-value donated items through marketplaces (ShopGoodwill, eBay-style auctions, an own storefront): identifying online-worthy items, sold-comp research, photography, listings with condition disclosure, shipping and online customer service. Use for 'we found a valuable item, should we list it online,' 'list this on ShopGoodwill,' 'set up our eBay auction workflow,' or 'handle online resale shipping.' Not for floor pricing (use nonprofit-retail-pricing-merchandising), intake grading (use nonprofit-donation-intake-grading), or donor tax valuation (use nonprofit-in-kind-gift-acceptance).","a":["we found a valuable item, should we list it online,","list this on ShopGoodwill,","set up our eBay auction workflow,","handle online resale shipping."],"x":"Not for floor pricing (use nonprofit-retail-pricing-merchandising), intake grading (use nonprofit-donation-intake-grading), or donor tax valuation (use nonprofit-in-kind-gift-acceptance).","c":"retail-operations","v":"unsupervised","vn":"Marketplace listings and photos; mistakes are relisted.","r":"","k":9},{"n":"nonprofit-retail-pricing-merchandising","t":"Nonprofit Retail Pricing & Merchandising","s":"Sets in-store pricing for donated goods (category price bands, a boutique tier, color-tag markdowns) and plans floor layout, seasonal rotation and visual merchandising for a thrift or resale store. Use for 'price our donated inventory,' 'how should we price donated clothing,' 'redesign the store floor plan,' or 'plan a seasonal color-tag rotation.' Not for online marketplace listings (use nonprofit-online-resale), POS, cash handling or loss prevention (use nonprofit-retail-store-operations), or grading incoming donations (use nonprofit-donation-intake-grading).","a":["price our donated inventory,","how should we price donated clothing,","redesign the store floor plan,","plan a seasonal color-tag rotation."],"x":"Not for online marketplace listings (use nonprofit-online-resale), POS, cash handling or loss prevention (use nonprofit-retail-store-operations), or grading incoming donations (use nonprofit-donation-intake-grading).","c":"retail-operations","v":"unsupervised","vn":"Pricing and floor layout for donated goods; adjust and move on.","r":"","k":8},{"n":"nonprofit-retail-staffing","t":"Nonprofit Retail Staffing","s":"Designs the paid-plus-volunteer staffing model for a resale storefront: floor role matrix by shift, minimum paid keyholder rule, shift scheduling, retail-specific onboarding and cross-training. Use for 'we can't cover Saturday shifts,' 'schedule our store shifts,' 'train new volunteers on the register,' or 'design register and floor role coverage.' Not for hiring, pay or FLSA classification (use nonprofit-hr) or volunteer recruitment and program design (use nonprofit-volunteer-management).","a":["we can","schedule our store shifts,","train new volunteers on the register,","design register and floor role coverage."],"x":"Not for hiring, pay or FLSA classification (use nonprofit-hr) or volunteer recruitment and program design (use nonprofit-volunteer-management).","c":"retail-operations","v":"review","vn":"Mixed paid/volunteer scheduling touches wage-and-hour boundaries.","r":"","k":9},{"n":"nonprofit-retail-store-operations","t":"Nonprofit Retail Store Operations","s":"Runs resale-store floor procedures: POS and inventory setup, cash handling and daily over/short reconciliation, deposits, loss prevention and shrinkage tracking, and opening/closing checklists. Use for 'our till never balances,' 'set up our POS,' 'design a daily cash reconciliation process,' or 'reduce shrinkage.' Implements org-wide control policy on the floor; not for designing that policy (use nonprofit-financial-controls), pricing (use nonprofit-retail-pricing-merchandising), online sales (use nonprofit-online-resale), or scheduling (use nonprofit-retail-staffing).","a":["our till never balances,","set up our POS,","design a daily cash reconciliation process,","reduce shrinkage."],"x":"","c":"retail-operations","v":"review","vn":"Cash handling, reconciliation and loss prevention are financial controls.","r":"","k":9},{"n":"nonprofit-arts-ad-ed-partnership","t":"The Artistic and Executive Directorship Partnership","s":"Designs and repairs the arts dual-leadership partnership (AD/ED, AD/MD, music director/executive director, opera general director): decision rights, the board's artistic mandate (ratify vs. advise), tension repair, combining or splitting the roles, and succession when one partner leaves.","a":["who decides the season, the AD or the board,","our AD and MD fight over the budget,","should we combine the AD and ED jobs,","our ED is leaving, what happens to the partnership."],"x":"Not for general CEO-board work (use nonprofit-ceo-board-partnership), board mechanics (use nonprofit-board-governance), search or transition process (use nonprofit-executive-search, nonprofit-executive-transitions), or season content (use nonprofit-arts-season-planning).","c":"arts-culture","v":"review","vn":"Partnership charters and decision-rights changes become governance precedent for the organization, so board leadership must review them before adoption.","r":"2026-09-13","k":27},{"n":"nonprofit-arts-box-office-subscriptions","t":"Box Office and Season Subscriptions","s":"Plans nonprofit arts ticketing: platform and fee model, zone, preview and dynamic pricing, subscription packages (fixed, choose-your-own, flex), renewal economics, single-ticket forecasts, group sales, school-matinee booking, and box office policy (all-in fees, exchanges, refunds).","a":["our subscribers aren","should we switch ticketing platforms,","is dynamic pricing right for us,","our service fees feel too high."],"x":"Not for member tiers (use nonprofit-arts-membership-program), venue rental (use nonprofit-arts-venue-rental-earned-income), sponsorships (use nonprofit-arts-season-sponsorship), CRM choice (use nonprofit-donor-crm), or education programs (use nonprofit-arts-education-programs).","c":"arts-culture","v":"review","vn":"Published ticket prices, per-ticket fees, and discount policies become public commitments that are hard to walk back and need knowledgeable staff review before they go live.","r":"2026-09-13","k":28},{"n":"nonprofit-arts-commissioning-new-work","t":"Commissioning and New-Work Development","s":"Structures commissions of new work by nonprofit arts orgs: commission agreement terms (fee schedule, milestones, approvals, billing, IP, option and premiere rights), the development pipeline (readings, workshops, labs), co-commissions and consortia, fee benchmarks, plus gallery consignment and public-art basics.","a":["we want to commission a new play,","the agent wants approval over the director,","two other theaters want to co-commission,","who owns copyright in a commissioned work."],"x":"Not for licensing existing works (use nonprofit-arts-performance-licensing), union rules for readings and workshops (use nonprofit-arts-union-agreements-visas), season slots (use nonprofit-arts-season-planning), or general contract risk (use nonprofit-risk-management).","c":"arts-culture","v":"review","vn":"Commissioning agreements bind the organization, commit funds across multiple fiscal years, and dispose of rights — a knowledgeable staff lead (and counsel on any first-of-its-kind agreement) must read them before signature.","r":"2026-09-13","k":31},{"n":"nonprofit-arts-education-programs","t":"Teaching Artists and Arts Education Programs","s":"Builds arts education programs for nonprofit arts orgs: teaching-artist rosters, pay and contracts (W-2 vs. 1099), school partnerships and residencies, student matinees, standards alignment, youth safety (background checks, mandated reporting, ratios, releases), arts-ed funders, and evaluation.","a":["set teaching artist pay rates,","are teaching artists 1099 or W-2,","the district wants standards alignment,","do teaching artists need background checks."],"x":"Not for general program design (use nonprofit-program-design), measurement systems (use nonprofit-outcomes-measurement), classification tests (use nonprofit-hr), matinee ticketing (use nonprofit-arts-box-office-subscriptions), or grant applications (use nonprofit-arts-grant-writing).","c":"arts-culture","v":"review","vn":"Programs serving minors carry youth-safety obligations (background checks, mandated reporting, ratios) and employment-classification exposure that vary by state, so a knowledgeable staff member must review staffing, safety, and contract decisions before the program launches.","r":"2026-09-13","k":31},{"n":"nonprofit-arts-grant-writing","t":"Arts Grant Writing","s":"Writes and manages grants from arts funders: NEA Grants for Arts Projects (eligibility, two-part application, Challenge America and Our Town disciplines, 1:1 cost share), state arts agencies and regional arts organizations, arts foundations, what panels score, and post-award compliance (REACH, FFR, Final Descriptive Report).","a":["should we apply to the NEA,","our state arts agency deadline is coming,","what do panels actually score,","how does the 1:1 match work with in-kind."],"x":"Not for general proposal craft (use nonprofit-grant-writing), prospect research (use nonprofit-grant-research), outcomes systems (use nonprofit-outcomes-measurement), arts-ed program design (use nonprofit-arts-education-programs), or season underwriting (use nonprofit-arts-season-sponsorship).","c":"arts-culture","v":"review","vn":"Applications, budgets, and reports to NEA and state arts agencies become official public records of a federal or state grant, and grant agreements bind the organization — knowledgeable staff must review before anything is submitted or filed.","r":"2026-09-13","k":30},{"n":"nonprofit-arts-membership-program","t":"Arts Membership Programs","s":"Designs arts membership programs: 3-4 tier and benefit architecture built on belonging and access rather than donor recognition, pricing anchored to single-ticket value, the subscriber-to-member-to-donor ladder, renewal and lapse winback, young-patron circles, benefit fulfillment, and the quid-pro-quo and token-benefit math behind deductibility statements.","a":["design our membership program,","members aren","how should we price member tiers,","what part of a membership is tax-deductible."],"x":"Not for subscriptions or ticket pricing (use nonprofit-arts-box-office-subscriptions), the annual fund (use nonprofit-annual-appeals), gift societies (use nonprofit-major-gifts), or galas (use nonprofit-fundraising-events).","c":"arts-culture","v":"review","vn":"Member pricing and benefit commitments are public promises to members; a knowledgeable staff member must review any published tier, price, benefit list, or tax-deductibility statement before it goes live.","r":"2026-09-13","k":30},{"n":"nonprofit-arts-performance-licensing","t":"Performance and Music Rights Licensing","s":"Clears rights for nonprofit arts performances: grand vs. small rights; play and musical licensing houses (Concord Theatricals, MTI, TRW and others) and how royalty quotes are set; PRO blanket licenses (ASCAP, BMI, SESAC, GMR) and the dramatic-use limit; streaming, archival and video riders; film screening licenses (Swank, MPLC).","a":["how do we get rights to a show,","what will our royalty quote be,","does ASCAP cover our musical,","can we livestream the show."],"x":"Not for commissioning new work (use nonprofit-arts-commissioning-new-work), renter obligations when the org is the venue (use nonprofit-arts-venue-rental-earned-income), union terms (use nonprofit-arts-union-agreements-visas), or royalty budgeting (use nonprofit-budgeting).","c":"arts-culture","v":"review","vn":"Licensing agreements bind the organization to per-performance royalties, billing obligations, and infringement exposure for unauthorized use; a knowledgeable staff lead must review every application and counsel should review executed licenses.","r":"2026-09-13","k":24},{"n":"nonprofit-arts-season-planning","t":"Season and Exhibition Planning","s":"Runs the annual artistic planning cycle for performing arts organizations and galleries: season and exhibition selection (artistic balance, audience, budget), planning calendars and real lead times for rights and loans, per-title cost estimates, premiere vs. licensed economics, extension math, and the subscription vs. single-ticket mix as a planning input.","a":["help us pick next season,","when do we need to lock rights,","what will this title cost us,","should we extend the run."],"x":"Not for commissioning agreements (use nonprofit-arts-commissioning-new-work), rights clearance (use nonprofit-arts-performance-licensing), ticket pricing and packages (use nonprofit-arts-box-office-subscriptions), or org-wide strategy (use nonprofit-strategic-planning).","c":"arts-culture","v":"review","vn":"Season and exhibition selections commit a full year of budget, staff capacity, and rights negotiations before any revenue arrives, so a knowledgeable staff or board leader must review before the calendar locks.","r":"2026-09-13","k":25},{"n":"nonprofit-arts-season-sponsorship","t":"Season and Production Sponsorship","s":"Builds and sells arts season sponsorships: the season presenter, production, exhibition and program sponsor ladder; benefits matrix and pricing; in-kind valuation; the qualified sponsorship vs. advertising tax line; pitch, one-pager and agreement; opening-night hospitality; renewal reports; credit conventions.","a":["we need a season sponsor,","a company wants to underwrite a show, what do we charge,","our sponsor wants ad copy in the playbill,","the sponsor wants a renewal report."],"x":"Not for corporate-partnership strategy (use nonprofit-corporate-sponsorships), galas (use nonprofit-fundraising-events), capital naming rights (use nonprofit-capital-campaigns), or arts grants (use nonprofit-arts-grant-writing).","c":"arts-culture","v":"review","vn":"Sponsor commitments are contractual and reputationally public — credit language, exclusivity, deliverables, and tax treatment need knowledgeable staff review before signature and publication.","r":"2026-09-13","k":26},{"n":"nonprofit-arts-union-agreements-visas","t":"Union Agreements and Guest-Artist Visas","s":"Prepares artist engagements for nonprofit arts orgs: when AEA, IATSE, AFM and SAG-AFTRA agreements apply and what they cost beyond wages; guest-artist letter agreements (fees, travel, housing, riders); O-1 and P visa petitions for foreign artists (category, petitioner, union consultation, premium processing); and foreign-artist tax withholding (the 30% rule, Central Withholding Agreements, treaties).","a":["do we need an Equity contract,","how do we bring in a director from abroad,","the venue says we need IATSE crew,","our foreign artist owes 30% withholding."],"x":"Not for general staff HR (use nonprofit-hr), commissioning new work (use nonprofit-arts-commissioning-new-work), general risk (use nonprofit-risk-management), or executive hiring (use nonprofit-executive-search).","c":"arts-culture","v":"expert-required","vn":"Visa petitions are filed with USCIS and union agreements bind the organization — immigration counsel and union business-agent review are required before any petition or agreement is signed or filed.","r":"2026-09-13","k":34},{"n":"nonprofit-arts-venue-rental-earned-income","t":"Venue Rental and Ancillary Earned Income","s":"Builds the venue-rental and ancillary earned-income line for arts orgs: inventory audit, channel pricing (community, weddings, corporate, film shoots, rehearsal), rental agreements (COI, deposits, staffing, alcohol), season conflict rules, parking, concessions and bar margins, per-event cost models, and UBIT basics.","a":["should we rent our theater for weddings,","a production company wants to shoot in our gallery,","do renters need a certificate of insurance,","is rental income taxable."],"x":"Not for the org's own ticketing (use nonprofit-arts-box-office-subscriptions), music rights (use nonprofit-arts-performance-licensing), galas (use nonprofit-fundraising-events), insurance programs (use nonprofit-risk-management), or deep 990-T work (use nonprofit-form-990).","c":"arts-culture","v":"review","vn":"Rental agreements, insurance terms, and liquor arrangements bind the organization contractually — a knowledgeable staff member must review every agreement before signature.","r":"2026-09-13","k":32}],"kit":{"templates":[{"id":"01-ai-use-case-intake","t":"AI Use Case Intake"},{"id":"02-stakeholder-and-impact-map","t":"Stakeholder and Impact Map"},{"id":"03-productivity-roi-measurement-plan","t":"Productivity and ROI Measurement Plan"},{"id":"04-workforce-impact-checklist","t":"Workforce Impact Checklist"},{"id":"05-risk-register","t":"AI Risk Register"},{"id":"06-human-oversight-plan","t":"Human Oversight Plan"},{"id":"07-ai-governance-policy","t":"Lightweight Responsible AI Governance Policy"},{"id":"08-pilot-review-scorecard","t":"AI Pilot Review Scorecard"},{"id":"09-scoring-worksheet","t":"AI Use Case Readiness and Risk Scoring Worksheet"},{"id":"10-pilot-decision-memo","t":"AI Pilot Decision Memo"}],"examples":[{"id":"example-customer-support-triage-pilot","t":"Customer Support Triage Pilot","s":"A 45-person company wants to use AI to categorize inbound support emails, summarize customer issues, suggest priority level, and draft internal routing notes."},{"id":"example-internal-knowledge-search-pilot","t":"Internal Knowledge Search Pilot","s":"A 75-person organization wants to use AI to search internal policies, SOPs, and project documentation to answer employee questions."},{"id":"example-sales-proposal-drafting-pilot","t":"Sales Proposal Drafting Pilot","s":"A small B2B company wants to use AI to prepare first-draft proposal outlines from notes, prior templates, and customer requirements."},{"id":"example-sme-admin-assistant-pilot","t":"SME Administrative Assistant Pilot","s":"A small organization wants to use a generative AI assistant to summarize inbound emails, draft internal task lists, and prepare first-draft customer replies for human review."}],"guides":[{"id":"implementation-guide","t":"30-Day Responsible AI Adoption Pilot Guide"},{"id":"worker-feedback-guide","t":"Worker and Stakeholder Feedback Guide"},{"id":"one-page-quickstart","t":"One-Page Quickstart"},{"id":"nist-ai-rmf-crosswalk","t":"NIST AI Risk Management Framework Crosswalk"}],"pdfs":[{"id":"responsible-ai-adoption-toolkit-v0.2-public-packet.pdf","k":62},{"id":"responsible-ai-nist-ai-rmf-crosswalk.pdf","k":10},{"id":"responsible-ai-one-page-quickstart.pdf","k":3}]},"sizes":{"lib":732,"kit":223,"hou":3351}}</script>
+<script>
+(function(){
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const D = JSON.parse($('#data').textContent);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js'); if (!reduce) document.documentElement.classList.add('motion');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('loaded')));
+  const store = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const kb = k => k >= 1024 ? (k / 1024).toFixed(1) + ' MB' : k + ' KB';
+  const ICON = {
+    dl: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/>',
+    shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/>', leaf: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19l7-7"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>', doc: '<path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4"/>' };
+  const icon = (k, cls='ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+  const toast = (msg, o) => FW.toast(msg, o);
+  const CAT = Object.fromEntries(D.cats.map(c=>[c.id, c]));
+  const REVIEW = { unsupervised: ['Fine on its own', 'leaf', 'low'], review: ['Review the output', 'eye', ''], 'expert-required': ['Needs an expert', 'shield', 'expert'] };
+  const skillPath = s => `toolkit/skills/${s.c}/${s.n}`;
+
+  /* ---------- tabs, kept in the address so links can point at one ---------- */
+  const tabs = $$('[role="tab"].tab'), ink = $('#tabInk');
+  function moveInk(){ const t = tabs.find(x=>x.getAttribute('aria-selected')==='true'); if (!t) return; ink.style.width = t.offsetWidth + 'px'; ink.style.transform = `translateX(${t.offsetLeft}px)`; }
+  function showTab(id, focus, scroll, quiet){
+    tabs.forEach(t=>{ const on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    $$('.panel').forEach(p=>{ const on = p.id === id; if (on && p.hidden) { p.hidden = false; p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } else if (!on) p.hidden = true; });
+    moveInk();
+    if (!quiet && history.replaceState) history.replaceState(null, '', '#' + id);
+    bagEl && (bagEl.classList.toggle('away', id !== 'skills'), typeof updateToastOffset === 'function' && updateToastOffset());
+    const bar = $('#collections'), stuck = bar.getBoundingClientRect().top <= 65 && scrollY > bar.offsetTop;
+    if (scroll || (stuck && !quiet)) scrollTo({ top: bar.offsetTop, behavior: reduce ? 'auto' : 'smooth' });
+    if (focus) tabs.find(t=>t.getAttribute('aria-controls')===id).focus();
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click', ()=>showTab(t.getAttribute('aria-controls')));
+    t.addEventListener('keydown', e=>{
+      const k = {ArrowRight:1, ArrowLeft:-1}[e.key]; if (!k) return;
+      e.preventDefault(); showTab(tabs[(i + k + tabs.length) % tabs.length].getAttribute('aria-controls'), true);
+    });
+  });
+  addEventListener('resize', moveInk);
+  addEventListener('hashchange', ()=>{ const h = location.hash.slice(1); if (['skills','pilot-kit','platform'].includes(h)) showTab(h, false, true, true); });
+  const startTab = (location.hash || '').slice(1);
+  const bagEl = $('#bag');
+  showTab(['skills','pilot-kit','platform'].includes(startTab) ? startTab : 'skills', false, false, true);
+  requestAnimationFrame(moveInk); document.fonts && document.fonts.ready.then(moveInk);
+
+  /* ---------- how skills work: the steps change with the assistant ---------- */
+  const HOW = {
+    claude: ['Press Download on a skill. You get a ZIP file with the skill’s folder inside. Leave it zipped.', 'In Claude, open Customize, then Skills, and upload the ZIP. Turn on code execution in Settings first if you don’t see Skills.'],
+    chatgpt: ['Press Download on a skill. You get a ZIP file with the skill’s folder inside.', 'In ChatGPT, open Skills and choose Upload from your computer. Your workspace admin may need to allow skills first.'],
+    other: ['Open a skill and press SKILL.md to download just the instructions, or Copy text.', 'Paste the text into your assistant’s custom instructions or project instructions, or attach the file to a chat.']
+  };
+  let ai = store.get('fernway-ai', 'claude'); if (!HOW[ai]) ai = 'claude';
+  function setAI(v, animate){
+    ai = v; store.set('fernway-ai', v);
+    $$('.seg [data-ai]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.ai === v)));
+    $$('.steps3 .swap').forEach(p=>{
+      const txt = HOW[v][+p.dataset.step - 2];
+      if (!animate || reduce) { p.textContent = txt; return; }
+      p.classList.add('fade'); setTimeout(()=>{ p.textContent = txt; p.classList.remove('fade'); }, 160);
+    });
+  }
+  $$('.seg [data-ai]').forEach(b=>b.addEventListener('click', ()=>setAI(b.dataset.ai, true)));
+  setAI(ai, false);
+
+  /* ---------- chips ---------- */
+  const chipsEl = $('#chips');
+  const core = D.cats.filter(c=>!c.special), special = D.cats.filter(c=>c.special);
+  const chipHtml = c => `<button class="chip" type="button" aria-pressed="false" data-cat="${c.id}">${esc(c.name)} <span class="c">${c.count}</span></button>`;
+  chipsEl.innerHTML = `<div class="chip-group" role="group" aria-label="Core areas"><span class="lab">Core areas</span><button class="chip" type="button" aria-pressed="true" data-cat="">All <span class="c">${D.skills.length}</span></button>${core.map(chipHtml).join('')}</div>
+    <div class="chip-group" role="group" aria-label="Special collections"><span class="lab">Special collections</span>${special.map(chipHtml).join('')}</div>`;
+  let cat = '', query = '';
+  $$('.chip', chipsEl).forEach(b=>b.addEventListener('click', ()=>{ cat = b.dataset.cat === cat ? '' : b.dataset.cat; render(true); }));
+
+  /* ---------- search ---------- */
+  const q = $('#q');
+  let qt;
+  q.addEventListener('input', ()=>{ clearTimeout(qt); qt = setTimeout(()=>{ query = q.value.trim(); render(true); }, 120); });
+  q.addEventListener('focus', ()=>$('#qHint').hidden = true); q.addEventListener('blur', ()=>$('#qHint').hidden = !!q.value);
+  addEventListener('keydown', e=>{
+    if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !$('#sheet').open) { e.preventDefault(); showTab('skills'); q.focus(); }
+    if (e.key === 'Escape' && document.activeElement === q && q.value) { q.value = ''; query = ''; render(true); }
+  });
+
+  /* ---------- bundle ---------- */
+  let bag = store.get('fernway-bag', []); if (!Array.isArray(bag)) bag = [];
+  bag = bag.filter(n=>D.skills.some(s=>s.n === n));
+  const bagBtn = $('#bagBtn');
+  const narrow = matchMedia('(max-width: 560px)'); narrow.addEventListener('change', ()=>syncBag(false));
+  function syncBag(changed){
+    store.set('fernway-bag', bag);
+    const n = bag.length;
+    FW.odo($('#bagCount'), n); bagBtn.classList.toggle('has', n > 0); $('#bagUnit').textContent = n === 1 ? ' skill' : ' skills';
+    if (changed && !reduce) { bagBtn.classList.remove('bump'); void bagBtn.offsetWidth; bagBtn.classList.add('bump'); }
+    FW.odo($('#bagTitle'), `${n} skill${n === 1 ? '' : 's'}${narrow.matches ? '' : ' in your bundle'}`);
+    $('#bagNames').textContent = bag.map(x=>D.skills.find(s=>s.n === x).t).join(', ');
+    if (n) bagEl.removeAttribute('data-off'); else { bagEl.setAttribute('data-off', ''); setBagOpen(false); }
+    $$('.card').forEach(c=>{ const on = bag.includes(c.dataset.n), b = $('.add', c); c.classList.toggle('in-bag', on);
+      if (b.getAttribute('aria-pressed') !== String(on)) { b.setAttribute('aria-pressed', String(on)); b.innerHTML = on ? FW.checkIcon('ic') : icon('plus'); }
+      b.setAttribute('aria-label', (on ? 'Remove from bundle: ' : 'Add to bundle: ') + c.dataset.t); b.title = on ? 'In your bundle' : 'Add to bundle'; });
+    const sb = $('#sheetBag'); if (sb) { const on = bag.includes(sb.dataset.n);
+      if (sb.getAttribute('aria-pressed') !== String(on) || !sb.dataset.drawn) { sb.dataset.drawn = 1; sb.setAttribute('aria-pressed', String(on)); sb.innerHTML = (on ? FW.checkIcon('ic') : icon('plus')) + `<span>${on ? 'In your bundle' : 'Add to bundle'}</span>`; }
+      sb.classList.toggle('added', on); }
+    drawBagList();
+    updateToastOffset();
+  }
+  function toggleBag(n){ bag = bag.includes(n) ? bag.filter(x=>x !== n) : [...bag, n]; syncBag(true); }
+  const title = n => D.skills.find(s=>s.n === n).t;
+  function removeFromBag(n){
+    const at = bag.indexOf(n); if (at < 0) return;
+    bag = bag.filter(x=>x !== n); syncBag(true);
+    toast(`Removed ${title(n)}`, { sub: `${bag.length} left in your bundle`, type: 'info', action: { label: 'Undo', run(){ if (!bag.includes(n)) { bag.splice(Math.min(at, bag.length), 0, n); bag = [...bag]; syncBag(true); } } } });
+  }
+  // the bar unfolds into the list of what is in it
+  const bagToggle = $('#bagToggle');
+  function setBagOpen(open){
+    bagEl.classList.toggle('open', open); bagToggle.setAttribute('aria-expanded', String(open));
+    updateToastOffset();
+  }
+  bagToggle.addEventListener('click', ()=>setBagOpen(!bagEl.classList.contains('open')));
+  document.addEventListener('pointerdown', e=>{ if (bagEl.classList.contains('open') && !bagEl.contains(e.target) && !e.target.closest('.toasts') && !e.target.closest('#bagBtn')) setBagOpen(false); });
+  bagEl.addEventListener('keydown', e=>{ if (e.key === 'Escape' && bagEl.classList.contains('open')) { e.stopPropagation(); setBagOpen(false); bagToggle.focus(); } });
+  function drawBagList(){
+    const ul = $('#bagList'), have = new Map($$('li', ul).map(li=>[li.dataset.n, li]));
+    have.forEach((li, n)=>{ if (!bag.includes(n)) li.remove(); });
+    bag.forEach((n, i)=>{
+      let li = have.get(n);
+      if (!li) {
+        const s = D.skills.find(x=>x.n === n);
+        li = document.createElement('li'); li.dataset.n = n;
+        li.innerHTML = `<div class="bag-item"><span><b>${esc(s.t)}</b><small>${esc(CAT[s.c].name)}</small></span><button class="rm" type="button" aria-label="Remove ${esc(s.t)}">${icon('plus').replace('<svg', '<svg style="transform:rotate(45deg)"')}</button></div>`;
+        $('.rm', li).addEventListener('click', ()=>removeFromBag(n));
+        FW.swipe(li, { left: ()=>({ label: 'Remove', icon: 'trash', remove: true, run(){ removeFromBag(n); } }) });
+      }
+      li.style.setProperty('--i', i); ul.append(li);
+    });
+  }
+  function updateToastOffset(){
+    const on = !bagEl.hasAttribute('data-off') && !bagEl.classList.contains('away');
+    FW.toastOffset(on ? bagEl.offsetHeight + 28 : 24);
+  }
+  $('#bagClear2').addEventListener('click', ()=>$('#bagClear').click());
+  if (window.ResizeObserver) new ResizeObserver(()=>updateToastOffset()).observe(bagEl);
+  $('#bagClear').addEventListener('click', ()=>{ const was = bag; bag = []; syncBag(true);
+    toast('Bundle cleared', { sub: `${was.length} skill${was.length === 1 ? '' : 's'} removed`, type: 'info', action: { label: 'Undo', run(){ bag = was; syncBag(true); } } }); });
+  bagBtn.addEventListener('click', ()=>{ if (!bag.length) { showTab('skills', false, true); toast('Your bundle is empty', { sub: 'Press + on any skill to add it.', type: 'info' }); } else { setBagOpen(true); bagToggle.focus(); } });
+
+  // A small ZIP writer: the bundle holds each skill's own ready-to-upload ZIP, plus a short read-me.
+  const CRC = (()=>{ const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function makeZip(files){
+    const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+    const d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    for (const f of files) {
+      const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, time, true); h.setUint16(12, date, true);
+      h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, time, true); c.setUint16(14, date, true);
+      c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+      central.push(new Uint8Array(c.buffer), name);
+      off += 30 + name.length + data.length;
+    }
+    const csize = central.reduce((a, b)=>a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/zip' });
+  }
+  const saveBlob = (blob, name)=>{ const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 4000); };
+  $('#bagDl').addEventListener('click', async ()=>{
+    const btn = $('#bagDl'), lbl = btn.lastChild; if (btn.disabled || !bag.length) return;
+    btn.disabled = true; lbl.textContent = 'Packing…';
+    try {
+      const files = [];
+      for (const n of bag) {
+        const s = D.skills.find(x=>x.n === n);
+        const r = await fetch(skillPath(s) + '.zip'); if (!r.ok) throw 0;
+        files.push({ name: n + '.zip', data: new Uint8Array(await r.arrayBuffer()) });
+      }
+      const readme = `Your Fernway skill bundle\n\nThis folder holds ${bag.length} skill${bag.length > 1 ? 's' : ''}, each as its own ZIP.\n\nClaude: open Customize, then Skills, and upload each ZIP as it is.\nChatGPT: open Skills, choose Upload from your computer, and upload each ZIP.\nOther assistants: open a ZIP and use the SKILL.md inside as instructions.\n\nSkills come from the Nonprofit Skills library (MIT license). Each ZIP includes the license.\n`;
+      files.push({ name: 'READ-ME-FIRST.txt', data: new TextEncoder().encode(readme) });
+      saveBlob(makeZip(files), `fernway-skills-bundle-${bag.length}.zip`);
+      lbl.textContent = 'Downloaded'; toast(`Bundle of ${bag.length} skill${bag.length > 1 ? 's' : ''} downloaded`, { sub: 'Each skill is its own ZIP, ready to upload.' });
+    } catch(e) { lbl.textContent = 'Couldn’t pack it. Try again'; }
+    setTimeout(()=>{ lbl.innerHTML = 'Download<span class="lg"> bundle</span>'; btn.disabled = false; }, 2200);
+  });
+
+  /* ---------- skill cards ---------- */
+  const grid = $('#grid');
+  const words = () => query.toLowerCase().split(/\s+/).filter(Boolean);
+  function hl(text){
+    const w = words(); let t = esc(text); if (!w.length) return t;
+    const re = new RegExp('(' + w.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+    return t.replace(re, '<mark>$1</mark>');
+  }
+  const hay = s => (s.t + ' ' + s.n.replace(/-/g, ' ') + ' ' + s.s + ' ' + s.a.join(' ') + ' ' + CAT[s.c].name).toLowerCase();
+  D.skills.forEach(s=>s.h = hay(s));
+  function card(s){
+    const [rl, ri, rc] = REVIEW[s.v] || REVIEW.review;
+    return `<li class="card" data-n="${s.n}" data-t="${esc(s.t)}">
+      <span class="cat">${esc(CAT[s.c].name)}</span>
+      <h3><button type="button" class="open" aria-label="Preview ${esc(s.t)}">${hl(s.t)}</button></h3>
+      <p class="sum">${hl(s.s)}</p>
+      <div class="card-foot"><span class="badge ${rc}">${icon(ri)}${rl}</span>
+        <span class="acts">
+          <button class="iconbtn open" type="button" title="Preview" aria-label="Preview ${esc(s.t)}">${icon('eye')}</button>
+          <a class="iconbtn" href="${skillPath(s)}.zip" download title="Download (${s.k + 1} KB)" aria-label="Download ${esc(s.t)}">${icon('dl')}</a>
+          <button class="iconbtn add" type="button" aria-pressed="false">${icon('plus')}</button>
+        </span></div></li>`;
+  }
+  function render(userAction){
+    const w = words();
+    const list = D.skills.filter(s=>(!cat || s.c === cat) && w.every(x=>s.h.includes(x)));
+    // remember where every card was, so the regrouping glides instead of jumping
+    const before = new Map(); if (userAction && !reduce && list.length < 60) $$('.card', grid).forEach(c=>before.set(c.dataset.n, c.getBoundingClientRect()));
+    grid.innerHTML = list.map(card).join('');
+    $('#empty').hidden = list.length > 0; grid.hidden = !list.length;
+    $$('.chip', chipsEl).forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+    const where = cat ? ' in ' + CAT[cat].name : '';
+    const rl = $('#resultLine'); if (!rl._b) { rl.innerHTML = '<b></b><span></span>'; rl._b = rl.firstChild; }
+    FW.odo(rl._b, String(list.length));
+    rl.lastChild.textContent = query ? ` skill${list.length === 1 ? '' : 's'} match “${query}”${where}` : ` skill${list.length === 1 ? '' : 's'}${where || ', across 15 areas'}`;
+    $('#resetFilters').hidden = !(cat || query);
+    const cz = $('#catZip'); cz.hidden = !cat;
+    if (cat) { cz.href = `toolkit/skills/${cat}.zip`; cz.querySelector('span').textContent = CAT[cat].name; cz.querySelector('.size').textContent = kb(CAT[cat].k); }
+    syncBag(false);
+    if (userAction && !reduce) {
+      $$('.card', grid).forEach((c, i)=>{
+        const a = before.get(c.dataset.n), b = c.getBoundingClientRect();
+        if (a) { const dx = a.left - b.left, dy = a.top - b.top; if (dx || dy) c.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,.7,.2,1)' }); }
+        else if (i < 24) c.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: Math.min(i, 12) * 22, easing: 'cubic-bezier(.22,.7,.2,1)', fill: 'backwards' });
+      });
+    }
+  }
+  grid.addEventListener('click', e=>{
+    const c = e.target.closest('.card'); if (!c) return;
+    if (e.target.closest('.open')) { pendingOrigin = c; openSkill(c.dataset.n); }
+    else if (e.target.closest('.add')) { toggleBag(c.dataset.n); const b = $('.add', c); if (!reduce) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } }
+  });
+  const resetAll = ()=>{ cat = ''; query = ''; q.value = ''; render(true); };
+  $('#resetFilters').addEventListener('click', resetAll); $('#emptyReset').addEventListener('click', resetAll);
+  $('#libSize').textContent = kb(D.sizes.lib); $('#kitSize').textContent = kb(D.sizes.kit); $('#houSize').textContent = kb(D.sizes.hou);
+  render(false);
+
+  /* ---------- the picker in the hero ---------- */
+  $$('#needs .need').forEach(b=>b.addEventListener('click', ()=>{
+    if (b.dataset.tab) { showTab(b.dataset.tab, false, true); return; }
+    showTab('skills', false, true);
+    cat = b.dataset.cat || ''; query = b.dataset.q || ''; q.value = query; render(true);
+  }));
+
+  /* ---------- a small Markdown reader for previews ---------- */
+  function inline(t){
+    t = esc(t);
+    t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+    t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, url)=>/^https?:\/\//.test(url.replace(/&amp;/g,'&')) ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${txt}</a>` : txt);
+    t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+    return t;
+  }
+  function md(src){
+    src = src.replace(/\r/g, '');
+    const fm = src.match(/^---\n[\s\S]*?\n---\n/); if (fm) src = src.slice(fm[0].length);
+    const lines = src.split('\n'); let out = '', i = 0;
+    while (i < lines.length) {
+      let l = lines[i];
+      if (/^```/.test(l)) { let code = []; i++; while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]); i++; out += `<pre><code>${esc(code.join('\n'))}</code></pre>`; continue; }
+      if (/^#{1,6}\s/.test(l)) { const n = Math.min(4, l.match(/^#+/)[0].length + 1); out += `<h${n}>${inline(l.replace(/^#+\s*/, ''))}</h${n}>`; i++; continue; }
+      if (/^\s*(---|\*\*\*)\s*$/.test(l)) { out += '<hr>'; i++; continue; }
+      if (/^\|/.test(l) && i + 1 < lines.length && /^\|?\s*:?-{2,}/.test(lines[i + 1])) {
+        const row = r => r.replace(/^\||\|$/g, '').split('|').map(c=>inline(c.trim()));
+        out += '<table><thead><tr>' + row(l).map(c=>`<th>${c}</th>`).join('') + '</tr></thead><tbody>'; i += 2;
+        while (i < lines.length && /^\|/.test(lines[i])) out += '<tr>' + row(lines[i++]).map(c=>`<td>${c}</td>`).join('') + '</tr>';
+        out += '</tbody></table>'; continue;
+      }
+      if (/^>\s?/.test(l)) { let b = []; while (i < lines.length && /^>\s?/.test(lines[i])) b.push(lines[i++].replace(/^>\s?/, '')); out += `<blockquote>${inline(b.join(' '))}</blockquote>`; continue; }
+      if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) {
+        const ordered = /^\s*\d/.test(l); let items = [];
+        while (i < lines.length && (/^\s*([-*+]|\d+[.)])\s+/.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && items.length))) {
+          if (/^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) items.push(lines[i].replace(/^\s*([-*+]|\d+[.)])\s+/, '').replace(/^\[( |x)\]\s*/i, (m, x)=>x.trim() ? '☑ ' : '☐ '));
+          else items[items.length - 1] += ' ' + lines[i].trim();
+          i++;
+        }
+        out += (ordered ? '<ol>' : '<ul>') + items.map(x=>`<li>${inline(x)}</li>`).join('') + (ordered ? '</ol>' : '</ul>'); continue;
+      }
+      if (!l.trim()) { i++; continue; }
+      let p = [l]; i++;
+      while (i < lines.length && lines[i].trim() && !/^(#|```|>|\||\s*([-*+]|\d+[.)])\s)/.test(lines[i])) p.push(lines[i++]);
+      out += `<p>${inline(p.join(' '))}</p>`;
+    }
+    return out;
+  }
+
+  /* ---------- preview sheet ---------- */
+  const sheet = $('#sheet');
+  let lastFocus = null, pendingOrigin = null;
+  let origin = null, sheetAnim = null;
+  function openSheet(){
+    lastFocus = document.activeElement; sheet.classList.remove('closing', 'morphed', 'kids-out');
+    const from = pendingOrigin; pendingOrigin = null; origin = from;
+    if (sheetAnim) { sheetAnim.cancel(); sheetAnim = null; }
+    const r = from && from.isConnected ? from.getBoundingClientRect() : null;
+    if (!reduce && r && FW.inView(r)) sheet.classList.add('morphed', 'kids-out');
+    sheet.showModal(); $('#sheetBody').scrollTop = 0;
+    if (sheet.classList.contains('morphed')) {
+      from.style.visibility = 'hidden';
+      sheetAnim = FW.morph(sheet, r, { radius: 12 });
+      setTimeout(()=>sheet.classList.remove('kids-out'), 200);
+      sheetAnim.onfinish = ()=>{ from.style.visibility = ''; sheetAnim = null; };
+    }
+  }
+  function closeSheet(){
+    if (!sheet.open || sheet.classList.contains('closing')) return;
+    if (reduce) { sheet.close(); return; }
+    sheet.classList.add('closing');
+    const to = origin && origin.isConnected ? origin.getBoundingClientRect() : null;
+    if (sheet.classList.contains('morphed') && to && FW.inView(to)) {
+      if (sheetAnim) { sheetAnim.cancel(); sheetAnim = null; }
+      sheet.classList.add('kids-out'); origin.style.visibility = 'hidden';
+      const o = origin, a = FW.morph(sheet, to, { reverse: true, radius: 12 });
+      a.onfinish = ()=>{ o.style.visibility = ''; sheet.close(); a.cancel(); sheet.classList.remove('closing', 'morphed', 'kids-out'); };
+    } else {
+      sheet.classList.remove('morphed', 'kids-out');
+      setTimeout(()=>{ sheet.classList.remove('closing'); sheet.close(); }, 250);
+    }
+  }
+  sheet.addEventListener('cancel', e=>{ e.preventDefault(); closeSheet(); });
+  sheet.addEventListener('close', ()=>{ if (lastFocus && lastFocus.isConnected) lastFocus.focus(); });
+  sheet.addEventListener('click', e=>{ if (e.target === sheet) closeSheet(); });
+  $('#sheetClose').addEventListener('click', closeSheet);
+  async function loadInto(el, url){
+    el.innerHTML = '<div class="loading" aria-label="Loading"><i style="width:60%"></i><i></i><i style="width:85%"></i><i style="width:70%"></i></div>';
+    try { const r = await fetch(url); if (!r.ok) throw 0; el.innerHTML = md(await r.text()); }
+    catch(e) { el.innerHTML = '<p>The preview couldn’t load here. Download the file to read it.</p>'; }
+  }
+  function openSkill(n){
+    const s = D.skills.find(x=>x.n === n); if (!s) return;
+    const [rl, ri, rc] = REVIEW[s.v] || REVIEW.review;
+    $('#sheetCat').textContent = CAT[s.c].name; $('#sheetTitle').textContent = s.t;
+    const body = $('#sheetBody');
+    body.innerHTML = `<p>${esc(s.s)}</p>
+      ${s.a.length ? `<div class="asks"><h4>Ask your assistant things like</h4><div class="ask-list">${s.a.map(a=>`<span class="ask">${esc(a.charAt(0).toUpperCase() + a.slice(1))}</span>`).join('')}</div></div>` : ''}
+      <div class="review ${rc === 'low' ? 'low' : ''}">${icon(ri)}<div><b>${rl}.</b> ${esc(s.vn || (rc === 'low' ? 'Low-risk work you can use as drafted.' : 'A person should check the result before it is used.'))}</div></div>
+      ${s.x ? `<p class="notfor"><b>Not the right skill?</b> ${esc(s.x.replace(/^Not for /, 'It isn’t for '))}</p>` : ''}
+      <div class="meta-row"><span>File: ${esc(s.n)}</span><span>${s.k} KB</span>${s.r ? `<span>Last reviewed ${new Date(s.r + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>` : ''}</div>
+      <h4>What it tells your assistant</h4><div class="md" id="mdBox"></div>`;
+    const foot = $('#sheetFoot');
+    foot.innerHTML = `<a class="btn primary" href="${skillPath(s)}.zip" download>${icon('dl')}Download skill <span class="size">ZIP</span></a>
+      <a class="btn" href="${skillPath(s)}/SKILL.md" download="${s.n}-SKILL.md">${icon('doc')}SKILL.md</a>
+      <button class="btn ghost" type="button" id="copyMd">${icon('copy')}<span>Copy text</span></button>
+      <span class="grow"></span>
+      <button class="btn" type="button" id="sheetBag" data-n="${s.n}" aria-pressed="false">${icon('plus')}<span>Add to bundle</span></button>`;
+    $('#sheetBag').addEventListener('click', ()=>toggleBag(s.n));
+    $('#copyMd').addEventListener('click', async ()=>{
+      const b = $('#copyMd span');
+      try { const t = await (await fetch(skillPath(s) + '/SKILL.md')).text(); await navigator.clipboard.writeText(t); b.textContent = 'Copied'; }
+      catch(e) { b.textContent = 'Copy didn’t work. Download instead'; }
+      setTimeout(()=>b.textContent = 'Copy text', 2000);
+    });
+    syncBag(false);
+    openSheet(); loadInto($('#mdBox'), skillPath(s) + '/SKILL.md');
+  }
+  function openDoc(title, cat, url, links){
+    $('#sheetCat').textContent = cat; $('#sheetTitle').textContent = title;
+    $('#sheetBody').innerHTML = '<div class="md" id="mdBox" style="border-top:0;padding-top:0"></div>';
+    $('#sheetFoot').innerHTML = links.map((l, i)=>`<a class="btn ${i ? '' : 'primary'}" href="${l.href}" download>${icon(i ? 'doc' : 'dl')}${esc(l.label)}</a>`).join('');
+    openSheet(); loadInto($('#mdBox'), url);
+  }
+
+  /* ---------- pilot kit ---------- */
+  const T = Object.fromEntries(D.kit.templates.map(t=>[t.id.slice(0, 2), t]));
+  const PURPOSE = { '01': 'Describe the task, the data and who owns it', '02': 'Name everyone the change touches', '03': 'Measure today, so you can tell if AI helps', '04': 'Check what changes for the people doing the work', '05': 'List what could go wrong and who watches for it', '06': 'Decide who checks the AI, and when', '07': 'Adopt simple rules for using AI', '08': 'Score the pilot honestly at the end', '09': 'Rate readiness and risk before you start', '10': 'Record the decision: stop, revise, expand or scale' };
+  const PHASES = [
+    { name: 'Define and screen', when: 'Week 1', goal: 'Pick one narrow task and check it’s safe enough to try.', deliv: 'A pilot charter and risk screen', ids: ['01', '02', '04', '09', '05'] },
+    { name: 'Measure and govern', when: 'Week 2', goal: 'Record a baseline, decide who checks the AI, and agree the rules. Brief the people affected.', deliv: 'An approved pilot plan', ids: ['03', '06', '07'] },
+    { name: 'Run the pilot', when: 'Weeks 3 and 4', goal: 'Run it in parallel or on a small scale. Track time, quality, rework and incidents, collect feedback, and update the risk register every week.', deliv: 'A pilot evidence file', ids: [], guide: 'worker-feedback-guide' },
+    { name: 'Review and decide', when: 'End of month', goal: 'Score the results and decide: stop, revise, expand or scale.', deliv: 'An adoption decision memo', ids: ['08', '10'] }
+  ];
+  let doneT = store.get('fernway-kit-done', []); if (!Array.isArray(doneT)) doneT = [];
+  let phase = 0;
+  const phasesEl = $('#phases'), ppanel = $('#phasePanel');
+  function phaseDone(p){ return p.ids.length ? p.ids.every(id=>doneT.includes(id)) : doneT.includes('pilot-run'); }
+  function drawPhases(){
+    phasesEl.innerHTML = PHASES.map((p, i)=>`<li role="none"><button class="phase ${phaseDone(p) ? 'done' : ''}" role="tab" type="button" id="ph-${i}" aria-controls="phasePanel" aria-selected="${i === phase}" tabindex="${i === phase ? 0 : -1}">
+      <span class="pn num" aria-hidden="true">${phaseDone(p) ? icon('check') : i + 1}</span><b>${p.name}</b><small>${p.when}${p.ids.length ? ' · ' + p.ids.filter(id=>doneT.includes(id)).length + ' of ' + p.ids.length + ' done' : ''}</small></button></li>`).join('');
+    $$('.phase', phasesEl).forEach((b, i)=>{
+      b.addEventListener('click', ()=>{ phase = i; drawPhases(); drawPanel(true); });
+      b.addEventListener('keydown', e=>{ const k = {ArrowDown:1, ArrowUp:-1}[e.key]; if (!k) return; e.preventDefault(); phase = (i + k + PHASES.length) % PHASES.length; drawPhases(); drawPanel(true); $('#ph-' + phase).focus(); });
+    });
+    ppanel.setAttribute('aria-labelledby', 'ph-' + phase);
+    const n = D.kit.templates.filter(t=>doneT.includes(t.id.slice(0, 2))).length;
+    FW.odo($('#kitProgressText'), `${n} of ${D.kit.templates.length} templates done`);
+    $('#kitMeter').style.setProperty('--p', n / D.kit.templates.length);
+  }
+  function drawPanel(animate){
+    const p = PHASES[phase];
+    let html = `<div class="goal"><h3>${p.when}: ${p.name}</h3><span class="deliv">${icon('check')}You finish with: ${p.deliv}</span></div><p class="muted">${p.goal}</p><ul class="tpl-list">`;
+    html += p.ids.map(id=>{ const t = T[id], done = doneT.includes(id);
+      return `<li class="tpl ${done ? 'done' : ''}"><input type="checkbox" data-id="${id}" ${done ? 'checked' : ''} aria-label="Done: ${esc(t.t)}">
+        <span class="tt"><b>${id} · ${esc(t.t)}</b><small>${PURPOSE[id]}</small></span>
+        <span class="acts"><button class="btn small ghost" type="button" data-prev="${t.id}">Preview</button><a class="btn small" href="toolkit/pilot-kit/templates/${t.id}.docx" download>${icon('dl')}Word</a></span></li>`; }).join('');
+    if (p.guide) { const g = D.kit.guides.find(x=>x.id === p.guide), done = doneT.includes('pilot-run');
+      html += `<li class="tpl ${done ? 'done' : ''}"><input type="checkbox" data-id="pilot-run" ${done ? 'checked' : ''} aria-label="Done: pilot run and feedback collected">
+        <span class="tt"><b>${esc(g.t)}</b><small>How to ask the people affected what changed</small></span>
+        <span class="acts"><button class="btn small ghost" type="button" data-guide="${g.id}">Preview</button><a class="btn small" href="toolkit/pilot-kit/guides/${g.id}.docx" download>${icon('dl')}Word</a></span></li>`; }
+    html += '</ul>';
+    ppanel.innerHTML = html;
+    if (animate && !reduce) { ppanel.classList.remove('enter'); void ppanel.offsetWidth; ppanel.classList.add('enter'); }
+    $$('.tpl', ppanel).forEach(li=>{
+      const cb = $('input', li); FW.checkbox(cb);
+      FW.swipe(li, { fgClass: 'tpl-in', right: ()=>({ label: cb.checked ? 'Not done' : 'Done', icon: cb.checked ? 'undo' : 'check', run(){ cb.checked = !cb.checked; cb.dispatchEvent(new Event('change')); } }) });
+    });
+    $$('input[type=checkbox]', ppanel).forEach(cb=>cb.addEventListener('change', ()=>{
+      const id = cb.dataset.id; doneT = doneT.filter(x=>x !== id); if (cb.checked) doneT.push(id);
+      store.set('fernway-kit-done', doneT); cb.closest('.tpl').classList.toggle('done', cb.checked); drawPhases();
+      if (cb.checked && phaseDone(PHASES[phase])) toast(`${PHASES[phase].name}: done`, { sub: PHASES[phase + 1] ? `Next: ${PHASES[phase + 1].name.toLowerCase()}` : 'Every stage of the pilot is done.' });
+    }));
+    $$('[data-prev]', ppanel).forEach(b=>b.addEventListener('click', ()=>{ pendingOrigin = b.closest('.tpl-in'); const t = D.kit.templates.find(x=>x.id === b.dataset.prev);
+      openDoc(t.t, 'AI pilot kit · template ' + t.id.slice(0, 2), `toolkit/pilot-kit/templates/${t.id}.md`, [{ href: `toolkit/pilot-kit/templates/${t.id}.docx`, label: 'Word' }, { href: `toolkit/pilot-kit/templates/${t.id}.md`, label: 'Markdown' }]); }));
+    $$('[data-guide]', ppanel).forEach(b=>b.addEventListener('click', ()=>{ pendingOrigin = b.closest('.tpl-in'); const g = D.kit.guides.find(x=>x.id === b.dataset.guide);
+      openDoc(g.t, 'AI pilot kit · guide', `toolkit/pilot-kit/guides/${g.id}.md`, [{ href: `toolkit/pilot-kit/guides/${g.id}.docx`, label: 'Word' }, { href: `toolkit/pilot-kit/guides/${g.id}.md`, label: 'Markdown' }]); }));
+  }
+  drawPhases(); drawPanel(false);
+  const PDFN = { 'responsible-ai-one-page-quickstart.pdf': ['One-page quickstart', 'The whole review on a single page. Start here.'], 'responsible-ai-nist-ai-rmf-crosswalk.pdf': ['NIST framework crosswalk', 'How the kit maps to the U.S. AI Risk Management Framework.'], 'responsible-ai-adoption-toolkit-v0.2-public-packet.pdf': ['The full packet', 'Every template and guide in one printable file.'] };
+  $('#pdfTiles').innerHTML = D.kit.pdfs.sort((a, b)=>a.k - b.k).map(p=>{ const [t, d] = PDFN[p.id] || [p.id, '']; return `<li class="tile"><span class="kind"><i aria-hidden="true"></i>PDF · ${kb(p.k)}</span><h3>${t}</h3><p>${d}</p><div class="acts"><a class="btn small" href="toolkit/pilot-kit/pdf/${p.id}" target="_blank" rel="noopener">Open</a><a class="btn small" href="toolkit/pilot-kit/pdf/${p.id}" download>${icon('dl')}Download</a></div></li>`; }).join('');
+  $('#exTiles').innerHTML = D.kit.examples.map(e=>`<li class="tile"><span class="kind"><i aria-hidden="true" style="--c:var(--blue)"></i>Example</span><h3>${esc(e.t)}</h3><p>${esc(e.s)}</p><div class="acts"><button class="btn small" type="button" data-ex="${e.id}">Read it</button><a class="btn small ghost" href="toolkit/pilot-kit/examples/${e.id}.docx" download>${icon('dl')}Word</a></div></li>`).join('');
+  $$('[data-ex]').forEach(b=>b.addEventListener('click', ()=>{ pendingOrigin = b.closest('.tile'); const e = D.kit.examples.find(x=>x.id === b.dataset.ex);
+    openDoc(e.t, 'AI pilot kit · worked example', `toolkit/pilot-kit/examples/${e.id}.md`, [{ href: `toolkit/pilot-kit/examples/${e.id}.docx`, label: 'Word' }, { href: `toolkit/pilot-kit/examples/${e.id}.md`, label: 'Markdown' }]); }));
+
+  /* ---------- platform ---------- */
+  $('#feat').innerHTML = ['Donation pages and a widget for your website', 'Crowdfunding campaigns', 'Fundraising events', 'A public profile for your organization', 'Payment history and payouts', 'Recurring donations', 'A supporter database (CRM)', 'A dashboard of giving trends', 'Team accounts for your staff', 'Simple donation management for donors']
+    .map(f=>`<li>${icon('check')}<span>${f}</span></li>`).join('');
+  const FIT = [['dev', 'Do you have a developer, staff or volunteer?'], ['server', 'Can you pay for and run a server?'], ['pay', 'Will you set up a payment processor?'], ['time', 'Can someone keep it updated every month?']];
+  const fitAns = {};
+  $('#fit').innerHTML = FIT.map(([k, label])=>`<li><span>${label}</span><span class="yn" role="group" aria-label="${label}"><button type="button" data-k="${k}" data-v="1" aria-pressed="false">Yes</button><button type="button" data-k="${k}" data-v="0" aria-pressed="false">No</button></span></li>`).join('');
+  function verdict(){
+    const v = $('#fitVerdict'), n = Object.keys(fitAns).length, yes = Object.values(fitAns).filter(Boolean).length;
+    let cls = '', html;
+    if (!n) html = '<b>Answer the questions above</b><span>We’ll tell you whether to download it now or start somewhere simpler.</span>';
+    else if (n < 4) html = `<b>${4 - n} question${4 - n > 1 ? 's' : ''} to go</b><span>So far, ${yes} yes.</span>`;
+    else if (yes === 4) { cls = 'good'; html = '<b>A good fit.</b><span>Download the source code and share the getting-started guide with your developer.</span>'; }
+    else if (!fitAns.dev) { cls = 'help'; html = '<b>Find technical help first.</b><span>Houdini needs someone who can install and maintain web software. Until then, a hosted donation service is simpler.</span>'; }
+    else { cls = 'help'; html = '<b>Possible, with planning.</b><span>Sort out the “no” answers before you install it, because a live donation system needs all four.</span>'; }
+    v.className = 'verdict ' + cls; v.innerHTML = html;
+    if (n && !reduce) { v.classList.remove('swap'); void v.offsetWidth; v.classList.add('swap'); }
+  }
+  $$('#fit .yn button').forEach(b=>b.addEventListener('click', ()=>{
+    fitAns[b.dataset.k] = b.dataset.v === '1';
+    $$(`#fit [data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed', String(x === b)));
+    verdict();
+  }));
+  verdict();
+  const HDOCS = [['getting_started.md', 'Getting started', 'Set up a development copy'], ['production_deployment.md', 'Going live', 'Deploy it for real donations'], ['payments.md', 'Payments', 'How payments are processed']];
+  $('#houDocs').innerHTML = HDOCS.map(([f, t, d])=>`<li class="tile" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div><h3>${t}</h3><p>${d}</p></div><div class="acts" style="margin:0"><button class="btn small" type="button" data-hdoc="${f}">Read</button></div></li>`).join('');
+  $$('[data-hdoc]').forEach(b=>b.addEventListener('click', ()=>{ pendingOrigin = b.closest('.tile'); const [f, t] = HDOCS.find(x=>x[0] === b.dataset.hdoc);
+    openDoc(t, 'Houdini guide', `toolkit/platform/${f}`, [{ href: `toolkit/platform/${f}`, label: 'Download guide' }]); }));
+})();
+</script>
+</body>
+</html>

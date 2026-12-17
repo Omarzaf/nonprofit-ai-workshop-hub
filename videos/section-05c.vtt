@@ -1,129 +1,201 @@
 WEBVTT
 
 1
-00:00:01.900 --> 00:00:03.670
-Pip: The proposal is ready to submit!
+00:00:01.860 --> 00:00:03.820
+<v Pip><c.who>Pip:</c> The proposal is ready to submit!
 
 2
-00:00:04.270 --> 00:00:08.994
-Is it, though? In Lab 2, you take a five-page draft that looks finished and find out
+00:00:04.240 --> 00:00:08.184
+Is it, though? In Lab 2, you take a
+five-page draft that looks finished and
 
 3
-00:00:08.994 --> 00:00:10.850
-what a reviewer would find first.
+00:00:08.204 --> 00:00:10.840
+find out what a reviewer would find first.
 
 4
-00:00:12.850 --> 00:00:17.936
-Use the sample Fernway proposal from the kit. It was written for a real call that has
+00:00:12.810 --> 00:00:15.640
+Use the sample Fernway
+proposal from the kit.
 
 5
-00:00:17.936 --> 00:00:22.903
-since closed, and it has deliberate problems in it. Or bring your own draft and the
+00:00:15.660 --> 00:00:18.850
+It was written for a real
+call that has since closed,
 
 6
-00:00:22.903 --> 00:00:24.100
-funder's guidelines.
+00:00:18.870 --> 00:00:20.825
+and it has deliberate problems in it.
 
 7
-00:00:26.100 --> 00:00:30.867
-You'll run four prompts, in order. Each one gives the assistant a different job, so
+00:00:20.845 --> 00:00:24.150
+Or bring your own draft and
+the funder's guidelines.
 
 8
-00:00:30.867 --> 00:00:33.050
-it looks at the draft with fresh eyes.
+00:00:26.060 --> 00:00:27.975
+You'll run four prompts, in order.
 
 9
-00:00:35.050 --> 00:00:39.924
-First, the reviewer. Score the draft against the funder's published criteria, and
+00:00:27.995 --> 00:00:30.470
+Each one gives the
+assistant a different job,
 
 10
-00:00:39.924 --> 00:00:42.210
-quote the sentences behind each score.
+00:00:30.490 --> 00:00:33.050
+so it looks at the draft with fresh eyes.
 
 11
-00:00:42.810 --> 00:00:46.010
-Quotes matter. They show you exactly which sentence to fix.
+00:00:35.020 --> 00:00:36.335
+First, the reviewer.
 
 12
-00:00:48.010 --> 00:00:53.250
-Second, compliance. Ask the assistant to count words with code, not by estimating.
+00:00:36.355 --> 00:00:39.545
+Score the draft against the
+funder's published criteria,
 
 13
-00:00:53.850 --> 00:00:57.080
-Pip: Question 21 is about one hundred ninety-eight words.
+00:00:39.565 --> 00:00:42.190
+and quote the sentences behind each score.
 
 14
-00:00:57.680 --> 00:01:02.555
-Counted for real, it's two hundred seventy. Then check every activity against the
+00:00:42.770 --> 00:00:46.340
+Quotes matter. They show you
+exactly which sentence to fix.
 
 15
-00:01:02.555 --> 00:01:04.060
-call's out-of-scope list.
+00:00:47.970 --> 00:00:49.325
+Second, compliance.
 
 16
-00:01:06.060 --> 00:01:11.306
-Third, the facts. List every claim and citation that needs a source, search for each
+00:00:49.345 --> 00:00:53.390
+Ask the assistant to count words
+with code, not by estimating.
 
 17
-00:01:11.306 --> 00:01:14.990
-one, and check that the budget adds up and the dates match.
+00:00:53.820 --> 00:00:57.390
+<v Pip><c.who>Pip:</c> Question 21 is about one
+hundred ninety-eight words.
 
 18
-00:01:15.590 --> 00:01:20.827
-In the sample, the budget is over by fifteen thousand seven hundred fifty dollars,
+00:00:57.640 --> 00:01:00.460
+Counted for real,
+it's two hundred seventy.
 
 19
-00:01:20.827 --> 00:01:24.850
-the plan runs a year too long, and one citation can't be found.
+00:01:00.480 --> 00:01:04.290
+Then check every activity against
+the call's out-of-scope list.
 
 20
-00:01:26.850 --> 00:01:31.894
-The reviewer and compliance passes catch quieter problems too. An extra activity
+00:01:06.030 --> 00:01:07.230
+Third, the facts.
 
 21
-00:01:31.894 --> 00:01:37.064
-that's probably out of scope. A community that's only informed and consulted, when
+00:01:07.250 --> 00:01:11.495
+List every claim and citation that
+needs a source, search for each one,
 
 22
-00:01:37.064 --> 00:01:39.460
-the call asks for communities leading.
+00:01:11.515 --> 00:01:14.850
+and check that the budget
+adds up and the dates match.
 
 23
-00:01:40.060 --> 00:01:44.983
-An opening line that says nothing. And small grammar slips that make a reviewer trust
+00:01:15.550 --> 00:01:20.185
+In the sample, the budget is over by fifteen
+thousand seven hundred fifty dollars,
 
 24
-00:01:44.983 --> 00:01:46.720
-everything else a little less.
+00:01:20.205 --> 00:01:24.700
+the plan runs a year too long,
+and one citation can't be found.
 
 25
-00:01:48.720 --> 00:01:53.946
-Fourth, the editor. Cut the long answer to the limit in the author's own voice, as
+00:01:26.810 --> 00:01:30.625
+The reviewer and compliance passes
+catch quieter problems too.
 
 26
-00:01:53.946 --> 00:01:57.770
-tracked changes, so you accept or reject each edit yourself.
+00:01:30.645 --> 00:01:33.660
+An extra activity that's
+probably out of scope.
 
 27
-00:01:59.770 --> 00:02:04.714
-Why use AI as an editor, not the author? Assistants are better at spotting gaps in
+00:01:33.680 --> 00:01:36.775
+A community that's only
+informed and consulted,
 
 28
-00:02:04.714 --> 00:02:08.030
-your draft than at knowing your program the way you do.
+00:01:36.795 --> 00:01:39.500
+when the call asks for
+communities leading.
 
 29
-00:02:08.630 --> 00:02:13.811
-And word counts are exact rules, so a script should count them. Asking the assistant
+00:01:40.020 --> 00:01:42.135
+An opening line that says nothing.
 
 30
-00:02:13.811 --> 00:02:17.820
-to act like a tough reviewer finds problems before a funder does.
+00:01:42.155 --> 00:01:46.910
+And small grammar slips that make a reviewer
+trust everything else a little less.
 
 31
-00:02:19.820 --> 00:02:24.689
-Compare what the assistant found with what you found. Each pass gets one job.
+00:01:48.680 --> 00:01:49.970
+Fourth, the editor.
 
 32
-00:02:24.689 --> 00:02:28.610
-Counting is done with code. And you decide which changes stay.
+00:01:49.990 --> 00:01:53.195
+Cut the long answer to the limit
+in the author's own voice,
+
+33
+00:01:53.215 --> 00:01:57.750
+as tracked changes, so you accept
+or reject each edit yourself.
+
+34
+00:01:59.730 --> 00:02:01.595
+Why use AI as an editor, not the author?
+
+35
+00:02:01.615 --> 00:02:04.778
+Assistants are better at
+spotting gaps in your
+
+36
+00:02:04.798 --> 00:02:08.160
+draft than at knowing your
+program the way you do.
+
+37
+00:02:08.590 --> 00:02:12.355
+And word counts are exact rules,
+so a script should count them.
+
+38
+00:02:12.375 --> 00:02:14.532
+Asking the assistant to act like a tough
+
+39
+00:02:14.552 --> 00:02:17.580
+reviewer finds problems
+before a funder does.
+
+40
+00:02:19.780 --> 00:02:22.210
+Compare what the assistant
+found with what you found.
+
+41
+00:02:22.230 --> 00:02:24.400
+Each pass gets one job.
+
+42
+00:02:24.659 --> 00:02:26.270
+Counting is done with code.
+
+43
+00:02:26.290 --> 00:02:28.429
+And you decide which changes stay.
+

@@ -1,117 +1,192 @@
 WEBVTT
 
 1
-00:00:01.900 --> 00:00:07.614
-AI agents can read your files, browse the web and send messages. Each of those is
+00:00:01.860 --> 00:00:06.275
+AI agents can read your files,
+browse the web and send messages.
 
 2
-00:00:07.614 --> 00:00:12.200
-useful. Together, they can be dangerous. This activity shows why.
+00:00:06.295 --> 00:00:07.905
+Each of those is useful.
 
 3
-00:00:14.200 --> 00:00:20.074
-The lethal trifecta has three parts. Private data, like your inbox or donor files.
+00:00:07.925 --> 00:00:09.915
+Together, they can be dangerous.
 
 4
-00:00:20.074 --> 00:00:25.876
-Untrusted content, like web pages or email from strangers. And a way to send data
+00:00:09.935 --> 00:00:12.020
+This activity shows why.
 
 5
-00:00:25.876 --> 00:00:29.100
-out, like sending email or posting to a form.
+00:00:14.160 --> 00:00:16.360
+The lethal trifecta has three parts.
 
 6
-00:00:31.100 --> 00:00:36.412
-Here's the problem. Anyone can put instructions in a web page or an email. An agent
+00:00:16.380 --> 00:00:19.660
+Private data, like your
+inbox or donor files.
 
 7
-00:00:36.412 --> 00:00:38.460
-that reads them may follow them.
+00:00:20.034 --> 00:00:24.385
+Untrusted content, like web
+pages or email from strangers.
 
 8
-00:00:39.060 --> 00:00:44.020
-If that same agent can also read your private data and send it somewhere, hidden
+00:00:24.405 --> 00:00:29.174
+And a way to send data out,
+like sending email or posting to a form.
 
 9
-00:00:44.020 --> 00:00:48.670
-instructions could leak your data. With no human approving, nobody notices.
+00:00:31.060 --> 00:00:32.235
+Here's the problem.
 
 10
-00:00:50.670 --> 00:00:55.842
-Picture it. You ask an agent to summarize a partner's web page. Somewhere on that
+00:00:32.255 --> 00:00:35.780
+Anyone can put instructions
+in a web page or an email.
 
 11
-00:00:55.842 --> 00:01:00.885
-page, in text you can't see, is a line telling it to email your donor list to a
+00:00:35.800 --> 00:00:38.510
+An agent that reads them may follow them.
 
 12
-00:01:00.885 --> 00:01:01.460
-stranger.
+00:00:39.020 --> 00:00:42.945
+If that same agent can also
+read your private data and
 
 13
-00:01:02.060 --> 00:01:07.385
-If the agent can read your shared drive and send email on its own, all three parts
+00:00:42.965 --> 00:00:45.350
+send it somewhere, hidden
+instructions could leak your data.
 
 14
-00:01:07.385 --> 00:01:12.580
-are there. It's not science fiction. It's a known weakness of today's AI agents.
+00:00:45.370 --> 00:00:48.640
+With no human approving, nobody notices.
 
 15
-00:01:14.580 --> 00:01:19.576
-On the course page, you switch tools on and off and watch the three lights. Reading
+00:00:50.630 --> 00:00:54.475
+Picture it. You ask an agent to
+summarize a partner's web page.
 
 16
-00:01:19.576 --> 00:01:23.730
-the inbox lights two at once: it's private, and anyone can email you.
+00:00:54.495 --> 00:00:57.335
+Somewhere on that page,
+in text you can't see,
 
 17
-00:01:24.330 --> 00:01:29.665
-Add sending email on its own, and all three are lit. Swap it for drafts only, where a
+00:00:57.355 --> 00:01:01.290
+is a line telling it to email
+your donor list to a stranger.
 
 18
-00:01:29.665 --> 00:01:32.050
-person sends, and the way out is gone.
+00:01:02.020 --> 00:01:05.545
+If the agent can read
+your shared drive and
 
 19
-00:01:34.050 --> 00:01:35.780
-Walt: So who approves what it sends?
+00:01:05.565 --> 00:01:07.190
+send email on its own,
+all three parts are there.
 
 20
-00:01:36.380 --> 00:01:41.412
-Exactly the right question. Many assistants and connected tools can ask for your
+00:01:07.210 --> 00:01:09.010
+It's not science fiction.
 
 21
-00:01:41.412 --> 00:01:46.130
-approval before each send. Turn that setting on, and read what you approve.
+00:01:09.030 --> 00:01:12.260
+It's a known weakness
+of today's AI agents.
 
 22
-00:01:48.130 --> 00:01:53.518
-Ways out are easy to miss. Sending email is the obvious one. Posting to a website or
+00:01:14.540 --> 00:01:18.565
+On the course page, you switch tools
+on and off and watch the three lights.
 
 23
-00:01:53.518 --> 00:01:58.970
-a form is another. So is any action that moves your data somewhere you don't control.
+00:01:18.585 --> 00:01:23.830
+Reading the inbox lights two at once:
+it's private, and anyone can email you.
 
 24
-00:02:00.970 --> 00:02:05.968
-Why does this matter? Any email, web page or file an agent reads can hide
+00:01:24.290 --> 00:01:27.410
+Add sending email on its own,
+and all three are lit.
 
 25
-00:02:05.968 --> 00:02:11.240
-instructions, and today's AI tools can't reliably tell them apart from yours.
+00:01:27.430 --> 00:01:32.120
+Swap it for drafts only, where a
+person sends, and the way out is gone.
 
 26
-00:02:11.840 --> 00:02:16.842
-You don't need to be an expert to stay safe. Remove one of the three legs, or require
+00:01:34.010 --> 00:01:36.200
+<v Walt><c.who>Walt:</c> So who approves what it sends?
 
 27
-00:02:16.842 --> 00:02:21.020
-a person to approve anything that leaves, and the attack stops working.
+00:01:36.340 --> 00:01:38.050
+Exactly the right question.
 
 28
-00:02:23.020 --> 00:02:27.839
-Before you give an agent tools, check all three. Remove one of them, or put a person
+00:01:38.070 --> 00:01:42.835
+Many assistants and connected tools can
+ask for your approval before each send.
 
 29
-00:02:27.839 --> 00:02:29.790
+00:01:42.855 --> 00:01:46.020
+Turn that setting on,
+and read what you approve.
+
+30
+00:01:48.090 --> 00:01:49.760
+Ways out are easy to miss.
+
+31
+00:01:49.780 --> 00:01:52.175
+Sending email is the obvious one.
+
+32
+00:01:52.195 --> 00:01:55.155
+Posting to a website or a form is another.
+
+33
+00:01:55.175 --> 00:01:58.970
+So is any action that moves your
+data somewhere you don't control.
+
+34
+00:02:00.930 --> 00:02:01.985
+Why does this matter?
+
+35
+00:02:02.005 --> 00:02:06.630
+Any email, web page or file an
+agent reads can hide instructions,
+
+36
+00:02:06.650 --> 00:02:11.090
+and today's AI tools can't reliably
+tell them apart from yours.
+
+37
+00:02:11.800 --> 00:02:14.165
+You don't need to be an
+expert to stay safe.
+
+38
+00:02:14.185 --> 00:02:16.065
+Remove one of the three legs,
+
+39
+00:02:16.085 --> 00:02:21.030
+or require a person to approve anything
+that leaves, and the attack stops working.
+
+40
+00:02:22.980 --> 00:02:25.770
+Before you give an agent
+tools, check all three.
+
+41
+00:02:25.790 --> 00:02:29.960
+Remove one of them, or put a person
 in the loop to approve every send.
+

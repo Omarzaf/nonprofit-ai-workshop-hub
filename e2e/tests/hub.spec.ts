@@ -5,7 +5,7 @@ for (const width of [1280, 375]) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`hub axe @${width} ${colorScheme}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme });
+      await page.emulateMedia({ colorScheme }); await page.addInitScript(t => localStorage.setItem('fernway-theme', t), colorScheme);
       await page.goto('/index.html');
       const { violations } = await new AxeBuilder({ page }).analyze();
       const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');

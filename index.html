@@ -1,324 +1,885 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A Week at Fernway</title>
+<meta name="description" content="A free, self-paced course on using AI well at a small nonprofit. Six short stops, about 85 minutes, any AI assistant.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Course typography and colors. */
-@font-face { font-family: "Vollkorn"; font-weight: 600; font-display: swap; src: url("fonts/vollkorn-600.woff2") format("woff2"); }
+/* ============ Fernway: a marked trail through a fern forest ============
+   Field-guide serif for headings (Vollkorn, the project's own font), Hanken Grotesk for everything else.
+   One accent (forest), one signature (the amber trail blaze, for stop numbers and "you are here"). */
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; font-display: swap; src: url("fonts/hanken-grotesk.woff2") format("woff2"); }
+@font-face { font-family: "Vollkorn"; font-weight: 600; font-display: swap; src: url("fonts/vollkorn-600.woff2") format("woff2"); }
 :root {
-  --color-paper: oklch(95.8% 0.024 90);
-  --color-paper-2: oklch(92.6% 0.030 90);
-  --color-paper-3: oklch(89% 0.034 90);
-  --color-sheet: oklch(99.2% 0.008 95);
-  --color-ink: oklch(23% 0.050 152);
-  --color-ink-2: oklch(31% 0.048 150);
-  --color-muted: oklch(44% 0.034 142);
-  --color-rule: oklch(83% 0.024 112);
-  --color-rule-2: oklch(62% 0.042 138);
-  --color-accent: oklch(44% 0.135 142);
-  --color-accent-hover: oklch(37% 0.120 145);
-  --color-accent-2: oklch(86% 0.075 128);
-  --color-accent-ink: oklch(97% 0.015 95);
-  --color-focus: oklch(40% 0.160 255);
-  --color-pen: oklch(47% 0.165 28);
-  --tint-moss: oklch(46% 0.135 142 / 0.11);
-  --tint-pen: oklch(55% 0.170 28 / 0.13);
-  --logo-bg: oklch(23% 0.050 152);
-  --font-display: "Vollkorn", ui-serif, Georgia, serif;
-  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --text-sm: 1rem; --text-base: 1.125rem; --text-md: 1.25rem; --text-lg: 1.5rem; --text-xl: 2rem; --text-xxl: 2.6rem;
-  --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px;
-  --radius-card: 4px; --radius-pill: 999px;
-  --rule-hair: 1px; --rule-ink: 2px;
-  --measure: 68ch; --container: 1120px;
-  --dur-micro: 0.12s; --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --bg: #f3f6f2; --surface: #ffffff; --sunk: #e7ece5; --ink: #142019; --ink-2: #364740; --muted: #5a6a61;
+  --line: rgb(20 32 25 / 11%); --line-2: rgb(20 32 25 / 20%);
+  --forest: #1d6a46; --forest-hover: #165638; --on-forest: #ffffff; --forest-ink: #1a6141; --moss: #e0ede4; --trail: #a8cfba;
+  --blaze: #e8a53b; --blaze-ink: #3a2604; --blaze-soft: #f8ecd6; --blaze-text: #82540a;
+  --red: #b93a2f; --red-soft: #f9e5e2; --red-text: #9f2c22; --blue: #3866b8; --blue-soft: #e3ebf7; --blue-text: #2c559c;
+  --switch-on: #142019;
+  --shadow-sm: 0 1px 2px rgb(20 32 25 / 8%);
+  --shadow: 0 1px 2px rgb(20 32 25 / 6%), 0 8px 24px rgb(20 32 25 / 8%);
+  --shadow-lift: 0 2px 4px rgb(20 32 25 / 10%), 0 16px 40px rgb(20 32 25 / 16%);
+  --sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Vollkorn", "Iowan Old Style", Georgia, serif;
+  --r-ctl: 8px; --r-card: 12px; --r-panel: 16px;
+  --ease: cubic-bezier(.22,.7,.2,1); --fast: 160ms; --mid: 320ms; --slow: 640ms;
+  --container: 1120px; --measure: 64ch;
   color-scheme: light;
 }
-/* Dark theme uses the same color tokens. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-paper: oklch(19% 0.030 152); --color-paper-2: oklch(23% 0.032 152); --color-paper-3: oklch(27% 0.034 152);
-    --color-sheet: oklch(24.5% 0.030 150); --color-ink: oklch(95% 0.020 95); --color-ink-2: oklch(88% 0.022 95);
-    --color-muted: oklch(76% 0.030 120); --color-rule: oklch(36% 0.030 140); --color-rule-2: oklch(58% 0.045 138);
-    --color-accent: oklch(76% 0.140 140); --color-accent-hover: oklch(83% 0.130 138); --color-accent-2: oklch(33% 0.070 142);
-    --color-accent-ink: oklch(19% 0.040 152); --color-focus: oklch(78% 0.120 250); --color-pen: oklch(76% 0.130 28);
-    --tint-moss: oklch(70% 0.140 142 / 0.16); --tint-pen: oklch(65% 0.160 28 / 0.18); color-scheme: dark;
+    --bg: #0f1713; --surface: #16211b; --sunk: #1c2922; --ink: #edf3ef; --ink-2: #cbd8d0; --muted: #9eb0a5;
+    --line: rgb(237 243 239 / 9%); --line-2: rgb(237 243 239 / 18%);
+    --forest: #5fc394; --forest-hover: #7dd3aa; --on-forest: #0b1a12; --forest-ink: #7dd3aa; --moss: #1c382a; --trail: #3d7558;
+    --blaze: #eab055; --blaze-ink: #2c1c02; --blaze-soft: #3a2c13; --blaze-text: #f1c47a;
+    --red: #ff8f82; --red-soft: #3b1e1b; --red-text: #ffa398; --blue: #74a0e8; --blue-soft: #1b2944; --blue-text: #a3c0f1;
+    --switch-on: #4fb486;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 28%);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 16px 40px rgb(0 0 0 / 45%);
+    color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --color-paper: oklch(19% 0.030 152); --color-paper-2: oklch(23% 0.032 152); --color-paper-3: oklch(27% 0.034 152);
-  --color-sheet: oklch(24.5% 0.030 150); --color-ink: oklch(95% 0.020 95); --color-ink-2: oklch(88% 0.022 95);
-  --color-muted: oklch(76% 0.030 120); --color-rule: oklch(36% 0.030 140); --color-rule-2: oklch(58% 0.045 138);
-  --color-accent: oklch(76% 0.140 140); --color-accent-hover: oklch(83% 0.130 138); --color-accent-2: oklch(33% 0.070 142);
-  --color-accent-ink: oklch(19% 0.040 152); --color-focus: oklch(78% 0.120 250); --color-pen: oklch(76% 0.130 28);
-  --tint-moss: oklch(70% 0.140 142 / 0.16); --tint-pen: oklch(65% 0.160 28 / 0.18); color-scheme: dark;
+  --bg: #0f1713; --surface: #16211b; --sunk: #1c2922; --ink: #edf3ef; --ink-2: #cbd8d0; --muted: #9eb0a5;
+  --line: rgb(237 243 239 / 9%); --line-2: rgb(237 243 239 / 18%);
+  --forest: #5fc394; --forest-hover: #7dd3aa; --on-forest: #0b1a12; --forest-ink: #7dd3aa; --moss: #1c382a; --trail: #3d7558;
+  --blaze: #eab055; --blaze-ink: #2c1c02; --blaze-soft: #3a2c13; --blaze-text: #f1c47a;
+  --red: #ff8f82; --red-soft: #3b1e1b; --red-text: #ffa398; --blue: #74a0e8; --blue-soft: #1b2944; --blue-text: #a3c0f1;
+  --switch-on: #4fb486;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 28%);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 16px 40px rgb(0 0 0 / 45%);
+  color-scheme: dark;
 }
+
+/* ---------- base ---------- */
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 html, body { overflow-x: clip; }
-body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); font-family: var(--font-body); font-size: var(--text-base); line-height: 1.6; font-variant-numeric: oldstyle-nums; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--color-paper); }
-::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); }
-a { color: var(--color-ink); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-a:hover { text-decoration-color: var(--color-accent); }
-:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
-.wrap { width: min(var(--container), 100% - 2 * var(--space-md)); margin-inline: auto; }
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 600; color: var(--color-ink); letter-spacing: -0.012em; line-height: 1.1; overflow-wrap: break-word; text-wrap: balance; }
-h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
-h2 { font-size: var(--text-xl); }
-h3 { font-size: var(--text-md); }
-p, li { text-wrap: pretty; }
-p { margin: 0; }
-.num { font-variant-numeric: lining-nums tabular-nums; }
-.muted { color: var(--color-muted); }
+body { margin: 0; background: var(--bg); color: var(--ink-2); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, svg, video { max-width: 100%; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+h1, h2, h3, h4 { margin: 0; color: var(--ink); text-wrap: balance; }
+h1, h2 { font-family: var(--serif); font-weight: 600; }
+h1 { font-size: clamp(2.75rem, 5.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.015em; }
+h2 { font-size: clamp(2rem, 3.4vw, 2.625rem); line-height: 1.08; letter-spacing: -0.01em; }
+h3 { font: 600 1.25rem/1.25 var(--sans); letter-spacing: -0.01em; }
+h4 { font: 500 .9375rem/1.4 var(--sans); color: var(--muted); }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--ink); text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: var(--line-2); transition: text-decoration-color var(--fast); }
+a:hover { text-decoration-color: var(--forest); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { width: min(var(--container), 100% - 3rem); margin-inline: auto; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.skip { position: absolute; left: 1rem; top: -100px; z-index: 50; background: var(--surface); padding: .5rem 1rem; border-radius: var(--r-ctl); box-shadow: var(--shadow); }
+.skip:focus { top: 1rem; }
 
-.hero { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.hero-text { display: grid; gap: var(--space-md); justify-items: start; padding-block: var(--space-xl); }
-/* The logo is white, so it always sits on dark ink-green, in both themes. */
-.logo { width: 120px; height: auto; background: var(--logo-bg); padding: 8px 12px; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule-2); }
-.lede { max-width: var(--measure); font-size: var(--text-md); color: var(--color-ink-2); }
-.cta { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-md); }
-.realfiles { border: 1px solid currentColor; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; }
-.realfiles h3 { margin-top: 0; }
-.realfiles ol { margin: .5rem 0 0; padding-left: 1.25rem; }
-
-/* section number chip, shared by the course map and the section headers */
-.n { grid-row: 1; min-width: 2em; padding: 0 var(--space-sm); text-align: center; background: var(--color-accent-2); color: var(--color-ink); border-radius: var(--radius-pill); font-weight: 600; }
-
-/* course map */
-.map { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
-@media (min-width: 640px) { .map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.map a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-md); align-items: baseline; height: 100%; padding: var(--space-md); background: var(--color-sheet); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); text-decoration: none; color: var(--color-ink-2); transition: background-color var(--dur-micro) var(--ease-out); }
-.map a:hover { background: var(--color-paper-2); border-color: var(--color-ink); }
-.map .t { font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); }
-.map .m { grid-row: 1; grid-column: 3; font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
-.map .s { grid-column: 1 / -1; font-size: var(--text-sm); }
-html { scroll-padding-top: 72px; scroll-behavior: smooth; }
-nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
-nav.toc ul { list-style: none; margin: 0; padding: var(--space-sm) 0; display: flex; gap: 2px var(--space-lg); flex-wrap: wrap; }
-nav.toc a { display: inline-block; padding-block: var(--space-xs); font-size: var(--text-sm); font-weight: 500; text-decoration: none; color: var(--color-muted); }
-nav.toc a:hover { color: var(--color-ink); text-decoration: underline; }
-.menu-btn { display: none; min-height: 40px; margin-block: var(--space-sm); padding: var(--space-sm) var(--space-md); background: transparent; color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); font-weight: 500; font-size: var(--text-sm); line-height: 1.2; }
-.menu-btn:hover { background: var(--color-paper-2); }
-.menu-btn[aria-expanded="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
-@media (max-width: 640px) {
-  .menu-btn { display: inline-flex; align-items: center; }
-  nav.toc ul { display: none; flex-direction: column; flex-wrap: nowrap; gap: 0; padding-top: 0; max-height: 70vh; overflow-y: auto; }
-  nav.toc .open ul { display: flex; }
-  nav.toc a { display: block; padding-block: var(--space-sm); min-height: 44px; }
-}
-
-main section { padding-block: var(--space-xl) var(--space-sm); display: grid; gap: var(--space-md); }
-.head { display: grid; gap: var(--space-sm); }
-.head p { max-width: var(--measure); }
-.titlerow { display: flex; gap: var(--space-md); align-items: center; }
-.titlerow .n { font-size: var(--text-md); line-height: 1.5; flex: none; }
-.learn { color: var(--color-ink); }
-
-/* video slot: 16:9 frame; the script swaps a missing video for a placeholder */
-.vslot { aspect-ratio: 16 / 9; width: 100%; max-width: 760px; display: grid; background: var(--logo-bg); border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); overflow: hidden; }
-.vslot video { width: 100%; height: 100%; display: block; visibility: hidden; }
-.vslot.ready video { visibility: visible; }
-.vslot.empty { background: var(--color-paper-2); border: var(--rule-hair) dashed var(--color-rule-2); }
-.soon { display: grid; place-content: center; gap: var(--space-xs); padding: var(--space-md); text-align: center; color: var(--color-ink-2); }
-.soon strong { font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); }
-.panel { background: var(--color-sheet); border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); padding: var(--space-lg); display: grid; gap: var(--space-md); min-width: 0; align-content: start; }
+/* the signature: a painted trail blaze */
+.blaze { display: inline-grid; place-items: center; flex: none; width: 20px; height: 26px; border-radius: 3px; background: var(--blaze); color: var(--blaze-ink); font: 600 .8125rem/1 var(--sans); font-variant-numeric: tabular-nums; box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%); }
+.wp { display: flex; align-items: center; gap: .75rem; font-size: .9375rem; font-weight: 500; color: var(--ink); }
+.wp .muted { font-weight: 400; }
+/* arriving at a stop: its blaze settles in once, the first time the stop scrolls into view */
+.js.motion .stop:not(.arrived) .stop-head .wp .blaze { opacity: 0; transform: translateY(-10px) scale(.7); }
+.js.motion .stop .stop-head .wp .blaze { transition: opacity var(--mid) var(--ease), transform 520ms cubic-bezier(.3,1.4,.5,1); }
 
 /* buttons */
-button { font: inherit; cursor: pointer; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); border: var(--rule-ink) solid var(--color-ink); background: var(--color-sheet); color: var(--color-ink); font-weight: 600; font-size: var(--text-sm); line-height: 1.2; text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out); }
-.btn:hover { background: var(--color-paper-2); }
-.btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
-.btn.primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
-.btn[disabled] { opacity: 0.6; cursor: default; }
-.files { display: grid; }
-.file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm) var(--space-md); align-items: center; padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
-.file:first-child { border-top: none; padding-top: 0; }
-.files.panel { gap: 0; }
-.file:last-child { padding-bottom: 0; }
-.file .meta { min-width: 0; display: grid; gap: 2px; }
-.file .name { font-weight: 600; color: var(--color-ink); overflow-wrap: anywhere; }
-.label { font-size: var(--text-sm); color: var(--color-muted); overflow-wrap: anywhere; }
-.status { font-size: var(--text-sm); color: var(--color-muted); min-height: 1.2em; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .5rem 1.25rem; border-radius: var(--r-ctl); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-weight: 500; font-size: 1rem; line-height: 1.2; text-decoration: none; transition: background-color var(--fast), border-color var(--fast), color var(--fast), transform var(--fast) var(--ease); }
+.btn:hover { border-color: var(--ink-2); }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
+.btn.primary:hover { background: var(--forest-hover); border-color: var(--forest-hover); }
+.btn .tri-ic { width: 0; height: 0; border-left: 9px solid currentColor; border-block: 6px solid transparent; }
+.linkbtn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; background: none; border: 0; padding: .25rem; color: var(--muted); font-weight: 500; font-size: .9375rem; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .25em; transition: color var(--fast); }
+.linkbtn:hover { color: var(--ink); }
 
-/* sorter */
-.sorter .card { display: grid; gap: var(--space-sm); padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
-.sorter .card:first-child { border-top: none; padding-top: 0; }
-.sorter .card:last-child { padding-bottom: 0; }
-.card .q { font-weight: 600; color: var(--color-ink); }
-.choices { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.choices button { min-height: 40px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule-2); background: transparent; color: var(--color-ink); font-size: var(--text-sm); }
-.choices button:hover { background: var(--color-paper-2); }
-.choices button[aria-pressed="true"] { background: var(--tint-moss); border: var(--rule-ink) solid var(--color-accent); }
-.reveal { font-size: var(--text-sm); border-left: 4px solid var(--color-accent); padding: var(--space-xs) 0 var(--space-xs) var(--space-md); max-width: var(--measure); }
+/* ---------- top bar ---------- */
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: saturate(1.3) blur(12px); -webkit-backdrop-filter: saturate(1.3) blur(12px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: .75rem; white-space: nowrap; font: 600 1.125rem/1 var(--serif); color: var(--ink); text-decoration: none; }
+.mark { width: 22px; height: 28px; color: var(--forest); }
+.stops-nav { position: relative; display: flex; align-items: center; gap: 1rem; }
+.stopcount { font-size: .875rem; color: var(--muted); white-space: nowrap; }
+.toollink { padding: .375rem .75rem; border-radius: var(--r-ctl); border: 1px solid var(--line-2); font-size: .875rem; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap; transition: border-color var(--fast), background-color var(--fast); }
+.toollink:hover { border-color: var(--forest); background: var(--moss); }
+#tocList li.extra { display: none; }
+#tocList { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+#tocList a { display: grid; align-items: center; width: 32px; height: 32px; text-decoration: none; }
+#tocList .bar { position: relative; display: block; height: 6px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
+#tocList .bar::after { content: ""; position: absolute; inset: 0; background: var(--forest); transform: scaleX(0); transform-origin: left; transition: transform var(--slow) var(--ease), background-color var(--mid); }
+#tocList a.past .bar::after { transform: none; }
+#tocList a[aria-current] .bar::after { transform: none; background: var(--blaze); }
+#tocList a:hover .bar { background: var(--trail); }
+#tocList .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.menu-btn { display: none; min-height: 40px; padding: .25rem 1rem; border-radius: var(--r-ctl); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-weight: 500; font-size: .9375rem; }
+.menu-btn[aria-expanded="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@media (max-width: 640px) {
+  .menu-btn { display: inline-flex; align-items: center; }
+  #tocList { display: none; position: absolute; right: 0; top: calc(100% + 12px); flex-direction: column; gap: 0; width: min(288px, calc(100vw - 3rem)); padding: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-lift); transform-origin: top right; }
+  .stops-nav.open #tocList { display: flex; animation: menu var(--mid) var(--ease); }
+  #tocList a { width: auto; height: auto; min-height: 44px; display: flex; gap: .75rem; padding: .5rem .75rem; border-radius: var(--r-ctl); color: var(--ink); }
+  #tocList a:hover { background: var(--sunk); }
+  #tocList .bar { width: 6px; height: 24px; flex: none; }
+  #tocList .bar::after { transform-origin: top; }
+  #tocList .tl { position: static; width: auto; height: auto; clip: auto; overflow: visible; font-weight: 500; font-size: .9375rem; }
+}
+@media (max-width: 420px) { .stopcount { display: none; } }
+@media (max-width: 640px) { .toollink { display: none; } #tocList li.extra { display: block; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; } #tocList li.extra a { color: var(--forest-ink); } }
+@keyframes menu { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
 
-/* trifecta */
-.tri { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-lg); align-items: start; }
-.tools, .legs { display: grid; gap: var(--space-sm); }
-.tool { display: flex; gap: var(--space-md); align-items: flex-start; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); cursor: pointer; color: var(--color-ink); }
-.tool input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--color-accent); flex: none; }
-.tool small { display: block; color: var(--color-muted); font-size: var(--text-sm); }
-.leg { display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); }
-.leg .st { font-size: var(--text-sm); color: var(--color-muted); }
-.leg.on { background: var(--tint-moss); border-color: var(--color-accent); }
-.leg.on .st { color: var(--color-ink); font-weight: 600; }
-.verdict { margin-top: var(--space-md); padding: var(--space-md); border-radius: var(--radius-card); font-weight: 600; color: var(--color-ink); }
-.verdict.ok { background: var(--tint-moss); }
-.verdict.warn { background: var(--tint-pen); border: var(--rule-ink) solid var(--color-pen); }
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; min-height: min(760px, calc(100svh - 64px)); padding-block: clamp(3rem, 7vw, 5rem); }
+.hero-text { display: grid; gap: 1.25rem; justify-items: start; }
+.lede { font-size: 1.25rem; line-height: 1.5; color: var(--ink-2); max-width: 30ch; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+.fine { font-size: .9375rem; color: var(--muted); max-width: 40ch; }
+@media (max-width: 880px) { .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
+/* one load sequence: text first, then the assistant answers */
+.js.motion .hero-text > * { opacity: 0; transform: translateY(12px); }
+.js.motion .loaded .hero-text > * { opacity: 1; transform: none; transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); transition-delay: calc(var(--n) * 90ms); }
 
-/* model comparison */
-.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--space-lg); }
-.stage { aspect-ratio: 16 / 9; width: 100%; border-radius: var(--radius-card); overflow: hidden; background: oklch(23% 0.050 152); display: grid; place-items: center; border: var(--rule-hair) solid var(--color-rule-2); }
+/* the assistant preview: a real answer from the kit's donor file */
+.assist { position: relative; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-lift); overflow: hidden; }
+.as-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1.25rem; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
+.as-top b { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; color: var(--ink); }
+.as-top b i { width: 8px; height: 8px; border-radius: 50%; background: var(--forest); }
+.as-body { display: grid; gap: 1rem; padding: 1.25rem; }
+.as-q { justify-self: end; display: grid; justify-items: end; gap: .5rem; max-width: 88%; }
+.as-file { display: inline-flex; align-items: center; gap: .5rem; max-width: 100%; padding: .25rem .75rem .25rem .5rem; border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--bg); font-size: .8125rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.as-file .fi { width: 14px; height: 18px; flex: none; border-radius: 2px; background: #226b46; }
+.as-qt { padding: .75rem 1rem; border-radius: 12px 12px 4px 12px; background: var(--forest); color: var(--on-forest); font-size: .9688rem; line-height: 1.45; }
+.as-read { display: flex; align-items: center; gap: .75rem; font-size: .8125rem; color: var(--muted); }
+.as-bar { position: relative; flex: 1; max-width: 160px; height: 4px; border-radius: 2px; background: var(--sunk); overflow: hidden; }
+.as-bar b { position: absolute; inset: 0; background: var(--trail); transform-origin: left; }
+.as-a { display: grid; gap: .75rem; font-size: .9688rem; line-height: 1.5; color: var(--ink); }
+.as-t { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.as-t caption { text-align: left; font-size: .8125rem; color: var(--muted); padding-bottom: .25rem; }
+.as-t td { padding: .5rem 0; border-top: 1px solid var(--line); }
+.as-t td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.as-t .bar { display: block; height: 4px; margin-top: .25rem; border-radius: 2px; background: var(--trail); transform-origin: left; width: var(--w); }
+.as-note { display: flex; gap: .5rem; align-items: flex-start; padding: .5rem .75rem; border-radius: var(--r-ctl); background: var(--blaze-soft); color: var(--blaze-text); font-size: .875rem; line-height: 1.45; }
+.as-note .ic { margin-top: 2px; width: 16px; height: 16px; }
+.replay { min-height: 32px; padding: 0; font-size: .875rem; }
+.as-top:has(.replay:not([hidden])) > span { display: none; }
+.js.motion .assist [data-s] { opacity: 0; transform: translateY(8px); transition: opacity var(--mid) var(--ease), transform var(--mid) var(--ease); }
+.js.motion .assist [data-s].on { opacity: 1; transform: none; }
+.js.motion .assist .w { opacity: 0; transition: opacity 180ms; }
+.js.motion .assist .w.on { opacity: 1; }
+.js.motion .assist .as-bar b { transform: scaleX(0); }
+.js.motion .assist .as-read.on .as-bar b { transform: none; transition: transform 1s var(--ease); }
+.js.motion .assist .as-t tr { opacity: 0; }
+.js.motion .assist .as-t tr.on { opacity: 1; transition: opacity var(--mid); }
+.js.motion .assist .as-t .bar { transform: scaleX(0); }
+.js.motion .assist .as-t tr.on .bar { transform: none; transition: transform var(--slow) var(--ease) .1s; }
+.caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: currentColor; opacity: 0; }
+.typing .caret { opacity: 1; animation: blink .9s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- stops ---------- */
+.stop { display: grid; gap: 2.5rem; padding-block: clamp(4rem, 8vw, 6rem); border-top: 1px solid var(--line); }
+.stop-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 448px); gap: 1.5rem 3rem; align-items: start; }
+.stop-head > div { display: grid; gap: 1rem; justify-items: start; }
+.sub { max-width: 56ch; color: var(--muted); }
+@media (max-width: 880px) { .stop-head { grid-template-columns: minmax(0, 1fr); } }
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tags li { font-size: .8125rem; font-weight: 500; padding: .25rem .75rem; border-radius: 6px; }
+.tags .t-amber { background: var(--blaze-soft); color: var(--blaze-text); }
+.tags .t-blue { background: var(--blue-soft); color: var(--blue-text); }
+.tags .t-green { background: var(--moss); color: var(--forest-ink); }
+
+/* lesson video */
+.lesson { margin: 0; display: grid; gap: .5rem; width: 100%; }
+.lesson figcaption { display: flex; justify-content: space-between; gap: .5rem; font-size: .875rem; color: var(--muted); }
+.lesson figcaption b { color: var(--ink); font-weight: 500; }
+.vslot { aspect-ratio: 16 / 9; width: 100%; display: grid; background: #10221a; border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow); }
+.vslot video { width: 100%; height: 100%; display: block; visibility: hidden; }
+.vslot.ready video { visibility: visible; }
+.vslot.empty { background: var(--sunk); border: 1px dashed var(--line-2); box-shadow: none; }
+.soon { display: grid; place-content: center; gap: .25rem; padding: 1rem; text-align: center; font-size: .875rem; color: var(--muted); }
+.soon strong { color: var(--ink); font-size: 1rem; font-weight: 500; }
+
+/* ---------- course map: the trail ---------- */
+.map-wrap { position: relative; height: 304px; }
+.path-svg { position: absolute; left: 0; right: 0; top: 64px; width: 100%; height: 180px; overflow: visible; }
+.path-svg path { fill: none; stroke-linecap: round; }
+.path-svg .ahead { stroke: var(--trail); stroke-width: 4; stroke-dasharray: 2 12; }
+.path-svg .walked { stroke: var(--forest); stroke-width: 6; }
+.path-stops { list-style: none; margin: 0; padding: 0; }
+.path-stops li { position: absolute; left: var(--x); top: 154px; }
+.path-stops a { position: absolute; left: 0; top: 0; display: block; color: var(--ink); text-decoration: none; }
+.dot { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--surface); border: 2px solid var(--trail); color: var(--muted); font-weight: 600; font-size: 1.0625rem; font-variant-numeric: tabular-nums; transition: background-color var(--mid), border-color var(--mid), color var(--mid), transform var(--fast) var(--ease); }
+.path-stops li.reached .dot { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
+.path-stops li.cur .dot { background: var(--blaze); border-color: var(--blaze); color: var(--blaze-ink); border-radius: 6px; width: 40px; height: 52px; }
+.path-stops li.pop .dot { animation: reach 420ms var(--ease); }
+@keyframes reach { 40% { transform: scale(1.14); } }
+.path-stops a:hover .dot { transform: scale(1.06); }
+.path-stops a:focus-visible { outline: none; }
+.path-stops a:focus-visible .dot { outline: 3px solid var(--blue); outline-offset: 4px; }
+.lbl { position: absolute; left: 0; translate: -50% 0; width: 144px; text-align: center; display: grid; line-height: 1.3; }
+.lbl b { font-size: .9375rem; font-weight: 500; }
+.lbl small { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+li.below .lbl { top: 40px; }
+li.above .lbl { bottom: 40px; }
+.walker { position: absolute; left: 0; top: 64px; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--forest); box-shadow: 0 0 0 4px color-mix(in srgb, var(--forest) 18%, transparent); pointer-events: none; opacity: 0; transition: opacity var(--mid); }
+.walker.on { opacity: 1; }
+.js.motion .map-wrap:not(.drawn) .path-svg { clip-path: inset(0 100% 0 0); }
+.js.motion .map-wrap .path-svg { transition: clip-path 1.6s var(--ease); }
+.js.motion .map-wrap:not(.drawn) .path-stops li { opacity: 0; transform: scale(.6); }
+.js.motion .map-wrap .path-stops li { transition: opacity 320ms var(--ease), transform 480ms var(--ease); transition-delay: calc(120ms + var(--i) * 240ms); }
+.walker.rest { opacity: 0; }
+/* hover preview: plays only while you point at a stop */
+.pv { position: absolute; top: 36px; left: 0; translate: -50% 0; width: 256px; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: .25rem .75rem; padding: .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--fast), transform var(--mid) var(--ease), visibility var(--fast); z-index: 3; text-align: left; }
+li.below .pv { top: 100px; }
+li.edge-l .pv { translate: -32px 0; } li.edge-r .pv { translate: calc(-100% + 32px) 0; }
+.path-stops a:hover .pv, .path-stops a:focus-visible .pv { opacity: 1; visibility: visible; transform: none; }
+.pv-t { display: grid; gap: .25rem; font-size: .875rem; line-height: 1.4; color: var(--muted); }
+.pv-t b { color: var(--ink); font-weight: 500; font-size: .9375rem; }
+.pv-t em { font-style: normal; font-weight: 500; color: var(--forest-ink); }
+.pv-art { grid-row: span 2; position: relative; height: 60px; border-radius: var(--r-ctl); background: var(--moss); overflow: hidden; }
+.pv-art i { position: absolute; display: block; border-radius: 3px; }
+.a1 i { width: 16px; height: 20px; top: 20px; } .a1 i:nth-child(1) { left: 8px; background: #226b46; } .a1 i:nth-child(2) { left: 28px; background: #2f5eb0; } .a1 i:nth-child(3) { left: 48px; background: #6447b3; }
+.a1 i { animation: hop 1.6s var(--ease) infinite; } .a1 i:nth-child(2) { animation-delay: .2s; } .a1 i:nth-child(3) { animation-delay: .4s; }
+@keyframes hop { 40% { transform: translateY(-8px); } }
+.a2 i:nth-child(1) { left: 8px; top: 8px; width: 40px; height: 8px; background: var(--surface); animation: slot 2s var(--ease) infinite; }
+.a2 i:nth-child(2), .a2 i:nth-child(3), .a2 i:nth-child(4) { bottom: 8px; width: 16px; height: 20px; border: 2px dashed var(--trail); border-radius: 4px; }
+.a2 i:nth-child(2) { left: 6px; } .a2 i:nth-child(3) { left: 28px; } .a2 i:nth-child(4) { left: 50px; }
+@keyframes slot { 0%,15% { transform: none; } 60%,100% { transform: translate(20px, 32px) scale(.4); opacity: .2; } }
+.a3 i { width: 24px; height: 24px; border-radius: 50%; opacity: .85; top: 18px; animation: meet 2.2s ease-in-out infinite alternate; }
+.a3 i:nth-child(1) { left: 6px; background: #2f8a5f; --dx: 12px; } .a3 i:nth-child(2) { left: 24px; background: var(--blue); --dx: 0px; top: 8px; } .a3 i:nth-child(3) { left: 42px; background: var(--blaze); --dx: -12px; }
+@keyframes meet { to { transform: translateX(var(--dx)); } }
+.a4 i { top: 12px; width: 28px; height: 36px; } .a4 i:nth-child(1) { left: 6px; background: #5b80c2; } .a4 i:nth-child(2) { left: 38px; background: linear-gradient(#e7894a, #f3b45a); }
+.a4 i:nth-child(3) { left: 48px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: #fff3c4; animation: hop 1.4s ease-in-out infinite; }
+.a5 i { left: 12px; height: 8px; background: var(--surface); width: 44px; } .a5 i:nth-child(1) { top: 12px; } .a5 i:nth-child(2) { top: 26px; } .a5 i:nth-child(3) { top: 40px; }
+.a5 i::before { content: ""; position: absolute; left: -2px; top: -1px; width: 10px; height: 10px; border-radius: 2px; background: var(--forest); animation: tick 2.4s steps(1) infinite; }
+.a5 i:nth-child(2)::before { animation-delay: .5s; } .a5 i:nth-child(3)::before { animation-delay: 1s; }
+@keyframes tick { 0% { opacity: .15; } 30% { opacity: 1; } }
+.a6 i { top: 12px; width: 16px; height: 32px; background: var(--surface); border: 2px solid var(--trail); transform-origin: left center; }
+.a6 i:nth-child(1) { left: 20px; } .a6 i:nth-child(2) { left: 36px; animation: flip 2s ease-in-out infinite; }
+@keyframes flip { 50% { transform: perspective(80px) rotateY(-160deg); } }
+.path-stops a:not(:hover):not(:focus-visible) .pv-art i, .path-stops a:not(:hover):not(:focus-visible) .pv-art i::before { animation-play-state: paused; }
+@media (max-width: 760px) {
+  .map-wrap { height: auto; }
+  .path-svg, .walker { display: none; }
+  .path-stops { position: relative; display: grid; gap: 1rem; }
+  .path-stops::before { content: ""; position: absolute; left: 24px; top: 24px; bottom: 24px; border-left: 4px dotted var(--trail); }
+  .path-stops li { position: relative; left: auto; top: auto; }
+  .path-stops a { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 1rem; align-items: center; }
+  .dot, .path-stops li.cur .dot { position: relative; translate: none; justify-self: center; }
+  .lbl, li.below .lbl, li.above .lbl { position: static; translate: none; width: auto; text-align: left; }
+  .pv { display: none; }
+}
+
+/* ---------- stop 1: kit ---------- */
+.unpack { position: relative; }
+.folder { position: absolute; left: 50%; top: 50%; width: 120px; height: 84px; translate: -50% -50%; border-radius: 8px; background: var(--blaze); opacity: 0; transition: opacity var(--slow) .2s; pointer-events: none; }
+.folder::before { content: ""; position: absolute; left: 0; top: -12px; width: 48px; height: 16px; border-radius: 6px 6px 0 0; background: var(--blaze); }
+.js.motion .unpack:not(.in) .folder { opacity: 1; transition: none; }
+.filegrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+.fcard { --dx: 0px; --dy: 0px; transition: transform 800ms var(--ease), opacity 480ms; transition-delay: calc(240ms + var(--i) * 64ms); }
+.js.motion .unpack:not(.in) .fcard { transform: translate(var(--dx), var(--dy)) scale(.35) rotate(calc((var(--i) - 3.5) * 4deg)); opacity: 0; transition: none; }
+.fcard a { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: .25rem 1rem; align-items: center; height: 100%; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); text-decoration: none; color: var(--ink-2); transition: border-color var(--fast), background-color var(--fast); }
+.fcard a:hover { border-color: var(--line-2); background: color-mix(in srgb, var(--surface) 70%, var(--moss)); }
+.fcard a:hover .ficon { transform: translateY(-2px); }
+.ficon { grid-row: span 2; position: relative; width: 32px; height: 40px; border-radius: 4px; background: var(--c); transition: transform var(--fast) var(--ease); }
+.ficon::after { content: ""; position: absolute; right: 0; top: 0; width: 10px; height: 10px; background: linear-gradient(225deg, var(--surface) 50%, rgb(255 255 255 / 45%) 50%); }
+.ficon b { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: .5625rem; font-weight: 600; letter-spacing: .02em; color: inherit; }
+.fname { font-weight: 500; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
+.fmeta { font-size: .875rem; color: var(--muted); line-height: 1.4; }
+.kit-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; }
+.zipbtn { position: relative; overflow: hidden; min-width: min(320px, 100%); min-height: 52px; }
+.zipbtn .fill { position: absolute; inset: 0; background: rgb(255 255 255 / 22%); transform: scaleX(calc(var(--p, 0) / 100)); transform-origin: left; transition: transform 120ms linear; }
+.zipbtn span { position: relative; }
+.zipbtn .size { font-weight: 400; opacity: .85; }
+
+/* ---------- stop 2: sorter ---------- */
+.status-line { font-size: 1rem; color: var(--muted); min-height: 1.6em; }
+.status-line b { color: var(--forest-ink); font-weight: 600; }
+.pool { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(256px, 100%), 1fr)); gap: 12px; }
+.pool:empty { display: none; }
+.task { position: relative; display: grid; gap: .5rem; }
+.task-b { width: 100%; display: flex; align-items: center; gap: .75rem; text-align: left; padding: .75rem 1rem; min-height: 52px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-ctl); box-shadow: var(--shadow-sm); font-size: .9375rem; font-weight: 500; color: var(--ink); line-height: 1.35; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: box-shadow var(--fast), border-color var(--fast); }
+@media (pointer: fine) { .task-b { cursor: grab; touch-action: none; } }
+.task-b::before { content: ""; flex: none; width: 6px; height: 16px; background: radial-gradient(circle, var(--line-2) 1.2px, transparent 1.4px) 0 0 / 6px 5.4px; }
+.task-b:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.task-b[aria-pressed="true"] { border-color: var(--forest); box-shadow: 0 0 0 3px var(--moss), var(--shadow); }
+.task.dragging .task-b { opacity: .25; }
+.ghost { position: fixed; z-index: 60; pointer-events: none; margin: 0; width: var(--w); transform: rotate(-2deg) scale(1.02); box-shadow: var(--shadow-lift); cursor: grabbing; }
+.task-b .txt { flex: 1; }
+.task-b .res { flex: none; display: none; width: 24px; height: 24px; border-radius: 50%; place-items: center; }
+.task-b .res .ic { width: 14px; height: 14px; stroke-width: 2.5; }
+.task.ok .res { display: grid; background: var(--forest); color: var(--on-forest); }
+.task.diff .res { display: grid; background: var(--blaze); color: var(--blaze-ink); }
+.js.motion .task.landed .res { animation: stamp 420ms var(--ease) 260ms both; }
+@keyframes stamp { from { transform: scale(0); } 60% { transform: scale(1.2); } }
+.why { font-size: .875rem; line-height: 1.5; padding: .5rem .75rem; border-left: 3px solid var(--trail); color: var(--ink-2); }
+.why b { color: var(--ink); font-weight: 600; }
+.js.motion .why:not([hidden]) { animation: open var(--mid) var(--ease); }
+@keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+.buckets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .buckets { grid-template-columns: minmax(0, 1fr); } }
+.bucket { display: grid; align-content: start; gap: 12px; min-height: 216px; padding: 12px; border: 2px dashed var(--line-2); border-radius: var(--r-panel); transition: border-color var(--fast), background-color var(--fast); }
+.bucket.over, .sorting .bucket:hover { border-color: var(--forest); background: var(--moss); }
+.bucket.got { border-color: var(--forest); border-style: solid; }
+.bucket-h { display: grid; justify-items: center; gap: .125rem; padding: .5rem; background: none; border: 0; border-radius: var(--r-ctl); text-align: center; }
+.bucket-h b { color: var(--ink); font-weight: 600; font-size: 1.0625rem; }
+.bucket-h small { color: var(--muted); font-size: .875rem; }
+.bucket-h .hint { display: none; margin-top: .25rem; font-size: .8125rem; font-weight: 500; color: var(--forest-ink); }
+.sorting .bucket-h .hint { display: block; }
+.bucket-h .cnt { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bucket-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bucket-list .task-b { box-shadow: none; font-size: .875rem; padding: .5rem .75rem; min-height: 44px; }
+.bucket-list .task-b::before { display: none; }
+.sort-foot { display: flex; justify-content: flex-end; }
+
+/* ---------- stop 3: trifecta ---------- */
+.tri { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; }
+@media (max-width: 880px) { .tri { grid-template-columns: minmax(0, 1fr); } }
+.switches { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; }
+.sw { display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 68px; padding: .75rem 1.25rem; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); transition: background-color var(--fast); }
+.sw:first-child { border-top: 0; }
+.sw:hover { background: color-mix(in srgb, var(--surface) 60%, var(--sunk)); }
+.sw.fix { border-top: 1px solid var(--line-2); background: color-mix(in srgb, var(--surface) 50%, var(--moss)); }
+.knob { position: relative; flex: none; width: 44px; height: 26px; border-radius: 13px; background: var(--line-2); transition: background-color var(--mid); }
+.knob::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 25%); transition: transform var(--mid) var(--ease); }
+.sw[aria-checked="true"] .knob { background: var(--switch-on); }
+.sw.fix[aria-checked="true"] .knob { background: #2f8a5f; }
+.sw[aria-checked="true"] .knob::after { transform: translateX(18px); }
+.sw span:last-child { display: grid; line-height: 1.3; }
+.sw b { color: var(--ink); font-weight: 500; font-size: 1rem; }
+.sw small { color: var(--muted); font-size: .875rem; }
+.venn-box { display: grid; gap: 1rem; justify-items: center; }
+.venn { width: min(100%, 400px); height: auto; overflow: visible; }
+.venn .c { transform-box: fill-box; transform-origin: center; transition: transform 700ms var(--ease), opacity 480ms; }
+.venn .c circle { opacity: .84; }
+.venn .c text { font: 600 15px var(--sans); text-anchor: middle; }
+.venn .c-data circle { fill: #2f8a5f; } .venn .c-data text { fill: #fff; }
+.venn .c-untrusted circle { fill: #3866b8; } .venn .c-untrusted text { fill: #fff; }
+.venn .c-out circle { fill: #e8a53b; } .venn .c-out text { fill: #3a2604; }
+.venn .c.off { opacity: .2; }
+.venn .c-data.off { transform: translate(0, -32px) scale(.78); }
+.venn .c-untrusted.off { transform: translate(-48px, 24px) scale(.78); }
+.venn .c-out.off { transform: translate(48px, 24px) scale(.78); }
+.venn .c-out.guarded circle { opacity: .35; stroke: #2f8a5f; stroke-width: 4; stroke-dasharray: 10 8; }
+.venn .core { fill: var(--red); opacity: 0; transition: opacity var(--mid); transform-box: fill-box; transform-origin: center; }
+.venn.danger .core { opacity: 1; }
+.venn.flash .core { animation: flash 900ms var(--ease); }
+@keyframes flash { 30% { transform: scale(1.8); } }
+.venn .badge { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity var(--mid), transform var(--mid) var(--ease); transform: scale(.6); }
+.venn .badge.on { opacity: 1; transform: none; }
+/* data leaving: dots stream out of the overlap while all three legs are on */
+.leak circle { fill: var(--red); opacity: 0; }
+.venn.danger .leak circle { animation: leak 2.4s linear infinite; animation-delay: calc(var(--k) * -.48s); }
+.venn.gated .leak circle { animation: gated 2.4s var(--ease) infinite; animation-delay: calc(var(--k) * -.48s); fill: var(--muted); }
+@keyframes leak { 0% { opacity: 0; transform: none; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(170px, 144px); } }
+@keyframes gated { 0% { opacity: 0; transform: none; } 15% { opacity: .9; } 60% { opacity: .9; transform: translate(100px, 85px); } 75%, 100% { opacity: 0; transform: translate(104px, 88px); } }
+.verdict { display: grid; gap: .25rem; width: 100%; max-width: 440px; padding: .75rem 1rem; border-radius: var(--r-card); font-weight: 500; font-size: 1rem; line-height: 1.4; text-align: center; background: var(--sunk); color: var(--ink); transition: background-color var(--mid), color var(--mid); }
+.verdict .vh { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; }
+.verdict.warn { background: var(--red-soft); color: var(--red-text); }
+.verdict.ok { background: var(--moss); color: var(--forest-ink); }
+.verdict small { font-weight: 400; font-size: .875rem; color: var(--ink-2); }
+.js.motion .verdict.swap { animation: open var(--mid) var(--ease); }
+
+/* compact checklists */
+.checks-card { display: grid; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--r-panel); }
+.chiprow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: c; }
+.chiprow li { counter-increment: c; display: inline-flex; align-items: center; gap: .5rem; padding: .375rem .75rem .375rem .5rem; border-radius: var(--r-ctl); background: var(--sunk); color: var(--ink); font-size: .875rem; font-weight: 500; }
+.chiprow li::before { content: counter(c); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; background: var(--surface); color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+details.more summary { cursor: pointer; font-weight: 500; font-size: .9375rem; color: var(--forest-ink); width: fit-content; }
+details.more ol { margin: .75rem 0 0; padding-left: 1.25rem; display: grid; gap: .5rem; max-width: var(--measure); font-size: .9375rem; }
+.js.motion details.more[open] ol { animation: open var(--mid) var(--ease); }
+
+/* ---------- stop 4: models ---------- */
+.chip-prompt { width: fit-content; max-width: 100%; padding: .5rem .75rem; border-left: 3px solid var(--trail); background: var(--surface); border-radius: 0 var(--r-ctl) var(--r-ctl) 0; font-size: .9375rem; color: var(--ink-2); }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 760px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+.ver { margin: 0; display: grid; gap: .5rem; }
+.ver figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; min-height: 1.6em; }
+.ver figcaption b { color: var(--ink); font-weight: 500; }
+.ver.big .stage { box-shadow: 0 0 0 3px var(--forest), var(--shadow); }
+.stage { aspect-ratio: 16 / 9; width: 100%; border-radius: var(--r-card); overflow: hidden; background: #0d1a14; display: grid; place-items: center; box-shadow: var(--shadow); transition: box-shadow var(--mid); }
 .stage iframe { width: 100%; height: 100%; border: 0; display: block; }
-.stage button { background: transparent; border: var(--rule-ink) solid oklch(97% 0.015 95); color: oklch(97% 0.015 95); border-radius: var(--radius-pill); min-height: 44px; padding: var(--space-sm) var(--space-lg); font-weight: 600; }
-.stage button:hover { background: oklch(97% 0.015 95 / 0.12); }
+.stage .play { display: inline-flex; align-items: center; gap: .5rem; background: transparent; border: 2px solid #f1f5f2; color: #f1f5f2; border-radius: var(--r-ctl); min-height: 48px; padding: .5rem 1.25rem; font-weight: 500; transition: background-color var(--fast); }
+.stage .play:hover { background: rgb(255 255 255 / 12%); }
+.guess { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.guess p { width: 100%; text-align: center; font-weight: 500; color: var(--ink); }
+.guess .btn[aria-pressed="true"] { border-color: var(--forest); box-shadow: 0 0 0 3px var(--moss); }
+.result { text-align: center; font-weight: 500; min-height: 1.6em; }
+.result.good { color: var(--forest-ink); }
+.result.miss { color: var(--blaze-text); }
+.js.motion .result.swap { animation: open var(--mid) var(--ease); }
+.reveal { max-width: var(--measure); margin-inline: auto; font-size: .9375rem; padding: 1rem 1.25rem; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); }
+.js.motion .reveal:not([hidden]) { animation: open var(--slow) var(--ease); }
 
-/* prompts */
-.prompt { border: var(--rule-ink) solid var(--color-ink); border-radius: var(--radius-card); overflow: hidden; background: var(--color-sheet); }
-.prompt header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule); flex-wrap: wrap; }
-.prompt header .label { font-weight: 600; color: var(--color-ink); }
-.prompt pre { margin: 0; padding: var(--space-md); white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-body); font-size: var(--text-sm); line-height: 1.6; color: var(--color-ink); }
-.copy { min-height: 36px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule-2); background: transparent; color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; }
-.copy:hover { background: var(--color-paper-3); }
-.steps { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-xs); max-width: var(--measure); }
-.lab { display: grid; gap: var(--space-md); padding-block: var(--space-lg) var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
-.lab:first-child { border-top: none; padding-top: 0; }
+/* ---------- stop 5: prompts and labs ---------- */
+.labs-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 24px; align-items: start; }
+@media (max-width: 920px) { .labs-layout { grid-template-columns: minmax(0, 1fr); } .tracker { order: -1; position: static; } }
+.lab { display: grid; gap: 16px; }
+.js.motion .lab.from-right { animation: slideR var(--slow) var(--ease); }
+.js.motion .lab.from-left { animation: slideL var(--slow) var(--ease); }
+@keyframes slideR { from { opacity: 0; transform: translateX(24px); } }
+@keyframes slideL { from { opacity: 0; transform: translateX(-24px); } }
+.lab-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 1rem 1.5rem; align-items: start; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+@media (max-width: 760px) { .lab-top { grid-template-columns: minmax(0, 1fr); } }
+.lab-top > div { display: grid; gap: .75rem; }
+.lab-top .wp { color: var(--muted); font-weight: 400; font-size: .875rem; }
+.lab-top h3 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; letter-spacing: 0; }
+.lab-top h3:focus { outline: none; }
+.steps { margin: 0; padding-left: 1.25rem; display: grid; gap: .25rem; font-size: .9375rem; }
+.steps li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.pcard { display: grid; gap: 1rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.ptext { font-size: 1.0625rem; line-height: 1.65; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.blank { padding: 0 .25rem; border-radius: 4px; background: var(--blaze-soft); color: var(--blaze-text); font-weight: 500; box-shadow: inset 0 -2px 0 var(--blaze); transition: background-color var(--mid), color var(--mid), box-shadow var(--mid); }
+.blank.filled { background: var(--moss); color: var(--forest-ink); box-shadow: inset 0 -2px 0 var(--forest); }
+.fields { display: grid; gap: 8px; padding-top: 1rem; border-top: 1px solid var(--line); }
+.field { display: grid; grid-template-columns: minmax(0, 152px) minmax(0, 1fr); gap: .25rem 1rem; align-items: center; }
+@media (max-width: 520px) { .field { grid-template-columns: minmax(0, 1fr); } }
+.field label { font-size: .875rem; color: var(--muted); }
+.field input { width: 100%; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--line-2); border-radius: var(--r-ctl); background: var(--bg); color: var(--ink); font: inherit; font-size: .9375rem; transition: border-color var(--fast); }
+.field input:hover { border-color: var(--ink-2); }
+.field input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: transparent; }
+.pfoot { display: flex; justify-content: flex-end; }
+.copy { min-width: 156px; }
+.copy.done { background: #2f8a5f; border-color: #2f8a5f; color: #fff; }
+.copy .ic { width: 16px; height: 16px; }
+.labnav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tracker { position: sticky; top: 88px; display: grid; gap: 12px; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.tr-h { display: flex; align-items: center; justify-content: space-between; }
+.ring { position: relative; width: 52px; height: 52px; display: grid; place-items: center; font-size: .875rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 4; }
+.ring .bgc { stroke: var(--line); } .ring .fg { stroke: var(--forest); stroke-linecap: round; transition: stroke-dashoffset var(--slow) var(--ease); }
+.tr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tr-row { border-radius: var(--r-ctl); --sw-r: #2f8a5f; }
+.tr-in { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .25rem .75rem; padding: .25rem .5rem .25rem .75rem; border-radius: var(--r-ctl); background: var(--surface); transition: background-color var(--fast), transform 380ms var(--ease-drawer); }
+@media (hover: hover) { .tr-row:hover .tr-in { background: var(--sunk); } }
+.tr-row.cur .tr-in { background: var(--moss); }
+.tr-open { display: flex; justify-content: space-between; gap: .5rem; min-height: 44px; align-items: center; padding: .25rem; background: none; border: 0; text-align: left; font-size: .9375rem; font-weight: 500; color: var(--ink); line-height: 1.3; }
+.tr-open small { flex: none; color: var(--muted); font-weight: 400; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.tr-open span { background: linear-gradient(var(--line-2), var(--line-2)) 0 55% / 0% 1.5px no-repeat; transition: background-size 420ms var(--ease-out), color var(--mid); }
+.tr-row.done .tr-open span { color: var(--muted); background-size: 100% 1.5px; }
+.js.motion .tr-row.just input { animation: stamp 380ms var(--ease); }
 
-.sources { columns: 2 320px; column-gap: var(--space-xl); margin: 0; padding-left: 1.1em; }
-.sources li { break-inside: avoid; margin-bottom: var(--space-sm); font-size: var(--text-sm); overflow-wrap: anywhere; }
-footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); display: grid; gap: var(--space-xs); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+/* five checks before real files */
+.real { display: grid; gap: 1.5rem; padding-top: 2rem; }
+.real h3 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.625rem, 2.6vw, 2rem); letter-spacing: 0; }
+.five { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.five::before { content: ""; position: absolute; left: 10%; right: 10%; top: 30px; border-top: 4px dotted var(--trail); }
+.five::after { content: ""; position: absolute; left: 10%; right: 10%; top: 30px; height: 4px; background: var(--forest); transform-origin: left; transition: transform 1.6s var(--ease) .2s; border-radius: 2px; }
+.five::before, .five::after { z-index: 0; }
+.five li { z-index: 1; position: relative; display: grid; justify-items: center; gap: .25rem; text-align: center; transition: opacity 400ms, transform 480ms var(--ease); transition-delay: calc(280ms + var(--i) * 300ms); }
+.ck { display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: .5rem; border-radius: 50%; background: var(--surface); border: 2px solid var(--forest); color: var(--forest-ink); }
+.ck svg { width: 24px; height: 24px; }
+.ck.red { border-color: var(--red); color: var(--red); }
+.five b { color: var(--ink); font-weight: 500; font-size: 1rem; line-height: 1.3; }
+.five small { color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.js.motion .real:not(.in) .five::after { transform: scaleX(0); }
+.js.motion .real:not(.in) .five li { opacity: 0; transform: translateY(8px); }
+@media (max-width: 760px) {
+  .five { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .five::before, .five::after { left: 28px; right: auto; top: 24px; bottom: 24px; height: auto; }
+  .five::before { border-top: 0; border-left: 4px dotted var(--trail); }
+  .five::after { width: 4px; transform-origin: top; }
+  .js.motion .real:not(.in) .five::after { transform: scaleY(0); }
+  .five li { grid-template-columns: 60px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: 1rem; }
+  .ck { grid-row: span 2; margin: 0; }
+  .five b { align-self: end; }
+  .five small { align-self: start; }
+}
+
+/* ---------- stop 6: sources ---------- */
+.src-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .src-cards { grid-template-columns: minmax(0, 1fr); } }
+.src-card { display: grid; gap: .25rem; justify-items: start; align-content: start; padding: 1.25rem; text-align: left; background: none; border: 1px solid var(--line-2); border-radius: var(--r-card); transition: border-color var(--fast), background-color var(--fast); }
+.src-card:hover { border-color: var(--ink-2); }
+.src-card[aria-expanded="true"] { border-color: var(--forest); background: var(--moss); }
+.src-card b { color: var(--ink); font-weight: 600; font-size: 1.0625rem; }
+.src-card small { color: var(--muted); font-size: .9375rem; }
+.src-card .count { display: inline-flex; align-items: center; gap: .25rem; margin-top: .5rem; font-size: .875rem; font-weight: 500; color: var(--forest-ink); }
+.src-card .count .ic { width: 16px; height: 16px; transition: transform var(--mid) var(--ease); }
+.src-card[aria-expanded="true"] .count .ic { transform: rotate(180deg); }
+.src-panel { padding: 1.25rem 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.src-panel > * { transition: opacity 260ms var(--ease-out), transform 360ms var(--ease-out); }
+.src-panel.kids-out > * { opacity: 0; transform: translateY(8px); transition-duration: 120ms; }
+.sources { columns: 2 300px; column-gap: 2.5rem; margin: 0; padding-left: 1.25rem; }
+.sources li { break-inside: avoid; margin-bottom: .5rem; font-size: .9375rem; overflow-wrap: anywhere; }
+
+/* toolkit link card in Stop 6 */
+.toolcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.5rem; align-items: center; padding: 1.5rem; border-radius: var(--r-panel); background: var(--moss); color: var(--ink-2); text-decoration: none; transition: box-shadow var(--mid), transform var(--mid) var(--ease); }
+.toolcard:hover { box-shadow: var(--shadow); }
+.toolcard .tc-text { display: grid; gap: .25rem; }
+.toolcard b { color: var(--ink); font-size: 1.1875rem; font-weight: 600; }
+.toolcard .tc-text span { font-size: .9688rem; }
+@media (max-width: 640px) { .toolcard { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- footer ---------- */
+footer { padding-block: 2.5rem 4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+footer .logo { width: 120px; height: auto; background: #142019; padding: 8px 12px; border-radius: var(--r-ctl); }
+footer .links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+footer p + p, footer .links + p { margin-top: .25rem; }
+
+/* ---------- 60-second intro: a short silent film in a dialog ---------- */
+dialog.intro { width: min(960px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: 0; border-radius: var(--r-panel); background: var(--surface); color: var(--ink-2); box-shadow: 0 32px 80px rgb(0 0 0 / 40%); overflow: hidden; }
+dialog.intro[open] { animation: dlg var(--slow) var(--ease); }
+@keyframes dlg { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+dialog.intro::backdrop { background: rgb(8 18 13 / 64%); }
+.js.motion dialog.intro[open]::backdrop { animation: fadein var(--mid) var(--ease); }
+@keyframes fadein { from { opacity: 0; } }
+.intro-head, .intro-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem .75rem 1.25rem; }
+.intro-head h2 { font-size: 1.25rem; }
+.intro-x { min-height: 40px; padding: .25rem 1rem; border-radius: var(--r-ctl); border: 1px solid var(--line-2); background: none; color: var(--ink); font-weight: 500; font-size: .9375rem; transition: border-color var(--fast); }
+.intro-x:hover { border-color: var(--ink-2); }
+#introVideo { display: block; width: 100%; aspect-ratio: 16 / 9; background: #f1f4ef; }
+.intro-foot { border-top: 1px solid var(--line); }
+.intro-foot p { font-size: .9375rem; color: var(--muted); }
+.intro-foot .btn { transition: background-color var(--fast), box-shadow var(--mid); }
+.intro-foot .btn.ready { box-shadow: 0 0 0 4px var(--moss); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- lesson captions ---------- */
+video::cue { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-weight: 500; line-height: 1.4; color: #ffffff; background-color: rgb(8 12 10 / 80%); }
+video::cue(.who) { color: #8fe0b6; font-weight: 600; }
+/* ---------- notebook page and black navigation ---------- */
+:root { --page: #ffffff; --dot: rgb(20 32 25 / 17%); --nav: #0a0c0b; --nav-ink: #ffffff; --nav-muted: rgb(255 255 255 / 70%); --nav-line: rgb(255 255 255 / 22%); --nav-hover: rgb(255 255 255 / 10%); --nav-green: #6fd3a2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0f1713; --dot: rgb(237 243 239 / 9%); } }
+:root[data-theme="dark"] { --page: #0f1713; --dot: rgb(237 243 239 / 9%); }
+body { background-color: var(--page); background-image: radial-gradient(circle at 1px 1px, var(--dot) 1.1px, transparent 1.6px); background-size: 22px 22px; background-position: -1px -1px; }
+.top { background: var(--nav); border-bottom-color: var(--nav); backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--nav-ink); }
+.top :focus-visible { outline-color: #9cc2ff; }
+.top .brand { color: var(--nav-ink); }
+.top .mark { color: var(--nav-green); }
+.top .toollink { color: var(--nav-ink); border-color: var(--nav-line); }
+.top .toollink:hover { background: var(--nav-hover); border-color: var(--nav-green); }
+.top .stopcount { color: var(--nav-muted); }
+.top .menu-btn { background: transparent; color: var(--nav-ink); border-color: var(--nav-line); }
+.top .menu-btn[aria-expanded="true"] { background: var(--nav-ink); color: var(--nav); border-color: var(--nav-ink); }
+@media (min-width: 641px) {
+  .top #tocList .bar { background: rgb(255 255 255 / 20%); }
+  .top #tocList a:hover .bar { background: rgb(255 255 255 / 38%); }
+  .top #tocList .bar::after { background: var(--nav-green); }
+  .top #tocList a[aria-current] .bar::after { background: var(--blaze); }
+}
 </style>
+<link rel="stylesheet" href="assets/motion.css">
+<script src="assets/motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#map">Skip to the course map</a>
 
-<header class="hero">
-  <div class="wrap hero-text">
-    <img class="logo" src="ljai-logo-white.svg" alt="Learning Journey AI" width="120">
-    <h1>A Week at Fernway</h1>
-    <p class="lede">A free, self-paced course on using AI well at a small nonprofit. It works with any AI assistant.</p>
-    <div class="cta">
-      <a class="btn primary" href="#kit">Start with the sample kit</a>
-      <a class="btn" href="#map">View the course map</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 27V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path fill="currentColor" d="M11 6c-3-1-6-.5-8 1.5 2.5 1 5.5 1 8-1.5Zm0 0c3-1 6-.5 8 1.5-2.5 1-5.5 1-8-1.5Zm0 6c-3.5-1-7-.3-9.5 2 3 1.2 6.6 1 9.5-2Zm0 0c3.5-1 7-.3 9.5 2-3 1.2-6.6 1-9.5-2Zm0 6c-3.5-.8-7 0-9 2.4 3 1 6.4.6 9-2.4Zm0 0c3.5-.8 7 0 9 2.4-3 1-6.4.6-9-2.4Z"/></svg>A Week at Fernway</a>
+    <div class="top-right">
+      <div class="theme-sw" role="group" aria-label="Page colour"><button type="button" data-theme-set="light" aria-pressed="true"><span class="dot light" aria-hidden="true"></span><span class="tl">Light</span></button><button type="button" data-theme-set="dark" aria-pressed="false"><span class="dot green" aria-hidden="true"></span><span class="tl">Green</span></button></div>
+    <nav class="stops-nav" id="tocWrap" aria-label="Course stops">
+      <a class="toollink" href="toolkit.html">Free toolkit</a>
+      <span class="stopcount num" id="stopCount">Stop 1 of 6</span>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tocList">Stops</button>
+      <ul id="tocList">
+        <li><a href="#kit"><span class="bar" aria-hidden="true"></span><span class="tl">Stop 1: Sample kit</span></a></li>
+        <li><a href="#sort"><span class="bar" aria-hidden="true"></span><span class="tl">Stop 2: Agent or not</span></a></li>
+        <li><a href="#trifecta"><span class="bar" aria-hidden="true"></span><span class="tl">Stop 3: Trifecta check</span></a></li>
+        <li><a href="#models"><span class="bar" aria-hidden="true"></span><span class="tl">Stop 4: Two models</span></a></li>
+        <li><a href="#prompts"><span class="bar" aria-hidden="true"></span><span class="tl">Stop 5: Prompts and labs</span></a></li>
+        <li><a href="#sources"><span class="bar" aria-hidden="true"></span><span class="tl">Stop 6: Sources</span></a></li>
+        <li class="extra"><a href="toolkit.html"><span class="tl">Free toolkit: skills and templates</span></a></li>
+      </ul>
+    </nav>
     </div>
   </div>
 </header>
-<nav class="toc" aria-label="Sections"><div class="wrap" id="tocWrap">
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="tocList">Sections</button>
-  <ul id="tocList">
-    <li><a href="#map">Course map</a></li><li><a href="#kit">Sample kit</a></li><li><a href="#sort">Agent or not</a></li>
-    <li><a href="#trifecta">Trifecta check</a></li><li><a href="#models">Two models</a></li><li><a href="#prompts">Prompts and labs</a></li><li><a href="#sources">Sources</a></li>
-  </ul>
-</div></nav>
 
-<main class="wrap">
+<main class="wrap" id="top">
 
-<section id="map" aria-labelledby="mapTitle">
-  <h2 id="mapTitle">Course map</h2>
-  <ol class="map">
-    <li><a href="#kit"><span class="n num">1</span><span class="t">Sample kit</span><span class="s">Download the made-up nonprofit files used in the labs.</span><span class="m num">5 min</span></a></li>
-    <li><a href="#sort"><span class="n num">2</span><span class="t">Agent or not</span><span class="s">Sort six everyday tasks into agent, automation or person.</span><span class="m num">5 min</span></a></li>
-    <li><a href="#trifecta"><span class="n num">3</span><span class="t">Trifecta check</span><span class="s">Switch tools on and off to see when an agent becomes risky.</span><span class="m num">5 min</span></a></li>
-    <li><a href="#models"><span class="n num">4</span><span class="t">Two models</span><span class="s">Watch two animations and guess which model made which.</span><span class="m num">5 min</span></a></li>
-    <li><a href="#prompts"><span class="n num">5</span><span class="t">Prompts and labs</span><span class="s">Copy the prompts and work through six hands-on labs.</span><span class="m num">60 min</span></a></li>
-    <li><a href="#sources"><span class="n num">6</span><span class="t">Sources</span><span class="s">Read the free guides and papers behind the course.</span><span class="m num">5 min</span></a></li>
-  </ol>
-</section>
-
-<section id="kit">
-  <div class="head">
-    <div class="titlerow"><span class="n num" aria-hidden="true">1</span><h2>Fernway Institute, a fictional research nonprofit</h2></div>
-    <p class="learn"><strong>What you will learn:</strong> what is in the sample kit and how to use it for practice.</p>
-    <div class="vslot" data-video="01"></div>
-    <p class="muted">Use these if you’d rather not bring your own files. Fernway, its donors and partners are made up; emails use the reserved example.org domain. The NSF award data is real public data.</p></div>
-  <div class="files panel" id="files"></div>
-</section>
-
-<section id="sort">
-  <div class="head">
-    <div class="titlerow"><span class="n num" aria-hidden="true">2</span><h2>Agent, fixed automation, or a person?</h2></div>
-    <p class="learn"><strong>What you will learn:</strong> how to tell when a task needs an agent, a fixed automation or a person.</p>
-    <div class="vslot" data-video="02"></div>
-    <p class="muted">Pick an answer for each task, then reveal a suggested answer. Reasonable people disagree on some of these.</p></div>
-  <div class="sorter panel" id="sorter"></div>
-</section>
-
-<section id="trifecta">
-  <div class="head">
-    <div class="titlerow"><span class="n num" aria-hidden="true">3</span><h2>Would this agent have the lethal trifecta?</h2></div>
-    <p class="learn"><strong>What you will learn:</strong> how to spot the three conditions that make an agent unsafe.</p>
-    <div class="vslot" data-video="03"></div>
-    <p class="muted">Private data, untrusted content, and a way to send data out. All three at once, with no human approving, means hidden instructions could leak your data. Turn tools on and off.</p></div>
-  <div class="tri panel">
-    <div class="tools" id="tools"></div>
-    <div><div class="legs" id="legs"></div><div class="verdict ok" id="verdict" role="status"></div></div>
+<div class="hero" id="hero">
+  <div class="hero-text">
+    <h1 style="--n:0">Learn AI for your nonprofit in one week</h1>
+    <p class="lede" style="--n:1">Watch, click and try. Six short stops, about 85 minutes in total.</p>
+    <div class="cta" style="--n:2">
+      <button class="btn primary" type="button" id="introBtn"><span class="tri-ic" aria-hidden="true"></span>Watch the 60-second intro</button>
+      <a class="btn" href="#kit">Get the sample kit</a>
+    </div>
+    <p class="fine" style="--n:3">Free and self-paced, and it works with any AI assistant. You practice on Fernway Institute, a made-up nonprofit, so no real data is needed.</p>
   </div>
-  <div class="realfiles" role="note" aria-labelledby="connectTitle">
-    <h3 id="connectTitle">Before you connect a tool</h3>
-    <p>Connectors, plugins and browser agents give an assistant new powers. Check each one first:</p>
-    <ol>
-      <li>Find out who publishes it. Prefer the official one from the service itself. Stars and download counts do not prove a tool is safe.</li>
-      <li>Give it read-only access and only the folders or accounts the task needs.</li>
-      <li>Keep a person approving anything it sends, posts, pays or deletes.</li>
-      <li>Keep a short list of approved tools, and remove the ones you stop using.</li>
-      <li>Treat web pages, PDFs and incoming email as untrusted: any of them can hide instructions. If your assistant saves memories, read them now and then and delete anything you did not put there.</li>
+  <figure class="assist" id="assist" aria-label="Example from lab 4: asking an AI assistant about the Fernway donor file" style="margin:0">
+    <div class="as-top"><b><i aria-hidden="true"></i>Your AI assistant</b><span>Lab 4 example</span><button class="linkbtn replay" type="button" id="replay" hidden>Play again</button></div>
+    <div class="as-body">
+      <div class="as-q" data-s>
+        <span class="as-file"><i class="fi" aria-hidden="true"></i>fernway_donors_export_2026-11-03.csv</span>
+        <p class="as-qt"><span id="asQ">Which donors gave in 2025 but nothing yet in 2026?</span><span class="caret" aria-hidden="true"></span></p>
+      </div>
+      <div class="as-read" data-s aria-hidden="true"><span>Reading 322 donor rows</span><i class="as-bar"><b></b></i></div>
+      <div class="as-a" data-s>
+        <p id="asA">92 donors gave in 2025 and nothing yet in 2026. Leaving out the 5 marked Do not solicit, 87 remain, and together they gave $105,710 last year.</p>
+        <table class="as-t">
+          <caption>Highest lifetime giving</caption>
+          <tbody>
+            <tr><td>Janice Robinson<span class="bar" style="--w:100%"></span></td><td>$137,500</td></tr>
+            <tr><td>Cynthia Nguyen<span class="bar" style="--w:65%"></span></td><td>$90,000</td></tr>
+            <tr><td>Matthew Myers<span class="bar" style="--w:35%"></span></td><td>$47,500</td></tr>
+          </tbody>
+        </table>
+        <p class="as-note" data-s><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span>Before you write to anyone, check the gift export. It has 10 newer gifts this file is missing, so some of these donors have just given.</span></p>
+      </div>
+    </div>
+  </figure>
+</div>
+
+<section id="map" class="stop" aria-labelledby="mapTitle">
+  <div class="stop-head"><div>
+    <h2 id="mapTitle">Your path through the week</h2>
+    <p class="sub">Go in order or jump to any stop. Hover or focus a stop for a preview.</p>
+  </div></div>
+  <div class="map-wrap" data-reveal>
+    <svg class="path-svg" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
+      <path class="ahead" d="M60 90 C 119 30, 177 30, 236 90 S 353 150, 412 90 S 529 30, 588 90 S 705 150, 764 90 S 881 30, 940 90 S 985 120, 1000 100"/>
+      <path class="walked" d="M60 90"/>
+    </svg>
+    <span class="walker" id="walker" aria-hidden="true"></span>
+    <ol class="path-stops">
+      <li class="below edge-l" style="--x:6%;--i:0"><a href="#kit"><span class="dot num">1</span><span class="lbl"><b>Sample kit</b><small>5 minutes</small></span><span class="pv"><span class="pv-art a1" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-t"><b>Sample kit</b>See and download the made-up nonprofit’s files. <em>Go to this stop</em></span></span></a></li>
+      <li class="above" style="--x:23.6%;--i:1"><a href="#sort"><span class="dot num">2</span><span class="lbl"><b>Agent or not</b><small>5 minutes</small></span><span class="pv"><span class="pv-art a2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pv-t"><b>Agent or not</b>Sort six everyday tasks. <em>Go to this stop</em></span></span></a></li>
+      <li class="below" style="--x:41.2%;--i:2"><a href="#trifecta"><span class="dot num">3</span><span class="lbl"><b>Trifecta check</b><small>5 minutes</small></span><span class="pv"><span class="pv-art a3" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-t"><b>Trifecta check</b>Switch powers on and watch the risk. <em>Go to this stop</em></span></span></a></li>
+      <li class="above" style="--x:58.8%;--i:3"><a href="#models"><span class="dot num">4</span><span class="lbl"><b>Two models</b><small>5 minutes</small></span><span class="pv"><span class="pv-art a4" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-t"><b>Two models</b>Guess which animation used the big model. <em>Go to this stop</em></span></span></a></li>
+      <li class="below" style="--x:76.4%;--i:4"><a href="#prompts"><span class="dot num">5</span><span class="lbl"><b>Prompts and labs</b><small>About an hour</small></span><span class="pv"><span class="pv-art a5" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-t"><b>Prompts and labs</b>Fill in, copy and run seven labs. <em>Go to this stop</em></span></span></a></li>
+      <li class="above edge-r" style="--x:94%;--i:5"><a href="#sources"><span class="dot num">6</span><span class="lbl"><b>Sources</b><small>5 minutes</small></span><span class="pv"><span class="pv-art a6" aria-hidden="true"><i></i><i></i></span><span class="pv-t"><b>Sources</b>Free guides and the research behind the course. <em>Go to this stop</em></span></span></a></li>
     </ol>
   </div>
 </section>
 
-<section id="models">
-  <div class="head">
-    <div class="titlerow"><span class="n num" aria-hidden="true">4</span><h2>“Make a 30-second animation explaining why the sky is blue”</h2></div>
-    <p class="learn"><strong>What you will learn:</strong> how model size and effort change the quality of a result.</p>
-    <div class="vslot" data-video="04"></div>
-    <p class="muted">Two AI assistants got the identical prompt. One was a small, fast model at low effort. The other was a large model at high effort. Play both, guess which is which, then reveal.</p></div>
-  <div class="compare">
-    <div class="panel"><h3 id="labA">Version A</h3><div class="stage" id="stageA"><button type="button" data-play="A">Play version A</button></div></div>
-    <div class="panel"><h3 id="labB">Version B</h3><div class="stage" id="stageB"><button type="button" data-play="B">Play version B</button></div></div>
+<section id="kit" class="stop" aria-labelledby="kitTitle">
+  <div class="stop-head">
+    <div>
+      <p class="wp"><span class="blaze" aria-hidden="true">1</span><span><span class="sr-only">Stop 1: </span>Sample kit<span class="muted">, 5 minutes</span></span></p>
+      <h2 id="kitTitle">Fernway Institute’s practice files</h2>
+      <p class="sub">Use these in every lab if you’d rather not bring your own files.</p>
+      <ul class="tags"><li class="t-amber">Made-up organization</li><li class="t-blue">Emails use example.org</li><li class="t-green">NSF award data is real and public</li></ul>
+    </div>
+    <figure class="lesson"><div class="vslot" data-video="01" data-title="Stop 1, Sample kit lesson"></div><figcaption><b>Watch the lesson</b><span class="num">1:54</span></figcaption></figure>
   </div>
-  <div><button class="btn" id="revealModels" type="button">Reveal which version came from which setup</button></div>
+  <div class="unpack" data-reveal id="unpack">
+    <div class="folder" aria-hidden="true"></div>
+    <ul class="filegrid" id="files" aria-label="Kit files"></ul>
+  </div>
+  <div class="kit-cta">
+    <a class="btn primary zipbtn" id="zipBtn" href="kit/Fernway_Sample_Nonprofit_Kit.zip" download="Fernway_Sample_Nonprofit_Kit.zip"><span class="fill" aria-hidden="true"></span><span class="zl">Download the whole kit</span><span class="size">ZIP, 650 KB</span></a>
+    <p class="sr-only" id="zipStatus" role="status"></p>
+  </div>
+</section>
+
+<section id="sort" class="stop" aria-labelledby="sortTitle">
+  <div class="stop-head">
+    <div>
+      <p class="wp"><span class="blaze" aria-hidden="true">2</span><span><span class="sr-only">Stop 2: </span>Agent or not<span class="muted">, 5 minutes</span></span></p>
+      <h2 id="sortTitle">Drag each task to who should do it</h2>
+      <p class="sub">No mouse? Tap a task, then tap a box.</p>
+    </div>
+    <figure class="lesson"><div class="vslot" data-video="02" data-title="Stop 2, Agent or not lesson"></div><figcaption><b>Watch the lesson</b><span class="num">2:31</span></figcaption></figure>
+  </div>
+  <p class="status-line" id="sortStatus" role="status">0 of 6 sorted.</p>
+  <ul class="pool" id="pool" aria-label="Tasks to sort"></ul>
+  <div class="buckets" id="buckets">
+    <div class="bucket" data-b="Agent"><button class="bucket-h" type="button"><b>AI agent</b><small>Open-ended, many steps</small><span class="hint">Put the task here</span><span class="cnt"></span></button><ul class="bucket-list" aria-label="AI agent"></ul></div>
+    <div class="bucket" data-b="Fixed automation"><button class="bucket-h" type="button"><b>Fixed automation</b><small>Same steps every time</small><span class="hint">Put the task here</span><span class="cnt"></span></button><ul class="bucket-list" aria-label="Fixed automation"></ul></div>
+    <div class="bucket" data-b="Person"><button class="bucket-h" type="button"><b>A person</b><small>Judgment or care needed</small><span class="hint">Put the task here</span><span class="cnt"></span></button><ul class="bucket-list" aria-label="A person"></ul></div>
+  </div>
+  <div class="sort-foot"><button class="linkbtn" type="button" id="sortReset">Start over</button></div>
+</section>
+
+<section id="trifecta" class="stop" aria-labelledby="triTitle">
+  <div class="stop-head">
+    <div>
+      <p class="wp"><span class="blaze" aria-hidden="true">3</span><span><span class="sr-only">Stop 3: </span>Trifecta check<span class="muted">, 5 minutes</span></span></p>
+      <h2 id="triTitle">Switch on an agent’s powers and watch the risk</h2>
+      <p class="sub">Private data, untrusted content and a way to send data out, all at once with no person approving, means hidden instructions could leak your data.</p>
+    </div>
+    <figure class="lesson"><div class="vslot" data-video="03" data-title="Stop 3, Trifecta check lesson"></div><figcaption><b>Watch the lesson</b><span class="num">2:33</span></figcaption></figure>
+  </div>
+  <div class="tri">
+    <div class="switches" id="switches">
+      <button class="sw" type="button" role="switch" aria-checked="true" data-leg="data"><span class="knob" aria-hidden="true"></span><span><b>Reads private data</b><small>Your donor list and files</small></span></button>
+      <button class="sw" type="button" role="switch" aria-checked="false" data-leg="untrusted"><span class="knob" aria-hidden="true"></span><span><b>Reads untrusted content</b><small>Web pages, PDFs, incoming email</small></span></button>
+      <button class="sw" type="button" role="switch" aria-checked="false" data-leg="out"><span class="knob" aria-hidden="true"></span><span><b>Can send data out</b><small>Email, web forms, uploads</small></span></button>
+      <button class="sw fix" type="button" role="switch" aria-checked="false" data-leg="approve"><span class="knob" aria-hidden="true"></span><span><b>A person approves every send</b><small>The fix: break the third leg</small></span></button>
+    </div>
+    <div class="venn-box">
+      <svg class="venn" id="venn" viewBox="0 0 400 330" aria-hidden="true">
+        <g class="c c-data"><circle cx="200" cy="118" r="92"/><text x="200" y="98">Private</text><text x="200" y="116">data</text></g>
+        <g class="c c-untrusted"><circle cx="148" cy="208" r="92"/><text x="118" y="222">Untrusted</text><text x="118" y="240">content</text></g>
+        <g class="c c-out"><circle cx="252" cy="208" r="92"/><text x="282" y="222">Sends</text><text x="282" y="240">data out</text></g>
+        <g class="leak" aria-hidden="true"><circle cx="200" cy="180" r="4" style="--k:0"/><circle cx="200" cy="180" r="4" style="--k:1"/><circle cx="200" cy="180" r="4" style="--k:2"/><circle cx="200" cy="180" r="4" style="--k:3"/><circle cx="200" cy="180" r="4" style="--k:4"/></g>
+        <circle class="core" cx="200" cy="180" r="9"/>
+        <g class="badge" id="badge"><circle cx="322" cy="282" r="22" fill="#2f8a5f"/><circle cx="322" cy="274" r="6" fill="#fff"/><path d="M310 294c1.5-7 6.5-10 12-10s10.5 3 12 10" fill="#fff"/></g>
+      </svg>
+      <p class="verdict" id="verdict" role="status"></p>
+    </div>
+  </div>
+  <div class="checks-card">
+    <h3 id="connectTitle">Before you connect a tool</h3>
+    <ol class="chiprow">
+      <li>Know who publishes it</li><li>Read-only, fewest folders</li><li>A person approves sends</li><li>Keep an approved list</li><li>Treat web, PDFs and email as untrusted</li>
+    </ol>
+    <details class="more"><summary>Read the five checks in full</summary>
+      <ol>
+        <li>Find out who publishes it. Prefer the official one from the service itself. Stars and download counts do not prove a tool is safe.</li>
+        <li>Give it read-only access and only the folders or accounts the task needs.</li>
+        <li>Keep a person approving anything it sends, posts, pays or deletes.</li>
+        <li>Keep a short list of approved tools, and remove the ones you stop using.</li>
+        <li>Treat web pages, PDFs and incoming email as untrusted: any of them can hide instructions. If your assistant saves memories, read them now and then and delete anything you did not put there.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section id="models" class="stop" aria-labelledby="modelsTitle">
+  <div class="stop-head">
+    <div>
+      <p class="wp"><span class="blaze" aria-hidden="true">4</span><span><span class="sr-only">Stop 4: </span>Two models<span class="muted">, 5 minutes</span></span></p>
+      <h2 id="modelsTitle">Same prompt, two models</h2>
+      <p class="sub">One assistant was a small, fast model at low effort. The other was a large model at high effort.</p>
+      <p class="chip-prompt">The prompt: Make a 30-second animation explaining why the sky is blue</p>
+    </div>
+    <figure class="lesson"><div class="vslot" data-video="04" data-title="Stop 4, Two models lesson"></div><figcaption><b>Watch the lesson</b><span class="num">2:20</span></figcaption></figure>
+  </div>
+  <div class="compare" id="compare">
+    <figure class="ver"><div class="stage" id="stageA"><button class="play" type="button" data-play="A"><span class="tri-ic" aria-hidden="true"></span>Play version A</button></div><figcaption><b id="labA">Version A</b></figcaption></figure>
+    <figure class="ver"><div class="stage" id="stageB"><button class="play" type="button" data-play="B"><span class="tri-ic" aria-hidden="true"></span>Play version B</button></div><figcaption><b id="labB">Version B</b></figcaption></figure>
+  </div>
+  <div class="guess" role="group" aria-labelledby="guessQ">
+    <p id="guessQ">Which one used the big model?</p>
+    <button class="btn" type="button" data-guess="A" aria-pressed="false">A used the big model</button>
+    <button class="btn" type="button" data-guess="B" aria-pressed="false">B used the big model</button>
+    <button class="linkbtn" type="button" id="revealModels">Just tell me</button>
+  </div>
+  <p class="result" id="guessResult" role="status"></p>
   <p class="reveal" id="modelReveal" hidden></p>
 </section>
 
-<section id="prompts">
-  <div class="head">
-    <div class="titlerow"><span class="n num" aria-hidden="true">5</span><h2>Every prompt in the course</h2></div>
-    <p class="learn"><strong>What you will learn:</strong> how to adapt ready-made prompts to your own organization and files.</p>
-    <p class="muted">Swap in your own organization and files. Replace anything in [brackets].</p></div>
-  <div class="realfiles" role="note" aria-labelledby="realfilesTitle">
-    <h3 id="realfilesTitle">Before you use real files</h3>
-    <p>The Fernway kit is made up, so you can paste it anywhere. Real donor or client files need five checks first:</p>
-    <ol>
-      <li>Use your organization’s approved account, with training on your data turned off. Never a personal free account.</li>
-      <li>Remove names, emails, addresses and notes the task does not need.</li>
-      <li>Keep health, case and student records out of AI tools unless your organization has a signed agreement with the vendor that covers them.</li>
-      <li>Keep anything the assistant builds from donor data private. Do not publish it or share a public link.</li>
-      <li>Delete the chat and any uploaded files when you are done, if your tool allows it.</li>
-    </ol>
+<section id="prompts" class="stop" aria-labelledby="promptsTitle">
+  <div class="stop-head"><div>
+    <p class="wp"><span class="blaze" aria-hidden="true">5</span><span><span class="sr-only">Stop 5: </span>Prompts and labs<span class="muted">, about an hour</span></span></p>
+    <h2 id="promptsTitle">Fill in the blanks, copy, go</h2>
+    <p class="sub">Pick a lab. Fill in any highlighted blank, copy the prompt into your AI assistant, then tick the lab off. Swap in your own organization and files whenever you like.</p>
+  </div></div>
+  <div class="labs-layout">
+    <div id="labs"></div>
+    <aside class="tracker" aria-labelledby="trackTitle">
+      <div class="tr-h"><h3 id="trackTitle">Your labs</h3><span class="ring num" id="ring" role="img" aria-label="0 of 7 labs done"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="bgc" cx="26" cy="26" r="22"/><circle class="fg" id="ringFg" cx="26" cy="26" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg><span id="ringText">0/7</span></span></div>
+      <ol class="tr-list" id="labList"></ol>
+    </aside>
   </div>
-  <div id="labs"></div>
+  <div class="real" data-reveal>
+    <h3 id="realfilesTitle">Five checks before you use real files</h3>
+    <p class="sub">The Fernway kit is made up, so you can paste it anywhere. Real donor or client files need these five checks first.</p>
+    <ol class="five">
+      <li style="--i:0"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Approved account</b><small>Training on your data off, never a personal free account</small></li>
+      <li style="--i:1"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 7h14M5 12h10M5 17h6"/></svg></span><b>Strip names</b><small>Keep only what the task needs</small></li>
+      <li style="--i:2"><span class="ck red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b>No health records</b><small>Unless a signed agreement with the vendor covers them</small></li>
+      <li style="--i:3"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Keep it private</b><small>No public pages or share links</small></li>
+      <li style="--i:4"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></span><b>Delete when done</b><small>Chats and uploads, if your tool allows it</small></li>
+    </ol>
+    <details class="more"><summary>Read the five checks in full</summary>
+      <ol>
+        <li>Use your organization’s approved account, with training on your data turned off. Never a personal free account.</li>
+        <li>Remove names, emails, addresses and notes the task does not need.</li>
+        <li>Keep health, case and student records out of AI tools unless your organization has a signed agreement with the vendor that covers them.</li>
+        <li>Keep anything the assistant builds from donor data private. Do not publish it or share a public link.</li>
+        <li>Delete the chat and any uploaded files when you are done, if your tool allows it.</li>
+      </ol>
+    </details>
+  </div>
 </section>
 
-<section id="sources">
-  <div class="head">
-    <div class="titlerow"><span class="n num" aria-hidden="true">6</span><h2>Free resources and sources</h2></div>
-    <p class="learn"><strong>What you will learn:</strong> where to read more, and which sources the course relies on.</p>
-    <div class="vslot" data-video="06"></div>
-    <p class="muted">Checked November 30, 2026.</p></div>
-  <ul class="sources" id="sourceList"></ul>
-  <h3>Privacy and safety pages for common assistants</h3>
-  <p class="muted">Check the page for the tool you use before you add real data.</p>
-  <ul class="sources" id="toolList"></ul>
+<section id="sources" class="stop" aria-labelledby="sourcesTitle">
+  <div class="stop-head">
+    <div>
+      <p class="wp"><span class="blaze" aria-hidden="true">6</span><span><span class="sr-only">Stop 6: </span>Sources<span class="muted">, 5 minutes</span></span></p>
+      <h2 id="sourcesTitle">Go deeper, check the evidence</h2>
+      <p class="sub">Free guides, the research each stop relies on, and the privacy pages for common assistants. Checked November 30, 2026.</p>
+    </div>
+    <figure class="lesson"><div class="vslot" data-video="06" data-title="Stop 6, Sources lesson"></div><figcaption><b>Watch the lesson</b><span class="num">1:50</span></figcaption></figure>
+  </div>
+  <a class="toolcard" href="toolkit.html">
+    <span class="tc-text"><b>Take it further: the free toolkit</b><span>102 AI skills for nonprofit work, a 30-day kit for piloting AI safely, and open-source fundraising software. Preview and download them here, no GitHub needed.</span></span>
+    <span class="btn primary" aria-hidden="true">Open the toolkit</span>
+  </a>
+  <div class="src-cards" id="srcCards"></div>
+  <div id="srcPanels"></div>
 </section>
 
 </main>
+
 <footer class="wrap">
-  <p>Learning Journey AI · learningjourneyai.com · info@learningjourneyai.com</p>
-  <p>An independent course, not affiliated with or endorsed by Anthropic.</p>
+  <img class="logo" src="ljai-logo-white.svg" alt="Learning Journey AI" width="118">
+  <div>
+    <p class="links"><span>Learning Journey AI</span><a href="https://learningjourneyai.com">learningjourneyai.com</a><a href="mailto:info@learningjourneyai.com">info@learningjourneyai.com</a></p>
+    <p>An independent course, not affiliated with or endorsed by Anthropic.</p>
+  </div>
 </footer>
+
+<dialog class="intro" id="intro" aria-labelledby="introTitle">
+  <div class="intro-head">
+    <h2 id="introTitle">A week at Fernway, in 60 seconds</h2>
+    <button type="button" class="intro-x" id="introClose">Close</button>
+  </div>
+  <video id="introVideo" controls playsinline preload="none" poster="videos/intro.jpg" aria-describedby="introText"><source src="videos/intro.mp4" type="video/mp4"></video>
+  <div class="sr-only" id="introText">A silent preview of the six stops. Stop 1: grab the practice files. Stop 2: decide whether an agent, an automation or a person should do each task. Stop 3: spot the lethal trifecta. Stop 4: compare a small model with a big one. Stop 5: fill in, copy and run seven labs. Stop 6: check the sources. About 85 minutes in total, with any AI assistant.</div>
+  <div class="intro-foot">
+    <p>Six short stops, about 85 minutes in total.</p>
+    <button class="btn primary" type="button" id="introStart">Start with stop 1</button>
+  </div>
+</dialog>
 
 <script>
 (function(){
   const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k==='text') e.textContent=v; else if (k==='html') e.innerHTML=v; else e.setAttribute(k,v); } kids.forEach(k=>e.append(k)); return e; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+  if (!reduce) document.documentElement.classList.add('motion');
+  const ICON = {
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    differ: '<path d="M5 10c2.5-2.5 4.5-2.5 7 0s4.5 2.5 7 0M5 15c2.5-2.5 4.5-2.5 7 0s4.5 2.5 7 0"/>',
+    alert: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>',
+    shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+    chevron: '<path d="M6 9l6 6 6-6"/>'
+  };
+  const icon = k => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>';
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function tween(from, to, ms, onStep){ // eases a number from one value to another, frame by frame
+    if (reduce || from === to) { onStep(to); return; }
+    const t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / ms); onStep(from + (to - from) * ease(k)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const replay = (node, cls) => { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); };
+  const store = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+  /* ---------- arriving at each stop ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const ao = new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting) { e.target.classList.add('arrived'); ao.unobserve(e.target); } }), { threshold: 0.2 });
+    document.querySelectorAll('.stop').forEach(n=>ao.observe(n));
+  } else document.querySelectorAll('.stop').forEach(n=>n.classList.add('arrived'));
+
+  /* ---------- reveal-on-scroll ---------- */
+  const revealers = $$('[data-reveal]');
+  const showAll = () => revealers.forEach(r=>r.classList.add('in'));
+  if (reduce || !('IntersectionObserver' in window)) showAll();
+  else {
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.25 });
+    revealers.forEach(r=>io.observe(r));
+  }
 
   /* ---------- phone menu: the button toggles the list; Escape and link clicks close it ---------- */
   const menuBtn = $('.menu-btn'), tocWrap = $('#tocWrap');
@@ -326,10 +887,116 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
   menuBtn.addEventListener('click', ()=>setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
   tocWrap.addEventListener('click', ev=>{ if (ev.target.closest('a')) setMenu(false); });
   tocWrap.addEventListener('keydown', ev=>{ if (ev.key === 'Escape' && tocWrap.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener('click', ev=>{ if (!tocWrap.contains(ev.target)) setMenu(false); });
+
+  /* ---------- stop progress: header bars, and a walker on the trail map ---------- */
+  const STOPS = ['kit','sort','trifecta','models','prompts','sources'], XS = [.06,.236,.412,.588,.764,.94];
+  const segs = $$('#tocList a'), mapItems = $$('.path-stops li'), count = $('#stopCount');
+  const mapWrap = $('.map-wrap'), pathSvg = $('.path-svg'), ahead = $('.path-svg .ahead'), walked = $('.path-svg .walked'), walker = $('#walker');
+  let cur = 0, total = 0, stopLen = [], walkLen = 0, mapOn = false, walkId = 0;
+  let furthest = Math.max(0, Math.min(5, +store.get('fernway-furthest', 0) || 0)); // remembered between visits
+  function buildTrail(){ // the trail is rebuilt in real pixels so dashes and the walker stay true at any width
+    const W = pathSvg.clientWidth; total = 0; if (!W) return;
+    pathSvg.setAttribute('viewBox', `0 0 ${W} 180`);
+    const xs = XS.map(f=>f*W); let d = `M${xs[0]} 90`;
+    for (let i = 1; i < xs.length; i++) { const x0 = xs[i-1], x1 = xs[i], dx = x1 - x0, yc = i % 2 ? 30 : 150; d += ` C ${x0+dx/3} ${yc}, ${x1-dx/3} ${yc}, ${x1} 90`; }
+    d += ` S ${xs[5] + (W - xs[5]) * .7} 120, ${W} 100`;
+    ahead.setAttribute('d', d); walked.setAttribute('d', d);
+    total = walked.getTotalLength();
+    stopLen = xs.map(x=>{ let lo = 0, hi = total; for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; if (walked.getPointAtLength(mid).x < x) lo = mid; else hi = mid; } return hi; });
+    walked.style.strokeDasharray = `${total} ${total}`;
+    setWalk(mapOn ? stopLen[furthest] : 0, false);
+  }
+  function setWalk(len, pop){
+    walkLen = len;
+    mapItems.forEach((li,i)=>{
+      const reached = total ? stopLen[i] <= len + 1 : i <= furthest;
+      if (reached && !li.classList.contains('reached') && pop && !reduce && i !== furthest) replay(li, 'pop');
+      li.classList.toggle('reached', reached && i !== furthest);
+    });
+    if (!total) return;
+    walked.style.strokeDashoffset = String(total - len);
+    const pt = walked.getPointAtLength(len); walker.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
+  }
+  function walkTo(i, ms){
+    if (!total || reduce) { setWalk(total ? stopLen[i] : 0, false); return; }
+    const id = ++walkId, from = walkLen, to = stopLen[i];
+    walker.classList.add('on');
+    tween(from, to, ms || Math.min(1400, 380 + Math.abs(to - from) * 1.1), v=>{ if (id !== walkId) return; setWalk(v, true); if (v === to) { walker.classList.remove('on'); replay(mapItems[i], 'pop'); } });
+  }
+  function track(){
+    const line = innerHeight * 0.45; let idx = 0;
+    STOPS.forEach((id,i)=>{ if (document.getElementById(id).getBoundingClientRect().top < line) idx = i; });
+    if (idx === cur && count.dataset.set) return; cur = idx; count.dataset.set = '1';
+    FW.odo(count, 'Stop ' + (idx+1) + ' of 6');
+    segs.forEach((a,i)=>{ a.classList.toggle('past', i < idx); if (i===idx) a.setAttribute('aria-current','step'); else a.removeAttribute('aria-current'); });
+    if (idx > furthest) { furthest = idx; store.set('fernway-furthest', furthest); }
+    mapItems.forEach((li,i)=>li.classList.toggle('cur', i===furthest));
+    if (!total) setWalk(0, false);
+  }
+  let ticking = false;
+  addEventListener('scroll', ()=>{ if (!ticking) { ticking = true; requestAnimationFrame(()=>{ ticking = false; track(); }); } }, { passive: true });
+  addEventListener('resize', ()=>{ buildTrail(); track(); });
+  buildTrail(); track();
+  // Each time the map comes into view, the walker follows the trail to the furthest stop you have reached.
+  // The first time, the trail draws itself in first.
+  const showTrail = ()=>{
+    const first = !mapOn; mapOn = true; mapWrap.classList.add('drawn');
+    if (reduce) return setWalk(total ? stopLen[furthest] : 0, false);
+    setTimeout(()=>walkTo(furthest, 1300), first ? 1500 : 150);
+  };
+  if (reduce || !('IntersectionObserver' in window)) showTrail();
+  else { const to = new IntersectionObserver(es=>{ if (es.some(e=>e.isIntersecting)) showTrail(); }, { threshold: 0.5 }); to.observe(mapWrap); }
+
+  /* ---------- hero: one sequence on load. The question types in, the file is read, the answer arrives ---------- */
+  const assist = $('#assist'), asQ = $('#asQ'), asA = $('#asA'), replayBtn = $('#replay'), qBubble = asQ.parentElement;
+  const qText = asQ.textContent;
+  asQ.setAttribute('aria-hidden','true'); qBubble.prepend(el('span',{class:'sr-only',text:qText}));
+  asA.innerHTML = asA.textContent.split(' ').map(w=>'<span class="w">' + w + '</span>').join(' ');
+  const heroParts = $$('[data-s]', assist), heroRows = $$('.as-t tr', assist), heroWords = $$('.w', asA), timers = [];
+  const at = (ms, fn)=>timers.push(setTimeout(fn, ms));
+  function playHero(){
+    timers.forEach(clearTimeout); timers.length = 0; replayBtn.hidden = true;
+    [...heroParts, ...heroRows, ...heroWords].forEach(n=>n.classList.remove('on'));
+    asQ.textContent = '';
+    let t = 350;
+    at(t, ()=>{ heroParts[0].classList.add('on'); qBubble.classList.add('typing'); });
+    t += 300; [...qText].forEach((ch,i)=>at(t + i * 26, ()=>{ asQ.textContent += ch; }));
+    t += qText.length * 26 + 250;
+    at(t, ()=>{ qBubble.classList.remove('typing'); heroParts[1].classList.add('on'); });
+    t += 1250;
+    at(t, ()=>heroParts[2].classList.add('on'));
+    heroWords.forEach((w,i)=>at(t + 150 + i * 45, ()=>w.classList.add('on')));
+    t += 150 + heroWords.length * 45 + 200;
+    heroRows.forEach((r,i)=>at(t + i * 200, ()=>r.classList.add('on')));
+    t += heroRows.length * 200 + 450;
+    at(t, ()=>heroParts[3].classList.add('on'));
+    at(t + 700, ()=>{ replayBtn.hidden = false; });
+  }
+  replayBtn.addEventListener('click', playHero);
+  if (reduce) [...heroParts, ...heroRows, ...heroWords].forEach(n=>n.classList.add('on'));
+  else {
+    requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('loaded')));
+    const ho = new IntersectionObserver(es=>{ if (es.some(e=>e.isIntersecting)) { ho.disconnect(); playHero(); } }, { threshold: 0.35 });
+    ho.observe(assist);
+  }
+
+  /* ---------- 60-second intro: plays when opened, pauses when closed ---------- */
+  const dlg = $('#intro'), introVideo = $('#introVideo'), introStart = $('#introStart');
+  $('#introBtn').addEventListener('click', ()=>{
+    introStart.classList.remove('ready'); dlg.showModal();
+    try { introVideo.currentTime = 0; } catch(e){}
+    if (!reduce) { const p = introVideo.play(); if (p && p.catch) p.catch(()=>{}); }
+  });
+  introVideo.addEventListener('ended', ()=>{ introStart.classList.add('ready'); introStart.focus(); });
+  $('#introClose').addEventListener('click', ()=>dlg.close());
+  dlg.addEventListener('close', ()=>introVideo.pause());
+  dlg.addEventListener('click', ev=>{ if (ev.target === dlg) dlg.close(); });
+  introStart.addEventListener('click', ()=>{ dlg.close(); location.hash = '#kit'; });
 
   /* ---------- section videos: show the player only when the file exists ---------- */
   // videos/manifest.json lists the section numbers that have a video, so missing files never 404.
-  const soon = slot=>{ slot.classList.add('empty'); slot.innerHTML = '<div class="soon" role="note"><strong>Video coming soon</strong><span>The written steps below cover the same ground.</span></div>'; };
+  const soon = slot=>{ slot.classList.add('empty'); slot.innerHTML = '<div class="soon" role="note"><strong>Video coming soon</strong><span>The steps on this page cover the same ground.</span></div>'; };
   fetch('videos/manifest.json').then(r=>r.ok ? r.json() : []).catch(()=>[]).then(list=>{
     // Queried here, after the labs below have rendered their slots.
     document.querySelectorAll('.vslot').forEach(slot=>{
@@ -341,27 +1008,57 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     });
   });
 
-  /* ---------- downloads ---------- */
+  /* ---------- stop 1: kit cards unpack from a folder ---------- */
+  // Icon colors are fixed (not themed) so the small type label always passes contrast.
+  const KIND = { DOCX:['#2f5eb0','#fff'], ZIP:['#6447b3','#fff'], CSV:['#226b46','#fff'], NSF:['#e3a23b','#2b1c03'], XLSX:['#1d6d76','#fff'], MD:['#52615a','#fff'] };
   const FILES = [
-    ["kit/Fernway_Sample_Nonprofit_Kit.zip","Everything below, in one ZIP","All files plus a README with column definitions and data caveats."],
-    ["kit/AI_Use_Policy_Starter.docx","AI use policy starter","A fill-in template with an interview prompt for your AI assistant."],
-    ["kit/Fernway_HumanityAI_Draft_Proposal.docx","Draft grant proposal","Lab 2. Five pages for the real, now-closed Humanity AI call, with deliberate problems to find."],
-    ["kit/grant-editor.zip","grant-editor instructions","Lab 3. A working example of reusable instructions: house style, rubric and a word-count script."],
-    ["kit/fernway_donors_export_2026-11-03.csv","Donor CRM export","Lab 4. 322 fictional constituents with giving history and a few realistic data problems."],
-    ["kit/fernway_gifts_export_2026-11-03.csv","Gift export","Labs 4 and 6. 1,987 gifts, including 10 recent ones still to acknowledge."],
-    ["kit/nsf_science_of_science_awards.csv","NSF Science of Science awards","Lab 5. 674 real awards from SoS:DCI and SciSIP, from the NSF Award API."],
-    ["kit/sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx","LinkedIn analytics export (synthetic)","Lab 5. Invented page analytics, Jan to Oct 2026, laid out like a real LinkedIn export. Posts feature real awards."],
-    ["kit/README.md","Kit README","What each file is, column definitions and caveats."]
+    ["kit/AI_Use_Policy_Starter.docx","AI use policy starter","Fill-in template for your board","DOCX"],
+    ["kit/Fernway_HumanityAI_Draft_Proposal.docx","Draft grant proposal","Five pages with planted problems, for lab 2","DOCX"],
+    ["kit/grant-editor.zip","grant-editor instructions","A reusable instructions example, for lab 3","ZIP"],
+    ["kit/fernway_donors_export_2026-11-03.csv","Donor list","322 donors, for lab 4","CSV"],
+    ["kit/fernway_gifts_export_2026-11-03.csv","Gift export","1,987 gifts, for labs 4 and 6","CSV"],
+    ["kit/nsf_science_of_science_awards.csv","NSF award data","674 real public awards, for lab 5","NSF"],
+    ["kit/sosdci_linkedin_analytics_SYNTHETIC_2026-01-01_2026-10-31.xlsx","LinkedIn analytics","Made-up posts, January to October 2026, for lab 5","XLSX"],
+    ["kit/README.md","Kit README","What each column means, and the data caveats","MD"]
   ];
-  /* Plain links: GitHub Pages serves the real files, so a click saves them directly. */
-  const filesBox = $('#files');
-  FILES.forEach(([path,name,desc],i)=>{
-    const file = path.split('/').pop();
-    const link = el('a',{class: i===0 ? 'btn primary' : 'btn', href:path, download:file, text:'Download', 'aria-label':'Download ' + name + ' (' + file + ')'});
-    filesBox.append(el('div',{class:'file'}, el('div',{class:'meta'}, el('span',{class:'name',text:name}), el('span',{class:'muted',text:desc}), el('span',{class:'label',text:file})), link));
+  const grid = $('#files');
+  FILES.forEach(([path,name,meta,kind],i)=>{
+    const file = path.split('/').pop(), [bg,fg] = KIND[kind], ext = kind === 'NSF' ? 'CSV' : kind;
+    const a = el('a',{href:path, download:file},
+      el('span',{class:'ficon', style:'--c:'+bg+';color:'+fg, 'aria-hidden':'true'}, el('b',{text:ext})),
+      el('span',{class:'fname'}, el('span',{class:'sr-only',text:'Download '}), document.createTextNode(name)),
+      el('span',{class:'fmeta'}, document.createTextNode(meta), el('span',{class:'sr-only',text:' (' + file + ')'})));
+    grid.append(el('li',{class:'fcard', style:'--i:'+i}, a));
+  });
+  const unpack = $('#unpack');
+  function aimAtFolder(){ // each card starts at the folder in the middle, then flies to its place
+    if (unpack.classList.contains('in')) return;
+    const box = unpack.getBoundingClientRect(), cx = box.left + box.width/2, cy = box.top + box.height/2;
+    $$('.fcard', unpack).forEach(c=>{ c.style.transform = 'none'; const r = c.getBoundingClientRect(); c.style.transform = ''; c.style.setProperty('--dx', (cx - r.left - r.width/2) + 'px'); c.style.setProperty('--dy', (cy - r.top - r.height/2) + 'px'); });
+  }
+  aimAtFolder(); addEventListener('resize', aimAtFolder);
+
+  /* whole-kit download with real progress; falls back to the plain link */
+  const zipBtn = $('#zipBtn'), zl = $('.zl', zipBtn), zipStatus = $('#zipStatus');
+  let busy = false;
+  zipBtn.addEventListener('click', async ev=>{
+    if (!window.fetch || !window.ReadableStream || !URL.createObjectURL) return;
+    ev.preventDefault(); if (busy) return; busy = true;
+    const setP = p => { zipBtn.style.setProperty('--p', p); zl.textContent = 'Downloading… ' + p + '%'; };
+    try {
+      const res = await fetch(zipBtn.getAttribute('href')); if (!res.ok || !res.body) throw 0;
+      const total = +res.headers.get('content-length') || 665594, reader = res.body.getReader(), parts = []; let got = 0; setP(0);
+      for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; setP(Math.min(100, Math.round(got / total * 100))); }
+      const url = URL.createObjectURL(new Blob(parts, { type: 'application/zip' }));
+      const a = el('a',{href:url, download:zipBtn.getAttribute('download')}); document.body.append(a); a.click(); a.remove();
+      FW.toast('Sample kit downloaded', { sub: 'Unzip it, then start with the first lab.' });
+      setTimeout(()=>URL.revokeObjectURL(url), 4000);
+      zl.textContent = 'Downloaded'; zipStatus.textContent = 'The kit ZIP has downloaded.';
+      setTimeout(()=>{ zl.textContent = 'Download the whole kit'; zipBtn.style.setProperty('--p', 0); busy = false; }, 2600);
+    } catch(e) { busy = false; zl.textContent = 'Download the whole kit'; zipBtn.style.setProperty('--p', 0); location.href = zipBtn.getAttribute('href'); }
   });
 
-  /* ---------- sorter ---------- */
+  /* ---------- stop 2: drag tasks into buckets ---------- */
   const TASKS = [
     ["Send a receipt within a minute of every online gift","Fixed automation","Your payment tool or CRM already does this reliably, instantly and for almost nothing. No judgment needed."],
     ["Find ten foundations that fund work like ours and explain why","Agent","Open-ended research with a funder database like Candid, Instrumentl or NorthStar. Then a person checks the shortlist."],
@@ -370,57 +1067,186 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     ["Add up monthly program attendance across five sites","Fixed automation","A formula or a short script gives the same right answer every time. Ask an agent to write it once."],
     ["Reply to a donor whose spouse just passed away","Person","Grief communication needs a human voice. AI can help with logistics, not the message."]
   ];
-  const sorter = $('#sorter');
-  TASKS.forEach(([q,ans,why],i)=>{
-    const choices = el('div',{class:'choices',role:'group','aria-label':'Your answer'});
-    ['Agent','Fixed automation','Person'].forEach(c=>{ const b=el('button',{type:'button','aria-pressed':'false',text:c}); b.addEventListener('click',()=>{ choices.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); }); choices.append(b); });
-    const rev = el('p',{class:'reveal'}); rev.hidden = true;
-    const show = el('button',{class:'btn',type:'button',text:'Reveal'});
-    show.addEventListener('click',()=>{ const picked = choices.querySelector('[aria-pressed="true"]'); const mine = picked ? picked.textContent : null; rev.textContent = 'Suggested: ' + ans + '. ' + why + (mine ? (mine===ans ? ' You picked the same.' : ' You picked ' + mine + '; make the case for it.') : ''); rev.hidden = false; });
-    sorter.append(el('div',{class:'card'}, el('p',{class:'q',text:(i+1)+'. '+q}), choices, el('div',{}, show), rev));
-  });
-
-  /* ---------- trifecta ---------- */
-  const TOOLS = [
-    {id:'t1', name:'Read my email inbox', note:'Your private data, and anyone can email you', legs:['data','untrusted']},
-    {id:'t2', name:'Browse the web', note:'Pages can hide instructions', legs:['untrusted']},
-    {id:'t3', name:'Read our shared drive', note:'Donor files, budgets, board notes', legs:['data']},
-    {id:'t4', name:'Send email on its own', note:'Can send data anywhere', legs:['out']},
-    {id:'t5', name:'Post to a public website or form', note:'Another way out', legs:['out']},
-    {id:'t6', name:'Create drafts only, a person sends', note:'No way out without you', legs:[]}
-  ];
-  const LEG = {data:'Private data', untrusted:'Untrusted content', out:'Can send data out'};
-  const toolsBox = $('#tools');
-  TOOLS.forEach(t=>{ const cb = el('input',{type:'checkbox',id:t.id}); cb.checked = (t.id==='t1'||t.id==='t6'); cb.addEventListener('change',scoreTri); toolsBox.append(el('label',{class:'tool',for:t.id}, cb, el('span',{}, document.createTextNode(t.name), el('small',{text:t.note})))); });
-  function scoreTri(){
-    const on = new Set(); TOOLS.forEach(t=>{ if ($('#'+t.id).checked) t.legs.forEach(l=>on.add(l)); });
-    const legs = $('#legs'); legs.textContent='';
-    Object.entries(LEG).forEach(([k,v])=>{ legs.append(el('div',{class:'leg'+(on.has(k)?' on':'')}, el('span',{text:v}), el('span',{class:'st',text:on.has(k)?'Present':'Absent'}))); });
-    const v = $('#verdict');
-    if (on.size===3) { v.className='verdict warn'; v.textContent='All three legs are present. A hidden instruction in an email or web page could make this agent send your data out. Remove one leg, or require a person to approve every send.'; }
-    else { v.className='verdict ok'; v.textContent= on.size===2 ? 'Two of three. This follows the rule of two. Keep a person approving anything that adds the third.' : 'Lower risk. Still use a dedicated folder and the fewest tools the job needs.'; }
+  const NAMES = { 'Agent':'AI agent', 'Fixed automation':'Fixed automation', 'Person':'A person' };
+  const pool = $('#pool'), buckets = $$('.bucket'), sortStatus = $('#sortStatus'), sortBox = $('#sort');
+  let selected = null;
+  function makeTask([q,ans,why], i){
+    const li = el('li',{class:'task'}); li.dataset.ans = ans; li.dataset.why = why;
+    const b = el('button',{type:'button',class:'task-b','aria-pressed':'false'}, el('span',{class:'txt',text:q}), el('span',{class:'res','aria-hidden':'true'}));
+    const sr = el('span',{class:'sr-only'}); b.append(sr);
+    const p = el('p',{class:'why'}); p.hidden = true;
+    li.append(b, p);
+    b.addEventListener('click', ()=>{ if (li._dragged) { li._dragged = false; return; } select(selected === li ? null : li); if (li.dataset.placed) p.hidden = selected !== li; });
+    b.addEventListener('pointerdown', ev=>startDrag(ev, li));
+    return li;
   }
+  function select(li){
+    if (selected) selected.querySelector('.task-b').setAttribute('aria-pressed','false');
+    $$('.task .why').forEach(w=>{ if (!li || w !== li.querySelector('.why')) w.hidden = true; });
+    selected = li; sortBox.classList.toggle('sorting', !!li);
+    if (li) li.querySelector('.task-b').setAttribute('aria-pressed','true');
+  }
+  function flip(change, fromRect){ // every task card glides from where it was to where it ends up
+    const items = $$('#sort .task'), before = new Map(items.map(n=>[n, n.getBoundingClientRect()]));
+    change();
+    if (reduce) return;
+    items.forEach(n=>{
+      const lifted = fromRect && n === fromRect.li;
+      const a = lifted ? fromRect.r : before.get(n), b = n.getBoundingClientRect();
+      const dx = a.left - b.left, dy = a.top - b.top; if (!dx && !dy && !lifted) return;
+      if (lifted && fromRect.tilt != null) { // set down from the lifted pose: scale and tilt settle with the move
+        n.style.transformOrigin = fromRect.ox + 'px ' + fromRect.oy + 'px';
+        const an = n.animate([{ transform: `translate(${dx}px, ${dy}px) scale(1.045) rotate(${fromRect.tilt}deg)` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+        an.onfinish = ()=>{ n.style.transformOrigin = ''; };
+        $('.task-b', n).animate([{ boxShadow: '0 2px 6px rgb(20 32 25 / 10%), 0 22px 48px rgb(20 32 25 / 22%)' }, { boxShadow: '0 0 0 transparent' }], { duration: 480, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+        return;
+      }
+      n.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.22,.7,.2,1)' });
+    });
+  }
+  function counts(){ buckets.forEach(bk=>{ const n = $$('.task', bk).length; $('.cnt', bk).textContent = n ? n + (n > 1 ? ' tasks' : ' task') : ''; }); }
+  function place(li, bucket, from){
+    const b = bucket.dataset.b, ok = b === li.dataset.ans;
+    li.dataset.placed = b; li.classList.remove('ok','diff','landed'); li.classList.add(ok ? 'ok' : 'diff');
+    $('.res', li).innerHTML = ok ? FW.checkIcon('ic') : icon('differ');
+    $('.sr-only', li).textContent = ok ? ' (matches our suggestion)' : ' (our suggestion differs)';
+    const p = $('.why', li); p.innerHTML = ''; p.append(el('b',{text:(ok ? 'We agree. ' : 'We’d say ' + NAMES[li.dataset.ans].toLowerCase() + '. ')}), document.createTextNode(li.dataset.why));
+    flip(()=>$('.bucket-list', bucket).append(li), from);
+    li.classList.add('landed'); counts();
+    if (!reduce) { bucket.classList.add('got'); clearTimeout(bucket._got); bucket._got = setTimeout(()=>bucket.classList.remove('got'), 700); }
+    select(null); status(); $('.task-b', li).focus({ preventScroll: true });
+  }
+  let sortedAll = false;
+  function status(){
+    const placed = $$('.task[data-placed]').length, ok = $$('.task.ok').length;
+    if (!sortStatus._b) { sortStatus.textContent = ''; sortStatus._b = el('b'); sortStatus._t = el('span'); sortStatus.append(sortStatus._b, sortStatus._t); }
+    FW.odo(sortStatus._b, `${placed} of 6 sorted`);
+    sortStatus._t.textContent = placed < 6 ? (placed ? '. Tap a sorted card to see why.' : '.')
+      : `. You matched ${ok} of our 6 suggestions. Reasonable people disagree on some of these, so tap any card to see why.`;
+    if (placed === 6 && !sortedAll) FW.toast('All six sorted', { sub: `You matched ${ok} of our 6 suggestions.` });
+    sortedAll = placed === 6;
+  }
+  buckets.forEach(bk=>$('.bucket-h', bk).addEventListener('click', ()=>{ if (selected) place(selected, bk); }));
+  buckets.forEach(bk=>bk.addEventListener('click', ev=>{ if (selected && !ev.target.closest('.task') && !ev.target.closest('.bucket-h')) place(selected, bk); }));
+  // pointer drag: the card lifts, tilts with your speed, and settles where you drop it (or glides home)
+  let drag = null;
+  function startDrag(ev, li){
+    if (ev.button !== 0) return;
+    const btn = $('.task-b', li), r = btn.getBoundingClientRect();
+    drag = { li, btn, sx: ev.clientX, sy: ev.clientY, ox: ev.clientX - r.left, oy: ev.clientY - r.top, w: r.width, ghost: null, over: null, id: ev.pointerId, touch: ev.pointerType !== 'mouse', hist: [] };
+    if (drag.touch) { const d = drag; d.hold = setTimeout(()=>{ if (drag === d && !d.ghost) { lift(d.sx, d.sy); FW.vibe(10); } }, 320); }
+  }
+  function lift(x, y){
+    const d = drag, g = el('div',{class:'lift-ghost','aria-hidden':'true'}), c = d.btn.cloneNode(true);
+    g.append(c); g.style.setProperty('--w', d.w + 'px'); g.style.setProperty('--ox', d.ox + 'px'); g.style.setProperty('--oy', d.oy + 'px');
+    document.body.append(g); d.ghost = g; d.li.classList.add('dragging'); select(null);
+    moveTo(x, y);
+    requestAnimationFrame(()=>g.classList.add('up'));
+  }
+  function moveTo(x, y, t){
+    const d = drag; d.x = x; d.y = y;
+    d.ghost.style.transform = `translate3d(${x - d.ox}px, ${y - d.oy}px, 0)`;
+    if (t != null) {
+      d.hist.push([x, t]); if (d.hist.length > 6) d.hist.shift();
+      const a = d.hist[0], b = d.hist[d.hist.length - 1], vx = (b[0] - a[0]) / Math.max(16, b[1] - a[1]);
+      d.ghost.style.setProperty('--tilt', FW.clamp(vx * 5, -7, 7).toFixed(2) + 'deg');
+      clearTimeout(d.still); d.still = setTimeout(()=>{ if (drag === d) d.ghost.style.setProperty('--tilt', '0deg'); }, 90);
+    }
+    const over = document.elementFromPoint(x, y)?.closest('.bucket') || null;
+    // near the top or bottom edge the page scrolls, so every box can be reached
+    d.edge = y > innerHeight - 72 ? 1 : (y < 120 ? -1 : 0);
+    if (d.edge && !d.raf) { const tick = ()=>{ if (drag !== d || !d.edge) { d.raf = 0; return; } scrollBy(0, d.edge * 10); moveTo(d.x, d.y); d.raf = requestAnimationFrame(tick); }; d.raf = requestAnimationFrame(tick); }
+    if (over !== d.over) { d.over?.classList.remove('over'); over?.classList.add('over'); d.over = over; }
+  }
+  addEventListener('pointermove', ev=>{
+    if (!drag || ev.pointerId !== drag.id) return;
+    if (!drag.ghost) {
+      const dist = Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy);
+      if (drag.touch) { if (dist > 8) { clearTimeout(drag.hold); drag = null; } return; } // on touch, moving first means scrolling
+      if (dist < 6) return;
+      lift(ev.clientX, ev.clientY);
+    }
+    ev.preventDefault();
+    moveTo(ev.clientX, ev.clientY, ev.timeStamp);
+  });
+  // once a card is lifted by touch, the page must not scroll under the finger
+  addEventListener('touchmove', e=>{ if (drag && drag.ghost) e.preventDefault(); }, { passive: false });
+  sortBox.addEventListener('contextmenu', e=>{ if (e.target.closest('.task-b')) e.preventDefault(); });
+  const endDrag = ev=>{
+    if (!drag || ev.pointerId !== drag.id) return;
+    const d = drag; drag = null; clearTimeout(d.hold); clearTimeout(d.still);
+    if (!d.ghost) return;
+    d.li._dragged = true; setTimeout(()=>{ d.li._dragged = false; }, 0);
+    d.over?.classList.remove('over');
+    const g = d.ghost, tilt = parseFloat(g.style.getPropertyValue('--tilt')) || 0;
+    if (d.over && ev.type === 'pointerup') {
+      g.remove(); d.li.classList.remove('dragging');
+      place(d.li, d.over, { li: d.li, r: { left: d.x - d.ox, top: d.y - d.oy }, tilt, ox: d.ox, oy: d.oy });
+    } else { // nowhere to drop it: it glides back home
+      const home = d.btn.getBoundingClientRect();
+      g.classList.remove('up'); g.classList.add('back');
+      g.style.transform = `translate3d(${home.left}px, ${home.top}px, 0)`;
+      const done = ()=>{ g.remove(); d.li.classList.remove('dragging'); };
+      if (reduce) done(); else setTimeout(done, 390);
+    }
+  };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+  function resetSort(){ select(null); pool.textContent = ''; $$('.bucket-list').forEach(l=>l.textContent = ''); TASKS.forEach((t,i)=>pool.append(makeTask(t,i))); status(); counts(); }
+  $('#sortReset').addEventListener('click', resetSort); resetSort();
+
+  /* ---------- stop 3: trifecta switches and moving circles ---------- */
+  const venn = $('#venn'), verdict = $('#verdict');
+  const state = { data:true, untrusted:false, out:false, approve:false };
+  function scoreTri(){
+    $$('#switches .sw').forEach(s=>s.setAttribute('aria-checked', String(state[s.dataset.leg])));
+    ['data','untrusted','out'].forEach(k=>$('.c-'+k, venn).classList.toggle('off', !state[k]));
+    const legs = ['data','untrusted','out'].filter(k=>state[k]).length;
+    $('.c-out', venn).classList.toggle('guarded', state.approve && state.out);
+    $('#badge').classList.toggle('on', state.approve);
+    const danger = legs === 3 && !state.approve, wasDanger = venn.classList.contains('danger');
+    venn.classList.toggle('danger', danger); venn.classList.toggle('gated', legs === 3 && state.approve);
+    if (danger && !wasDanger) replay(venn, 'flash');
+    const say = (cls, ic, head, more)=>{ verdict.className = 'verdict ' + cls; verdict.innerHTML = '<span class="vh">' + (ic ? icon(ic) : '') + head + '</span><small>' + more + '</small>'; replay(verdict, 'swap'); };
+    if (danger) say('warn', 'alert', 'All three are on, so hidden instructions could leak your data', 'A hidden instruction in an email or web page could make this agent send your data out. Turn one off, or switch on the fix.');
+    else if (legs === 3) say('ok', 'shield', 'Safer: a person approves anything sent out', 'Breaking the third leg stops hidden instructions from sending data out on their own.');
+    else if (legs === 2) say('', '', 'Two of three. This follows the rule of two', 'Keep a person approving anything that adds the third.');
+    else say('', '', 'Lower risk', 'Still use a dedicated folder and the fewest tools the job needs.');
+  }
+  $$('#switches .sw').forEach(s=>s.addEventListener('click', ()=>{ state[s.dataset.leg] = !state[s.dataset.leg]; scoreTri(); }));
   scoreTri();
 
-  /* ---------- model comparison (A = large model, B = small model) ---------- */
+  /* ---------- stop 4: model comparison (A = large model, B = small model) ---------- */
   const SRC = {A:'demo/large-model.html', B:'demo/small-model.html'};
-  document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click', async ()=>{
-    const k = b.getAttribute('data-play'); const stage = $('#stage'+k); b.disabled = true; b.textContent = 'Loading…';
+  async function loadStage(k){
+    const stage = $('#stage'+k); if (stage.querySelector('iframe') || stage.dataset.loading) return;
+    const b = $('[data-play]', stage); stage.dataset.loading = '1'; if (b) { b.disabled = true; b.textContent = 'Loading…'; }
     try { const html = await (await fetch(SRC[k])).text(); const f = el('iframe',{title:'Version '+k+' animation',sandbox:'allow-scripts'}); f.srcdoc = html; stage.textContent=''; stage.append(f); }
-    catch(e){ b.disabled=false; b.textContent='Couldn’t load. Try again'; }
-  }));
-  $('#revealModels').addEventListener('click',()=>{
+    catch(e){ delete stage.dataset.loading; if (b) { b.disabled=false; b.textContent='Couldn’t load. Try again'; } }
+  }
+  document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click', ()=>loadStage(b.getAttribute('data-play'))));
+  if (!reduce && 'IntersectionObserver' in window) { // both demos start on their own once the stop is on screen
+    const mo = new IntersectionObserver(es=>{ if (es.some(e=>e.isIntersecting)) { mo.disconnect(); loadStage('A'); loadStage('B'); } }, { threshold: 0.4 });
+    mo.observe($('#compare'));
+  }
+  function revealModels(guess){
     $('#labA').textContent = 'Version A · a large model at high effort'; $('#labB').textContent = 'Version B · a small, fast model at low effort';
+    $('#compare .ver').classList.add('big');
+    const res = $('#guessResult');
+    if (guess) { res.className = 'result ' + (guess === 'A' ? 'good' : 'miss'); res.textContent = guess === 'A' ? 'Correct. More effort shows in smoother motion and a real explanation.' : 'Not this time. Version A came from the large model: watch for the smoother motion and the fuller explanation.'; }
+    else { res.className = 'result'; res.textContent = 'Version A came from the large model.'; }
+    replay(res, 'swap');
     const r = $('#modelReveal'); r.hidden = false;
     r.textContent = 'The small model took about 2 minutes and wrote a 12 KB file. The large model took about 8 minutes and wrote a 31 KB file with a quantitative chart. Large models also cost more per token. Both are usable; the question is whether the extra quality is worth it for your task.';
-  });
+  }
+  $$('[data-guess]').forEach(b=>b.addEventListener('click', ()=>{ $$('[data-guess]').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); revealModels(b.dataset.guess); }));
+  $('#revealModels').addEventListener('click', ()=>revealModels(null));
 
-  /* ---------- prompts ---------- */
+  /* ---------- stop 5: labs with fill-in prompts and a tracker ---------- */
   const LABS = [
     {t:'Start · Your AI use policy', steps:['Attach AI_Use_Policy_Starter.docx to a chat with your assistant.','Paste the prompt and answer one question at a time.','Ask for the finished policy as a Word file.'], prompts:[
       ['Interview prompt','Interview me, one question at a time, to complete this AI use policy for my nonprofit. Ask about our mission, the data we handle, the tools staff already use, and where AI should never be used. Include when and how we tell donors and the people we serve that AI helped, our rules for AI-made images of real people, and how staff confirm any urgent payment request by phone. Then fill in every section in plain language, keep it under four pages, and list the decisions I still need to make with my board.'],
       ['Follow-up','What are the three weakest parts of this policy, and what would a skeptical board member ask about each?']]},
-    {t:'Lab 1 · Find funders with connected tools', steps:['Start without connected tools: paste in funder pages you find yourself.','If your assistant supports connected tools, check each one against “Before you connect a tool” above. Then you can add Candid (sign-in) or, with no Candid account, Kindora or Granted (no sign-in).','Optional: add NorthStar as a custom MCP server, URL https://www.northstartoolkit.com/api/mcp, no sign-in. Run the same check first.','Check two results yourself on the funder’s own website.'], prompts:[
+    {t:'Lab 1 · Find funders with connected tools', steps:['Start without connected tools: paste in funder pages you find yourself.','If your assistant supports connected tools, check each one against “Before you connect a tool” in stop 3. Then you can add Candid (sign-in) or, with no Candid account, Kindora or Granted (no sign-in).','Optional: add NorthStar as a custom MCP server, URL https://www.northstartoolkit.com/api/mcp, no sign-in. Run the same check first.','Check two results yourself on the funder’s own website.'], prompts:[
       ['Funder search','Using Candid, find 10 U.S. foundations that have funded community-led work on technology in K-12 education in the last three years. Read the attached proposal first. For each funder give location, typical grant size, one recent relevant grant, and why it fits. Put it in a table, cite where each fact came from, and mark anything you could not verify.'],
       ['990 follow-up (NorthStar)','Using NorthStar, pull the most recent 990-PF for [foundation name] and list its ten largest grants, with recipient, amount, purpose and year.']]},
     {t:'Lab 2 · Make a draft funder-ready', steps:['Attach Fernway_HumanityAI_Draft_Proposal.docx (or your own draft and the call’s guidelines).','Run the four prompts in order.','Compare what your assistant found with what you found.'], prompts:[
@@ -430,7 +1256,7 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
       ['4 · Editor','Cut Q21 to 200 words or fewer in the author’s voice, keeping the named community. Make the edits as tracked changes in the Word file so I can accept or reject each one. If you can’t edit Word files, list each change as before and after instead.']]},
     {t:'Lab 3 · Build reusable grant-writing instructions', steps:['Run the prompt and answer your assistant’s questions.','Save the result where your assistant keeps reusable instructions (a skill, custom GPT, Gem or project instructions).','Compare with the grant-editor example in the kit. Only use instructions you trust, and read them first.'], prompts:[
       ['Make the instructions','Help me make a reusable set of instructions called grant-editor. Interview me about our voice, the phrases we avoid, and the checks I run on every proposal. Include a script that counts words per section against limits. Package it so I can reuse it, then test it on the Fernway draft.']]},
-    {t:'Lab 4 · Re-engage lapsed donors', steps:['Attach fernway_donors_export_2026-11-03.csv.','If you connect email, require approval for every send, or ask only for drafts.','Review every draft before it goes anywhere.','With your own donor file, follow “Before you use real files” above first.'], prompts:[
+    {t:'Lab 4 · Re-engage lapsed donors', steps:['Attach fernway_donors_export_2026-11-03.csv.','If you connect email, require approval for every send, or ask only for drafts.','Review every draft before it goes anywhere.','With your own donor file, follow “Five checks, one glance” below this lab first.'], prompts:[
       ['1 · Clean and find','Attached is our CRM export. Today is [today’s date]. Find LYBUNT donors (gave in 2025, nothing yet in 2026) and SYBUNT donors (gave in some year from 2021 to 2024, but not in 2025 or 2026). Leave out anyone marked deceased or Do not solicit, merge likely duplicates, and list every data problem you notice. State your definitions, then give me counts by segment and the top 25 by lifetime giving.'],
       ['2 · See it','Build an interactive web page for our development team: search by name, filter by segment and engagement level, and chart donors by last gift date and lifetime giving. Show each donor’s contact restrictions clearly. Keep the page private: do not publish it or create a shareable link, because it shows donor names.'],
       ['3 · Reach out','For the ten LYBUNT donors with the highest lifetime giving and no email restrictions, write email drafts. Do not send anything. Each note thanks them for what their past gifts funded, shares one specific update, and invites them to stay involved. Under 150 words, warm, no guilt, and never use the words “lapsed” or “we miss you.” Then list the drafts for me to review.']]},
@@ -441,35 +1267,100 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
       ['Daily newsletter mentions','Every weekday at 7 AM, search my email for newsletters from the last 24 hours that mention [organization], [program names] or [partner names]. Create one draft email to me listing each mention with the newsletter name, date, a one-sentence quote and a link. If there are none, say so in one line. Do not send anything.'],
       ['Monthly board update','On the first weekday of each month, read the program trackers in my Fernway folder and last month’s board update. Draft a one-page board update as a Word file: three highlights with numbers, one risk, and next month’s priorities. Compare each number with last month and flag any change over 20%. Save it to a Board Updates folder. Do not send it.']]}
   ];
-  const labsBox = $('#labs');
+  const LEN_05 = ['2:37','2:34','2:31','2:23','2:23','2:21','2:19'];
+  const labsBox = $('#labs'), labList = $('#labList'), labEls = [], rows = [];
+  let done = store.get('fernway-labs-done', []); if (!Array.isArray(done)) done = [];
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  function promptCard(name, text, li, pi){
+    const ptext = el('p',{class:'ptext'}), fields = el('div',{class:'fields'}), blanks = {};
+    text.split(/(\[[^\]]+\])/).forEach(part=>{
+      const m = part.match(/^\[([^\]]+)\]$/);
+      if (!m) return ptext.append(document.createTextNode(part));
+      const key = m[1], span = el('span',{class:'blank',text:part}); ptext.append(span);
+      if (!blanks[key]) {
+        const id = `f-${li}-${pi}-${Object.keys(blanks).length}`, input = el('input',{id, type:'text', autocomplete:'off', placeholder:key});
+        blanks[key] = { input, spans: [] };
+        input.addEventListener('input', ()=>blanks[key].spans.forEach(s=>{ const v = input.value.trim(); s.textContent = v || '[' + key + ']'; s.classList.toggle('filled', !!v); }));
+        fields.append(el('div',{class:'field'}, el('label',{for:id,text:cap(key)}), input));
+      }
+      blanks[key].spans.push(span);
+    });
+    const btn = el('button',{class:'btn primary copy',type:'button',html:icon('copy') + '<span>Copy prompt</span>'});
+    const lbl = t => { btn.lastChild.textContent = t; };
+    btn.addEventListener('click', ()=>{
+      const out = text.replace(/\[([^\]]+)\]/g, (all,k)=>blanks[k]?.input.value.trim() || all);
+      const ok = ()=>{ btn.firstChild.outerHTML = FW.checkIcon('ic'); lbl('Copied'); FW.toast('Prompt copied', { sub: 'Paste it into your AI assistant.' }); btn.classList.add('done'); setTimeout(()=>{ btn.firstChild.outerHTML = icon('copy'); lbl('Copy prompt'); btn.classList.remove('done'); },1800); };
+      const fallback = ()=>{ const r=document.createRange(); r.selectNodeContents(ptext); const s=getSelection(); s.removeAllRanges(); s.addRange(r); lbl('Selected, press Ctrl+C or Cmd+C'); setTimeout(()=>lbl('Copy prompt'),2600); };
+      try { navigator.clipboard.writeText(out).then(ok, fallback); } catch(e){ fallback(); }
+    });
+    const card = el('div',{class:'pcard'}, el('h4',{text:name.replace(/^(\d) · (.*)$/, (m,n,t)=>'Prompt ' + n + ': ' + t.toLowerCase())}), ptext);
+    if (fields.childElementCount) card.append(fields);
+    card.append(el('div',{class:'pfoot'}, btn));
+    return card;
+  }
+  let openIdx = -1;
+  function openLab(i, focus){
+    const dir = openIdx < 0 ? '' : (i > openIdx ? 'from-right' : 'from-left'); openIdx = i;
+    labEls.forEach((l,k)=>{ l.hidden = k !== i; l.classList.remove('from-right','from-left'); });
+    if (dir) replay(labEls[i], dir);
+    rows.forEach((r,k)=>{ r.classList.toggle('cur', k===i); $('.tr-open', r).setAttribute('aria-current', k===i ? 'true' : 'false'); });
+    if (focus) { labEls[i].querySelector('h3').focus({ preventScroll: true }); labEls[i].scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }
+  }
+  function ring(){
+    const n = done.length, c = 138.2;
+    $('#ringFg').setAttribute('stroke-dashoffset', String(c - c * n / LABS.length));
+    FW.odo($('#ringText'), n + '/' + LABS.length);
+    $('#ring').setAttribute('aria-label', n + ' of ' + LABS.length + ' labs done');
+  }
   LABS.forEach((L,i)=>{
     // Each lab gets its own video slot: 05a for the first lab, 05b for the next, and so on.
-    const box = el('div',{class:'lab'}, el('h3',{text:L.t}), el('div',{class:'vslot','data-video':'05'+'abcdefg'[i],'data-title':L.t}));
-    const ol = el('ol',{class:'steps'}); L.steps.forEach(s=>ol.append(el('li',{text:s}))); box.append(ol);
-    L.prompts.forEach(([name,text])=>{
-      const pre = el('pre',{text:text});
-      const btn = el('button',{class:'copy',type:'button',text:'Copy'});
-      btn.addEventListener('click', ()=>{
-        const done = ()=>{ btn.textContent='Copied'; setTimeout(()=>btn.textContent='Copy',1600); };
-        const fallback = ()=>{ const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Selected, press Ctrl/Cmd+C'; setTimeout(()=>btn.textContent='Copy',2600); };
-        try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
-      });
-      box.append(el('div',{class:'prompt'}, el('header',{}, el('span',{class:'label',text:name}), btn), pre));
-    });
-    labsBox.append(box);
+    const id = '05' + 'abcdefg'[i];
+    const h3 = el('h3',{text:L.t, tabindex:'-1'});
+    const ol = el('ol',{class:'steps'}); L.steps.forEach(s=>ol.append(el('li',{text:s})));
+    const top = el('div',{class:'lab-top'}, el('div',{}, el('p',{class:'wp',text:(i ? 'Lab ' + i + ' of 6' : 'Start here, before lab 1')}), h3, ol),
+      el('figure',{class:'lesson'}, el('div',{class:'vslot','data-video':id,'data-title':L.t}), el('figcaption',{}, el('b',{text:'Watch the lesson'}), el('span',{class:'num',text:LEN_05[i]}))));
+    const box = el('article',{class:'lab', id:'lab-'+i}, top);
+    L.prompts.forEach(([name,text],pi)=>box.append(promptCard(name, text, i, pi)));
+    const nav = el('div',{class:'labnav'});
+    if (i > 0) { const pb = el('button',{class:'btn',type:'button',text:'Back to ' + (i-1 ? 'lab ' + (i-1) : 'the start')}); pb.addEventListener('click', ()=>openLab(i-1, true)); nav.append(pb); } else nav.append(el('span'));
+    if (i < LABS.length-1) { const nb = el('button',{class:'btn',type:'button',text:'Next: lab ' + (i+1)}); nb.addEventListener('click', ()=>openLab(i+1, true)); nav.append(nb); }
+    box.append(nav);
+    labsBox.append(box); labEls.push(box);
+    // tracker row
+    const cb = el('input',{type:'checkbox', id:'done-'+i, 'aria-label':'Done: ' + L.t}); cb.checked = done.includes(i);
+    const open = el('button',{type:'button', class:'tr-open'}, el('span',{text:L.t}), el('small',{text:L.prompts.length + (L.prompts.length > 1 ? ' prompts' : ' prompt')}));
+    const row = el('li',{class:'tr-row' + (cb.checked ? ' done' : '')}, cb, open);
+    FW.checkbox(cb);
+    FW.swipe(row, { fgClass: 'tr-in', right: ()=>({ label: cb.checked ? 'Not done' : 'Done', icon: cb.checked ? 'undo' : 'check', run(){ cb.checked = !cb.checked; cb.dispatchEvent(new Event('change')); } }) });
+    cb.addEventListener('change', ()=>{ done = done.filter(x=>x!==i); if (cb.checked) done.push(i); row.classList.toggle('done', cb.checked); if (cb.checked) replay(row, 'just'); store.set('fernway-labs-done', done); ring();
+      if (cb.checked) FW.toast(done.length === LABS.length ? 'Every lab is done' : 'Lab marked done', { sub: `${done.length} of ${LABS.length} labs finished`, action: { label: 'Undo', run(){ cb.checked = false; cb.dispatchEvent(new Event('change')); } } }); });
+    open.addEventListener('click', ()=>openLab(i, true));
+    labList.append(row); rows.push(row);
   });
+  ring(); openLab(0, false);
 
-  /* ---------- sources ---------- */
-  const SRCS = [
+  /* ---------- stop 6: source cards ---------- */
+  const GUIDES = [
     ['Fast Forward, Nonprofit AI Policy Builder (free)','https://www.ffwd.org/nonprofit-ai-policy-builder'],
     ['NTEN, AI for Nonprofits resource hub','https://www.nten.org/learn/resource-hubs/artificial-intelligence'],
     ['Candid, How to create a responsible AI use policy','https://candid.org/blogs/how-to-create-responsible-ai-use-policy-for-nonprofits/'],
     ['NIST AI Risk Management Framework','https://www.nist.gov/itl/ai-risk-management-framework'],
     ['OWASP, Top 10 for Agentic Applications (2026)','https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026'],
     ['IRS, Charitable contributions: substantiation and disclosure','https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-organizations-substantiation-and-disclosure-requirements'],
+    ['IRS Publication 1771, Charitable contributions','https://www.irs.gov/pub/irs-pdf/p1771.pdf'],
     ['NIH, Supporting fairness and originality in applications (NOT-OD-25-132)','https://www.grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html'],
     ['Model Context Protocol','https://modelcontextprotocol.io/docs/getting-started/intro'],
     ['NorthStar MCP setup','https://www.northstartoolkit.com/mcp-setup'],
+    ['Anthropic, Building effective agents','https://www.anthropic.com/engineering/building-effective-agents'],
+    ['Anthropic, Effective context engineering for AI agents','https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents'],
+    ['Humanity AI, Communities Leading on AI open call','https://humanityai.ai/open-call/'],
+    ['Fundraising Effectiveness Project reports','https://publications.fepreports.org/'],
+    ['Bloomerang, Re-engage lapsed donors','https://bloomerang.com/blog/strategies-to-re-engage-your-lapsed-donors'],
+    ['NSF Impacts','https://www.nsf.gov/impacts'],
+    ['NSF TIP 2024 Annual Impact Report','https://nsf-gov-resources.nsf.gov/files/NSF_TIP_2024_Annual_Impact_Report.pdf'],
+    ['Hamel Husain, Evals FAQ','https://hamel.dev/blog/posts/evals-faq/']
+  ];
+  const PAPERS = [
     ['OpenAI, Why language models hallucinate','https://openai.com/index/why-language-models-hallucinate/'],
     ['Epoch AI, Capabilities Index','https://epoch.ai/benchmarks/eci'],
     ['METR, Time horizons','https://metr.org/time-horizons/'],
@@ -478,20 +1369,11 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     ['Harvard and BCG, Navigating the jagged technological frontier','https://aiinstitute.hbs.edu/navigating-the-jagged-technological-frontier/'],
     ['Queen and Zou, The shelf life of LLM findings','https://zou-group.github.io/llm-claims-shelf-life/'],
     ['Narayanan and Kapoor, AI as Normal Technology','https://knightcolumbia.org/content/ai-as-normal-technology'],
-    ['Anthropic, Building effective agents','https://www.anthropic.com/engineering/building-effective-agents'],
-    ['Anthropic, Effective context engineering for AI agents','https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents'],
     ['Simon Willison, The lethal trifecta','https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/'],
     ['Anthropic, Mitigating prompt injections in browser use','https://www.anthropic.com/research/prompt-injection-defenses'],
     ['Axios, How Andy’s Pizza uses AI','https://www.axios.com/local/washington-dc/2026/05/12/andys-pizza-ai-dc-restaurants'],
     ['Jasmine Sun, Why LLMs are bad writers but good editors','https://jasmi.news/p/ai-writing'],
-    ['Chicago Booth Review, Do AI detectors work well enough to trust?','https://www.chicagobooth.edu/review/do-ai-detectors-work-well-enough-trust'],
-    ['Humanity AI, Communities Leading on AI open call','https://humanityai.ai/open-call/'],
-    ['Fundraising Effectiveness Project reports','https://publications.fepreports.org/'],
-    ['Bloomerang, Re-engage lapsed donors','https://bloomerang.com/blog/strategies-to-re-engage-your-lapsed-donors'],
-    ['IRS Publication 1771, Charitable contributions','https://www.irs.gov/pub/irs-pdf/p1771.pdf'],
-    ['NSF Impacts','https://www.nsf.gov/impacts'],
-    ['NSF TIP 2024 Annual Impact Report','https://nsf-gov-resources.nsf.gov/files/NSF_TIP_2024_Annual_Impact_Report.pdf'],
-    ['Hamel Husain, Evals FAQ','https://hamel.dev/blog/posts/evals-faq/']
+    ['Chicago Booth Review, Do AI detectors work well enough to trust?','https://www.chicagobooth.edu/review/do-ai-detectors-work-well-enough-trust']
   ];
   const TOOL_PAGES = [
     ['ChatGPT: how your data is used to improve model performance','https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance'],
@@ -501,9 +1383,33 @@ footer { padding-block: var(--space-xl) 64px; margin-top: var(--space-xl); borde
     ['Claude: Use Cowork safely','https://support.claude.com/en/articles/13364135-use-claude-cowork-safely'],
     ['Claude: Custom connectors using remote MCP','https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp']
   ];
-  const sl = $('#sourceList'); SRCS.forEach(([t,u])=>sl.append(el('li',{}, el('a',{href:u,text:t}))));
-  const tl = $('#toolList'); TOOL_PAGES.forEach(([t,u])=>tl.append(el('li',{}, el('a',{href:u,text:t}))));
+  const GROUPS = [
+    ['sourceList','Free guides','Practical guides, rules and templates for each stop',GUIDES],
+    ['paperList','Papers behind the course','The research and reporting each lesson relies on',PAPERS],
+    ['toolList','Privacy pages','Check your assistant’s page before you add real data',TOOL_PAGES]
+  ];
+  const cards = $('#srcCards'), panels = $('#srcPanels'), cardBtns = [];
+  GROUPS.forEach(([id,title,sub,list])=>{
+    const ul = el('ul',{class:'sources', id}); list.forEach(([t,u])=>ul.append(el('li',{}, el('a',{href:u,text:t}))));
+    const panel = el('div',{class:'src-panel', id:id+'Panel', role:'region', 'aria-label':title}, ul); panel.hidden = true; panels.append(panel);
+    const b = el('button',{type:'button', class:'src-card', 'aria-expanded':'false', 'aria-controls':id+'Panel'}, el('b',{text:title}), el('small',{text:sub}), el('span',{class:'count',html:'<span>Show ' + list.length + ' links</span>' + icon('chevron')}));
+    b.addEventListener('click', ()=>{
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      const shrinking = !open && !reduce ? panel : null;
+      cardBtns.forEach(x=>{ x.setAttribute('aria-expanded','false'); const p = document.getElementById(x.getAttribute('aria-controls')); if (p !== shrinking) p.hidden = true; const n = GROUPS[cardBtns.indexOf(x)][3].length; $('.count span', x).textContent = 'Show ' + n + ' links'; });
+      if (shrinking) {
+        panel.classList.add('kids-out');
+        const an = FW.morph(panel, b.getBoundingClientRect(), { reverse: true, radius: 12, endRadius: 16, duration: 320 });
+        an.onfinish = ()=>{ panel.hidden = true; an.cancel(); panel.classList.remove('kids-out'); };
+        return;
+      }
+      if (open) {
+        b.setAttribute('aria-expanded','true'); panel.hidden = false; $('.count span', b).textContent = 'Hide links';
+        if (!reduce) { panel.classList.add('kids-out'); FW.morph(panel, b.getBoundingClientRect(), { radius: 12, endRadius: 16, duration: 440 }); setTimeout(()=>panel.classList.remove('kids-out'), 190); }
+      } });
+    cards.append(b); cardBtns.push(b);
+  });
 })();
 </script>
-
-</body></html>
+</body>
+</html>
