@@ -1,37 +1,92 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+// The course: a home page plus one page per stop, in this order.
+const STOPS = [
+  { file: 'sample-kit.html', id: 'kit', name: 'Sample kit' },
+  { file: 'agent-or-not.html', id: 'sort', name: 'Agent or not' },
+  { file: 'trifecta-check.html', id: 'trifecta', name: 'Trifecta check' },
+  { file: 'two-models.html', id: 'models', name: 'Two models' },
+  { file: 'labs.html', id: 'prompts', name: 'Prompts and labs' },
+  { file: 'sources.html', id: 'sources', name: 'Sources' },
+];
+const PAGES = ['index.html', ...STOPS.map((s) => s.file)];
+
 for (const width of [1280, 375]) {
-  for (const colorScheme of ['light', 'dark'] as const) {
-    test(`hub axe @${width} ${colorScheme}`, async ({ page }) => {
+  for (const path of PAGES) {
+    test(`axe @${width} ${path}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme }); await page.addInitScript(t => localStorage.setItem('fernway-theme', t), colorScheme);
-      await page.goto('/index.html');
+      await page.goto('/' + path);
       const { violations } = await new AxeBuilder({ page }).analyze();
       const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-      // One line per rule and distinct message, with the first matching selector.
       const lines = bad.flatMap((v) => [...new Map(v.nodes.map((n) => [n.any[0]?.message ?? '', `${v.id}: ${n.target.join(' ')} ${n.any[0]?.message ?? n.html.slice(0, 60)}`])).values()]);
       expect(lines).toEqual([]);
     });
   }
 }
 
-test('hub is self-paced: entry links present, event material gone', async ({ page }) => {
-  await page.goto('/index.html');
-  const entry = page.locator('header a[href="#map"], header a[href="#kit"]').first();
-  await expect(entry).toBeVisible();
-  const section = await entry.getAttribute('href');
-  await entry.click();
-  expect(new URL(page.url()).hash).toBe(section);
-  await expect(page.locator(section!)).toBeInViewport();
-  const html = await page.content();
-  for (const gone of ['Crystal Drive', '8:40', 'this morning', 'Session 1', 'Wi-Fi', 'seat card']) {
-    expect(html, gone).not.toContain(gone);
+test('every page has one h1, the main-site header, the course bar and the main-site footer', async ({ page }) => {
+  for (const path of PAGES) {
+    await page.goto('/' + path);
+    await expect(page.locator('h1'), path).toHaveCount(1);
+    await expect(page.locator('header.site a[href="https://calendly.com/nwagner-learningjourneyai/introductory-call"]').first(), path).toBeAttached();
+    await expect(page.locator('.cb-steps a'), path).toHaveCount(6);
+    await expect(page.locator('footer.site-foot a[href$="/privacy-policy"]'), path).toHaveCount(1);
   }
 });
 
-test('models section is tool-neutral and the reveal works', async ({ page, request }) => {
+test('the course map on the home page links to the six stop pages in order', async ({ page }) => {
   await page.goto('/index.html');
+  const links = page.locator('#map ol > li > a');
+  await expect(links).toHaveCount(6);
+  expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(STOPS.map((s) => s.file));
+  for (const s of STOPS) {
+    await page.goto('/' + s.file);
+    await expect(page.locator(`section#${s.id}.stop`)).toHaveCount(1);
+    await expect(page.locator(`.cb-steps a[href="${s.file}"]`)).toHaveAttribute('aria-current', 'page');
+  }
+});
+
+test('links to the old one-page course land on the right stop', async ({ page }) => {
+  for (const s of STOPS) {
+    await page.goto('/index.html#' + s.id);
+    await expect(page).toHaveURL(new RegExp(s.file.replace('.', '\\.') + '$'));
+  }
+});
+
+test('mark done moves on, ticks the course bar, and the toast can undo it', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('#continueBtn')).toHaveText('Start with stop 1');
+  await page.goto('/agent-or-not.html');
+  await expect(page.locator('#markDone')).toHaveText('Mark done and go to stop 3');
+  await page.locator('#markDone').click();
+  await expect(page).toHaveURL(/trifecta-check\.html$/);
+  await expect(page.locator('.cb-steps a[data-step="2"]')).toHaveClass(/done/);
+  await expect(page.locator('#stopCount')).toHaveText('1 of 6 done');
+  const toast = page.locator('.toast2').filter({ hasText: 'Stop 2 marked done' });
+  await expect(toast).toBeVisible();
+  await page.goto('/index.html');
+  await expect(page.locator('#continueBtn')).toHaveText('Continue with stop 1: Sample kit');
+  await expect(page.locator('#map li').nth(1)).toHaveClass(/reached/);
+  await page.goto('/agent-or-not.html');
+  await expect(page.locator('#markDone')).toHaveText('Go to stop 3');
+  await page.getByRole('button', { name: 'Mark as not done' }).click();
+  await expect(page.locator('#markDone')).toHaveText('Mark done and go to stop 3');
+  await expect(page.locator('#stopCount')).toHaveText('0 of 6 done');
+});
+
+test('finishing the last stop goes home and the button points at the toolkit', async ({ page }) => {
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('fernway-stops-done', '[1,2,3,4,5]'); sessionStorage.setItem('seeded', '1'); } });
+  await page.goto('/sources.html');
+  await expect(page.locator('#markDone')).toHaveText('Mark done and finish the course');
+  await page.locator('#markDone').click();
+  await expect(page).toHaveURL(/index\.html$/);
+  await expect(page.locator('#continueBtn')).toHaveText('Open the free toolkit');
+  await expect(page.locator('.toast2').filter({ hasText: 'Course finished' })).toBeVisible();
+});
+
+test('models stop is tool-neutral and the reveal works', async ({ page, request }) => {
+  await page.goto('/two-models.html');
   const text = await page.locator('#models').innerText();
   for (const gone of ['Haiku', 'Opus', 'Claude subagents', 'Nov 3, 2026']) expect(text, gone).not.toContain(gone);
   for (const p of ['small-model', 'large-model']) expect((await request.get(`/demo/${p}.html`)).status()).toBe(200);
@@ -45,33 +100,23 @@ test('models section is tool-neutral and the reveal works', async ({ page, reque
   await expect(page.locator('#labB')).toHaveText('Version B · a small, fast model at low effort');
 });
 
-const SECTIONS = ['kit', 'sort', 'trifecta', 'models', 'prompts', 'sources'];
-
-test('course map links to the six sections in order', async ({ page }) => {
-  await page.goto('/index.html');
-  const links = page.locator('#map ol > li > a');
-  await expect(links).toHaveCount(6);
-  expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(SECTIONS.map((id) => `#${id}`));
-  for (const id of SECTIONS) await expect(page.locator(`section#${id}`)).toHaveCount(1);
-});
-
-test('each section has a video slot that shows a placeholder when the file is missing', async ({ page }) => {
-  await page.route('**/videos/manifest.json', r => r.fulfill({ json: [] }));
-  await page.goto('/index.html');
-  const ids = ['01', '02', '03', '04', '05a', '05b', '05c', '05d', '05e', '05f', '05g', '06'];
-  await expect(page.locator('.vslot')).toHaveCount(ids.length);
-  expect(await page.locator('.vslot').evaluateAll((s) => s.map((e) => (e as HTMLElement).dataset.video))).toEqual(ids);
-  for (const id of SECTIONS) {
-    const slot = page.locator(`#${id} .vslot`);
-    await expect(slot).toHaveCount(id === 'prompts' ? 7 : 1);
-    await expect(slot.first()).toContainText('Video coming soon');
+test('each stop has its video slots, which show a placeholder when the file is missing', async ({ page }) => {
+  await page.route('**/videos/manifest.json', (r) => r.fulfill({ json: [] }));
+  const ids: string[] = [];
+  for (const s of STOPS) {
+    await page.goto('/' + s.file);
+    const slots = page.locator(`#${s.id} .vslot`);
+    await expect(slots).toHaveCount(s.id === 'prompts' ? 7 : 1);
+    await expect(slots.first()).toContainText('Video coming soon');
+    await expect(page.locator('.vslot video')).toHaveCount(0);
+    ids.push(...(await slots.evaluateAll((e) => e.map((x) => (x as HTMLElement).dataset.video!))));
   }
-  await expect(page.locator('.vslot video')).toHaveCount(0);
+  expect(ids).toEqual(['01', '02', '03', '04', '05a', '05b', '05c', '05d', '05e', '05f', '05g', '06']);
 });
 
 test('each lab has its own video slot, ids 05a to 05g in lab order', async ({ page }) => {
-  await page.route('**/videos/manifest.json', r => r.fulfill({ json: ['05c'] }));
-  await page.goto('/index.html');
+  await page.route('**/videos/manifest.json', (r) => r.fulfill({ json: ['05c'] }));
+  await page.goto('/labs.html');
   const labs = page.locator('#labs .lab');
   await expect(labs).toHaveCount(7);
   const lab2 = labs.nth(2);
@@ -81,100 +126,102 @@ test('each lab has its own video slot, ids 05a to 05g in lab order', async ({ pa
   await expect(labs.nth(0).locator('.vslot')).toContainText('Video coming soon');
 });
 
-test('a section listed in videos/manifest.json gets a captioned player', async ({ page }) => {
-  await page.route('**/videos/manifest.json', r => r.fulfill({ json: ['02'] }));
-  await page.goto('/index.html');
+test('a stop listed in videos/manifest.json gets a captioned player', async ({ page }) => {
+  await page.route('**/videos/manifest.json', (r) => r.fulfill({ json: ['02'] }));
+  await page.goto('/agent-or-not.html');
   await expect(page.locator('#sort .vslot video source')).toHaveAttribute('src', 'videos/section-02.mp4');
   await expect(page.locator('#sort .vslot track[kind="captions"]')).toHaveAttribute('src', 'videos/section-02.vtt');
+  await page.goto('/sample-kit.html');
   await expect(page.locator('#kit .vslot')).toContainText('Video coming soon');
 });
 
-test('the hub loads, and each local link and media asset resolves', async ({ page, request }) => {
+test('every page loads without errors, and each local link and media file resolves', async ({ page, request }) => {
   const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
-  page.on('console', message => {
-    if (message.type() === 'error' && !message.location().url.endsWith('/favicon.ico')) errors.push(message.text());
-  });
-  await page.goto('/index.html', { waitUntil: 'networkidle' });
-  await expect(page.locator('.vslot video')).toHaveCount(12);
-  const { files, missingSections } = await page.evaluate(() => {
-    const files = new Set<string>();
-    const missingSections: string[] = [];
-    for (const [selector, attribute] of [['a[href]', 'href'], ['[src]', 'src'], ['[poster]', 'poster'], ['link[href]', 'href']]) {
-      for (const element of document.querySelectorAll(selector)) {
-        const url = new URL(element.getAttribute(attribute)!, document.baseURI);
-        if (url.origin !== location.origin) continue;
-        if (url.pathname === location.pathname || url.pathname === '/') {
-          if (url.hash && !document.getElementById(decodeURIComponent(url.hash.slice(1)))) missingSections.push(url.hash);
-        } else {
-          files.add(url.pathname + url.search);
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  const files = new Set<string>();
+  for (const path of PAGES) {
+    await page.goto('/' + path);
+    // the video players are added once videos/manifest.json has loaded (the test server can't serve partial video, so don't wait for the network to go quiet)
+    await expect(page.locator('.vslot:not(.ready):not(.empty)'), path).toHaveCount(0);
+    const found = await page.evaluate(() => {
+      const files: string[] = [], missing: string[] = [];
+      for (const [selector, attribute] of [['a[href]', 'href'], ['[src]', 'src'], ['[poster]', 'poster'], ['link[href]', 'href']]) {
+        for (const element of document.querySelectorAll(selector)) {
+          const url = new URL(element.getAttribute(attribute)!, document.baseURI);
+          if (url.origin !== location.origin) continue;
+          if (url.pathname === location.pathname) { if (url.hash && !document.getElementById(decodeURIComponent(url.hash.slice(1)))) missing.push(url.hash); }
+          else files.push(url.pathname + url.search);
         }
       }
-    }
-    return { files: [...files], missingSections };
-  });
-  expect(missingSections).toEqual([]);
+      return { files, missing };
+    });
+    expect(found.missing, path).toEqual([]);
+    found.files.forEach((f) => files.add(f));
+  }
   for (const file of files) expect((await request.head(file)).ok(), file).toBe(true);
   expect(errors).toEqual([]);
 });
 
 test('every video in the shipped manifest plays with its English captions, no console errors', async ({ page }) => {
   const errors: string[] = [];
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.location().url || m.text()); });
-  await page.goto('/index.html', { waitUntil: 'networkidle' });
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.location().url || m.text()); });
   const ids: string[] = await (await page.request.get('/videos/manifest.json')).json();
   expect(ids).toEqual(['01', '02', '03', '04', '05a', '05b', '05c', '05d', '05e', '05f', '05g', '06']);
-  for (const id of ids) {
-    const r = await page.locator(`.vslot[data-video="${id}"] video`).evaluate(async (v: HTMLVideoElement) => {
-      v.muted = true;
-      await v.play();
-      await new Promise<void>(resolve => {
-        const next = () => v.currentTime > 0.5 ? resolve() : v.addEventListener('timeupdate', next, { once: true });
-        next();
+  for (const s of STOPS) {
+    await page.goto('/' + s.file);
+    await expect(page.locator('.vslot:not(.ready)')).toHaveCount(0);
+    for (const id of await page.locator('.vslot').evaluateAll((e) => e.map((x) => (x as HTMLElement).dataset.video!))) {
+      const r = await page.locator(`.vslot[data-video="${id}"] video`).evaluate(async (v: HTMLVideoElement) => {
+        v.muted = true;
+        await v.play();
+        await new Promise<void>((resolve) => { const next = () => (v.currentTime > 0.5 ? resolve() : v.addEventListener('timeupdate', next, { once: true })); next(); });
+        v.pause();
+        const t = v.textTracks[0], el = v.querySelector('track') as HTMLTrackElement;
+        t.mode = 'hidden';
+        await new Promise<void>((resolve) => (el.readyState === 2 ? resolve() : el.addEventListener('load', () => resolve(), { once: true })));
+        return { time: v.currentTime, w: v.videoWidth, h: v.videoHeight, label: t?.label, cues: t?.cues?.length ?? 0 };
       });
-      v.pause();
-      const t = v.textTracks[0], el = v.querySelector('track') as HTMLTrackElement;
-      // every spoken line is drawn in the picture; captions stay one CC click away, so turn them on and check they load
-      t.mode = 'hidden';
-      await new Promise<void>(resolve => el.readyState === 2 ? resolve() : el.addEventListener('load', () => resolve(), { once: true }));
-      return { time: v.currentTime, w: v.videoWidth, h: v.videoHeight, label: t?.label, cues: t?.cues?.length ?? 0 };
-    });
-    expect(r.time, id).toBeGreaterThan(0.5);
-    expect([r.w, r.h], id).toEqual([1280, 720]);
-    expect(r.label, id).toBe('English');
-    expect(r.cues, id).toBeGreaterThan(0);
+      expect(r.time, id).toBeGreaterThan(0.5);
+      expect([r.w, r.h], id).toEqual([1280, 720]);
+      expect(r.label, id).toBe('English');
+      expect(r.cues, id).toBeGreaterThan(0);
+    }
   }
-  expect(errors.filter(u => !u.endsWith('/favicon.ico'))).toEqual([]);
+  expect(errors).toEqual([]);
 });
 
-test('hub has no horizontal scroll at 360px', async ({ page }) => {
+test('no page scrolls sideways at 360px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/index.html');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  for (const path of PAGES) {
+    await page.goto('/' + path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(360);
+  }
 });
 
-test('phone nav menu opens and closes by keyboard', async ({ page }) => {
+test('the main-site menu opens and closes by keyboard on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/index.html');
-  const btn = page.locator('.menu-btn');
-  await expect(page.locator('#tocList')).toBeHidden();
+  const btn = page.locator('.site-menu');
+  await expect(page.locator('#siteNav')).toBeHidden();
   await btn.focus();
   await page.keyboard.press('Enter');
   await expect(btn).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#tocList')).toBeVisible();
+  await expect(page.locator('#siteNav')).toBeVisible();
+  await expect(page.locator('#siteNav').getByRole('link', { name: 'Book a free consult' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('#tocList')).toBeHidden();
+  await expect(page.locator('#siteNav')).toBeHidden();
 });
 
-// Capture the complete course hub in macOS Chrome. Mask video frames for a stable comparison.
+// Capture the course home in macOS Chrome. Mask video frames for a stable comparison.
+// Run once with --update-snapshots on a Mac after this redesign to record new reference images.
 for (const width of [1280, 375]) {
-  test(`@visual full course page at ${width}px`, async ({ page }) => {
+  test(`@visual course home at ${width}px`, async ({ page }) => {
     test.skip(process.platform !== 'darwin', 'The reference images were captured on macOS Chrome.');
     await page.setViewportSize({ width, height: 900 });
-    await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/index.html');
     await page.evaluate(() => document.fonts.ready);
-    await expect(page).toHaveScreenshot(`course-page-${width}.png`, { fullPage: true, mask: [page.locator('video')] });
+    await expect(page).toHaveScreenshot(`course-home-${width}.png`, { fullPage: true, mask: [page.locator('video')] });
   });
 }

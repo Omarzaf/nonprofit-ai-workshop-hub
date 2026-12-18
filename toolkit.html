@@ -6,93 +6,35 @@
 <title>Free toolkit · A Week at Fernway</title>
 <meta name="description" content="Free AI skills, a 30-day AI pilot kit and open-source fundraising software for nonprofits. Read any file before you download it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns="http://www.w3.org/2000/svg"%20viewBox="0%200%2032%2032"%3E%3Crect%20width="32"%20height="32"%20rx="7"%20fill="%231d6a46"/%3E%3Cg%20fill="none"%20stroke="%23fff"%20stroke-width="2"%20stroke-linecap="round"%3E%3Cpath%20d="M16%2026V6"/%3E%3Cpath%20d="M16%2010c-2.5-1.6-5-1.4-7%20.4M16%2010c2.5-1.6%205-1.4%207%20.4M16%2016c-3-1.6-6-1.2-8%20.8M16%2016c3-1.6%206-1.2%208%20.8M16%2022c-2.6-1.2-5.2-.8-7%201M16%2022c2.6-1.2%205.2-.8%207%201"/%3E%3C/g%3E%3C/svg%3E">
-<meta name="theme-color" content="#0a0c0b">
+<meta name="theme-color" content="#fafbf8">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Learning Journey AI">
 <meta property="og:title" content="Free toolkit · A Week at Fernway">
 <meta property="og:description" content="Free AI skills, a 30-day AI pilot kit and open-source fundraising software for nonprofits. Read any file before you download it.">
+<link rel="preload" href="fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=12">
 <style>
-@font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; font-display: swap; src: url("fonts/hanken-grotesk.woff2") format("woff2"); }
-@font-face { font-family: "Vollkorn"; font-weight: 600; font-display: swap; src: url("fonts/vollkorn-600.woff2") format("woff2"); }
-:root {
-  --bg: #f3f6f2; --surface: #ffffff; --sunk: #e7ece5; --ink: #142019; --ink-2: #364740; --muted: #5a6a61;
-  --line: rgb(20 32 25 / 11%); --line-2: rgb(20 32 25 / 20%);
-  --forest: #1d6a46; --forest-hover: #165638; --on-forest: #ffffff; --forest-ink: #1a6141; --moss: #e0ede4; --trail: #a8cfba;
-  --blaze: #e8a53b; --blaze-ink: #3a2604; --blaze-soft: #f8ecd6; --blaze-text: #82540a;
-  --red-soft: #f9e5e2; --red-text: #9f2c22; --blue: #3866b8; --blue-soft: #e3ebf7; --blue-text: #2c559c;
-  --shadow-sm: 0 1px 2px rgb(20 32 25 / 8%);
-  --shadow: 0 1px 2px rgb(20 32 25 / 6%), 0 8px 24px rgb(20 32 25 / 8%);
-  --shadow-lift: 0 2px 4px rgb(20 32 25 / 10%), 0 16px 40px rgb(20 32 25 / 16%);
-  --sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: "Vollkorn", "Iowan Old Style", Georgia, serif;
-  --r-ctl: 8px; --r-card: 12px; --r-panel: 16px;
-  --ease: cubic-bezier(.22,.7,.2,1); --fast: 160ms; --mid: 320ms; --slow: 560ms;
-  --container: 1180px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1713; --surface: #16211b; --sunk: #1c2922; --ink: #edf3ef; --ink-2: #cbd8d0; --muted: #9eb0a5;
-    --line: rgb(237 243 239 / 9%); --line-2: rgb(237 243 239 / 18%);
-    --forest: #5fc394; --forest-hover: #7dd3aa; --on-forest: #0b1a12; --forest-ink: #7dd3aa; --moss: #1c382a; --trail: #3d7558;
-    --blaze: #eab055; --blaze-ink: #2c1c02; --blaze-soft: #3a2c13; --blaze-text: #f1c47a;
-    --red-soft: #3b1e1b; --red-text: #ffa398; --blue: #74a0e8; --blue-soft: #1b2944; --blue-text: #a3c0f1;
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%); --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 28%);
-    --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 16px 40px rgb(0 0 0 / 45%);
-    color-scheme: dark;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-html, body { overflow-x: clip; }
-body { margin: 0; background: var(--bg); color: var(--ink-2); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-[hidden]:not([hidden=until-found i]) { display: none !important; }
-h1, h2, h3, h4 { margin: 0; color: var(--ink); text-wrap: balance; }
-h1, h2 { font-family: var(--serif); font-weight: 600; }
-h1 { font-size: clamp(2.125rem, 4.6vw, 3.5rem); line-height: 1.06; letter-spacing: -0.015em; }
-h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; }
-h3 { font: 600 1.125rem/1.3 var(--sans); }
-p { margin: 0; text-wrap: pretty; }
-a { color: var(--ink); text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: var(--line-2); }
-a:hover { text-decoration-color: var(--forest); }
-button, input { font: inherit; color: inherit; }
-button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
-.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.wrap { width: min(var(--container), 100% - 3rem); margin-inline: auto; }
-.muted { color: var(--muted); }
-.num { font-variant-numeric: tabular-nums; }
-.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.skip { position: absolute; left: 1rem; top: -100px; z-index: 80; background: var(--surface); padding: .5rem 1rem; border-radius: var(--r-ctl); box-shadow: var(--shadow); }
-.skip:focus { top: 1rem; }
-kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; font: 500 .75rem var(--sans); color: var(--muted); background: var(--surface); }
+/* ============ Free toolkit. Tokens, type, buttons, header and footer come from site.css ============ */
+:root { --page: var(--bg); --slow: 560ms; }
+html { scroll-padding-top: 156px; }
+kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; font: 400 .75rem var(--mono); color: var(--muted); background: var(--surface); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .5rem 1.125rem; border-radius: var(--r-ctl); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-weight: 500; font-size: .9688rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color var(--fast), border-color var(--fast), color var(--fast), transform var(--fast) var(--ease); }
-.btn:hover { border-color: var(--ink-2); }
-.btn:active { transform: scale(.98); }
-.btn.primary { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
-.btn.primary:hover { background: var(--forest-hover); border-color: var(--forest-hover); }
+.btn { white-space: nowrap; }
 .btn.small { min-height: 36px; padding: .25rem .75rem; font-size: .875rem; }
 .btn.ghost { border-color: transparent; background: none; }
 .btn.ghost:hover { background: var(--sunk); }
 .btn .size { font-weight: 400; opacity: .8; font-variant-numeric: tabular-nums; }
-.linkbtn { display: inline-flex; align-items: center; gap: .375rem; min-height: 40px; background: none; border: 0; padding: .25rem; color: var(--muted); font-weight: 500; font-size: .9375rem; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .25em; }
-.linkbtn:hover { color: var(--ink); }
+.btn.primary .size { opacity: 1; }
 
-/* ---------- top bar ---------- */
-.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); border-bottom: 1px solid var(--line); }
-.top-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
-.brand { display: inline-flex; align-items: center; gap: .75rem; white-space: nowrap; font: 600 1.125rem/1 var(--serif); color: var(--ink); text-decoration: none; }
-.mark { width: 22px; height: 28px; color: var(--forest); }
-.topnav { display: flex; align-items: center; gap: .25rem; }
-.topnav a { padding: .5rem .75rem; border-radius: var(--r-ctl); font-size: .9375rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color var(--fast), background-color var(--fast); }
-.topnav a:hover { color: var(--ink); background: var(--sunk); }
-.topnav a[aria-current="page"] { color: var(--ink); background: var(--moss); }
-.bagbtn { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; margin-left: .5rem; padding: .25rem .75rem; border-radius: var(--r-ctl); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-weight: 500; font-size: .9375rem; }
+/* ---------- bundle button in the course bar ---------- */
+.bagbtn { display: inline-flex; align-items: center; gap: .5rem; flex: none; min-height: 40px; padding: .25rem .75rem; border-radius: var(--r-ctl); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-weight: 700; font-size: .875rem; transition: border-color var(--fast); }
 .bagbtn .n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--sunk); font-size: .8125rem; font-variant-numeric: tabular-nums; transition: background-color var(--mid), color var(--mid); }
-.bagbtn.has .n { background: var(--forest); color: var(--on-forest); }
+.bagbtn.has .n { background: var(--teal); color: var(--ink); }
+.bagbtn:hover { border-color: var(--ink); }
 .bagbtn.bump .n { animation: bump 420ms var(--ease); }
 @keyframes bump { 40% { transform: scale(1.35); } }
-@media (max-width: 640px) { .topnav a[aria-current] { display: none; } .bagbtn .lbl { display: none; } .brand { font-size: 1rem; } }
+@media (max-width: 640px) { .bagbtn .lbl { display: none; } }
+@media (max-width: 760px) { .cb-tool[aria-current] { display: none; } .cb-in > .bagbtn { margin-left: auto; } }
 
 /* ---------- hero ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(3rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem); }
@@ -118,7 +60,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- collection tabs ---------- */
-.tabs-bar { position: sticky; top: 64px; z-index: 30; background: var(--page); border-bottom: 1px solid var(--line); }
+.tabs-bar { position: sticky; top: 77px; z-index: 30; background: var(--page); border-bottom: 1px solid var(--line); }
 .tablist { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-block: 12px; }
 .tab { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 .75rem; align-items: center; min-height: 64px; padding: .5rem .875rem; text-align: left; background: none; border: 1px solid transparent; border-radius: var(--r-card); transition: background-color var(--fast), border-color var(--fast); z-index: 1; }
 .tab:hover { background: var(--sunk); }
@@ -391,9 +333,9 @@ dialog.sheet.kids-out > * { opacity: 0; transform: translateY(10px); transition-
 .note { display: flex; gap: .625rem; font-size: .9063rem; color: var(--muted); }
 .note .ic { margin-top: 3px; color: var(--blaze-text); }
 
-footer { padding-block: 2.5rem 7rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; display: grid; gap: .75rem; }
-footer h2 { font: 600 1rem var(--sans); color: var(--ink); }
-footer ul { margin: 0; padding-left: 1.125rem; display: grid; gap: .25rem; }
+.credits { padding-block: 2.5rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; display: grid; gap: .75rem; }
+.credits h2 { font: 600 1rem/1.4 var(--head); color: var(--ink); }
+.credits ul { margin: 0; padding-left: 1.125rem; display: grid; gap: .25rem; }
 
 
 
@@ -401,52 +343,46 @@ footer ul { margin: 0; padding-left: 1.125rem; display: grid; gap: .25rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* ---------- notebook page and black navigation ---------- */
-:root { --page: #ffffff; --dot: rgb(20 32 25 / 17%); --nav: #0a0c0b; --nav-ink: #ffffff; --nav-muted: rgb(255 255 255 / 70%); --nav-line: rgb(255 255 255 / 22%); --nav-hover: rgb(255 255 255 / 10%); --nav-green: #6fd3a2; }
-:root[data-theme="dark"] {
-    --bg: #0f1713; --surface: #16211b; --sunk: #1c2922; --ink: #edf3ef; --ink-2: #cbd8d0; --muted: #9eb0a5;
-    --line: rgb(237 243 239 / 9%); --line-2: rgb(237 243 239 / 18%);
-    --forest: #5fc394; --forest-hover: #7dd3aa; --on-forest: #0b1a12; --forest-ink: #7dd3aa; --moss: #1c382a; --trail: #3d7558;
-    --blaze: #eab055; --blaze-ink: #2c1c02; --blaze-soft: #3a2c13; --blaze-text: #f1c47a;
-    --red-soft: #3b1e1b; --red-text: #ffa398; --blue: #74a0e8; --blue-soft: #1b2944; --blue-text: #a3c0f1;
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%); --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 28%);
-    --shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 16px 40px rgb(0 0 0 / 45%);
-    color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0f1713; --dot: rgb(237 243 239 / 9%); } }
-:root[data-theme="dark"] { --page: #0f1713; --dot: rgb(237 243 239 / 9%); }
-body { background-color: var(--page); background-image: radial-gradient(circle at 1px 1px, var(--dot) 1.1px, transparent 1.6px); background-size: 22px 22px; background-position: -1px -1px; }
-.top { background: var(--nav); border-bottom-color: var(--nav); backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--nav-ink); }
-.top :focus-visible { outline-color: #9cc2ff; }
-.top .brand { color: var(--nav-ink); }
-.top .mark { color: var(--nav-green); }
-.top .topnav a { color: var(--nav-muted); }
-.top .topnav a:hover { color: var(--nav-ink); background: var(--nav-hover); }
-.top .topnav a[aria-current="page"] { color: var(--nav-ink); background: rgb(255 255 255 / 14%); }
-.top .bagbtn { background: transparent; color: var(--nav-ink); border-color: var(--nav-line); }
-.top .bagbtn:hover { background: var(--nav-hover); }
-.top .bagbtn .n { background: rgb(255 255 255 / 16%); color: var(--nav-ink); }
-.top .bagbtn.has .n { background: var(--nav-green); color: #08170f; }
-.tabs-bar { background: var(--page); }
+.site-foot { padding-bottom: 5rem; }
 </style>
-<link rel="stylesheet" href="assets/motion.css?v=11">
-<script src="assets/motion.js?v=11"></script>
+<link rel="stylesheet" href="assets/motion.css?v=12">
+<script src="assets/motion.js?v=12"></script>
 </head>
 <body>
 <a class="skip" href="#collections">Skip to the downloads</a>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 27V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path fill="currentColor" d="M11 6c-3-1-6-.5-8 1.5 2.5 1 5.5 1 8-1.5Zm0 0c3-1 6-.5 8 1.5-2.5 1-5.5 1-8-1.5Zm0 6c-3.5-1-7-.3-9.5 2 3 1.2 6.6 1 9.5-2Zm0 0c3.5-1 7-.3 9.5 2-3 1.2-6.6 1-9.5-2Zm0 6c-3.5-.8-7 0-9 2.4 3 1 6.4.6 9-2.4Zm0 0c3.5-.8 7 0 9 2.4-3 1-6.4.6-9-2.4Z"/></svg>A Week at Fernway</a>
-    <div class="top-right">
-      <div class="theme-sw" role="group" aria-label="Page colour"><button type="button" data-theme-set="light" aria-pressed="true"><span class="tdot light" aria-hidden="true"></span><span class="tl">Light</span></button><button type="button" data-theme-set="dark" aria-pressed="false"><span class="tdot green" aria-hidden="true"></span><span class="tl">Green</span></button></div>
-    <nav class="topnav" aria-label="Site">
-      <a class="course" href="index.html">Course</a>
-      <a href="toolkit.html" aria-current="page">Free toolkit</a>
-      <button class="bagbtn" type="button" id="bagBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Bundle</span><span class="n num" id="bagCount">0</span><span class="sr-only" id="bagUnit"> skills</span></button>
+<header class="site">
+  <div class="wrap site-in">
+    <a class="ljai" href="https://www.learningjourneyai.com/"><img src="assets/ljai-mark.png" width="51" height="39" alt="Learning Journey AI home"></a>
+    <nav class="site-nav" id="siteNav" aria-label="Learning Journey AI">
+      <ul>
+        <li><a href="https://www.learningjourneyai.com/assessment">AI Skills Check</a></li>
+        <li><a href="https://www.learningjourneyai.com/training-services">Live Workshops</a></li>
+        <li><a href="https://www.learningjourneyai.com/#training">1:1 Coaching</a></li>
+        <li><a href="https://www.learningjourneyai.com/catalog">Online Courses</a></li>
+        <li><a href="https://www.learningjourneyai.com/events">Events</a></li>
+        <li><a href="https://www.learningjourneyai.com/blog">Blog</a></li>
+        <li><a href="https://www.learningjourneyai.com/about">About</a></li>
+        <li><a href="https://www.learningjourneyai.com/login">Login</a></li>
+        <li class="menu-only"><a href="https://calendly.com/nwagner-learningjourneyai/introductory-call">Book a free consult</a></li>
+      </ul>
     </nav>
+    <div class="site-act">
+      <a class="book" href="https://calendly.com/nwagner-learningjourneyai/introductory-call">Book a free consult</a>
+      <button class="site-menu" type="button" aria-expanded="false" aria-controls="siteNav"><span class="bars" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
 </header>
+<div class="course-bar">
+  <div class="wrap cb-in">
+    <a class="cb-name" href="index.html"><svg class="mark" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 27V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path fill="currentColor" d="M11 6c-3-1-6-.5-8 1.5 2.5 1 5.5 1 8-1.5Zm0 0c3-1 6-.5 8 1.5-2.5 1-5.5 1-8-1.5Zm0 6c-3.5-1-7-.3-9.5 2 3 1.2 6.6 1 9.5-2Zm0 0c3.5-1 7-.3 9.5 2-3 1.2-6.6 1-9.5-2Zm0 6c-3.5-.8-7 0-9 2.4 3 1 6.4.6 9-2.4Zm0 0c3.5-.8 7 0 9 2.4-3 1-6.4.6-9-2.4Z"/></svg>A Week at Fernway</a>
+    <nav class="cb-steps" aria-label="Course stops">
+      <ol><li><a href="sample-kit.html" data-step="1"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">1. Sample kit</span><span class="sr-only">Stop 1: Sample kit<span class="st"></span></span></a></li><li><a href="agent-or-not.html" data-step="2"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">2. Agent or not</span><span class="sr-only">Stop 2: Agent or not<span class="st"></span></span></a></li><li><a href="trifecta-check.html" data-step="3"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">3. Trifecta check</span><span class="sr-only">Stop 3: Trifecta check<span class="st"></span></span></a></li><li><a href="two-models.html" data-step="4"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">4. Two models</span><span class="sr-only">Stop 4: Two models<span class="st"></span></span></a></li><li><a href="labs.html" data-step="5"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">5. Prompts and labs</span><span class="sr-only">Stop 5: Prompts and labs<span class="st"></span></span></a></li><li><a href="sources.html" data-step="6"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">6. Sources</span><span class="sr-only">Stop 6: Sources<span class="st"></span></span></a></li></ol>
+      <span class="cb-count num" id="stopCount">0 of 6 done</span>
+    </nav>
+    <a class="cb-tool" href="toolkit.html" aria-current="page">Free toolkit</a>
+    <button class="bagbtn" type="button" id="bagBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Bundle</span><span class="n num" id="bagCount">0</span><span class="sr-only" id="bagUnit"> skills</span></button>
+  </div>
+</div>
 
 <main id="main">
   <div class="wrap hero" id="hero">
@@ -614,14 +550,30 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
   </section>
 </main>
 
-<footer class="wrap">
-  <h2>Where these come from</h2>
+<section class="wrap credits" aria-labelledby="creditsTitle">
+  <h2 id="creditsTitle">Where these come from</h2>
   <ul>
     <li><b>AI skills:</b> the Nonprofit Skills library, MIT license, copyright 2026 Nonprofit Skills. Each download includes the license.</li>
     <li><b>AI pilot kit:</b> Responsible AI Adoption Toolkit for SMEs, draft v0.2, by the Responsible AI at Work Lab. Templates intended under CC BY 4.0.</li>
     <li><b>Fundraising platform:</b> the Houdini Project, AGPL 3.0 or later, with its additional permission for web template output.</li>
   </ul>
   <p>Shared by Learning Journey AI with the course A Week at Fernway. <a href="index.html">Back to the course</a></p>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap sf-in">
+    <div>
+      <p>Copyright 2026 Learning Journey AI, Inc. All rights reserved.</p>
+      <p>A Week at Fernway is an independent course, not affiliated with or endorsed by Anthropic.</p>
+    </div>
+    <ul class="sf-links">
+      <li><a href="https://www.learningjourneyai.com/privacy-policy">Privacy</a></li>
+      <li><a href="https://www.learningjourneyai.com/terms-of-service">Terms</a></li>
+      <li><a href="https://www.linkedin.com/company/learning-journey-ai">LinkedIn</a></li>
+      <li><a href="https://www.youtube.com/@learningjourneyai">YouTube</a></li>
+      <li><a href="mailto:info@learningjourneyai.com">info@learningjourneyai.com</a></li>
+    </ul>
+  </div>
 </footer>
 
 <div class="bag" id="bag" data-off>
@@ -681,7 +633,7 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
     moveInk();
     if (!quiet && history.replaceState) history.replaceState(null, '', '#' + id);
     bagEl && (bagEl.classList.toggle('away', id !== 'skills'), typeof updateToastOffset === 'function' && updateToastOffset());
-    const bar = $('#collections'), stuck = bar.getBoundingClientRect().top <= 65 && scrollY > bar.offsetTop;
+    const bar = $('#collections'), stuck = bar.getBoundingClientRect().top <= 78 && scrollY > bar.offsetTop;
     if (scroll || (stuck && !quiet)) scrollTo({ top: bar.offsetTop, behavior: reduce ? 'auto' : 'smooth' });
     if (focus) tabs.find(t=>t.getAttribute('aria-controls')===id).focus();
   }

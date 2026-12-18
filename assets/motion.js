@@ -1,22 +1,32 @@
 /* Fernway motion layer. window.FW: odometer, toast stack, swipe actions, drawn checkmarks, drag-lift helpers and the element morph. */
 (function () {
-  /* ---------- Light / Green page colour, remembered per visitor (applied before the page draws) ---------- */
+  /* ---------- one light look, as on learningjourneyai.com ---------- */
   const root = document.documentElement;
-  try { const t = localStorage.getItem('fernway-theme'); if (t === 'dark' || t === 'light') root.dataset.theme = t; } catch (e) {}
-  if (root.dataset.theme !== 'dark') root.dataset.theme = 'light';
-  function wireTheme() {
-    document.querySelectorAll('.theme-sw').forEach(sw => {
-      const sync = () => { sw.dataset.on = root.dataset.theme; sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === root.dataset.theme))); };
-      sw.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-        const t = b.dataset.themeSet; if (t === root.dataset.theme) return;
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.add('theming'); clearTimeout(wireTheme.t); wireTheme.t = setTimeout(() => root.classList.remove('theming'), 420); }
-        root.dataset.theme = t; try { localStorage.setItem('fernway-theme', t); } catch (e) {}
-        document.querySelectorAll('.theme-sw').forEach(x => x._sync && x._sync());
-      }));
-      sw._sync = sync; sync();
-    });
+  root.dataset.theme = 'light';
+  try { localStorage.removeItem('fernway-theme'); } catch (e) {}
+  root.classList.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
+
+  /* ---------- the main-site menu on narrow screens: the button opens it; Escape, a tap outside or a link closes it ---------- */
+  function wireSiteMenu() {
+    const site = document.querySelector('.site'), btn = site && site.querySelector('.site-menu');
+    if (!btn) return;
+    const set = open => { site.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    site.addEventListener('keydown', ev => { if (ev.key === 'Escape' && site.classList.contains('open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', ev => { if (!site.contains(ev.target)) set(false); });
+    site.querySelector('.site-nav').addEventListener('click', ev => { if (ev.target.closest('a')) set(false); });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireTheme); else wireTheme();
+  /* ---------- the course bar shows which stops are done (the course pages update it live) ---------- */
+  function paintCourseBar() {
+    let done = [];
+    try { done = JSON.parse(localStorage.getItem('fernway-stops-done') || '[]'); } catch (e) {}
+    if (!Array.isArray(done)) done = [];
+    document.querySelectorAll('.cb-steps a').forEach(a => { const d = done.includes(+a.dataset.step); a.classList.toggle('done', d); const st = a.querySelector('.st'); if (st) st.textContent = d ? ', done' : ''; });
+    const c = document.getElementById('stopCount'); if (c) c.textContent = done.filter(n => n >= 1 && n <= 6).length + ' of 6 done';
+  }
+  const onReady = () => { wireSiteMenu(); paintCourseBar(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady); else onReady();
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));

@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 for (const scheme of ['light', 'dark'] as const) {
-  test(`toolkit has no axe violations in ${scheme}, on every tab and in the preview`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' }); await page.addInitScript(t => localStorage.setItem('fernway-theme', t), scheme);
+  test(`toolkit has no axe violations with the system set to ${scheme}, on every tab and in the preview`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await page.goto('/toolkit.html');
     const check = async () => {
       const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

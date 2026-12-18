@@ -97,30 +97,7 @@
   .draw path, .draw polyline { animation: none; }
   .sw-fg, .lift-ghost > *, .lift-ghost.back { transition: none; }
 }
-@media (prefers-reduced-transparency: reduce) { .top, .tabs-bar { backdrop-filter: none; -webkit-backdrop-filter: none; } }
-
-/* ---------- Light / Green page switch ---------- */
-.top-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.theme-sw { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 10px; background: rgb(255 255 255 / 9%); flex: none; }
-.theme-sw::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 7px; background: rgb(255 255 255 / 16%);
-  transform: translateX(var(--k, 0%)); transition: transform 320ms var(--ease-drawer); }
-.theme-sw[data-on="dark"] { --k: 100%; }
-.theme-sw button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .4375rem; min-height: 32px; padding: 0 .75rem; border: 0; border-radius: 7px;
-  background: none; color: rgb(255 255 255 / 66%); font: 500 .8125rem var(--sans); cursor: pointer; transition: color 200ms; }
-.theme-sw button[aria-pressed="true"] { color: #fff; }
-.theme-sw button:hover { color: #fff; }
-.theme-sw button:focus-visible { outline: 2px solid #9cc2ff; outline-offset: 1px; }
-.theme-sw .tdot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.theme-sw .tdot.light { background: #fff; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 25%); }
-.theme-sw .tdot.green { background: #2f8a5f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 25%); }
-@media (max-width: 640px) {
-  .theme-sw button { padding: 0 .625rem; }
-  .theme-sw .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-/* colours glide between modes instead of flashing */
-html.theming, html.theming *, html.theming *::before, html.theming *::after {
-  transition: background-color 360ms ease, color 360ms ease, border-color 360ms ease, fill 360ms ease, stroke 360ms ease !important; }
-@media (prefers-reduced-motion: reduce) { html.theming, html.theming * { transition: none !important; } .theme-sw::before { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { .tabs-bar { backdrop-filter: none; -webkit-backdrop-filter: none; } }
 
 /* ---------- lesson captions in their own bar under the video ---------- */
 .capbar { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms var(--ease-drawer), margin-top 320ms var(--ease-drawer); margin-top: 0; }
@@ -135,20 +112,7 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after {
 @media (max-width: 560px) { .capbar p { font-size: .9375rem; } }
 @media (prefers-reduced-motion: reduce) { .capbar, .capbar p span { transition: none; } }
 
-/* ---------- the Light / Green switch at smaller widths ---------- */
-@media (max-width: 1000px) {
-  .theme-sw .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .theme-sw button { min-width: 40px; min-height: 40px; padding: 0; }
-}
-@media (max-width: 640px) {
-  /* one button: it shows the other mode and switches to it */
-  .theme-sw { grid-template-columns: 1fr; padding: 0; background: none; }
-  .theme-sw::before { display: none; }
-  .theme-sw button[aria-pressed="true"] { display: none; }
-  .theme-sw button { min-width: 44px; min-height: 44px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 10px; }
-  .top-right { gap: 8px; }
-}
-@media (pointer: coarse) { .theme-sw button { min-height: 44px; min-width: 44px; } .chip { min-height: 44px; } .seg button, .yn button { min-height: 44px; } }
+@media (pointer: coarse) { .chip { min-height: 44px; } .seg button, .yn button { min-height: 44px; } }
 
 /* ---------- narrow phones: everything in the top bar fits ---------- */
 @media (max-width: 440px) {

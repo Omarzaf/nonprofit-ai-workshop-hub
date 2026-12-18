@@ -46,9 +46,8 @@ test('pilot kit: swipe right marks a template done; the count rolls', async ({ p
   await expect(page.locator('#kitProgressText')).toHaveText('1 of 10 templates done');
 });
 
-test('course: lab done shows a toast whose undo works; ring and stop count stay readable', async ({ page }) => {
-  await page.goto('/');
-  await page.evaluate(() => { const d = document.getElementById('intro') as HTMLDialogElement; if (d.open) d.close(); });
+test('course: lab done shows a toast whose undo works; ring and course count stay readable', async ({ page }) => {
+  await page.goto('/labs.html');
   await page.locator('#done-0').scrollIntoViewIfNeeded();
   await page.locator('#done-0').check();
   await expect(page.locator('#ringText')).toHaveText('1/7');
@@ -57,12 +56,12 @@ test('course: lab done shows a toast whose undo works; ring and stop count stay 
   await toast.getByRole('button', { name: 'Undo' }).click();
   await expect(page.locator('#done-0')).not.toBeChecked();
   await expect(page.locator('#ringText')).toHaveText('0/7');
-  await expect(page.locator('#stopCount')).toHaveText(/^Stop \d of 6$/);
+  await expect(page.locator('#stopCount')).toHaveText(/^\d of 6 done$/);
 });
 
 for (const scheme of ['light', 'dark'] as const) {
-  test(`toasts and the open bundle pass axe in ${scheme}`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' }); await page.addInitScript(t => localStorage.setItem('fernway-theme', t), scheme);
+  test(`toasts and the open bundle pass axe with the system set to ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await page.goto('/toolkit.html');
     await page.locator('#grid .card .add').nth(0).click();
     await page.locator('#bagToggle').click();
@@ -73,16 +72,13 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-test('Light is the default; Green is one click away and is remembered on both pages', async ({ page }) => {
+test('one light look on every page, even with the system in dark mode or an old Green setting saved', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: 'Green' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByRole('button', { name: 'Green' })).toHaveAttribute('aria-pressed', 'true');
-  await page.goto('/toolkit.html');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('button', { name: 'Light' }).click();
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.addInitScript(() => localStorage.setItem('fernway-theme', 'dark'));
+  for (const path of ['/index.html', '/labs.html', '/toolkit.html']) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(250, 251, 248)');
+    await expect(page.getByRole('button', { name: 'Green' })).toHaveCount(0);
+  }
 });
