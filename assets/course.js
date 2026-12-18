@@ -46,8 +46,9 @@
     const OLD = { kit:1, sort:2, trifecta:3, models:4, prompts:5, sources:6 }, h = location.hash.slice(1);
     if (OLD[h]) { location.replace(PAGES[OLD[h] - 1][0]); return; }
   }
-  let doneStops = store.get('fernway-stops-done', []);
-  doneStops = Array.isArray(doneStops) ? doneStops.filter(n=>Number.isInteger(n) && n >= 1 && n <= 6) : [];
+  const readDone = ()=>{ const d = store.get('fernway-stops-done', []); return Array.isArray(d) ? [...new Set(d.filter(n=>Number.isInteger(n) && n >= 1 && n <= 6))].sort((a,b)=>a-b) : []; };
+  let doneStops = readDone();
+  const canSave = (()=>{ try { localStorage.setItem('fernway-test', '1'); localStorage.removeItem('fernway-test'); return true; } catch(e){ return false; } })();
   const saveDone = () => { doneStops = [...new Set(doneStops)].sort((a,b)=>a-b); store.set('fernway-stops-done', doneStops); };
   const nextStop = () => { for (let i = 1; i <= 6; i++) if (!doneStops.includes(i)) return i; return 0; };
   const onProgress = [];
@@ -67,7 +68,7 @@
     else if (n) { cont.href = PAGES[n-1][0]; cont.textContent = 'Continue with stop ' + n + ': ' + PAGES[n-1][1]; }
     else { cont.href = 'toolkit.html'; cont.textContent = 'Open the free toolkit'; }
     $$('#courseProg .cp-bar i').forEach((i,x)=>i.classList.toggle('done', doneStops.includes(x+1)));
-    $('#courseProg .cp-t').innerHTML = k === 6 ? '<b>All six stops done.</b> The free toolkit has more to try.' : '<b>' + k + ' of 6 stops done.</b> Your progress is saved in this browser.';
+    $('#courseProg .cp-t').innerHTML = k === 6 ? '<b>All six stops done.</b> The free toolkit has more to try.' : '<b>' + k + ' of 6 stops done.</b> ' + (canSave ? 'Your progress is saved in this browser.' : 'Your browser is blocking saved data, so progress won’t be kept.');
   });
 
   /* the end of each stop: mark it done and go on */
@@ -83,7 +84,8 @@
         const undo = el('button',{type:'button', class:'linkbtn', text:'Mark as not done'});
         undo.addEventListener('click', ()=>{ setDone(PAGE, false); markBtn.focus(); FW.toast('Stop ' + PAGE + ' marked not done', { sub: doneStops.length + ' of 6 stops done' }); });
         doneNote.append(undo);
-      } else doneNote.textContent = next ? 'Next is stop ' + (PAGE+1) + ', ' + next[1].toLowerCase() + '.' : 'This is the last stop.';
+      } else doneNote.textContent = next ? 'Next is stop ' + (PAGE+1) + ': ' + next[1] + '.' : 'This is the last stop.';
+      if (!canSave) doneNote.textContent = 'Your browser is blocking saved data, so ticks won’t carry over to other pages.';
     });
     markBtn.addEventListener('click', ()=>{
       if (!doneStops.includes(PAGE)) { setDone(PAGE, true); try { sessionStorage.setItem('fernway-flash', String(PAGE)); } catch(e){} }
@@ -148,6 +150,10 @@
     else { const to = new IntersectionObserver(es=>{ if (es.some(e=>e.isIntersecting)) { to.disconnect(); showTrail(); } }, { threshold: 0.5 }); to.observe(mapWrap); }
   }
   paintProgress(true);
+  // Coming back with the Back button, or finishing a stop in another tab, shows the latest progress.
+  const refresh = ()=>{ const now = readDone(); if (now.join() !== doneStops.join()) { doneStops = now; paintProgress(false); } };
+  addEventListener('pageshow', e=>{ if (e.persisted) refresh(); });
+  addEventListener('storage', e=>{ if (e.key === 'fernway-stops-done') refresh(); });
 
   /* ---------- hero: one sequence on load. The question types in, the file is read, the answer arrives ---------- */
   if ($('#assist')) {

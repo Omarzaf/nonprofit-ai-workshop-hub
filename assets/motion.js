@@ -21,9 +21,9 @@
   function paintCourseBar() {
     let done = [];
     try { done = JSON.parse(localStorage.getItem('fernway-stops-done') || '[]'); } catch (e) {}
-    if (!Array.isArray(done)) done = [];
+    done = Array.isArray(done) ? [...new Set(done.filter(n => Number.isInteger(n) && n >= 1 && n <= 6))] : [];
     document.querySelectorAll('.cb-steps a').forEach(a => { const d = done.includes(+a.dataset.step); a.classList.toggle('done', d); const st = a.querySelector('.st'); if (st) st.textContent = d ? ', done' : ''; });
-    const c = document.getElementById('stopCount'); if (c) c.textContent = done.filter(n => n >= 1 && n <= 6).length + ' of 6 done';
+    const c = document.getElementById('stopCount'); if (c) c.textContent = done.length + ' of 6 done';
   }
   const onReady = () => { wireSiteMenu(); paintCourseBar(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady); else onReady();

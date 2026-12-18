@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Free toolkit · A Week at Fernway</title>
+<title>Free toolkit - A Week at Fernway</title>
 <meta name="description" content="Free AI skills, a 30-day AI pilot kit and open-source fundraising software for nonprofits. Read any file before you download it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns="http://www.w3.org/2000/svg"%20viewBox="0%200%2032%2032"%3E%3Crect%20width="32"%20height="32"%20rx="7"%20fill="%231d6a46"/%3E%3Cg%20fill="none"%20stroke="%23fff"%20stroke-width="2"%20stroke-linecap="round"%3E%3Cpath%20d="M16%2026V6"/%3E%3Cpath%20d="M16%2010c-2.5-1.6-5-1.4-7%20.4M16%2010c2.5-1.6%205-1.4%207%20.4M16%2016c-3-1.6-6-1.2-8%20.8M16%2016c3-1.6%206-1.2%208%20.8M16%2022c-2.6-1.2-5.2-.8-7%201M16%2022c2.6-1.2%205.2-.8%207%201"/%3E%3C/g%3E%3C/svg%3E">
 <meta name="theme-color" content="#fafbf8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Learning Journey AI">
-<meta property="og:title" content="Free toolkit · A Week at Fernway">
+<meta property="og:title" content="Free toolkit - A Week at Fernway">
 <meta property="og:description" content="Free AI skills, a 30-day AI pilot kit and open-source fundraising software for nonprofits. Read any file before you download it.">
 <link rel="preload" href="fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="assets/site.css?v=13">
 <style>
 /* ============ Free toolkit. Tokens, type, buttons, header and footer come from site.css ============ */
 :root { --page: var(--bg); --slow: 560ms; }
@@ -34,6 +34,13 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .bagbtn.bump .n { animation: bump 420ms var(--ease); }
 @keyframes bump { 40% { transform: scale(1.35); } }
 @media (max-width: 640px) { .bagbtn .lbl { display: none; } }
+/* the toolkit's course bar also holds the bundle button, so its stops drop to their own row sooner */
+@media (max-width: 1100px) {
+  .cb-in { flex-wrap: wrap; gap: 0 1rem; padding-block: .25rem .5rem; }
+  .cb-in > .cb-tool { margin-left: auto; }
+  .cb-steps { order: 3; width: 100%; margin: 0; }
+  .cb-steps ol { flex: 1; } .cb-steps li { flex: 1; } .cb-steps a { width: auto; }
+}
 @media (max-width: 760px) { .cb-tool[aria-current] { display: none; } .cb-in > .bagbtn { margin-left: auto; } }
 
 /* ---------- hero ---------- */
@@ -345,8 +352,8 @@ dialog.sheet.kids-out > * { opacity: 0; transform: translateY(10px); transition-
 
 .site-foot { padding-bottom: 5rem; }
 </style>
-<link rel="stylesheet" href="assets/motion.css?v=12">
-<script src="assets/motion.js?v=12"></script>
+<link rel="stylesheet" href="assets/motion.css?v=13">
+<script src="assets/motion.js?v=13"></script>
 </head>
 <body>
 <a class="skip" href="#collections">Skip to the downloads</a>
@@ -991,7 +998,7 @@ dialog.sheet.kids-out > * { opacity: 0; transform: translateY(10px); transition-
   function phaseDone(p){ return p.ids.length ? p.ids.every(id=>doneT.includes(id)) : doneT.includes('pilot-run'); }
   function drawPhases(){
     phasesEl.innerHTML = PHASES.map((p, i)=>`<li role="none"><button class="phase ${phaseDone(p) ? 'done' : ''}" role="tab" type="button" id="ph-${i}" aria-controls="phasePanel" aria-selected="${i === phase}" tabindex="${i === phase ? 0 : -1}">
-      <span class="pn num" aria-hidden="true">${phaseDone(p) ? icon('check') : i + 1}</span><b>${p.name}</b><small>${p.when}${p.ids.length ? ' · ' + p.ids.filter(id=>doneT.includes(id)).length + ' of ' + p.ids.length + ' done' : ''}</small></button></li>`).join('');
+      <span class="pn num" aria-hidden="true">${phaseDone(p) ? icon('check') : i + 1}</span><b>${p.name}</b><small>${p.when}${p.ids.length ? ', ' + p.ids.filter(id=>doneT.includes(id)).length + ' of ' + p.ids.length + ' done' : ''}</small></button></li>`).join('');
     $$('.phase', phasesEl).forEach((b, i)=>{
       b.addEventListener('click', ()=>{ phase = i; drawPhases(); drawPanel(true); });
       b.addEventListener('keydown', e=>{ const k = {ArrowDown:1, ArrowUp:-1}[e.key]; if (!k) return; e.preventDefault(); phase = (i + k + PHASES.length) % PHASES.length; drawPhases(); drawPanel(true); $('#ph-' + phase).focus(); });

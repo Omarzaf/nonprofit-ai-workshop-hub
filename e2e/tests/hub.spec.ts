@@ -225,3 +225,28 @@ for (const width of [1280, 375]) {
     await expect(page).toHaveScreenshot(`course-home-${width}.png`, { fullPage: true, mask: [page.locator('video')] });
   });
 }
+
+test('bad saved progress is cleaned up the same way on every page', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('fernway-stops-done', '[1,"2",99,1,{"a":1},null]'));
+  for (const path of ['index.html', 'labs.html', 'toolkit.html']) {
+    await page.goto('/' + path);
+    await expect(page.locator('#stopCount'), path).toHaveText('1 of 6 done');
+    await expect(page.locator('.cb-steps a.done'), path).toHaveCount(1);
+  }
+});
+
+test('Back after marking a stop done shows it as done', async ({ page }) => {
+  await page.goto('/sample-kit.html');
+  await page.locator('#markDone').click();
+  await expect(page).toHaveURL(/agent-or-not\.html$/);
+  await page.goBack();
+  await expect(page.locator('#markDone')).toHaveText('Go to stop 2');
+});
+
+test('with saved data blocked, the pages say progress will not be kept', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }); });
+  await page.goto('/index.html');
+  await expect(page.locator('#courseProg .cp-t')).toContainText('blocking saved data');
+  await page.goto('/agent-or-not.html');
+  await expect(page.locator('#doneNote')).toContainText('blocking saved data');
+});
