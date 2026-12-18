@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Free toolkit · A Week at Fernway</title>
-<meta name="description" content="Download free AI skills, a responsible AI pilot kit and an open-source fundraising platform for nonprofits. No GitHub account needed.">
+<meta name="description" content="Free AI skills, a 30-day AI pilot kit and open-source fundraising software for nonprofits. Read any file before you download it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns="http://www.w3.org/2000/svg"%20viewBox="0%200%2032%2032"%3E%3Crect%20width="32"%20height="32"%20rx="7"%20fill="%231d6a46"/%3E%3Cg%20fill="none"%20stroke="%23fff"%20stroke-width="2"%20stroke-linecap="round"%3E%3Cpath%20d="M16%2026V6"/%3E%3Cpath%20d="M16%2010c-2.5-1.6-5-1.4-7%20.4M16%2010c2.5-1.6%205-1.4%207%20.4M16%2016c-3-1.6-6-1.2-8%20.8M16%2016c3-1.6%206-1.2%208%20.8M16%2022c-2.6-1.2-5.2-.8-7%201M16%2022c2.6-1.2%205.2-.8%207%201"/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0c0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free toolkit · A Week at Fernway">
+<meta property="og:description" content="Free AI skills, a 30-day AI pilot kit and open-source fundraising software for nonprofits. Read any file before you download it.">
 <style>
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400 700; font-display: swap; src: url("fonts/hanken-grotesk.woff2") format("woff2"); }
 @font-face { font-family: "Vollkorn"; font-weight: 600; font-display: swap; src: url("fonts/vollkorn-600.woff2") format("woff2"); }
@@ -43,7 +48,7 @@ body { margin: 0; background: var(--bg); color: var(--ink-2); font: 400 1.0625re
 [hidden]:not([hidden=until-found i]) { display: none !important; }
 h1, h2, h3, h4 { margin: 0; color: var(--ink); text-wrap: balance; }
 h1, h2 { font-family: var(--serif); font-weight: 600; }
-h1 { font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.04; letter-spacing: -0.015em; }
+h1 { font-size: clamp(2.125rem, 4.6vw, 3.5rem); line-height: 1.06; letter-spacing: -0.015em; }
 h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.1; }
 h3 { font: 600 1.125rem/1.3 var(--sans); }
 p { margin: 0; text-wrap: pretty; }
@@ -74,7 +79,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .linkbtn:hover { color: var(--ink); }
 
 /* ---------- top bar ---------- */
-.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: saturate(1.3) blur(12px); -webkit-backdrop-filter: saturate(1.3) blur(12px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); border-bottom: 1px solid var(--line); }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: .75rem; white-space: nowrap; font: 600 1.125rem/1 var(--serif); color: var(--ink); text-decoration: none; }
 .mark { width: 22px; height: 28px; color: var(--forest); }
@@ -113,7 +118,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- collection tabs ---------- */
-.tabs-bar { position: sticky; top: 64px; z-index: 30; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.tabs-bar { position: sticky; top: 64px; z-index: 30; background: var(--page); border-bottom: 1px solid var(--line); }
 .tablist { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-block: 12px; }
 .tab { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 .75rem; align-items: center; min-height: 64px; padding: .5rem .875rem; text-align: left; background: none; border: 1px solid transparent; border-radius: var(--r-card); transition: background-color var(--fast), border-color var(--fast); z-index: 1; }
 .tab:hover { background: var(--sunk); }
@@ -123,7 +128,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .tab[aria-selected="true"] .tic { background: var(--forest); color: var(--on-forest); }
 .tab b { font-weight: 600; color: var(--ink); font-size: 1rem; line-height: 1.25; }
 .tab small { color: var(--muted); font-size: .8438rem; line-height: 1.3; }
-.tab-ink { position: absolute; top: 12px; height: 64px; left: 0; width: 0; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform var(--slow) var(--ease), width var(--slow) var(--ease); z-index: 0; }
+.tab-ink { position: absolute; top: 12px; height: 64px; left: 0; width: 0; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); transition: transform var(--slow) var(--ease), width var(--slow) var(--ease); z-index: 0; }
 @media (max-width: 760px) {
   .tablist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding-block: 8px; }
   .tab { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; min-height: 56px; padding: .375rem; }
@@ -133,6 +138,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
   .tab-ink { top: 8px; height: 56px; }
 }
 .panel { padding-block: 2.5rem 6rem; display: grid; gap: 2.5rem; }
+.panel:focus:not(:focus-visible), .panel[tabindex="-1"]:focus { outline: none; }
 .js.motion .panel.enter { animation: panelIn var(--slow) var(--ease); }
 @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } }
 .panel-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: end; }
@@ -188,7 +194,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 /* ---------- skill cards ---------- */
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; }
 .card { display: grid; grid-template-rows: auto auto 1fr auto; gap: .5rem; padding: 1.25rem 1.25rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); transition: border-color var(--fast), box-shadow var(--mid), background-color var(--mid); }
-.card:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.card:hover { border-color: var(--ink-2); }
 .card.in-bag { border-color: var(--forest); box-shadow: 0 0 0 1px var(--forest); }
 .card .cat { font-size: .8125rem; color: var(--muted); }
 .card h3 { font-size: 1.0625rem; }
@@ -288,7 +294,7 @@ dialog.sheet.kids-out > * { opacity: 0; transform: translateY(10px); transition-
 .bag-item small { display: block; font-size: .8125rem; color: color-mix(in srgb, var(--bg) 62%, transparent); }
 .bag-item .rm { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: color-mix(in srgb, var(--bg) 70%, transparent); transition: background-color 160ms, color 160ms; }
 .bag-item .rm:hover { background: color-mix(in srgb, var(--bg) 14%, transparent); color: var(--bg); }
-.bag-hint { font-size: .8125rem; color: color-mix(in srgb, var(--bg) 58%, transparent); padding: 0 .25rem .5rem; }
+.bag-hint { font-size: .8125rem; color: color-mix(in srgb, var(--bg) 78%, transparent); padding: 0 .25rem .5rem; }
 .bag-toggle { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; padding: .25rem .5rem; min-height: 44px; border: 0; border-radius: 10px; background: none; color: inherit; text-align: left; transition: background-color 160ms; }
 .bag-toggle:hover { background: color-mix(in srgb, var(--bg) 8%, transparent); }
 .bag-toggle .chev { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--bg) 12%, transparent); transition: transform 420ms var(--ease-drawer); }
@@ -323,7 +329,7 @@ dialog.sheet.kids-out > * { opacity: 0; transform: translateY(10px); transition-
 .phases::before { content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; border-left: 3px dotted var(--trail); }
 .phase { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 .875rem; align-items: center; width: 100%; padding: .75rem .75rem .75rem .5rem; text-align: left; background: none; border: 1px solid transparent; border-radius: var(--r-card); transition: background-color var(--fast), border-color var(--fast); }
 .phase:hover { background: var(--sunk); }
-.phase[aria-selected="true"] { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow); }
+.phase[aria-selected="true"] { background: var(--surface); border-color: var(--line-2); }
 .phase .pn { grid-row: span 2; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 2px solid var(--trail); color: var(--muted); font-weight: 600; font-size: .875rem; transition: background-color var(--mid), border-color var(--mid), color var(--mid); }
 .phase[aria-selected="true"] .pn { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
 .phase.done .pn { background: var(--moss); border-color: var(--forest); color: var(--forest-ink); }
@@ -350,7 +356,7 @@ dialog.sheet.kids-out > * { opacity: 0; transform: translateY(10px); transition-
 .meter i { display: block; height: 100%; background: var(--forest); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform var(--slow) var(--ease); }
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; }
 .tile { display: grid; gap: .5rem; align-content: start; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); transition: border-color var(--fast), box-shadow var(--mid); }
-.tile:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.tile:hover { border-color: var(--ink-2); }
 .tile .kind { display: inline-flex; align-items: center; gap: .5rem; font-size: .8125rem; color: var(--muted); }
 .tile .kind i { width: 18px; height: 22px; border-radius: 3px; background: var(--c, #c94a3f); }
 .tile p { font-size: .9375rem; color: var(--ink-2); }
@@ -421,10 +427,10 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
 .top .bagbtn:hover { background: var(--nav-hover); }
 .top .bagbtn .n { background: rgb(255 255 255 / 16%); color: var(--nav-ink); }
 .top .bagbtn.has .n { background: var(--nav-green); color: #08170f; }
-.tabs-bar { background: color-mix(in srgb, var(--page) 90%, transparent); }
+.tabs-bar { background: var(--page); }
 </style>
-<link rel="stylesheet" href="assets/motion.css?v=9">
-<script src="assets/motion.js?v=9"></script>
+<link rel="stylesheet" href="assets/motion.css?v=11">
+<script src="assets/motion.js?v=11"></script>
 </head>
 <body>
 <a class="skip" href="#collections">Skip to the downloads</a>
@@ -445,17 +451,12 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
 <main id="main">
   <div class="wrap hero" id="hero">
     <div class="hero-text">
-      <h1 style="--n:0">Free tools for your nonprofit, ready to download</h1>
-      <p class="lede" style="--n:1">AI skills for nonprofit work, a kit for running an AI pilot safely and an open-source fundraising platform. Download them here. No GitHub account needed.</p>
-      <div class="facts" style="--n:2">
-        <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free and openly licensed</span>
-        <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Preview before you download</span>
-        <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Works with any AI assistant</span>
-      </div>
+      <h1 style="--n:0">AI skills, pilot templates and fundraising software for nonprofits</h1>
+      <p class="lede" style="--n:1">All of it is free and openly licensed. You can read any file in your browser before you download it, and you don’t need a GitHub account.</p>
     </div>
     <section class="picker" aria-labelledby="pickTitle">
-      <h2 id="pickTitle">What do you need help with?</h2>
-      <p>Pick one and we’ll take you straight to the right tools.</p>
+      <h2 id="pickTitle">Start from a task</h2>
+      <p>Pick the job in front of you and we’ll open the tools for it.</p>
       <div class="needs" id="needs">
         <button class="need" type="button" style="--i:0" data-q="grant"><span class="dot" aria-hidden="true"></span>Write a grant</button>
         <button class="need" type="button" style="--i:1" data-q="donor"><span class="dot" aria-hidden="true"></span>Keep donors giving</button>
@@ -489,13 +490,13 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
     <div class="panel-head">
       <div>
         <h2>AI skills for nonprofit work</h2>
-        <p>A skill is a set of written instructions that teaches your AI assistant one job, like drafting a grant proposal the way funders expect. Add one, and the assistant uses it whenever your request matches.</p>
+        <p>A skill is a page of written instructions that teaches your AI assistant one job, such as drafting a grant proposal the way funders expect. Once you add it, the assistant uses it whenever your request matches.</p>
       </div>
     </div>
 
     <section class="how" aria-labelledby="howTitle" id="how">
       <div class="how-top">
-        <h3 id="howTitle">New to skills? Three steps</h3>
+        <h3 id="howTitle">How to add a skill</h3>
         <div class="seg" role="group" aria-label="Which assistant do you use?">
           <button type="button" aria-pressed="true" data-ai="claude">Claude</button>
           <button type="button" aria-pressed="false" data-ai="chatgpt">ChatGPT</button>
@@ -529,7 +530,7 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
     </div>
 
     <div class="lib-dl">
-      <div><h3>Want them all?</h3><p>Download the whole library, or just the category you’re browsing. Each skill inside is in its own folder, ready to add to your assistant.</p></div>
+      <div><h3>Download in bulk</h3><p>Get the whole library, or just the category you have open. Each skill sits in its own folder inside the ZIP, ready to add.</p></div>
       <div class="row">
         <a class="btn" id="catZip" href="#" download hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>This category</span> <span class="size num"></span></a>
         <a class="btn primary" href="toolkit/nonprofit-skills-library.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>All 102 skills <span class="size num" id="libSize"></span></a>
@@ -576,7 +577,7 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
     <div class="panel-head">
       <div>
         <h2>Houdini: free, open-source fundraising software</h2>
-        <p>Run your own online giving: donation pages, campaigns, events and a supporter database, on a server you control, with no platform fees from the software itself.</p>
+        <p>Donation pages, campaigns, events and a supporter database, running on a server you control. The software itself charges no platform fee.</p>
       </div>
       <a class="btn primary" href="toolkit/platform/houdini-main.zip" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Source code <span class="size num" id="houSize"></span></a>
     </div>
@@ -584,11 +585,11 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
       <div class="box">
         <h3>What it does</h3>
         <ul class="feat" id="feat"></ul>
-        <p class="note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>This is the latest version, which its project describes as in heavy development before 2.0. Plan for a developer to install, test and update it.</p>
+        <p class="note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>The project calls this version pre-2.0 and still in heavy development, so plan on a developer to install it, test it and keep it updated.</p>
       </div>
       <div class="box" aria-labelledby="fitTitle">
-        <h3 id="fitTitle">Is it right for you?</h3>
-        <p class="muted" style="font-size:.9375rem">Answer four questions.</p>
+        <h3 id="fitTitle">Before you download it</h3>
+        <p class="muted" style="font-size:.9375rem">Four questions tell you whether it fits.</p>
         <ul class="fit" id="fit"></ul>
         <div class="verdict" id="fitVerdict" role="status"></div>
       </div>
@@ -792,6 +793,8 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
   function updateToastOffset(){
     const on = !bagEl.hasAttribute('data-off') && !bagEl.classList.contains('away');
     FW.toastOffset(on ? bagEl.offsetHeight + 28 : 24);
+    // keep whatever you scroll or tab to clear of the bar
+    document.documentElement.style.scrollPaddingBottom = on ? (bagEl.offsetHeight + 32) + 'px' : '';
   }
   $('#bagClear2').addEventListener('click', ()=>$('#bagClear').click());
   if (window.ResizeObserver) new ResizeObserver(()=>updateToastOffset()).observe(bagEl);
@@ -918,12 +921,12 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
     const lines = src.split('\n'); let out = '', i = 0;
     while (i < lines.length) {
       let l = lines[i];
-      if (/^```/.test(l)) { let code = []; i++; while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]); i++; out += `<pre><code>${esc(code.join('\n'))}</code></pre>`; continue; }
+      if (/^```/.test(l)) { let code = []; i++; while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]); i++; out += `<pre tabindex="0" aria-label="Code"><code>${esc(code.join('\n'))}</code></pre>`; continue; }
       if (/^#{1,6}\s/.test(l)) { const n = Math.min(4, l.match(/^#+/)[0].length + 1); out += `<h${n}>${inline(l.replace(/^#+\s*/, ''))}</h${n}>`; i++; continue; }
       if (/^\s*(---|\*\*\*)\s*$/.test(l)) { out += '<hr>'; i++; continue; }
       if (/^\|/.test(l) && i + 1 < lines.length && /^\|?\s*:?-{2,}/.test(lines[i + 1])) {
         const row = r => r.replace(/^\||\|$/g, '').split('|').map(c=>inline(c.trim()));
-        out += '<table><thead><tr>' + row(l).map(c=>`<th>${c}</th>`).join('') + '</tr></thead><tbody>'; i += 2;
+        out += '<table tabindex="0"><thead><tr>' + row(l).map(c=>`<th>${c}</th>`).join('') + '</tr></thead><tbody>'; i += 2;
         while (i < lines.length && /^\|/.test(lines[i])) out += '<tr>' + row(lines[i++]).map(c=>`<td>${c}</td>`).join('') + '</tr>';
         out += '</tbody></table>'; continue;
       }
@@ -1091,7 +1094,7 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
     const v = $('#fitVerdict'), n = Object.keys(fitAns).length, yes = Object.values(fitAns).filter(Boolean).length;
     let cls = '', html;
     if (!n) html = '<b>Answer the questions above</b><span>We’ll tell you whether to download it now or start somewhere simpler.</span>';
-    else if (n < 4) html = `<b>${4 - n} question${4 - n > 1 ? 's' : ''} to go</b><span>So far, ${yes} yes.</span>`;
+    else if (n < 4) html = `<b>${4 - n} question${4 - n > 1 ? 's' : ''} to go</b><span>${yes} yes so far.</span>`;
     else if (yes === 4) { cls = 'good'; html = '<b>A good fit.</b><span>Download the source code and share the getting-started guide with your developer.</span>'; }
     else if (!fitAns.dev) { cls = 'help'; html = '<b>Find technical help first.</b><span>Houdini needs someone who can install and maintain web software. Until then, a hosted donation service is simpler.</span>'; }
     else { cls = 'help'; html = '<b>Possible, with planning.</b><span>Sort out the “no” answers before you install it, because a live donation system needs all four.</span>'; }

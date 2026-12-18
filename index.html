@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A Week at Fernway</title>
-<meta name="description" content="A free, self-paced course on using AI well at a small nonprofit. Six short stops, about 85 minutes, any AI assistant.">
+<meta name="description" content="A free, self-paced course on using AI well at a small nonprofit. Six short stops, about 85 minutes, and it works with any AI assistant.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns="http://www.w3.org/2000/svg"%20viewBox="0%200%2032%2032"%3E%3Crect%20width="32"%20height="32"%20rx="7"%20fill="%231d6a46"/%3E%3Cg%20fill="none"%20stroke="%23fff"%20stroke-width="2"%20stroke-linecap="round"%3E%3Cpath%20d="M16%2026V6"/%3E%3Cpath%20d="M16%2010c-2.5-1.6-5-1.4-7%20.4M16%2010c2.5-1.6%205-1.4%207%20.4M16%2016c-3-1.6-6-1.2-8%20.8M16%2016c3-1.6%206-1.2%208%20.8M16%2022c-2.6-1.2-5.2-.8-7%201M16%2022c2.6-1.2%205.2-.8%207%201"/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0c0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Week at Fernway">
+<meta property="og:description" content="A free, self-paced course on using AI well at a small nonprofit. Six short stops, about 85 minutes, and it works with any AI assistant.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* ============ Fernway: a marked trail through a fern forest ============
@@ -65,7 +70,7 @@ img, svg, video { max-width: 100%; }
 [hidden]:not([hidden=until-found i]) { display: none !important; }
 h1, h2, h3, h4 { margin: 0; color: var(--ink); text-wrap: balance; }
 h1, h2 { font-family: var(--serif); font-weight: 600; }
-h1 { font-size: clamp(2.75rem, 5.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.015em; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.015em; }
 h2 { font-size: clamp(2rem, 3.4vw, 2.625rem); line-height: 1.08; letter-spacing: -0.01em; }
 h3 { font: 600 1.25rem/1.25 var(--sans); letter-spacing: -0.01em; }
 h4 { font: 500 .9375rem/1.4 var(--sans); color: var(--muted); }
@@ -101,7 +106,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .linkbtn:hover { color: var(--ink); }
 
 /* ---------- top bar ---------- */
-.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: saturate(1.3) blur(12px); -webkit-backdrop-filter: saturate(1.3) blur(12px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: .75rem; white-space: nowrap; font: 600 1.125rem/1 var(--serif); color: var(--ink); text-decoration: none; }
 .mark { width: 22px; height: 28px; color: var(--forest); }
@@ -120,7 +125,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #tocList .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .menu-btn { display: none; min-height: 40px; padding: .25rem 1rem; border-radius: var(--r-ctl); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-weight: 500; font-size: .9375rem; }
 .menu-btn[aria-expanded="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-@media (max-width: 640px) {
+@media (max-width: 640px), (pointer: coarse) and (max-width: 1000px) {
   .menu-btn { display: inline-flex; align-items: center; }
   #tocList { display: none; position: absolute; right: 0; top: calc(100% + 12px); flex-direction: column; gap: 0; width: min(288px, calc(100vw - 3rem)); padding: .5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-lift); transform-origin: top right; }
   .stops-nav.open #tocList { display: flex; animation: menu var(--mid) var(--ease); }
@@ -130,8 +135,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #tocList .bar::after { transform-origin: top; }
   #tocList .tl { position: static; width: auto; height: auto; clip: auto; overflow: visible; font-weight: 500; font-size: .9375rem; }
 }
-@media (max-width: 420px) { .stopcount { display: none; } }
-@media (max-width: 640px) { .toollink { display: none; } #tocList li.extra { display: block; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; } #tocList li.extra a { color: var(--forest-ink); } }
+@media (max-width: 420px) { .top .stopcount { display: none; } }
+@media (max-width: 640px), (pointer: coarse) and (max-width: 1000px) { .toollink { display: none; } #tocList li.extra { display: block; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; } #tocList li.extra a { color: var(--forest-ink); } }
 @keyframes menu { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
 
 /* ---------- hero ---------- */
@@ -188,17 +193,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stop-head > div { display: grid; gap: 1rem; justify-items: start; }
 .sub { max-width: 56ch; color: var(--muted); }
 @media (max-width: 880px) { .stop-head { grid-template-columns: minmax(0, 1fr); } }
-.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.tags li { font-size: .8125rem; font-weight: 500; padding: .25rem .75rem; border-radius: 6px; }
-.tags .t-amber { background: var(--blaze-soft); color: var(--blaze-text); }
-.tags .t-blue { background: var(--blue-soft); color: var(--blue-text); }
-.tags .t-green { background: var(--moss); color: var(--forest-ink); }
+.kit-note { max-width: 52ch; font-size: .9688rem; color: var(--muted); padding-left: 1rem; border-left: 3px solid var(--blaze); }
 
 /* lesson video */
 .lesson { margin: 0; display: grid; gap: .5rem; width: 100%; }
 .lesson figcaption { display: flex; justify-content: space-between; gap: .5rem; font-size: .875rem; color: var(--muted); }
 .lesson figcaption b { color: var(--ink); font-weight: 500; }
-.vslot { aspect-ratio: 16 / 9; width: 100%; display: grid; background: #10221a; border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow); }
+.vslot { aspect-ratio: 16 / 9; width: 100%; display: grid; background: #10221a; border-radius: var(--r-card); overflow: hidden; }
 .vslot video { width: 100%; height: 100%; display: block; visibility: hidden; }
 .vslot.ready video { visibility: visible; }
 .vslot.empty { background: var(--sunk); border: 1px dashed var(--line-2); box-shadow: none; }
@@ -254,7 +255,7 @@ li.edge-l .pv { translate: -32px 0; } li.edge-r .pv { translate: calc(-100% + 32
 .a3 i { width: 24px; height: 24px; border-radius: 50%; opacity: .85; top: 18px; animation: meet 2.2s ease-in-out infinite alternate; }
 .a3 i:nth-child(1) { left: 6px; background: #2f8a5f; --dx: 12px; } .a3 i:nth-child(2) { left: 24px; background: var(--blue); --dx: 0px; top: 8px; } .a3 i:nth-child(3) { left: 42px; background: var(--blaze); --dx: -12px; }
 @keyframes meet { to { transform: translateX(var(--dx)); } }
-.a4 i { top: 12px; width: 28px; height: 36px; } .a4 i:nth-child(1) { left: 6px; background: #5b80c2; } .a4 i:nth-child(2) { left: 38px; background: linear-gradient(#e7894a, #f3b45a); }
+.a4 i { top: 12px; width: 28px; height: 36px; } .a4 i:nth-child(1) { left: 6px; background: #5b80c2; } .a4 i:nth-child(2) { left: 38px; background: #ec9b50; }
 .a4 i:nth-child(3) { left: 48px; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: #fff3c4; animation: hop 1.4s ease-in-out infinite; }
 .a5 i { left: 12px; height: 8px; background: var(--surface); width: 44px; } .a5 i:nth-child(1) { top: 12px; } .a5 i:nth-child(2) { top: 26px; } .a5 i:nth-child(3) { top: 40px; }
 .a5 i::before { content: ""; position: absolute; left: -2px; top: -1px; width: 10px; height: 10px; border-radius: 2px; background: var(--forest); animation: tick 2.4s steps(1) infinite; }
@@ -292,7 +293,7 @@ li.edge-l .pv { translate: -32px 0; } li.edge-r .pv { translate: calc(-100% + 32
 .ficon b { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: .5625rem; font-weight: 600; letter-spacing: .02em; color: inherit; }
 .fname { font-weight: 500; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
 .fmeta { font-size: .875rem; color: var(--muted); line-height: 1.4; }
-.kit-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; }
+.kit-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .5rem 1rem; }
 .zipbtn { position: relative; overflow: hidden; min-width: min(320px, 100%); min-height: 52px; }
 .zipbtn .fill { position: absolute; inset: 0; background: rgb(255 255 255 / 22%); transform: scaleX(calc(var(--p, 0) / 100)); transform-origin: left; transition: transform 120ms linear; }
 .zipbtn span { position: relative; }
@@ -307,8 +308,8 @@ li.edge-l .pv { translate: -32px 0; } li.edge-r .pv { translate: calc(-100% + 32
 .task-b { width: 100%; display: flex; align-items: center; gap: .75rem; text-align: left; padding: .75rem 1rem; min-height: 52px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-ctl); box-shadow: var(--shadow-sm); font-size: .9375rem; font-weight: 500; color: var(--ink); line-height: 1.35; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: box-shadow var(--fast), border-color var(--fast); }
 @media (pointer: fine) { .task-b { cursor: grab; touch-action: none; } }
 .task-b::before { content: ""; flex: none; width: 6px; height: 16px; background: radial-gradient(circle, var(--line-2) 1.2px, transparent 1.4px) 0 0 / 6px 5.4px; }
-.task-b:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
-.task-b[aria-pressed="true"] { border-color: var(--forest); box-shadow: 0 0 0 3px var(--moss), var(--shadow); }
+.task-b:hover { border-color: var(--ink-2); }
+.task-b[aria-pressed="true"] { border-color: var(--forest); box-shadow: 0 0 0 3px var(--moss); }
 .task.dragging .task-b { opacity: .25; }
 .ghost { position: fixed; z-index: 60; pointer-events: none; margin: 0; width: var(--w); transform: rotate(-2deg) scale(1.02); box-shadow: var(--shadow-lift); cursor: grabbing; }
 .task-b .txt { flex: 1; }
@@ -402,7 +403,7 @@ details.more ol { margin: .75rem 0 0; padding-left: 1.25rem; display: grid; gap:
 .ver { margin: 0; display: grid; gap: .5rem; }
 .ver figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; min-height: 1.6em; }
 .ver figcaption b { color: var(--ink); font-weight: 500; }
-.ver.big .stage { box-shadow: 0 0 0 3px var(--forest), var(--shadow); }
+.ver.big .stage { box-shadow: 0 0 0 3px var(--forest); }
 .stage { aspect-ratio: 16 / 9; width: 100%; border-radius: var(--r-card); overflow: hidden; background: #0d1a14; display: grid; place-items: center; box-shadow: var(--shadow); transition: box-shadow var(--mid); }
 .stage iframe { width: 100%; height: 100%; border: 0; display: block; }
 .stage .play { display: inline-flex; align-items: center; gap: .5rem; background: transparent; border: 2px solid #f1f5f2; color: #f1f5f2; border-radius: var(--r-ctl); min-height: 48px; padding: .5rem 1.25rem; font-weight: 500; transition: background-color var(--fast); }
@@ -419,18 +420,19 @@ details.more ol { margin: .75rem 0 0; padding-left: 1.25rem; display: grid; gap:
 
 /* ---------- stop 5: prompts and labs ---------- */
 .labs-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 24px; align-items: start; }
-@media (max-width: 920px) { .labs-layout { grid-template-columns: minmax(0, 1fr); } .tracker { order: -1; position: static; } }
+@media (max-width: 920px) { .labs-layout { grid-template-columns: minmax(0, 1fr); } .labs-layout .tracker { order: -1; position: static; } }
 .lab { display: grid; gap: 16px; }
 .js.motion .lab.from-right { animation: slideR var(--slow) var(--ease); }
 .js.motion .lab.from-left { animation: slideL var(--slow) var(--ease); }
 @keyframes slideR { from { opacity: 0; transform: translateX(24px); } }
 @keyframes slideL { from { opacity: 0; transform: translateX(-24px); } }
 .lab-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 1rem 1.5rem; align-items: start; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
-@media (max-width: 760px) { .lab-top { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1180px) { .lab-top { grid-template-columns: minmax(0, 1fr); } .lab-top .vslot { max-width: 560px; } }
 .lab-top > div { display: grid; gap: .75rem; }
 .lab-top .wp { color: var(--muted); font-weight: 400; font-size: .875rem; }
 .lab-top h3 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; letter-spacing: 0; }
 .lab-top h3:focus { outline: none; }
+.vslot video:focus-visible { outline-offset: -3px; border-radius: var(--r-card); }   /* the slot clips anything drawn outside the video */
 .steps { margin: 0; padding-left: 1.25rem; display: grid; gap: .25rem; font-size: .9375rem; }
 .steps li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
 .pcard { display: grid; gap: 1rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
@@ -512,7 +514,7 @@ details.more ol { margin: .75rem 0 0; padding-left: 1.25rem; display: grid; gap:
 
 /* toolkit link card in Stop 6 */
 .toolcard { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.5rem; align-items: center; padding: 1.5rem; border-radius: var(--r-panel); background: var(--moss); color: var(--ink-2); text-decoration: none; transition: box-shadow var(--mid), transform var(--mid) var(--ease); }
-.toolcard:hover { box-shadow: var(--shadow); }
+.toolcard:hover { background: color-mix(in srgb, var(--moss) 82%, var(--forest)); }
 .toolcard .tc-text { display: grid; gap: .25rem; }
 .toolcard b { color: var(--ink); font-size: 1.1875rem; font-weight: 600; }
 .toolcard .tc-text span { font-size: .9688rem; }
@@ -545,6 +547,19 @@ dialog.intro::backdrop { background: rgb(8 18 13 / 64%); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+/* ---------- responsive top bar and touch sizes ---------- */
+@media (max-width: 1000px) and (min-width: 641px) and (pointer: fine) {
+  .top .stopcount { display: none; }
+  .top #tocList a { width: 28px; }
+}
+/* the first and last map labels hug the map's edges instead of centring past them */
+@media (max-width: 1100px) { li.edge-l .lbl { translate: -20px 0; text-align: left; } li.edge-r .lbl { translate: calc(-100% + 20px) 0; text-align: right; } }
+@media (max-width: 640px) { .bucket { min-height: 112px; } }
+@media (pointer: coarse) {
+  .replay, .intro-x, .menu-btn, .toollink { min-height: 44px; }
+  details > summary { padding-block: 10px; }
+  .tr-row .cbx::after, .tpl .cbx::after { content: ""; position: absolute; inset: -11px; }
+}
 /* ---------- lesson captions ---------- */
 video::cue { font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; font-weight: 500; line-height: 1.4; color: #ffffff; background-color: rgb(8 12 10 / 80%); }
 video::cue(.who) { color: #8fe0b6; font-weight: 600; }
@@ -569,8 +584,8 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
   .top #tocList a[aria-current] .bar::after { background: var(--blaze); }
 }
 </style>
-<link rel="stylesheet" href="assets/motion.css?v=9">
-<script src="assets/motion.js?v=9"></script>
+<link rel="stylesheet" href="assets/motion.css?v=11">
+<script src="assets/motion.js?v=11"></script>
 </head>
 <body>
 <a class="skip" href="#map">Skip to the course map</a>
@@ -603,12 +618,12 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
 <div class="hero" id="hero">
   <div class="hero-text">
     <h1 style="--n:0">Learn AI for your nonprofit in one week</h1>
-    <p class="lede" style="--n:1">Watch, click and try. Six short stops, about 85 minutes in total.</p>
+    <p class="lede" style="--n:1">Six short stops, about 85 minutes all told. Each one has a two-minute video and something to do.</p>
     <div class="cta" style="--n:2">
       <button class="btn primary" type="button" id="introBtn"><span class="tri-ic" aria-hidden="true"></span>Watch the 60-second intro</button>
       <a class="btn" href="#kit">Get the sample kit</a>
     </div>
-    <p class="fine" style="--n:3">Free and self-paced, and it works with any AI assistant. You practice on Fernway Institute, a made-up nonprofit, so no real data is needed.</p>
+    <p class="fine" style="--n:3">It’s free, there’s nothing to sign up for, and any AI assistant will do. The practice files belong to Fernway Institute, a nonprofit we invented, so you never have to paste in real donor data.</p>
   </div>
   <figure class="assist" id="assist" aria-label="Example from lab 4: asking an AI assistant about the Fernway donor file" style="margin:0">
     <div class="as-top"><b><i aria-hidden="true"></i>Your AI assistant</b><span>Lab 4 example</span><button class="linkbtn replay" type="button" id="replay" hidden>Play again</button></div>
@@ -636,8 +651,8 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
 
 <section id="map" class="stop" aria-labelledby="mapTitle">
   <div class="stop-head"><div>
-    <h2 id="mapTitle">Your path through the week</h2>
-    <p class="sub">Go in order or jump to any stop. Hover or focus a stop for a preview.</p>
+    <h2 id="mapTitle">The six stops</h2>
+    <p class="sub">Take them in order or jump ahead. Point at a stop, or tab to it, to see what’s inside.</p>
   </div></div>
   <div class="map-wrap" data-reveal>
     <svg class="path-svg" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true">
@@ -650,7 +665,7 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
       <li class="above" style="--x:23.6%;--i:1"><a href="#sort"><span class="dot num">2</span><span class="lbl"><b>Agent or not</b><small>5 minutes</small></span><span class="pv"><span class="pv-art a2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pv-t"><b>Agent or not</b>Sort six everyday tasks. <em>Go to this stop</em></span></span></a></li>
       <li class="below" style="--x:41.2%;--i:2"><a href="#trifecta"><span class="dot num">3</span><span class="lbl"><b>Trifecta check</b><small>5 minutes</small></span><span class="pv"><span class="pv-art a3" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-t"><b>Trifecta check</b>Switch powers on and watch the risk. <em>Go to this stop</em></span></span></a></li>
       <li class="above" style="--x:58.8%;--i:3"><a href="#models"><span class="dot num">4</span><span class="lbl"><b>Two models</b><small>5 minutes</small></span><span class="pv"><span class="pv-art a4" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-t"><b>Two models</b>Guess which animation used the big model. <em>Go to this stop</em></span></span></a></li>
-      <li class="below" style="--x:76.4%;--i:4"><a href="#prompts"><span class="dot num">5</span><span class="lbl"><b>Prompts and labs</b><small>About an hour</small></span><span class="pv"><span class="pv-art a5" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-t"><b>Prompts and labs</b>Fill in, copy and run seven labs. <em>Go to this stop</em></span></span></a></li>
+      <li class="below" style="--x:76.4%;--i:4"><a href="#prompts"><span class="dot num">5</span><span class="lbl"><b>Prompts and labs</b><small>About an hour</small></span><span class="pv"><span class="pv-art a5" aria-hidden="true"><i></i><i></i><i></i></span><span class="pv-t"><b>Prompts and labs</b>Seven labs to run in your own assistant. <em>Go to this stop</em></span></span></a></li>
       <li class="above edge-r" style="--x:94%;--i:5"><a href="#sources"><span class="dot num">6</span><span class="lbl"><b>Sources</b><small>5 minutes</small></span><span class="pv"><span class="pv-art a6" aria-hidden="true"><i></i><i></i></span><span class="pv-t"><b>Sources</b>Free guides and the research behind the course. <em>Go to this stop</em></span></span></a></li>
     </ol>
   </div>
@@ -662,7 +677,7 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
       <p class="wp"><span class="blaze" aria-hidden="true">1</span><span><span class="sr-only">Stop 1: </span>Sample kit<span class="muted">, 5 minutes</span></span></p>
       <h2 id="kitTitle">Fernway Institute’s practice files</h2>
       <p class="sub">Use these in every lab if you’d rather not bring your own files.</p>
-      <ul class="tags"><li class="t-amber">Made-up organization</li><li class="t-blue">Emails use example.org</li><li class="t-green">NSF award data is real and public</li></ul>
+      <p class="kit-note">Fernway and everyone in it are invented, and every email address ends in example.org, so nothing can reach a real inbox. The NSF award data is real and public.</p>
     </div>
     <figure class="lesson"><div class="vslot" data-video="01" data-title="Stop 1, Sample kit lesson"></div><figcaption><b>Watch the lesson</b><span class="num">1:54</span></figcaption></figure>
   </div>
@@ -700,7 +715,7 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
     <div>
       <p class="wp"><span class="blaze" aria-hidden="true">3</span><span><span class="sr-only">Stop 3: </span>Trifecta check<span class="muted">, 5 minutes</span></span></p>
       <h2 id="triTitle">Switch on an agent’s powers and watch the risk</h2>
-      <p class="sub">Private data, untrusted content and a way to send data out, all at once with no person approving, means hidden instructions could leak your data.</p>
+      <p class="sub">Give an agent your private data, let it read content from strangers, and let it send things out with no one approving. Now one hidden instruction can leak your data.</p>
     </div>
     <figure class="lesson"><div class="vslot" data-video="03" data-title="Stop 3, Trifecta check lesson"></div><figcaption><b>Watch the lesson</b><span class="num">2:33</span></figcaption></figure>
   </div>
@@ -767,7 +782,7 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
 <section id="prompts" class="stop" aria-labelledby="promptsTitle">
   <div class="stop-head"><div>
     <p class="wp"><span class="blaze" aria-hidden="true">5</span><span><span class="sr-only">Stop 5: </span>Prompts and labs<span class="muted">, about an hour</span></span></p>
-    <h2 id="promptsTitle">Fill in the blanks, copy, go</h2>
+    <h2 id="promptsTitle">Seven labs to run in your own assistant</h2>
     <p class="sub">Pick a lab. Fill in any highlighted blank, copy the prompt into your AI assistant, then tick the lab off. Swap in your own organization and files whenever you like.</p>
   </div></div>
   <div class="labs-layout">
@@ -803,13 +818,13 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
   <div class="stop-head">
     <div>
       <p class="wp"><span class="blaze" aria-hidden="true">6</span><span><span class="sr-only">Stop 6: </span>Sources<span class="muted">, 5 minutes</span></span></p>
-      <h2 id="sourcesTitle">Go deeper, check the evidence</h2>
-      <p class="sub">Free guides, the research each stop relies on, and the privacy pages for common assistants. Checked November 30, 2026.</p>
+      <h2 id="sourcesTitle">Where the course gets its facts</h2>
+      <p class="sub">The free guides, research and privacy pages behind each stop. Every link was checked on November 30, 2026.</p>
     </div>
     <figure class="lesson"><div class="vslot" data-video="06" data-title="Stop 6, Sources lesson"></div><figcaption><b>Watch the lesson</b><span class="num">1:50</span></figcaption></figure>
   </div>
   <a class="toolcard" href="toolkit.html">
-    <span class="tc-text"><b>Take it further: the free toolkit</b><span>102 AI skills for nonprofit work, a 30-day kit for piloting AI safely, and open-source fundraising software. Preview and download them here, no GitHub needed.</span></span>
+    <span class="tc-text"><b>The free toolkit</b><span>102 ready-made AI skills for nonprofit work, a 30-day plan for trying AI safely, and open-source fundraising software. You can read every file before you download it.</span></span>
     <span class="btn primary" aria-hidden="true">Open the toolkit</span>
   </a>
   <div class="src-cards" id="srcCards"></div>
@@ -1256,7 +1271,7 @@ body { background-color: var(--page); background-image: radial-gradient(circle a
       ['4 · Editor','Cut Q21 to 200 words or fewer in the author’s voice, keeping the named community. Make the edits as tracked changes in the Word file so I can accept or reject each one. If you can’t edit Word files, list each change as before and after instead.']]},
     {t:'Lab 3 · Build reusable grant-writing instructions', steps:['Run the prompt and answer your assistant’s questions.','Save the result where your assistant keeps reusable instructions (a skill, custom GPT, Gem or project instructions).','Compare with the grant-editor example in the kit. Only use instructions you trust, and read them first.'], prompts:[
       ['Make the instructions','Help me make a reusable set of instructions called grant-editor. Interview me about our voice, the phrases we avoid, and the checks I run on every proposal. Include a script that counts words per section against limits. Package it so I can reuse it, then test it on the Fernway draft.']]},
-    {t:'Lab 4 · Re-engage lapsed donors', steps:['Attach fernway_donors_export_2026-11-03.csv.','If you connect email, require approval for every send, or ask only for drafts.','Review every draft before it goes anywhere.','With your own donor file, follow “Five checks, one glance” below this lab first.'], prompts:[
+    {t:'Lab 4 · Re-engage lapsed donors', steps:['Attach fernway_donors_export_2026-11-03.csv.','If you connect email, require approval for every send, or ask only for drafts.','Review every draft before it goes anywhere.','With your own donor file, follow “Five checks before you use real files” below this lab first.'], prompts:[
       ['1 · Clean and find','Attached is our CRM export. Today is [today’s date]. Find LYBUNT donors (gave in 2025, nothing yet in 2026) and SYBUNT donors (gave in some year from 2021 to 2024, but not in 2025 or 2026). Leave out anyone marked deceased or Do not solicit, merge likely duplicates, and list every data problem you notice. State your definitions, then give me counts by segment and the top 25 by lifetime giving.'],
       ['2 · See it','Build an interactive web page for our development team: search by name, filter by segment and engagement level, and chart donors by last gift date and lifetime giving. Show each donor’s contact restrictions clearly. Keep the page private: do not publish it or create a shareable link, because it shows donor names.'],
       ['3 · Reach out','For the ten LYBUNT donors with the highest lifetime giving and no email restrictions, write email drafts. Do not send anything. Each note thanks them for what their past gifts funded, shares one specific update, and invites them to stay involved. Under 150 words, warm, no guilt, and never use the words “lapsed” or “we miss you.” Then list the drafts for me to review.']]},

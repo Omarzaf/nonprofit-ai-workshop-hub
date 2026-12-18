@@ -134,3 +134,41 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after {
 .capbar .idle { color: rgb(244 247 245 / 45%); font-weight: 400; font-size: .9375rem; }
 @media (max-width: 560px) { .capbar p { font-size: .9375rem; } }
 @media (prefers-reduced-motion: reduce) { .capbar, .capbar p span { transition: none; } }
+
+/* ---------- the Light / Green switch at smaller widths ---------- */
+@media (max-width: 1000px) {
+  .theme-sw .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .theme-sw button { min-width: 40px; min-height: 40px; padding: 0; }
+}
+@media (max-width: 640px) {
+  /* one button: it shows the other mode and switches to it */
+  .theme-sw { grid-template-columns: 1fr; padding: 0; background: none; }
+  .theme-sw::before { display: none; }
+  .theme-sw button[aria-pressed="true"] { display: none; }
+  .theme-sw button { min-width: 44px; min-height: 44px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 10px; }
+  .top-right { gap: 8px; }
+}
+@media (pointer: coarse) { .theme-sw button { min-height: 44px; min-width: 44px; } .chip { min-height: 44px; } .seg button, .yn button { min-height: 44px; } }
+
+/* ---------- narrow phones: everything in the top bar fits ---------- */
+@media (max-width: 440px) {
+  .wrap { width: min(var(--container, 1180px), 100% - 2rem); }
+  .top-in { gap: .5rem; }
+  .top .brand { font-size: 1rem; gap: .5rem; }
+  .top .mark { width: 18px; height: 24px; }
+  .top-right, .stops-nav, .topnav { gap: 6px; }
+  .menu-btn { padding-inline: .75rem; }
+  .bagbtn { margin-left: 0; padding-inline: .625rem; }
+  .topnav > a { display: none; }   /* the site name already links to the course */
+}
+
+/* ---------- touch screens: every control at least 44px ---------- */
+@media (pointer: coarse) {
+  .top .brand { padding-block: 10px; margin-block: -10px; }
+  .iconbtn { width: 44px; height: 44px; }
+  .btn.small, .linkbtn, .bagbtn, .topnav a, .toollink { min-height: 44px; }
+  .grid .card h3 button { position: relative; }
+  .grid .card h3 button::after { content: ""; position: absolute; inset: -11px -4px; }
+  .draft summary { padding-block: 10px; }
+  .skip { min-height: 44px; display: inline-flex; align-items: center; }
+}
