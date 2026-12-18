@@ -1,13 +1,13 @@
 /* Fernway motion layer. window.FW: odometer, toast stack, swipe actions, drawn checkmarks, drag-lift helpers and the element morph. */
 (function () {
-  /* ---------- one light look, as on learningjourneyai.com ---------- */
+  /* ---------- one light look on every page ---------- */
   const root = document.documentElement;
   root.dataset.theme = 'light';
   try { localStorage.removeItem('fernway-theme'); } catch (e) {}
   root.classList.add('js');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
 
-  /* ---------- the main-site menu on narrow screens: the button opens it; Escape, a tap outside or a link closes it ---------- */
+  /* ---------- the menu on narrow screens: the button opens it; Escape, a tap outside or a link closes it ---------- */
   function wireSiteMenu() {
     const site = document.querySelector('.site'), btn = site && site.querySelector('.site-menu');
     if (!btn) return;
@@ -18,12 +18,24 @@
     site.querySelector('.site-nav').addEventListener('click', ev => { if (ev.target.closest('a')) set(false); });
   }
   /* ---------- the course bar shows which stops are done (the course pages update it live) ---------- */
+  // the header button starts the course, then picks up at the next stop you haven't finished
+  function paintContinue(done) {
+    const FILES = ['sample-kit.html', 'agent-or-not.html', 'trifecta-check.html', 'two-models.html', 'labs.html', 'sources.html'];
+    const next = [1, 2, 3, 4, 5, 6].find(n => !done.includes(n));
+    document.querySelectorAll('[data-continue]').forEach(a => {
+      if (!done.length) { a.href = FILES[0]; a.textContent = 'Start the course'; }
+      else if (next) { a.href = FILES[next - 1]; a.textContent = 'Continue the course'; }
+      else { a.href = 'index.html'; a.textContent = 'Course home'; }
+    });
+  }
+  window.fwPaintContinue = paintContinue;
   function paintCourseBar() {
     let done = [];
     try { done = JSON.parse(localStorage.getItem('fernway-stops-done') || '[]'); } catch (e) {}
     done = Array.isArray(done) ? [...new Set(done.filter(n => Number.isInteger(n) && n >= 1 && n <= 6))] : [];
     document.querySelectorAll('.cb-steps a').forEach(a => { const d = done.includes(+a.dataset.step); a.classList.toggle('done', d); const st = a.querySelector('.st'); if (st) st.textContent = d ? ', done' : ''; });
     const c = document.getElementById('stopCount'); if (c) c.textContent = done.length + ' of 6 done';
+    paintContinue(done);
   }
   const onReady = () => { wireSiteMenu(); paintCourseBar(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady); else onReady();

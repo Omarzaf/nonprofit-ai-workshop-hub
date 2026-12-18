@@ -46,15 +46,15 @@ test('pilot kit: swipe right marks a template done; the count rolls', async ({ p
   await expect(page.locator('#kitProgressText')).toHaveText('1 of 10 templates done');
 });
 
-test('course: lab done shows a toast whose undo works; ring and course count stay readable', async ({ page }) => {
+test('course: a lab marked done can be undone from its page; the labs ring follows', async ({ page }) => {
+  await page.goto('/lab-1.html');
+  await page.locator('#labDone').click();
+  await expect(page).toHaveURL(/lab-2\.html$/);
+  await page.goto('/lab-1.html');
+  await expect(page.locator('#labDone')).toHaveText('Go to lab 2');
+  await page.getByRole('button', { name: 'Mark as not done' }).click();
+  await expect(page.locator('#labDone')).toHaveText('Mark done and go to lab 2');
   await page.goto('/labs.html');
-  await page.locator('#done-0').scrollIntoViewIfNeeded();
-  await page.locator('#done-0').check();
-  await expect(page.locator('#ringText')).toHaveText('1/7');
-  const toast = page.locator('.toast2').filter({ hasText: 'Lab marked done' });
-  await expect(toast).toBeVisible();
-  await toast.getByRole('button', { name: 'Undo' }).click();
-  await expect(page.locator('#done-0')).not.toBeChecked();
   await expect(page.locator('#ringText')).toHaveText('0/7');
   await expect(page.locator('#stopCount')).toHaveText(/^\d of 6 done$/);
 });
@@ -75,7 +75,7 @@ for (const scheme of ['light', 'dark'] as const) {
 test('one light look on every page, even with the system in dark mode or an old Green setting saved', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.addInitScript(() => localStorage.setItem('fernway-theme', 'dark'));
-  for (const path of ['/index.html', '/labs.html', '/toolkit.html']) {
+  for (const path of ['/index.html', '/labs.html', '/lab-3.html', '/toolkit.html']) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(250, 251, 248)');

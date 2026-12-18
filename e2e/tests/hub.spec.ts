@@ -10,7 +10,8 @@ const STOPS = [
   { file: 'labs.html', id: 'prompts', name: 'Prompts and labs' },
   { file: 'sources.html', id: 'sources', name: 'Sources' },
 ];
-const PAGES = ['index.html', ...STOPS.map((s) => s.file)];
+const LABS = ['lab-start.html', 'lab-1.html', 'lab-2.html', 'lab-3.html', 'lab-4.html', 'lab-5.html', 'lab-6.html'];
+const PAGES = ['index.html', ...STOPS.map((s) => s.file), ...LABS];
 
 for (const width of [1280, 375]) {
   for (const path of PAGES) {
@@ -25,19 +26,30 @@ for (const width of [1280, 375]) {
   }
 }
 
-test('every page has one h1, the main-site header, the course bar and the main-site footer', async ({ page }) => {
+test('every page has one h1, the course header, the progress bar and the footer', async ({ page }) => {
   for (const path of PAGES) {
     await page.goto('/' + path);
     await expect(page.locator('h1'), path).toHaveCount(1);
-    await expect(page.locator('header.site a[href="https://calendly.com/nwagner-learningjourneyai/introductory-call"]').first(), path).toBeAttached();
+    await expect(page.locator('header.site .brand'), path).toHaveText('A Week at Fernway');
+    expect(await page.content(), path).not.toMatch(/learning ?journey/i);
     await expect(page.locator('.cb-steps a'), path).toHaveCount(6);
-    await expect(page.locator('footer.site-foot a[href$="/privacy-policy"]'), path).toHaveCount(1);
+    await expect(page.locator('footer.site-foot .sf-links a[href="toolkit.html"]'), path).toHaveCount(1);
   }
+});
+
+test('the header button starts the course, then picks up at the next unfinished stop', async ({ page }) => {
+  await page.goto('/labs.html');
+  await expect(page.locator('.site .book')).toHaveText('Start the course');
+  await expect(page.locator('.site .book')).toHaveAttribute('href', 'sample-kit.html');
+  await page.goto('/sample-kit.html');
+  await page.locator('#markDone').click();
+  await expect(page.locator('.site .book')).toHaveText('Continue the course');
+  await expect(page.locator('.site .book')).toHaveAttribute('href', 'agent-or-not.html');
 });
 
 test('the course map on the home page links to the six stop pages in order', async ({ page }) => {
   await page.goto('/index.html');
-  const links = page.locator('#map ol > li > a');
+  const links = page.locator('#map ol.path-stops > li > a');
   await expect(links).toHaveCount(6);
   expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(STOPS.map((s) => s.file));
   for (const s of STOPS) {
@@ -100,30 +112,54 @@ test('models stop is tool-neutral and the reveal works', async ({ page, request 
   await expect(page.locator('#labB')).toHaveText('Version B · a small, fast model at low effort');
 });
 
-test('each stop has its video slots, which show a placeholder when the file is missing', async ({ page }) => {
+test('each stop and each lab page has its video slot, with a placeholder when the file is missing', async ({ page }) => {
   await page.route('**/videos/manifest.json', (r) => r.fulfill({ json: [] }));
   const ids: string[] = [];
-  for (const s of STOPS) {
-    await page.goto('/' + s.file);
-    const slots = page.locator(`#${s.id} .vslot`);
-    await expect(slots).toHaveCount(s.id === 'prompts' ? 7 : 1);
+  for (const path of [...STOPS.map((s) => s.file).filter((f) => f !== 'labs.html'), ...LABS]) {
+    await page.goto('/' + path);
+    const slots = page.locator('.vslot');
+    await expect(slots, path).toHaveCount(1);
     await expect(slots.first()).toContainText('Video coming soon');
-    await expect(page.locator('.vslot video')).toHaveCount(0);
-    ids.push(...(await slots.evaluateAll((e) => e.map((x) => (x as HTMLElement).dataset.video!))));
+    ids.push(await slots.first().evaluate((x) => (x as HTMLElement).dataset.video!));
   }
-  expect(ids).toEqual(['01', '02', '03', '04', '05a', '05b', '05c', '05d', '05e', '05f', '05g', '06']);
+  expect(ids.sort()).toEqual(['01', '02', '03', '04', '05a', '05b', '05c', '05d', '05e', '05f', '05g', '06']);
 });
 
-test('each lab has its own video slot, ids 05a to 05g in lab order', async ({ page }) => {
+test('the labs page lists all seven labs, and each lab page has its own video', async ({ page }) => {
   await page.route('**/videos/manifest.json', (r) => r.fulfill({ json: ['05c'] }));
   await page.goto('/labs.html');
-  const labs = page.locator('#labs .lab');
-  await expect(labs).toHaveCount(7);
-  const lab2 = labs.nth(2);
-  await expect(lab2.locator('h3')).toHaveText('Lab 2 · Make a draft funder-ready');
-  await expect(lab2.locator('.vslot video source')).toHaveAttribute('src', 'videos/section-05c.mp4');
-  await expect(lab2.locator('.vslot video')).toHaveAttribute('aria-label', 'Lab 2 · Make a draft funder-ready video');
-  await expect(labs.nth(0).locator('.vslot')).toContainText('Video coming soon');
+  const cards = page.locator('#labs .lab-card');
+  await expect(cards).toHaveCount(7);
+  expect(await cards.locator('.card-btn').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(LABS);
+  await page.goto('/lab-2.html');
+  await expect(page.locator('h1')).toHaveText('Make a draft funder-ready');
+  await expect(page.locator('.vslot video source')).toHaveAttribute('src', 'videos/section-05c.mp4');
+  await expect(page.locator('.vslot video')).toHaveAttribute('aria-label', 'Lab 2 · Make a draft funder-ready video');
+  await expect(page.locator('.pcard')).toHaveCount(4);
+});
+
+test('marking a lab done moves to the next lab and shows on the labs page', async ({ page }) => {
+  await page.goto('/lab-start.html');
+  await expect(page.locator('#labDone')).toHaveText('Mark done and go to lab 1');
+  await page.locator('#labDone').click();
+  await expect(page).toHaveURL(/lab-1\.html$/);
+  await expect(page.locator('.toast2').filter({ hasText: 'The start lab marked done' })).toBeVisible();
+  await page.goto('/labs.html');
+  await expect(page.locator('#ringText')).toHaveText('1/7');
+  await expect(page.locator('.lab-card[data-lab="0"]')).toHaveClass(/done/);
+  await expect(page.locator('.lab-card[data-lab="1"] .tag.st')).toHaveText('Up next');
+  await page.goto('/lab-6.html');
+  await expect(page.locator('#labDone')).toHaveText('Mark done and go back to all labs');
+});
+
+test('the home page has a card for each stop that follows your progress', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('fernway-stops-done', '[1]'));
+  await page.goto('/index.html');
+  const cards = page.locator('.scards .scard');
+  await expect(cards).toHaveCount(6);
+  await expect(cards.nth(0).locator('.tag.st')).toHaveText('Done');
+  await expect(cards.nth(1).locator('.card-btn')).toHaveText('Continue with stop 2');
+  await expect(cards.nth(3).locator('.card-btn')).toHaveText('Open stop 4');
 });
 
 test('a stop listed in videos/manifest.json gets a captioned player', async ({ page }) => {
@@ -168,8 +204,8 @@ test('every video in the shipped manifest plays with its English captions, no co
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.location().url || m.text()); });
   const ids: string[] = await (await page.request.get('/videos/manifest.json')).json();
   expect(ids).toEqual(['01', '02', '03', '04', '05a', '05b', '05c', '05d', '05e', '05f', '05g', '06']);
-  for (const s of STOPS) {
-    await page.goto('/' + s.file);
+  for (const path of PAGES.filter((p) => p !== 'index.html')) {
+    await page.goto('/' + path);
     await expect(page.locator('.vslot:not(.ready)')).toHaveCount(0);
     for (const id of await page.locator('.vslot').evaluateAll((e) => e.map((x) => (x as HTMLElement).dataset.video!))) {
       const r = await page.locator(`.vslot[data-video="${id}"] video`).evaluate(async (v: HTMLVideoElement) => {
@@ -199,7 +235,7 @@ test('no page scrolls sideways at 360px', async ({ page }) => {
   }
 });
 
-test('the main-site menu opens and closes by keyboard on a phone', async ({ page }) => {
+test('the menu opens and closes by keyboard on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/index.html');
   const btn = page.locator('.site-menu');
@@ -208,7 +244,7 @@ test('the main-site menu opens and closes by keyboard on a phone', async ({ page
   await page.keyboard.press('Enter');
   await expect(btn).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#siteNav')).toBeVisible();
-  await expect(page.locator('#siteNav').getByRole('link', { name: 'Book a free consult' })).toBeVisible();
+  await expect(page.locator('#siteNav').getByRole('link', { name: 'Free toolkit' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#siteNav')).toBeHidden();

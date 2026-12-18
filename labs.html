@@ -8,49 +8,44 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns="http://www.w3.org/2000/svg"%20viewBox="0%200%2032%2032"%3E%3Crect%20width="32"%20height="32"%20rx="7"%20fill="%230d2747"/%3E%3Cg%20fill="none"%20stroke="%2317b6a0"%20stroke-width="2"%20stroke-linecap="round"%3E%3Cpath%20d="M16%2026V6"/%3E%3Cpath%20d="M16%2010c-2.5-1.6-5-1.4-7%20.4M16%2010c2.5-1.6%205-1.4%207%20.4M16%2016c-3-1.6-6-1.2-8%20.8M16%2016c3-1.6%206-1.2%208%20.8M16%2022c-2.6-1.2-5.2-.8-7%201M16%2022c2.6-1.2%205.2-.8%207%201"/%3E%3C/g%3E%3C/svg%3E">
 <meta name="theme-color" content="#fafbf8">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Learning Journey AI">
+<meta property="og:site_name" content="A Week at Fernway">
 <meta property="og:title" content="Stop 5: Prompts and labs - A Week at Fernway">
 <meta property="og:description" content="Seven hands-on labs with fill-in prompts to run in your own AI assistant, from an AI use policy to winning back lapsed donors.">
 <link rel="preload" href="fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=13">
-<link rel="stylesheet" href="assets/course.css?v=13">
-<link rel="stylesheet" href="assets/motion.css?v=13">
-<script src="assets/motion.js?v=13"></script>
+<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/course.css?v=14">
+<link rel="stylesheet" href="assets/motion.css?v=14">
+<script src="assets/motion.js?v=14"></script>
 </head>
 <body data-stop="5">
 <a class="skip" href="#main">Skip to stop 5</a>
 
 <header class="site">
   <div class="wrap site-in">
-    <a class="ljai" href="https://www.learningjourneyai.com/"><img src="assets/ljai-mark.png" width="51" height="39" alt="Learning Journey AI home"></a>
-    <nav class="site-nav" id="siteNav" aria-label="Learning Journey AI">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 27V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path fill="currentColor" d="M11 6c-3-1-6-.5-8 1.5 2.5 1 5.5 1 8-1.5Zm0 0c3-1 6-.5 8 1.5-2.5 1-5.5 1-8-1.5Zm0 6c-3.5-1-7-.3-9.5 2 3 1.2 6.6 1 9.5-2Zm0 0c3.5-1 7-.3 9.5 2-3 1.2-6.6 1-9.5-2Zm0 6c-3.5-.8-7 0-9 2.4 3 1 6.4.6 9-2.4Zm0 0c3.5-.8 7 0 9 2.4-3 1-6.4.6-9-2.4Z"/></svg><span>A Week at Fernway</span></a>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
       <ul>
-        <li><a href="https://www.learningjourneyai.com/assessment">AI Skills Check</a></li>
-        <li><a href="https://www.learningjourneyai.com/training-services">Live Workshops</a></li>
-        <li><a href="https://www.learningjourneyai.com/#training">1:1 Coaching</a></li>
-        <li><a href="https://www.learningjourneyai.com/catalog">Online Courses</a></li>
-        <li><a href="https://www.learningjourneyai.com/events">Events</a></li>
-        <li><a href="https://www.learningjourneyai.com/blog">Blog</a></li>
-        <li><a href="https://www.learningjourneyai.com/about">About</a></li>
-        <li><a href="https://www.learningjourneyai.com/login">Login</a></li>
-        <li class="menu-only"><a href="https://calendly.com/nwagner-learningjourneyai/introductory-call">Book a free consult</a></li>
+        <li><a href="index.html">Course home</a></li>
+        <li><a href="labs.html" aria-current="page">Labs</a></li>
+        <li><a href="sources.html">Sources</a></li>
+        <li><a href="toolkit.html">Free toolkit</a></li>
+        <li class="menu-only"><a href="sample-kit.html" data-continue>Start the course</a></li>
       </ul>
     </nav>
     <div class="site-act">
-      <a class="book" href="https://calendly.com/nwagner-learningjourneyai/introductory-call">Book a free consult</a>
+      <a class="book" href="sample-kit.html" data-continue>Start the course</a>
       <button class="site-menu" type="button" aria-expanded="false" aria-controls="siteNav"><span class="bars" aria-hidden="true"></span>Menu</button>
     </div>
   </div>
 </header>
 <div class="course-bar">
   <div class="wrap cb-in">
-    <a class="cb-name" href="index.html"><svg class="mark" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 27V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path fill="currentColor" d="M11 6c-3-1-6-.5-8 1.5 2.5 1 5.5 1 8-1.5Zm0 0c3-1 6-.5 8 1.5-2.5 1-5.5 1-8-1.5Zm0 6c-3.5-1-7-.3-9.5 2 3 1.2 6.6 1 9.5-2Zm0 0c3.5-1 7-.3 9.5 2-3 1.2-6.6 1-9.5-2Zm0 6c-3.5-.8-7 0-9 2.4 3 1 6.4.6 9-2.4Zm0 0c3.5-.8 7 0 9 2.4-3 1-6.4.6-9-2.4Z"/></svg>A Week at Fernway</a>
-    <nav class="cb-steps" aria-label="Course stops">
+    <p class="cb-label" id="cbLabel">Your progress</p>
+    <nav class="cb-steps" aria-labelledby="cbLabel">
       <ol><li><a href="sample-kit.html" data-step="1"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">1. Sample kit</span><span class="sr-only">Stop 1: Sample kit<span class="st"></span></span></a></li><li><a href="agent-or-not.html" data-step="2"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">2. Agent or not</span><span class="sr-only">Stop 2: Agent or not<span class="st"></span></span></a></li><li><a href="trifecta-check.html" data-step="3"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">3. Trifecta check</span><span class="sr-only">Stop 3: Trifecta check<span class="st"></span></span></a></li><li><a href="two-models.html" data-step="4"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">4. Two models</span><span class="sr-only">Stop 4: Two models<span class="st"></span></span></a></li><li><a href="labs.html" data-step="5" aria-current="page"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">5. Prompts and labs</span><span class="sr-only">Stop 5: Prompts and labs<span class="st"></span></span></a></li><li><a href="sources.html" data-step="6"><span class="seg" aria-hidden="true"></span><span class="tip" aria-hidden="true">6. Sources</span><span class="sr-only">Stop 6: Sources<span class="st"></span></span></a></li></ol>
       <span class="cb-count num" id="stopCount">0 of 6 done</span>
     </nav>
-    <a class="cb-tool" href="toolkit.html">Free toolkit</a>
   </div>
 </div>
 
@@ -60,15 +55,81 @@
   <div class="stop-head"><div>
     <p class="wp"><span class="blaze" aria-hidden="true">5</span><span><span class="sr-only">Stop 5 of 6: </span>Prompts and labs<span class="muted"><span class="sr-only">, </span>about an hour</span></span></p>
     <h1 id="promptsTitle">Seven labs to run in your own assistant</h1>
-    <p class="sub">Pick a lab. Fill in any highlighted blank, copy the prompt into your AI assistant, then tick the lab off. Swap in your own organization and files whenever you like.</p>
+    <p class="sub">Each lab gives you a prompt to fill in and copy into your AI assistant. Use the Fernway files, or swap in your own organization whenever you like.</p>
   </div></div>
-  <div class="labs-layout">
-    <div id="labs"></div>
-    <aside class="tracker" aria-labelledby="trackTitle">
-      <div class="tr-h"><h3 id="trackTitle">Your labs</h3><span class="ring num" id="ring" role="img" aria-label="0 of 7 labs done"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="bgc" cx="26" cy="26" r="22"/><circle class="fg" id="ringFg" cx="26" cy="26" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg><span id="ringText">0/7</span></span></div>
-      <ol class="tr-list" id="labList"></ol>
-    </aside>
-  </div>
+  <div class="labs-prog"><span class="ring num" id="ring" role="img" aria-label="0 of 7 labs done"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="bgc" cx="26" cy="26" r="22"/><circle class="fg" id="ringFg" cx="26" cy="26" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg><span id="ringText">0/7</span></span><p>Start with the policy lab, then take the others in any order. Each one is a short page of its own.</p></div>
+  <ol class="scards lab-cards" id="labs" aria-label="The seven labs">
+    <li class="scard lab-card" data-lab="0">
+      <a class="sc-img" href="lab-start.html" tabindex="-1" aria-hidden="true"><img src="assets/cards/lab-0.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+      <div class="sc-body">
+        <h2 class="h3"><a href="lab-start.html">Your AI use policy</a></h2>
+        <p class="tags"><span class="tag">Start here</span><span class="tag">2:37 video</span><span class="tag st" hidden></span></p>
+        <p class="sc-desc">Draft your nonprofit’s AI use policy by answering your assistant’s questions one at a time.</p>
+        <p class="sc-out"><span class="sr-only">You come away with: </span>A plain-language policy under four pages, ready for your board.</p>
+        <a class="card-btn" href="lab-start.html">Start here</a>
+      </div>
+    </li>
+    <li class="scard lab-card" data-lab="1">
+      <a class="sc-img" href="lab-1.html" tabindex="-1" aria-hidden="true"><img src="assets/cards/lab-1.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+      <div class="sc-body">
+        <h2 class="h3"><a href="lab-1.html">Find funders with connected tools</a></h2>
+        <p class="tags"><span class="tag">Lab 1 of 6</span><span class="tag">2:34 video</span><span class="tag st" hidden></span></p>
+        <p class="sc-desc">Find foundations that fund your kind of work, with connected tools or pages you paste in.</p>
+        <p class="sc-out"><span class="sr-only">You come away with: </span>A table of 10 funders with sources, two of them checked by you.</p>
+        <a class="card-btn" href="lab-1.html">Open lab 1</a>
+      </div>
+    </li>
+    <li class="scard lab-card" data-lab="2">
+      <a class="sc-img" href="lab-2.html" tabindex="-1" aria-hidden="true"><img src="assets/cards/lab-2.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+      <div class="sc-body">
+        <h2 class="h3"><a href="lab-2.html">Make a draft funder-ready</a></h2>
+        <p class="tags"><span class="tag">Lab 2 of 6</span><span class="tag">2:31 video</span><span class="tag st" hidden></span></p>
+        <p class="sc-desc">Run four review prompts on a grant draft: reviewer, compliance, facts and editor.</p>
+        <p class="sc-out"><span class="sr-only">You come away with: </span>A draft scored against the call, with word counts and checked facts.</p>
+        <a class="card-btn" href="lab-2.html">Open lab 2</a>
+      </div>
+    </li>
+    <li class="scard lab-card" data-lab="3">
+      <a class="sc-img" href="lab-3.html" tabindex="-1" aria-hidden="true"><img src="assets/cards/lab-3.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+      <div class="sc-body">
+        <h2 class="h3"><a href="lab-3.html">Build reusable grant-writing instructions</a></h2>
+        <p class="tags"><span class="tag">Lab 3 of 6</span><span class="tag">2:23 video</span><span class="tag st" hidden></span></p>
+        <p class="sc-desc">Turn your grant-writing habits into instructions your assistant can reuse.</p>
+        <p class="sc-out"><span class="sr-only">You come away with: </span>A saved grant-editor you can run on every proposal.</p>
+        <a class="card-btn" href="lab-3.html">Open lab 3</a>
+      </div>
+    </li>
+    <li class="scard lab-card" data-lab="4">
+      <a class="sc-img" href="lab-4.html" tabindex="-1" aria-hidden="true"><img src="assets/cards/lab-4.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+      <div class="sc-body">
+        <h2 class="h3"><a href="lab-4.html">Re-engage lapsed donors</a></h2>
+        <p class="tags"><span class="tag">Lab 4 of 6</span><span class="tag">2:23 video</span><span class="tag st" hidden></span></p>
+        <p class="sc-desc">Find donors who stopped giving, see them on a private page, and draft notes to them.</p>
+        <p class="sc-out"><span class="sr-only">You come away with: </span>Ten email drafts you have reviewed, with nothing sent.</p>
+        <a class="card-btn" href="lab-4.html">Open lab 4</a>
+      </div>
+    </li>
+    <li class="scard lab-card" data-lab="5">
+      <a class="sc-img" href="lab-5.html" tabindex="-1" aria-hidden="true"><img src="assets/cards/lab-5.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+      <div class="sc-body">
+        <h2 class="h3"><a href="lab-5.html">Turn program data into impact</a></h2>
+        <p class="tags"><span class="tag">Lab 5 of 6</span><span class="tag">2:21 video</span><span class="tag st" hidden></span></p>
+        <p class="sc-desc">Turn program data and social media numbers into a page a board can read in two minutes.</p>
+        <p class="sc-out"><span class="sr-only">You come away with: </span>An impact page you have checked against the files.</p>
+        <a class="card-btn" href="lab-5.html">Open lab 5</a>
+      </div>
+    </li>
+    <li class="scard lab-card" data-lab="6">
+      <a class="sc-img" href="lab-6.html" tabindex="-1" aria-hidden="true"><img src="assets/cards/lab-6.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></a>
+      <div class="sc-body">
+        <h2 class="h3"><a href="lab-6.html">Schedule a recurring workflow</a></h2>
+        <p class="tags"><span class="tag">Lab 6 of 6</span><span class="tag">2:19 video</span><span class="tag st" hidden></span></p>
+        <p class="sc-desc">Set up a weekly, daily or monthly task that drafts work for you to review.</p>
+        <p class="sc-out"><span class="sr-only">You come away with: </span>A recurring workflow that drafts and never sends.</p>
+        <a class="card-btn" href="lab-6.html">Open lab 6</a>
+      </div>
+    </li>
+  </ol>
   <div class="real" data-reveal>
     <h3 id="realfilesTitle">Five checks before you use real files</h3>
     <p class="sub">The Fernway kit is made up, so you can paste it anywhere. Real donor or client files need these five checks first.</p>
@@ -103,20 +164,20 @@
 
 <footer class="site-foot">
   <div class="wrap sf-in">
-    <div>
-      <p>Copyright 2026 Learning Journey AI, Inc. All rights reserved.</p>
-      <p>A Week at Fernway is an independent course, not affiliated with or endorsed by Anthropic.</p>
+    <div class="sf-about">
+      <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 27V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path fill="currentColor" d="M11 6c-3-1-6-.5-8 1.5 2.5 1 5.5 1 8-1.5Zm0 0c3-1 6-.5 8 1.5-2.5 1-5.5 1-8-1.5Zm0 6c-3.5-1-7-.3-9.5 2 3 1.2 6.6 1 9.5-2Zm0 0c3.5-1 7-.3 9.5 2-3 1.2-6.6 1-9.5-2Zm0 6c-3.5-.8-7 0-9 2.4 3 1 6.4.6 9-2.4Zm0 0c3.5-.8 7 0 9 2.4-3 1-6.4.6-9-2.4Z"/></svg><span>A Week at Fernway</span></a>
+      <p>A free, self-paced course on using AI well at a small nonprofit.</p>
     </div>
     <ul class="sf-links">
-      <li><a href="https://www.learningjourneyai.com/privacy-policy">Privacy</a></li>
-      <li><a href="https://www.learningjourneyai.com/terms-of-service">Terms</a></li>
-      <li><a href="https://www.linkedin.com/company/learning-journey-ai">LinkedIn</a></li>
-      <li><a href="https://www.youtube.com/@learningjourneyai">YouTube</a></li>
-      <li><a href="mailto:info@learningjourneyai.com">info@learningjourneyai.com</a></li>
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="labs.html">Labs</a></li>
+      <li><a href="sources.html">Sources</a></li>
+      <li><a href="toolkit.html">Free toolkit</a></li>
     </ul>
+    <p class="sf-note">An independent course, not affiliated with or endorsed by Anthropic.</p>
   </div>
 </footer>
 
-<script src="assets/course.js?v=13"></script>
+<script src="assets/course.js?v=14"></script>
 </body>
 </html>

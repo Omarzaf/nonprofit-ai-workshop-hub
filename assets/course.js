@@ -56,6 +56,7 @@
     $$('.cb-steps a').forEach(a=>{ const d = doneStops.includes(+a.dataset.step); a.classList.toggle('done', d); const st = $('.st', a); if (st) st.textContent = d ? ', done' : ''; });
     const c = $('#stopCount'), t = doneStops.length + ' of 6 done';
     if (c) { if (first) c.textContent = t; else FW.odo(c, t); }
+    if (window.fwPaintContinue) fwPaintContinue(doneStops);
     onProgress.forEach(f=>f(first));
   }
   const setDone = (n, on)=>{ doneStops = doneStops.filter(x=>x !== n); if (on) doneStops.push(n); saveDone(); paintProgress(false); };
@@ -69,6 +70,18 @@
     else { cont.href = 'toolkit.html'; cont.textContent = 'Open the free toolkit'; }
     $$('#courseProg .cp-bar i').forEach((i,x)=>i.classList.toggle('done', doneStops.includes(x+1)));
     $('#courseProg .cp-t').innerHTML = k === 6 ? '<b>All six stops done.</b> The free toolkit has more to try.' : '<b>' + k + ' of 6 stops done.</b> ' + (canSave ? 'Your progress is saved in this browser.' : 'Your browser is blocking saved data, so progress won’t be kept.');
+  });
+
+  /* the stop cards on the home page: what's done, what's next */
+  const sCards = $$('.scards:not(.lab-cards) .scard');
+  if (sCards.length) onProgress.push(()=>{
+    const n = nextStop(), k = doneStops.length;
+    sCards.forEach(c=>{
+      const i = +c.dataset.stop, d = doneStops.includes(i), st = $('.tag.st', c);
+      c.classList.toggle('done', d);
+      st.hidden = !(d || i === n); st.textContent = d ? 'Done' : 'Up next'; st.classList.toggle('next', !d);
+      $('.card-btn', c).textContent = d ? 'Review stop ' + i : (i === n ? (k ? 'Continue with stop ' + i : 'Start with stop ' + i) : 'Open stop ' + i);
+    });
   });
 
   /* the end of each stop: mark it done and go on */
@@ -460,8 +473,9 @@
   $('#revealModels').addEventListener('click', ()=>revealModels(null));
   }
 
-  /* ---------- stop 5: labs with fill-in prompts and a tracker ---------- */
-  if ($('#labs')) {
+  /* ---------- stop 5: an overview of the labs, then one short page per lab ---------- */
+  const labsBox = $('#labs'), labPage = $('#lab');
+  if (labsBox || labPage) {
   const LABS = [
     {t:'Start · Your AI use policy', steps:['Attach AI_Use_Policy_Starter.docx to a chat with your assistant.','Paste the prompt and answer one question at a time.','Ask for the finished policy as a Word file.'], prompts:[
       ['Interview prompt','Interview me, one question at a time, to complete this AI use policy for my nonprofit. Ask about our mission, the data we handle, the tools staff already use, and where AI should never be used. Include when and how we tell donors and the people we serve that AI helped, our rules for AI-made images of real people, and how staff confirm any urgent payment request by phone. Then fill in every section in plain language, keep it under four pages, and list the decisions I still need to make with my board.'],
@@ -487,9 +501,13 @@
       ['Daily newsletter mentions','Every weekday at 7 AM, search my email for newsletters from the last 24 hours that mention [organization], [program names] or [partner names]. Create one draft email to me listing each mention with the newsletter name, date, a one-sentence quote and a link. If there are none, say so in one line. Do not send anything.'],
       ['Monthly board update','On the first weekday of each month, read the program trackers in my Fernway folder and last month’s board update. Draft a one-page board update as a Word file: three highlights with numbers, one risk, and next month’s priorities. Compare each number with last month and flag any change over 20%. Save it to a Board Updates folder. Do not send it.']]}
   ];
+  const LAB_FILES = ['lab-start.html','lab-1.html','lab-2.html','lab-3.html','lab-4.html','lab-5.html','lab-6.html'];
   const LEN_05 = ['2:37','2:34','2:31','2:23','2:23','2:21','2:19'];
-  const labsBox = $('#labs'), labList = $('#labList'), labEls = [], rows = [];
-  let done = store.get('fernway-labs-done', []); if (!Array.isArray(done)) done = [];
+  const labName = t => t.replace(/^[^·]+· /, '');
+  const labKicker = i => i ? 'Lab ' + i + ' of 6' : 'Start here';
+  let done = store.get('fernway-labs-done', []);
+  done = Array.isArray(done) ? [...new Set(done.filter(n=>Number.isInteger(n) && n >= 0 && n < 7))] : [];
+  const saveLabs = () => store.set('fernway-labs-done', done);
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   function promptCard(name, text, li, pi){
     const ptext = el('p',{class:'ptext'}), fields = el('div',{class:'fields'}), blanks = {};
@@ -513,51 +531,63 @@
       const fallback = ()=>{ const r=document.createRange(); r.selectNodeContents(ptext); const s=getSelection(); s.removeAllRanges(); s.addRange(r); lbl('Selected, press Ctrl+C or Cmd+C'); setTimeout(()=>lbl('Copy prompt'),2600); };
       try { navigator.clipboard.writeText(out).then(ok, fallback); } catch(e){ fallback(); }
     });
-    const card = el('div',{class:'pcard'}, el('h4',{text:name.replace(/^(\d) · (.*)$/, (m,n,t)=>'Prompt ' + n + ': ' + t.toLowerCase())}), ptext);
+    const card = el('div',{class:'pcard'}, el('h3',{text:name.replace(/^(\d) · (.*)$/, (m,n,t)=>'Prompt ' + n + ': ' + t.toLowerCase())}), ptext);
     if (fields.childElementCount) card.append(fields);
     card.append(el('div',{class:'pfoot'}, btn));
     return card;
   }
-  let openIdx = -1;
-  function openLab(i, focus){
-    const dir = openIdx < 0 ? '' : (i > openIdx ? 'from-right' : 'from-left'); openIdx = i;
-    labEls.forEach((l,k)=>{ l.hidden = k !== i; l.classList.remove('from-right','from-left'); });
-    if (dir) replay(labEls[i], dir);
-    rows.forEach((r,k)=>{ r.classList.toggle('cur', k===i); $('.tr-open', r).setAttribute('aria-current', k===i ? 'true' : 'false'); });
-    if (focus) { labEls[i].querySelector('h3').focus({ preventScroll: true }); labEls[i].scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }
+
+  if (labsBox) { // the overview: one card per lab, with what's done
+    const ring = ()=>{
+      const n = done.length, c = 138.2;
+      $('#ringFg').setAttribute('stroke-dashoffset', String(c - c * n / LABS.length));
+      FW.odo($('#ringText'), n + '/' + LABS.length);
+      $('#ring').setAttribute('aria-label', n + ' of ' + LABS.length + ' labs done');
+    };
+    const next = LABS.findIndex((L,i)=>!done.includes(i));
+    $$('.lab-card', labsBox).forEach(card=>{
+      const i = +card.dataset.lab, d = done.includes(i);
+      card.classList.toggle('done', d);
+      const st = $('.tag.st', card);
+      st.hidden = !(d || i === next); st.textContent = d ? 'Done' : 'Up next'; st.classList.toggle('next', !d);
+      $('.card-btn', card).textContent = d ? 'Review this lab' : (i === next && done.length ? 'Continue here' : (i ? 'Open lab ' + i : 'Start here'));
+    });
+    ring();
   }
-  function ring(){
-    const n = done.length, c = 138.2;
-    $('#ringFg').setAttribute('stroke-dashoffset', String(c - c * n / LABS.length));
-    FW.odo($('#ringText'), n + '/' + LABS.length);
-    $('#ring').setAttribute('aria-label', n + ' of ' + LABS.length + ' labs done');
-  }
-  LABS.forEach((L,i)=>{
-    // Each lab gets its own video slot: 05a for the first lab, 05b for the next, and so on.
-    const id = '05' + 'abcdefg'[i];
-    const h3 = el('h3',{text:L.t, tabindex:'-1'});
+
+  if (labPage) { // a single lab
+    const i = +labPage.dataset.lab, L = LABS[i], id = '05' + 'abcdefg'[i];
     const ol = el('ol',{class:'steps'}); L.steps.forEach(s=>ol.append(el('li',{text:s})));
-    const top = el('div',{class:'lab-top'}, el('div',{}, el('p',{class:'wp',text:(i ? 'Lab ' + i + ' of 6' : 'Start here, before lab 1')}), h3, ol),
-      el('figure',{class:'lesson'}, el('div',{class:'vslot','data-video':id,'data-title':L.t}), el('figcaption',{}, el('b',{text:'Watch the lesson'}), el('span',{class:'num',text:LEN_05[i]}))));
-    const box = el('article',{class:'lab', id:'lab-'+i}, top);
-    L.prompts.forEach(([name,text],pi)=>box.append(promptCard(name, text, i, pi)));
-    const nav = el('div',{class:'labnav'});
-    if (i > 0) { const pb = el('button',{class:'btn',type:'button',text:'Back to ' + (i-1 ? 'lab ' + (i-1) : 'the start')}); pb.addEventListener('click', ()=>openLab(i-1, true)); nav.append(pb); } else nav.append(el('span'));
-    if (i < LABS.length-1) { const nb = el('button',{class:'btn',type:'button',text:'Next: lab ' + (i+1)}); nb.addEventListener('click', ()=>openLab(i+1, true)); nav.append(nb); }
-    box.append(nav);
-    labsBox.append(box); labEls.push(box);
-    // tracker row
-    const cb = el('input',{type:'checkbox', id:'done-'+i, 'aria-label':'Done: ' + L.t}); cb.checked = done.includes(i);
-    const open = el('button',{type:'button', class:'tr-open'}, el('span',{text:L.t}), el('small',{text:L.prompts.length + (L.prompts.length > 1 ? ' prompts' : ' prompt')}));
-    const row = el('li',{class:'tr-row' + (cb.checked ? ' done' : '')}, cb, open);
-    FW.checkbox(cb);
-    FW.swipe(row, { fgClass: 'tr-in', right: ()=>({ label: cb.checked ? 'Not done' : 'Done', icon: cb.checked ? 'undo' : 'check', run(){ cb.checked = !cb.checked; cb.dispatchEvent(new Event('change')); } }) });
-    cb.addEventListener('change', ()=>{ done = done.filter(x=>x!==i); if (cb.checked) done.push(i); row.classList.toggle('done', cb.checked); if (cb.checked) replay(row, 'just'); store.set('fernway-labs-done', done); ring();
-      if (cb.checked) FW.toast(done.length === LABS.length ? 'Every lab is done' : 'Lab marked done', { sub: `${done.length} of ${LABS.length} labs finished`, action: { label: 'Undo', run(){ cb.checked = false; cb.dispatchEvent(new Event('change')); } } }); });
-    open.addEventListener('click', ()=>openLab(i, true));
-    labList.append(row); rows.push(row);
-  });
-  ring(); openLab(0, false);
+    $('#labBody').append(el('div',{class:'lab-top'}, el('div',{}, el('h2',{class:'lab-h',text:'What to do'}), ol),
+      el('figure',{class:'lesson'}, el('div',{class:'vslot','data-video':id,'data-title':L.t}), el('figcaption',{}, el('b',{text:'Watch the lesson'}), el('span',{class:'num',text:LEN_05[i]})))));
+    $('#labBody').append(el('h2',{class:'lab-h',text: L.prompts.length > 1 ? 'The prompts, in order' : 'The prompt'}));
+    L.prompts.forEach(([name,text],pi)=>$('#labBody').append(promptCard(name, text, i, pi)));
+    const btn = $('#labDone'), note = $('#labNote'), last = i === LABS.length - 1;
+    const paintLab = ()=>{
+      const d = done.includes(i);
+      $('.mdl', btn).textContent = d ? (last ? 'Back to all labs' : 'Go to lab ' + (i+1)) : (last ? 'Mark done and go back to all labs' : 'Mark done and go to lab ' + (i+1));
+      note.textContent = '';
+      if (d) {
+        note.append(el('b',{html: FW.checkIcon('ic') + 'You finished this lab.'}));
+        const undo = el('button',{type:'button', class:'linkbtn', text:'Mark as not done'});
+        undo.addEventListener('click', ()=>{ done = done.filter(x=>x!==i); saveLabs(); paintLab(); btn.focus(); FW.toast('Lab marked not done', { sub: done.length + ' of 7 labs done' }); });
+        note.append(undo);
+      } else note.textContent = last ? 'This is the last lab.' : 'Next is lab ' + (i+1) + ': ' + labName(LABS[i+1].t) + '.';
+      if (!canSave) note.textContent = 'Your browser is blocking saved data, so ticks won’t carry over to other pages.';
+    };
+    btn.addEventListener('click', ()=>{
+      if (!done.includes(i)) { done.push(i); saveLabs(); try { sessionStorage.setItem('fernway-lab-flash', String(i)); } catch(e){} }
+      location.href = last ? 'labs.html' : LAB_FILES[i+1];
+    });
+    paintLab();
+    addEventListener('pageshow', e=>{ if (e.persisted) { const d = store.get('fernway-labs-done', []); done = Array.isArray(d) ? d.filter(n=>Number.isInteger(n)) : []; paintLab(); } });
+  }
+  // a lab you just marked done says so on the next page, with an undo
+  try {
+    const raw = sessionStorage.getItem('fernway-lab-flash'); sessionStorage.removeItem('fernway-lab-flash');
+    const f = raw === null ? -1 : +raw;
+    if (f >= 0 && f < 7 && done.includes(f)) setTimeout(()=>FW.toast(done.length === 7 ? 'Every lab is done' : (f ? 'Lab ' + f : 'The start lab') + ' marked done', { sub: done.length + ' of 7 labs done', action: { label: 'Undo', run(){ done = done.filter(x=>x!==f); saveLabs(); location.reload(); } } }), 350);
+  } catch(e){}
   }
 
   /* ---------- stop 6: source cards ---------- */
@@ -606,7 +636,7 @@
     ['Claude: Custom connectors using remote MCP','https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp']
   ];
   const GROUPS = [
-    ['sourceList','Free guides','Practical guides, rules and templates for each stop',GUIDES],
+    ['sourceList','Free guides','Guides and templates for each stop',GUIDES],
     ['paperList','Papers behind the course','The research and reporting each lesson relies on',PAPERS],
     ['toolList','Privacy pages','Check your assistant’s page before you add real data',TOOL_PAGES]
   ];
